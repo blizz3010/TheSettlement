@@ -33,6 +33,7 @@ You always drop in as a civilian (unflagged). Civilians can:
 
 **Hard rule:** you cannot kill or steal while unflagged. The input is blocked and you see a "Flag to commit crimes" prompt.
 That means griefing a civilian is impossible unless you first flag yourself publicly.
+How weapons themselves work once you are flagged (third-person over-the-shoulder aim, hitscan vs projectiles, light melee) is in [§4.8](04_systems_integration.md#48-combat-q21-decided).
 
 ## 1.3 Flagging
 
@@ -63,6 +64,8 @@ Heat is per player (per party later). It rises with witnessed crimes and falls w
 
 Police waves spawn **off-screen** from the police HQ and district edge spawners (budgets in [5. Tech](05_tech_and_budgets.md)).
 Line of sight is checked with ray casts against a coarse occluder set. It isn't per-pixel.
+
+The city has a full day-night cycle ([§5.7](05_tech_and_budgets.md#57-day-night-cycle-and-lighting-decided)). **Default:** at night, witness range and detection range drop to about 60% of their daytime values, and police use spotlights. That makes "out of sight" easier after dark, but does not change the heat tiers themselves.
 
 ## 1.5 Extracts: civilian and criminal are separate
 
