@@ -73,7 +73,7 @@ flowchart TB
 | **Ship and map select** | `scripts/launchpad_ship.gd`, `raid/scripts/ship_raid_selection.gd`, `raid/scripts/raid_catalog.gd`, `raid/scripts/ship_contract.gd`, `raid/scripts/ship_transition.gd`, `raid/scripts/ship_takeoff_cutscene.gd`, `raid/scripts/ship_boarding_wayfinding.gd` | Allowlisted raid ids (`relay_ridge`, `cinder_basin`); the Settlement is saved and freed before entry; cutscene, then the raid scene | New catalog entry (e.g. `nova_reach_neon_market`); briefcase vehicle in the transition binding; drop-zone choice (city pad / town pad) |
 | **Raid world** | `raid/scripts/raid_world.gd` (710 lines), `relay_*.gd`, `cinder_*.gd`, `raid/scripts/raid_map.gd` | Shared lifecycle, extraction, readiness and map adapters; generated 384 m terrain in 32 m chunks | A city map adapter; typed extracts; streaming (see §5) |
 | **Looting** | `raid/scripts/raid_state.gd`, `raid/scripts/raid_loot/loot_table.gd`, `raid_loot_service.gd`, `raid_loot_install.gd`, `raid_loot_store.gd` | Caches by quality 1–5; haul in pouch units (8 base); value; `apply_return` handles `extracted` / `downed` | Cash, stolen tag, heavy bags, vehicle cargo container, the new death rule |
-| **Gear and stats in raid** | `raid/scripts/gear_tiers/*` (`gear_defs.gd`, `gear_locker_state.gd`, `raid_gear.gd`, `gear_storage.gd`), `raid/scripts/health_component.gd`, `raid/scripts/raid_health_controller.gd` | T1–T4 tiers, damage classes (ballistic, hazard, fall), weight bands, durability | Weapons, armor vs police fire, STR-driven carry |
+| **Gear and stats in raid** | `raid/scripts/gear_tiers/*` (`gear_defs.gd`, `gear_locker_state.gd`, `raid_gear.gd`, `gear_storage.gd`), `raid/scripts/health_component.gd`, `raid/scripts/raid_health_controller.gd` | T1–T4 wearable tiers (helmet, visor, armor, …), damage classes (ballistic, hazard, fall), weight bands, durability. Weapon slots were left out of the gear PRs | Weapons and combat (§4.8), armor vs police fire, STR-driven carry |
 | **Traders** | `raid/scripts/trader_buy_menus.gd` (Rook, Tailor, Psy, Fishing), `raid/scripts/gear_tiers/gear_shop_service.gd` (Psy tiers), `raid/scripts/dan_listings_*.gd` (Dan's player listings), `raid/scripts/atlas_recovery_*.gd` + `raid_loot/atlas_salvage_panel.gd` (Atlas recovery and salvage), `scripts/cooking_station_v095.gd` (Cookhouse) | Buy menus, credits, tier unlocks by extraction count (`raid_loot_store.gd` stats) | **Contracts tab** (heist jobs), a fence (pawn shop in the city, Atlas at home), vehicle dealer, insurance |
 | **Quests** | `scripts/request_state.gd`, `scripts/request_panel.gd`, `scripts/quest_journal.gd`, `scripts/quest_journal_projection.gd`, `scripts/onboarding_state.gd` | One starter request (deliver 2 timber + 1 metal for 25 credits); a journal with filters; onboarding steps | A data-driven quest model with objectives across wild and city maps |
 | **Skills** | `scripts/skills_overview.gd`, `scripts/skills_panel.gd` | Panel text only; "Tailoring and textile skill progression are not implemented" | Use-based XP: driving, lockpicking/hacking, stealth, shooting, strength, trading |
@@ -132,11 +132,11 @@ costs), vehicle parts and ammo (new garage and workbench recipes).
 | C7 | No skill progression exists | `skills_overview.gd`, `skills_panel.gd` | New skills store with use-based XP |
 | C8 | Quests are one hard-coded starter request | `request_state.gd` (`REQUIRED`, `REWARD`), `quest_journal_projection.gd` | Data-driven quest model; the journal projects many quests |
 | C9 | Crafting supports one recipe (`lantern`) and one job | `craft_state.gd` (`restore` rejects other recipes), `crafting_service.gd` | Recipe table and queue; keep the strict-restore style |
-| C10 | **No player weapons or combat**: the slots exist (`primary_firearm`, `sidearm`, `melee_tool`) but no definitions; the only hostile is a hitscan turret | `scripts/equipment_catalog.gd` (`SLOT_TYPES`), `raid/scripts/sentry_turret.gd` | Weapons, ammo, melee, NPC combat. This is a prerequisite for flagging and must be designed first |
+| C10 | **No player weapons or combat in code**: the slots exist (`primary_firearm`, `sidearm`, `melee_tool`) but no definitions; the only hostile is a hitscan turret. Gear PRs left weapons out: `raid/scripts/gear_tiers/gear_defs.gd` says weapon slots "are intentionally excluded," and E0/E1 shipped wearables and visors only | `scripts/equipment_catalog.gd` (`SLOT_TYPES`), `raid/scripts/sentry_turret.gd`, `raid/scripts/gear_tiers/gear_defs.gd` | Combat *design* is decided in §4.8. Code is still needed: weapons, ammo, melee and NPC combat. This remains a prerequisite for flagging |
 | C11 | Economy scale: 150 starting credits, a 100-credit plot expansion, salvage worth 6–110 credits, a T1 helmet at 24 | `scripts/settlement.gd`, `loot_table.gd`, `gear_defs.gd` | City payouts (up to 6,000) need sinks: vehicles, upgrades, insurance, fixer fees, higher-tier stations |
 | C12 | **No NPC AI or character animation**: the player has no AnimationPlayer/AnimationTree; staff NPCs are static fitted models; wildlife is decorative | `scripts/player.gd`, `scripts/hall_staff_coverage.gd`, `scripts/staff_fit.gd`, `scripts/ambient_wildlife.gd` | Locomotion animation set plus navigation (NavigationServer3D) for civilians, police and gangs. A big new system |
 | C13 | No vehicles and no roads | `scripts/player.gd`; TASKS item 20 | §3 build order |
-| C14 | Renderer is `gl_compatibility` (`project.godot`): no SSR, no volumetric fog, no SDFGI. The mockups' wet neon reflections must be faked | `project.godot` | Reflection probes plus a roughness/puddle-mask trick and emissive signs; see §5 |
+| C14 | Renderer is `gl_compatibility` (`project.godot`): no SSR, no volumetric fog, no SDFGI. The mockups' wet neon reflections must be faked | `project.godot` | Reflection probes plus a roughness/puddle-mask trick and emissive signs that switch on at night; see §5.4 and §5.7 |
 | C15 | Terrain is generated per map as trimesh chunks; fine at 384 m, too heavy for 24 km² | `raid/scripts/relay_generator.gd` (`create_trimesh_shape()` per chunk) | Heightmap terrain with `HeightMapShape3D` collision, or Terrain3D (§5.1) |
 | C16 | Pinned-file and import policy: adding a GDExtension (Terrain3D) means native binaries, import approvals (`vendor/approved-runtime-imports`) and manifest updates (`SOURCE-MANIFEST.json`, `PUBLIC-TOOLS-SHA256.json`) | `tools/pinned-r8-runtime.json`, `vendor/` | Decide in the Phase 0 tech spike |
 | C17 | Tests hard-code the two raid ids | `raid/tests/test_ship_takeoff_cutscene.gd` (lines 97–100), `raid/tests/test_raid_audio.gd` (line 65) | Update when the city id is added |
@@ -144,7 +144,7 @@ costs), vehicle parts and ammo (new garage and workbench recipes).
 
 ## 4.6 Gaps (no code today)
 
-Weapons and combat, NPC AI and animation, police and wanted system, vehicles and traffic, roads, streaming and large terrain, city art,
+Weapons and combat (design decided in §4.8; no weapon defs or player combat code yet), NPC AI and animation, police and wanted system, vehicles and traffic, roads, streaming and large terrain, city art,
 a cash economy and sinks, quests, skills, garage, networking.
 
 ## 4.7 Later: parties and clans
@@ -163,3 +163,26 @@ a cash economy and sinks, quests, skills, garage, networking.
   - Keep IDs stable and string-based.
   - Route every reward through one outcome function (`raid_loot_install.apply_return`).
   - Never let the UI write state directly.
+
+## 4.8 Combat (Q21, decided)
+
+**Decision:** Ori, Nov 27 2026, under Michael's delegation. No further proposal round is needed.
+This section records the decision and the accompanying defaults. It does not add game code.
+
+Decided:
+
+- Third-person by default, with over-the-shoulder aim (GTA-style) and a shoulder swap.
+- An optional first-person toggle while aiming down sights.
+- Hitscan for pistols and rifles.
+- Physics projectiles for launchers and throwables.
+- Light melee (a short-range melee tool in the existing `melee_tool` slot; no heavy combo system in v1).
+
+**Default — aim assist:** off on mouse. Light on gamepad: a mild slowdown / sticky feel on a valid hostile already under the reticle, with no magnetism that pulls the aim onto a civilian.
+
+**Default — recoil and spread:** each hitscan shot adds a vertical kick with a small horizontal bias, recovered over a few hundred milliseconds. Hip-fire spread is wider and grows while moving or firing a burst; aiming down sights tightens both spread and recoil. Launchers and throwables have no hitscan spread; their inaccuracy is projectile drop and travel time.
+
+**Default — flagging gates firing at civilians:** as in [§1.2–1.3](01_rules_and_loop.md). Unflagged, the weapon safety is on: you cannot draw or fire in public, and melee against NPCs or players is blocked, except self-defence against someone who already attacked you. The input is blocked and a "Flag to commit crimes" prompt is shown. Flagging is a deliberate 3 s hold (or an instant forced flag if you betray a security-guard employer). Once flagged, you may fire at anyone, including civilians (Q5: the civilian keeps their loot; the killer gets +1 heat and nothing from the body). Weapons therefore remain a prerequisite for the crime loop; the input block is what stops accidental flagging-by-firing.
+
+**Default — camera:** over-the-shoulder aim and the shoulder swap use the existing third-person camera collision (`raid/scripts/camera_collision.gd`, merged in PR #33). They should change only the boom's lateral offset (left or right shoulder). The sphere-sweep spring and the visual-mesh mirror still shorten the boom so the camera does not clip into world geometry. The optional first-person ADS toggle is the existing first-person path, which `camera_collision.gd` already leaves untouched; leaving ADS restores the third-person boom.
+
+The code conflict is unchanged: **C10**. `scripts/equipment_catalog.gd` has empty `primary_firearm`, `sidearm` and `melee_tool` slots, and the only hostile today is the hitscan sentry in `raid/scripts/sentry_turret.gd`. The gear PRs (E0 art, E1 T1 and the later wearable tiers in `gear_defs.gd`) shipped armor, visors and the Psy shop, and explicitly excluded weapons.

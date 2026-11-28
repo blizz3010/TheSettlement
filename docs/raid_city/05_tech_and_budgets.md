@@ -68,6 +68,7 @@ with `HeightMapShape3D` collision. The project already does a version of this pe
   There's a cave behind it: the waterfall mesh needs a hole the player can walk through, with no collider on the water.
 - **Wet neon streets** (`street_view.jpg`): Compatibility has no SSR.
   Use a puddle mask (lower roughness), per-block `ReflectionProbe`s, and emissive signs with a small glow (Compatibility supports glow since 4.3).
+  Those emissives switch on at night; see §5.7.
 
 ## 5.5 Foliage budget
 
@@ -94,7 +95,7 @@ Measure it on real hardware. The box's llvmpipe numbers are relative only.
 |---|---|---|---|
 | Draw calls | ≤ 900 | ≤ 1,500 | ≤ 2,500 |
 | Visible triangles | ≤ 1.2M | ≤ 2.5M | ≤ 4M |
-| Dynamic lights with shadows | 1 sun + 2 | 1 + 4 | 1 + 8 |
+| Dynamic lights with shadows | 1 sun + 2 (at night: no sun; nearest 1–2 police spotlights, §5.7) | 1 + 4 | 1 + 8 |
 | Shadow distance | 60 m | 120 m | 200 m |
 | Traffic cars (kinematic) | 20 | 40 | 70 |
 | Cars as physics bodies | 4 | 8 | 12 |
@@ -123,3 +124,24 @@ Plan **3 animation LODs**: full skeleton ≤ 25 m, reduced bones ≤ 60 m, and v
 | Traffic vehicle | 15–25k | 6k | 1.5k |
 | Pedestrian / police (body + outfit) | 12–18k (in line with the per-piece `tri_budget` values in `raid/scripts/gear_tiers/gear_art.gd`: helmets 9–12k, vests 15–21k) | 6k | 1.5k |
 | Statue landmark | 60k | 15k | 2k / impostor |
+
+
+## 5.7 Day-night cycle and lighting (decided)
+
+**Decision:** Michael, Nov 19 2026. Exact words: "The raid city should have a full day-night cycle."
+
+City materials must read well in daylight. Neon, signs and lit windows are emissives that switch on at night, not a substitute for a proper day look.
+
+Art contract already in use on the city window atlas: emission 0 by day, white × 1.6 at night (the same idea as `CT_Glass`). Vehicle lights and the Town Hall lamps scale their emission with daylight. Distant block impostors should carry a day colour map and a night window mask so streets read as lit after dark, without adding a second static mesh.
+
+The wet-neon treatment in §5.4 (puddle mask, `ReflectionProbe`s, glow) is the night-time street look under Compatibility, which has no SSR.
+
+Gameplay effects, marked as **defaults**:
+
+- **Default — witness and detection range:** night lowers both, so heat rises more slowly for crimes that need a witness, and "out of sight" decay in [§1.4](01_rules_and_loop.md) is easier after dark. Night range is about **60% of the daytime range**, ramping through dusk and dawn.
+- **Default — police spotlights:** at night, police cars and officers use spotlights. These count against the dynamic-light budget in §5.6. On Low, only the nearest 1–2 pursuit vehicles keep a shadowed spotlight; further units are unshadowed or unlit.
+- **Default — vehicle lights:** headlights and taillights come on after dusk.
+- **Default — cycle length:** a continuous cycle of about **20 minutes** (day and night each ~10 minutes) so a typical raid can cross dusk. Drop time of day is selectable on the ship; the default is random.
+- **Default — interiors:** practical interior lighting stays on day and night; what changes is how strongly it reads against the exterior.
+
+The sun is the daytime key light. At night it is off or extremely dim, and local emissives plus the small set of dynamic lights above take over.

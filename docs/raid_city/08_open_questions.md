@@ -3,6 +3,17 @@
 [Index](../raid_city_design.md) · prev: [7. Build plan](07_build_plan.md)
 
 Proposed defaults are in **bold**, so a quick "yes" works. The first group blocks Phase 1.
+Q21 is resolved (see below). The day-night cycle was decided without a question number and is recorded here too.
+
+## Resolved
+
+- **Day-night cycle** (Michael, Nov 19 2026). Exact words: "The raid city should have a full day-night cycle."
+  City materials must read well in daylight. Neon, signs and lit windows are emissives that switch on at night.
+  Details and gameplay defaults are in [§5.7](05_tech_and_budgets.md#57-day-night-cycle-and-lighting-decided).
+- **Q21. Combat** (Ori, Nov 27 2026, under Michael's delegation; no further proposal round).
+  Third-person by default, with over-the-shoulder aim (GTA-style) and a shoulder swap; an optional first-person toggle while aiming down sights; hitscan for pistols and rifles; physics projectiles for launchers and throwables; light melee.
+  Aim-assist, recoil and spread, how flagging gates firing at civilians, and the camera tie-in are in [§4.8](04_systems_integration.md#48-combat-q21-decided).
+  Weapons still do not exist in code (C10) and still gate flagging.
 
 ## Death rule and flagging (blocks Phase 1)
 
@@ -42,7 +53,7 @@ Proposed defaults are in **bold**, so a quick "yes" works. The first group block
 
 19. Q19. OK to add a native GDExtension (Terrain3D 1.1, pinned) if the spike wins, given the pinning and import policy? Or stay plugin-free?
 20. Q20. Minimum spec target: **GTX 950 / Iris Xe, 8 GB, 1080p 30 fps on Low**. Correct?
-21. Q21. Combat: what weapons, and is it first-person or third-person aiming? Weapons don't exist yet and they gate flagging.
+21. ~~Q21. Combat: what weapons, and is it first-person or third-person aiming?~~ **Resolved** — see the Resolved section above and [§4.8](04_systems_integration.md#48-combat-q21-decided). Weapons still don't exist in code and they still gate flagging (C10).
 
 ## Later
 
