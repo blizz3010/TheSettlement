@@ -1,17 +1,17 @@
 {
  "gear_body_armor_t1": {
-  "lod0_tris": 14033,
+  "lod0_tris": 13972,
   "materials": [
    "T1_Canvas",
    "T1_Webbing",
    "T1_Steel",
    "T1_Decals"
   ],
-  "clearance_m": 0.0097,
+  "clearance_m": 0.0136,
   "verts_inside_skin": 0,
-  "shirt_clearance_m": 0.0018,
+  "shirt_clearance_m": 0.0052,
   "verts_inside_shirt": 0,
-  "lod1_tris": 5612,
+  "lod1_tris": 5587,
   "bones": [
    "clavicle_l",
    "clavicle_r",
@@ -35,9 +35,9 @@
    "textures/t1_webbing_normal.jpg",
    "textures/t1_webbing_orm.jpg"
   ],
-  "bytes_gltf": 33746,
-  "bytes_bin": 1086284,
-  "tool": "tools/blender_midstyle/build_gear_e1.py (gear art E1-A)"
+  "bytes_gltf": 33753,
+  "bytes_bin": 1033764,
+  "tool": "tools/blender_midstyle/build_gear_e1_t1fix.py (gear art E1 T1 fix: armhole/neck binding repair + outward winding)"
  },
  "gear_helmet_t1": {
   "lod0_tris": 8304,
@@ -77,7 +77,7 @@
    "textures/t1_webbing_orm.jpg"
   ],
   "bytes_gltf": 36934,
-  "bytes_bin": 588040,
-  "tool": "tools/blender_midstyle/build_gear_e1.py (gear art E1-A)"
+  "bytes_bin": 588196,
+  "tool": "tools/blender_midstyle/build_gear_e1_t1fix.py (gear art E1 T1 fix: outward winding)"
  }
 }
