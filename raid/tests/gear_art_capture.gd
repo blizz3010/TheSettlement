@@ -248,7 +248,7 @@ func raid_shots():
 	rs.search_cache(t.poi)
 	rs.cache_contents["relay"] = {"metal": 2, "salvage_power_cell": 1}
 	rs.cache_supplies["relay"] = {}
-	rs.cache_gear["relay"] = {HELM + "@85": 1, VEST + "@60": 1, "gear_helmet_t4@80": 1}
+	rs.cache_gear["relay"] = {HELM + "@85": 1, VEST + "@60": 1, "gear_headset_t2@80": 1}
 	scene._cache_panel(t)
 	await shot("06_raid_cache_rows_icons")
 	for id in [HELM + "_c85", "salvage_power_cell"]:
@@ -345,7 +345,9 @@ func studio_shots():
 		elif c is Node3D and c.has_meta("placeholder"): c.queue_free()
 	await process_frame
 	var sk := rig_at(0.0)
-	GearArt.show_worn(sk, [HELM, VEST], 0)
+	var worn := [HELM, VEST]
+	if OS.get_environment("GEAR_VISOR") == "1": worn.append("gear_visor_t%d" % TIER)
+	GearArt.show_worn(sk, worn, 0)
 	await view("15_closeup_helmet_front", Vector3(0.32, 1.56, 0.62), Vector3(0, 1.46, 0), 28)
 	await view("16_closeup_helmet_rear_side", Vector3(-0.5, 1.58, -0.42), Vector3(0, 1.46, 0), 28)
 	await view("17_closeup_vest_front", Vector3(0.55, 1.35, 1.15), Vector3(0, 1.16, 0), 30)
