@@ -1,6 +1,7 @@
 extends SceneTree
 ## Gear art E0 + E1-A + E1-1 (TASKS item 22): the T3 Warden Helm + T3 Bulwark Carrier art pilot, the
-## T1 Shell Cap + T1 Padded Vest and the T2 Riveted Helm + T2 Scrapplate Vest (plus the T1 / T3 fixes).
+## T1 Shell Cap + T1 Padded Vest, the T2 Riveted Helm + T2 Scrapplate Vest (plus the T1 / T3 fixes), and
+## (E1-2) the T4 Crestline Helm + T4 Ridgeline Composite and the visors T1-T4 (same-tier show rule).
 ## Every set runs the same scene / skin / winding / fit-over-outfit checks.
 ## Checks the per-item-id lookup and its placeholder fallback, the imported scenes (LOD0/LOD1,
 ## triangle budgets, external VRAM-compressed PBR textures), the skin against the
@@ -23,6 +24,9 @@ const HELM1 := "gear_helmet_t1"
 const VEST1 := "gear_body_armor_t1"
 const HELM2 := "gear_helmet_t2"
 const VEST2 := "gear_body_armor_t2"
+const HELM4 := "gear_helmet_t4"
+const VEST4 := "gear_body_armor_t4"
+const VISORS := ["gear_visor_t1", "gear_visor_t2", "gear_visor_t3", "gear_visor_t4"]
 ## An id that still has no art after the E1 waves (headsets are E2): the placeholder / tier-chip path.
 const NOART := "gear_headset_t2"
 ## Art sets: helmet + vest per tier, the helmet's strap / shell material names (strap-over-hair
@@ -30,9 +34,11 @@ const NOART := "gear_headset_t2"
 const SETS := [
 	{"tier": "t3", "helm": HELM, "vest": VEST, "strap": "T3_Webbing", "shell": "T3_Shell"},
 	{"tier": "t1", "helm": HELM1, "vest": VEST1, "strap": "T1_Strap", "shell": "T1_Canvas"},
-	{"tier": "t2", "helm": HELM2, "vest": VEST2, "strap": "T2_Strap", "shell": "T2_Canvas"}]
-const MATS := {HELM: 6, VEST: 6, HELM1: 5, VEST1: 4, HELM2: 6, VEST2: 5}
-const ART_IDS := [HELM, VEST, HELM1, VEST1, HELM2, VEST2]
+	{"tier": "t2", "helm": HELM2, "vest": VEST2, "strap": "T2_Strap", "shell": "T2_Canvas"},
+	{"tier": "t4", "helm": HELM4, "vest": VEST4, "strap": "T4_Fabric", "shell": "T4_Weave"}]
+const MATS := {HELM: 6, VEST: 6, HELM1: 5, VEST1: 4, HELM2: 6, VEST2: 5, HELM4: 5, VEST4: 5,
+	"gear_visor_t1": 3, "gear_visor_t2": 3, "gear_visor_t3": 3, "gear_visor_t4": 4}
+const ART_IDS := [HELM, VEST, HELM1, VEST1, HELM2, VEST2, HELM4, VEST4, "gear_visor_t1", "gear_visor_t2", "gear_visor_t3", "gear_visor_t4"]
 const TORSO_BONES := ["pelvis", "spine_01", "spine_02", "spine_03", "clavicle_l", "clavicle_r"]
 var failures: Array = []
 var checks := 0
@@ -88,6 +94,7 @@ func run():
 	check(sk != null and sk.get_bone_count() == 53, "Appearance-Proof rig has its 53-bone skeleton")
 	for id in ART_IDS: check_scene(id, sk)
 	for id in ART_IDS: check_winding(id)
+	await check_visors(sk)
 	for st in SETS:
 		await check_deformation(sk, st.helm, st.vest, st.tier)
 		await check_fit_over_outfit(sk, rig.find_child("ProofBody", true, false) as MeshInstance3D, st)
@@ -103,7 +110,7 @@ func run():
 # ------------------------------------------------------------------ lookup / fallback
 func check_lookup():
 	var want := ART_IDS
-	check(GearArt.ids().size() == want.size() and want.all(func(i): return i in GearArt.ids()), "E0 + E1-A + E1-1 art covers exactly the T1, T2 and T3 helmet + vest")
+	check(GearArt.ids().size() == want.size() and want.all(func(i): return i in GearArt.ids()), "E0 + E1 art covers exactly the T1-T4 helmet + vest and the four visors")
 	check(want.all(func(i): return GearArt.has_art(i)), "All %d pieces resolve to an art scene" % want.size())
 	check(int(GearArt.ART[VEST].tri_budget) == 18000, "T3 vest tri_budget tightened to 18000 (gear_t3_fix)")
 	check(not GearArt.has_art(NOART) and not GearArt.has_art("gear_backpack_t3") and not GearArt.has_art("nope"), "Other ids have no art yet")
@@ -143,7 +150,8 @@ func check_lookup():
 func check_scene(id: String, sk: Skeleton3D):
 	var spec: Dictionary = GearArt.ART[id]
 	var tier := id.right(2)
-	var is_helm := id.begins_with("gear_helmet")
+	var is_visor := id.begins_with("gear_visor")
+	var is_helm := id.begins_with("gear_helmet") or is_visor   # rigid on the head
 	var packed := load(GearArt.scene_path(id)) as PackedScene
 	check(packed != null, id + " scene loads")
 	if packed == null: return
@@ -156,7 +164,7 @@ func check_scene(id: String, sk: Skeleton3D):
 	var t0 := tris(lod0.mesh)
 	var t1 := tris(lod1.mesh)
 	var ratio := float(t1) / float(maxi(t0, 1))
-	check(t0 >= 8000 and t0 <= int(spec.tri_budget), "%s LOD0 is mid-high poly within budget (%d <= %d)" % [id, t0, spec.tri_budget])
+	check(t0 >= (2000 if is_visor else 8000) and t0 <= int(spec.tri_budget), "%s LOD0 is mid-high poly within budget (%d <= %d)" % [id, t0, spec.tri_budget])
 	check(ratio >= 0.3 and ratio <= 0.5, "%s LOD1 is ~40%% (%.2f)" % [id, ratio])
 	# Same rig: the art's skeleton matches the Appearance-Proof rest pose bone for bone.
 	var ask := inst.find_child("Skeleton3D", true, false) as Skeleton3D
@@ -307,6 +315,36 @@ func check_winding(id: String):
 	check(out.has("lod0") and out.has("lod1"), id + " winding: both LODs checked")
 	facts["winding_" + id] = out
 	inst.free()
+
+# ------------------------------------------------------------------ visors (E1-2)
+## Lens = the one alpha-blended surface (depth pre-pass, back faces culled), frames opaque; the same-tier
+## show rule in GearArt.show_worn; the extra surfaces a visor adds to a character.
+func check_visors(sk: Skeleton3D):
+	var surfaces := {}
+	for v in VISORS:
+		var inst := (load(GearArt.scene_path(v)) as PackedScene).instantiate()
+		var mi := inst.find_child(str(GearArt.ART[v].mesh), true, false) as MeshInstance3D
+		var lens := 0; var lens_ok := true; var opaque := 0
+		for s in mi.mesh.get_surface_count():
+			var m := mi.mesh.surface_get_material(s) as BaseMaterial3D
+			if m == null: continue
+			if str(m.resource_name).ends_with("_Lens"):
+				lens += 1
+				lens_ok = lens_ok and m.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS and m.cull_mode == BaseMaterial3D.CULL_BACK and m.albedo_color.a > 0.2 and m.albedo_color.a < 0.8
+			elif m.transparency == BaseMaterial3D.TRANSPARENCY_DISABLED: opaque += 1
+		check(lens == 1 and lens_ok and opaque == mi.mesh.get_surface_count() - 1, "%s: one alpha lens with depth pre-pass + back-face culling, frames opaque (%d lens, %d opaque)" % [v, lens, opaque])
+		surfaces[v] = mi.mesh.get_surface_count()
+		inst.free()
+	facts["visor_surfaces"] = surfaces
+	check(GearArt.covers("gear_visor_t2").is_empty() and GearArt.helmet_hair("gear_visor_t2") == "", "Visors cover nothing and leave the helmet hair to the helmet")
+	# Show rule: same-tier helmet -> shown; other tier / no helmet -> hidden (stats unaffected).
+	check(GearArt.show_worn(sk, [HELM4, VEST4, "gear_visor_t4"], 0) == [HELM4, VEST4, "gear_visor_t4"], "T4 visor shows on the T4 helmet")
+	check(GearArt.show_worn(sk, ["gear_visor_t2", HELM2], 0) == ["gear_visor_t2", HELM2], "Visor shows whatever the worn order")
+	check(GearArt.show_worn(sk, [HELM, "gear_visor_t4"], 0) == [HELM], "T4 visor is hidden on the T3 helmet (default same-tier rule)")
+	check(GearArt.show_worn(sk, [VEST1, "gear_visor_t1"], 0) == [VEST1], "Visor is hidden with no helmet")
+	check(GearArt.visor_shown(HELM, []) and not GearArt.visor_shown("gear_visor_t3", [HELM4]), "visor_shown passes non-visors, rejects a tier mismatch")
+	GearArt.detach_all(sk)
+	await process_frame
 
 # ------------------------------------------------------------------ deformation (CPU skinning)
 func check_deformation(sk: Skeleton3D, hid: String, vid: String, tier: String):

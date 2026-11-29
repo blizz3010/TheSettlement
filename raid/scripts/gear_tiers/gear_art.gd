@@ -2,7 +2,8 @@ extends RefCounted
 ## Per-item-id art lookup for tiered gear (TASKS item 22, gear art waves; E0 pilot =
 ## gear_helmet_t3 "Warden Helm" + gear_body_armor_t3 "Bulwark Carrier"; E1-A = gear_helmet_t1
 ## "Shell Cap" + gear_body_armor_t1 "Padded Vest"; E1-1 = gear_helmet_t2 "Riveted Helm" + gear_body_armor_t2
-## "Scrapplate Vest", plus the T1 / T3 winding + fit fixes).
+## "Scrapplate Vest", plus the T1 / T3 winding + fit fixes; E1-2 = gear_helmet_t4 "Crestline Helm" +
+## gear_body_armor_t4 "Ridgeline Composite" and the four visors gear_visor_t1..t4).
 ## Each entry points at a skinned .gltf built by tools/blender_midstyle/build_gear_e0.py / _e1*.py on the
 ## Appearance-Proof rig (same bone names/rest pose as models/Appearance-Proof.glb), with an
 ## explicit LOD1 mesh (~40%) for the Psy mannequin, and an optional rendered icon.
@@ -29,6 +30,20 @@ const ART := {
 		"icon": "res://raid/assets/trader_icons/gear_helmet_t2.png", "covers": ["helmet"], "hair": "hair_short02_v1", "tri_budget": 12000},
 	"gear_body_armor_t2": {"scene": "res://raid/assets/gear/t2/gear_body_armor_t2.gltf", "mesh": "ScrapplateVest",
 		"icon": "res://raid/assets/trader_icons/gear_body_armor_t2.png", "covers": ["jacket_torso"], "tri_budget": 18000},
+	"gear_helmet_t4": {"scene": "res://raid/assets/gear/t4/gear_helmet_t4.gltf", "mesh": "CrestlineHelm",
+		"icon": "res://raid/assets/trader_icons/gear_helmet_t4.png", "covers": ["helmet"], "hair": "hair_short02_v1", "tri_budget": 12000},
+	"gear_body_armor_t4": {"scene": "res://raid/assets/gear/t4/gear_body_armor_t4.gltf", "mesh": "RidgelineComposite",
+		"icon": "res://raid/assets/trader_icons/gear_body_armor_t4.png", "covers": ["jacket_torso"], "tri_budget": 18000},
+	# Visors: rigid on the head, each fitted to its own tier's helmet (see visor_shown). Lenses are
+	# alpha-blended with a depth pre-pass (glTF BLEND, imported as TRANSPARENCY_ALPHA_DEPTH_PRE_PASS).
+	"gear_visor_t1": {"scene": "res://raid/assets/gear/t1/gear_visor_t1.gltf", "mesh": "ClipShade",
+		"icon": "res://raid/assets/trader_icons/gear_visor_t1.png", "covers": [], "tri_budget": 4000},
+	"gear_visor_t2": {"scene": "res://raid/assets/gear/t2/gear_visor_t2.gltf", "mesh": "PolycarbShield",
+		"icon": "res://raid/assets/trader_icons/gear_visor_t2.png", "covers": [], "tri_budget": 4000},
+	"gear_visor_t3": {"scene": "res://raid/assets/gear/t3/gear_visor_t3.gltf", "mesh": "SmokedFaceguard",
+		"icon": "res://raid/assets/trader_icons/gear_visor_t3.png", "covers": [], "tri_budget": 4000},
+	"gear_visor_t4": {"scene": "res://raid/assets/gear/t4/gear_visor_t4.gltf", "mesh": "PrismFaceguard",
+		"icon": "res://raid/assets/trader_icons/gear_visor_t4.png", "covers": [], "tri_budget": 4000},
 }
 const LOD1_SUFFIX := "_LOD1"
 static var _icons := {}
@@ -116,11 +131,23 @@ static func detach_all(skeleton: Skeleton3D) -> void:
 		if c.has_meta("gear_art_id"):
 			skeleton.remove_child(c); c.queue_free()
 
-## Shows exactly the worn pieces that have art (LOD as given). Returns the attached ids.
+## Visor show rule (E1-2 default): every visor is fitted to its own tier's helmet, so a visor is drawn
+## only while a helmet of the SAME tier (with art) is worn. With no helmet, or another tier's helmet,
+## it is hidden; this is visual only, the visor's stats still apply. Non-visor ids always pass.
+static func visor_shown(def_id: String, worn_ids: Array) -> bool:
+	if not def_id.begins_with("gear_visor_t"): return true
+	var helm := "gear_helmet_t" + def_id.right(1)
+	for id in worn_ids:
+		if str(id) == helm: return has_art(helm)
+	return false
+
+## Shows exactly the worn pieces that have art (LOD as given; visors per visor_shown). Returns the
+## attached ids.
 static func show_worn(skeleton: Skeleton3D, worn_ids: Array, lod: int = 0) -> Array:
 	detach_all(skeleton)
 	var shown := []
 	for id in worn_ids:
+		if not visor_shown(str(id), worn_ids): continue
 		if attach(skeleton, str(id), lod) != null: shown.append(str(id))
 	return shown
 
