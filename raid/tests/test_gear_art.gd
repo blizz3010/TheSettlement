@@ -1,6 +1,7 @@
 extends SceneTree
-## Gear art E0 + E1-A (TASKS item 22): the T3 Warden Helm + T3 Bulwark Carrier art pilot and the
-## T1 Shell Cap + T1 Padded Vest. Every set runs the same scene / skin / fit-over-outfit checks.
+## Gear art E0 + E1-A + E1-1 (TASKS item 22): the T3 Warden Helm + T3 Bulwark Carrier art pilot, the
+## T1 Shell Cap + T1 Padded Vest and the T2 Riveted Helm + T2 Scrapplate Vest (plus the T1 / T3 fixes).
+## Every set runs the same scene / skin / winding / fit-over-outfit checks.
 ## Checks the per-item-id lookup and its placeholder fallback, the imported scenes (LOD0/LOD1,
 ## triangle budgets, external VRAM-compressed PBR textures), the skin against the
 ## Appearance-Proof rig (bind names, rest-pose fit, bone weights, CPU-skinned deformation),
@@ -20,12 +21,18 @@ const HELM := "gear_helmet_t3"
 const VEST := "gear_body_armor_t3"
 const HELM1 := "gear_helmet_t1"
 const VEST1 := "gear_body_armor_t1"
+const HELM2 := "gear_helmet_t2"
+const VEST2 := "gear_body_armor_t2"
+## An id that still has no art after the E1 waves (headsets are E2): the placeholder / tier-chip path.
+const NOART := "gear_headset_t2"
 ## Art sets: helmet + vest per tier, the helmet's strap / shell material names (strap-over-hair
 ## check), and the PBR surface count per piece.
 const SETS := [
 	{"tier": "t3", "helm": HELM, "vest": VEST, "strap": "T3_Webbing", "shell": "T3_Shell"},
-	{"tier": "t1", "helm": HELM1, "vest": VEST1, "strap": "T1_Strap", "shell": "T1_Canvas"}]
-const MATS := {HELM: 6, VEST: 6, HELM1: 5, VEST1: 4}
+	{"tier": "t1", "helm": HELM1, "vest": VEST1, "strap": "T1_Strap", "shell": "T1_Canvas"},
+	{"tier": "t2", "helm": HELM2, "vest": VEST2, "strap": "T2_Strap", "shell": "T2_Canvas"}]
+const MATS := {HELM: 6, VEST: 6, HELM1: 5, VEST1: 4, HELM2: 6, VEST2: 5}
+const ART_IDS := [HELM, VEST, HELM1, VEST1, HELM2, VEST2]
 const TORSO_BONES := ["pelvis", "spine_01", "spine_02", "spine_03", "clavicle_l", "clavicle_r"]
 var failures: Array = []
 var checks := 0
@@ -79,7 +86,8 @@ func run():
 	root.add_child(rig)
 	var sk := rig.find_child("Skeleton3D", true, false) as Skeleton3D
 	check(sk != null and sk.get_bone_count() == 53, "Appearance-Proof rig has its 53-bone skeleton")
-	for id in [HELM, VEST, HELM1, VEST1]: check_scene(id, sk)
+	for id in ART_IDS: check_scene(id, sk)
+	for id in ART_IDS: check_winding(id)
 	for st in SETS:
 		await check_deformation(sk, st.helm, st.vest, st.tier)
 		await check_fit_over_outfit(sk, rig.find_child("ProofBody", true, false) as MeshInstance3D, st)
@@ -94,10 +102,11 @@ func run():
 
 # ------------------------------------------------------------------ lookup / fallback
 func check_lookup():
-	var want := [HELM, VEST, HELM1, VEST1]
-	check(GearArt.ids().size() == 4 and want.all(func(i): return i in GearArt.ids()), "E0 + E1-A art covers exactly the T3 and T1 helmet + vest")
-	check(want.all(func(i): return GearArt.has_art(i)), "All four pieces resolve to an art scene")
-	check(not GearArt.has_art("gear_helmet_t2") and not GearArt.has_art("gear_backpack_t3") and not GearArt.has_art("nope"), "Other ids have no art yet")
+	var want := ART_IDS
+	check(GearArt.ids().size() == want.size() and want.all(func(i): return i in GearArt.ids()), "E0 + E1-A + E1-1 art covers exactly the T1, T2 and T3 helmet + vest")
+	check(want.all(func(i): return GearArt.has_art(i)), "All %d pieces resolve to an art scene" % want.size())
+	check(int(GearArt.ART[VEST].tri_budget) == 18000, "T3 vest tri_budget tightened to 18000 (gear_t3_fix)")
+	check(not GearArt.has_art(NOART) and not GearArt.has_art("gear_backpack_t3") and not GearArt.has_art("nope"), "Other ids have no art yet")
 	for id in want: check(Defs.item(id).size() > 0, id + " is a real gear def")
 	var art := GearArt.build(HELM, 0)
 	check(art != null and art.get_meta("gear_art", false), "build() returns the art scene for an id with art")
@@ -122,11 +131,11 @@ func check_lookup():
 				if mi.visible: visible.append(str(mi.name))
 			a1.free()
 		check(visible == [pr[2]], "%s build(lod %d) shows only %s: %s" % [pr[0], pr[1], pr[2], str(visible)])
-	var ph := GearArt.build("gear_helmet_t2", 0)
+	var ph := GearArt.build(NOART, 0)
 	check(ph != null and not ph.has_meta("gear_art"), "Ids without art fall back to the PR A placeholder")
 	if ph != null: ph.free()
-	check(want.all(func(i): return GearArt.icon(i) is Texture2D), "All four pieces have a rendered icon")
-	check(GearArt.icon("gear_helmet_t2") == null, "No icon for ids without art (callers keep the tier chip)")
+	check(want.all(func(i): return GearArt.icon(i) is Texture2D), "All %d pieces have a rendered icon" % want.size())
+	check(GearArt.icon(NOART) == null, "No icon for ids without art (callers keep the tier chip)")
 	check(GearArt.covered([HELM, VEST, "gear_backpack_t3"]) == ["helmet", "jacket_torso"], "Covers: helmet + jacket torso")
 	check(GearArt.covered([HELM1, VEST1]) == ["helmet", "jacket_torso"] and GearArt.helmet_hair(HELM1) == "hair_short02_v1", "T1 covers helmet + jacket torso and wears the short helmet hair")
 
@@ -216,6 +225,89 @@ func check_scene(id: String, sk: Skeleton3D):
 		"gltf_bytes": gl.length(), "texture_bytes": bytes, "max_texture_px": max_px, "bones": used_names, "rest_fit_m": snappedf(rest_fit, 0.00001)}
 	inst.free()
 
+# ------------------------------------------------------------------ winding (Godot culls back faces)
+## Signed volume of a triangle list in Godot's own winding convention (sum of v0 . (v1 x v2) / 6).
+func signed_volume(V: PackedVector3Array, I: PackedInt32Array) -> float:
+	var vol := 0.0
+	for t in range(0, I.size(), 3):
+		vol += V[I[t]].dot(V[I[t + 1]].cross(V[I[t + 2]]))
+	return vol / 6.0
+
+## No inside-out faces: every CLOSED part of the LOD0 and LOD1 mesh (vertices welded by position across
+## UV seams and surfaces, every edge shared by exactly two triangles) must enclose a positive volume in
+## the same winding convention as Godot's own BoxMesh (outward = front). An inside-out part is invisible
+## or inverted under back-face culling (the E.orient mirrored-basis bug fixed in gear_t1_fix / t2 / t3_fix).
+func check_winding(id: String):
+	var box := BoxMesh.new()
+	var ba = box.surface_get_arrays(0)
+	var ref := signf(signed_volume(ba[Mesh.ARRAY_VERTEX], ba[Mesh.ARRAY_INDEX]))
+	var packed := load(GearArt.scene_path(id)) as PackedScene
+	if packed == null or ref == 0.0:
+		check(false, id + " winding: scene / reference box missing"); return
+	var inst := packed.instantiate()
+	var out := {}
+	for suffix in ["", GearArt.LOD1_SUFFIX]:
+		var mi := inst.find_child(str(GearArt.ART[id].mesh) + suffix, true, false) as MeshInstance3D
+		if mi == null: continue
+		# Weld by position (0.01 mm), triangle soup in welded ids.
+		var weld := {}
+		var P := PackedVector3Array()
+		var T := PackedInt32Array()
+		for s in mi.mesh.get_surface_count():
+			var a = mi.mesh.surface_get_arrays(s)
+			var V: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+			var I = a[Mesh.ARRAY_INDEX]
+			var remap := PackedInt32Array(); remap.resize(V.size())
+			for k in V.size():
+				var key := Vector3i((V[k] * 100000.0).round())
+				if not weld.has(key):
+					weld[key] = P.size(); P.append(V[k])
+				remap[k] = weld[key]
+			var n: int = I.size() if I != null else V.size()
+			for k in n: T.append(remap[I[k]] if I != null else remap[k])
+		# Union-find over welded vertices -> connected parts.
+		var parent := []; parent.resize(P.size())
+		for k in P.size(): parent[k] = k
+		var find := func(x: int) -> int:   # parent is an Array (shared by reference with the lambda)
+			while parent[x] != x:
+				parent[x] = parent[parent[x]]; x = parent[x]
+			return x
+		for t in range(0, T.size(), 3):
+			var r0: int = find.call(T[t])
+			for j in [1, 2]:
+				var r1: int = find.call(T[t + j])
+				if r1 != r0: parent[r1] = r0
+		var comp_tris := {}
+		var edges := {}
+		for t in range(0, T.size(), 3):
+			var c: int = find.call(T[t])
+			if not comp_tris.has(c): comp_tris[c] = PackedInt32Array()
+			comp_tris[c].append(t)
+			for j in 3:
+				var e0: int = T[t + j]; var e1: int = T[t + (j + 1) % 3]
+				var ek := Vector2i(mini(e0, e1), maxi(e0, e1))
+				edges[ek] = int(edges.get(ek, 0)) + 1
+		var closed := 0; var inside_out := 0; var bad_tris := 0
+		for c in comp_tris:
+			var tl: PackedInt32Array = comp_tris[c]
+			var is_closed := true
+			var I2 := PackedInt32Array()
+			for t in tl:
+				for j in 3:
+					var e0: int = T[t + j]; var e1: int = T[t + (j + 1) % 3]
+					if int(edges[Vector2i(mini(e0, e1), maxi(e0, e1))]) != 2: is_closed = false
+					I2.append(T[t + j])
+			if not is_closed: continue
+			closed += 1
+			if signed_volume(P, I2) * ref < -1e-10:
+				inside_out += 1; bad_tris += tl.size()
+		var lod := "lod1" if suffix != "" else "lod0"
+		out[lod] = {"parts": comp_tris.size(), "closed_parts": closed, "inside_out_parts": inside_out, "inside_out_tris": bad_tris}
+		check(closed > 0 and inside_out == 0, "%s %s: no inside-out parts under back-face culling (%d of %d closed parts inside-out, %d tris)" % [id, lod, inside_out, closed, bad_tris])
+	check(out.has("lod0") and out.has("lod1"), id + " winding: both LODs checked")
+	facts["winding_" + id] = out
+	inst.free()
+
 # ------------------------------------------------------------------ deformation (CPU skinning)
 func check_deformation(sk: Skeleton3D, hid: String, vid: String, tier: String):
 	var rep = JSON.parse_string(FileAccess.get_file_as_string("res://raid/assets/gear/%s/BUILD-REPORT.json" % tier))
@@ -228,7 +320,7 @@ func check_deformation(sk: Skeleton3D, hid: String, vid: String, tier: String):
 	var vest := GearArt.attach(sk, vid, 0)
 	check(helm != null and vest != null and helm.get_parent() == sk and helm.skeleton == NodePath(".."), tier + ": " + "attach() binds both meshes under the character skeleton")
 	if helm == null or vest == null: return
-	check(GearArt.attach(sk, "gear_helmet_t2", 0) == null, "attach() refuses ids without art (no placeholder on characters)")
+	check(GearArt.attach(sk, NOART, 0) == null, "attach() refuses ids without art (no placeholder on characters)")
 	await process_frame
 	sk.reset_bone_poses()
 	var head := sk.find_bone("head")
@@ -524,7 +616,7 @@ func check_avatar():
 	var p := FakePlayer.new(); root.add_child(p)
 	var capsule := p.avatar.mesh
 	# Default outfit available -> the dressed character replaces the capsule even with no art.
-	var bare = GearAvatar.install(p, ["gear_helmet_t2"])
+	var bare = GearAvatar.install(p, [NOART])
 	await process_frame
 	check(bare != null and bare.attached_ids().is_empty() and bare.outfit_pieces() == ["shirt", "pants", "boots"] and p.avatar.mesh == capsule and p.avatar.layers == 0, "No worn art -> avatar in the default outfit, no gear (capsule mesh kept, hidden)")
 	var a = GearAvatar.install(p, [HELM, VEST, "gear_backpack_t3"])
@@ -563,7 +655,7 @@ func check_mannequin_and_icons():
 	var Panel = load("res://raid/scripts/gear_tiers/psy_gear_tier_panel.gd")
 	var panel = Panel.new()
 	check(panel._item_texture({"id": "x1", "def": HELM, "tier": 3}) == GearArt.icon(HELM), "Psy rows use the rendered T3 helmet icon")
-	var chip = panel._item_texture({"id": "x2", "def": "gear_helmet_t2", "tier": 2})
+	var chip = panel._item_texture({"id": "x2", "def": NOART, "tier": 2})
 	check(chip != null and chip != GearArt.icon(HELM), "Pieces without art keep the tier chip")
 	panel.free()
 	var World = load("res://raid/scripts/raid_world.gd")
@@ -572,7 +664,7 @@ func check_mannequin_and_icons():
 	w._gear_badge(row, "gear_body_armor_t3@60")
 	check(row.get_node_or_null("GearIcon") is TextureRect and row.get_node_or_null("TierBadge") == null, "Raid loot row shows the vest icon")
 	var row2 := HBoxContainer.new()
-	w._gear_badge(row2, "gear_helmet_t4@80")
+	w._gear_badge(row2, NOART + "@80")
 	check(row2.get_node_or_null("TierBadge") != null and row2.get_node_or_null("GearIcon") == null, "Raid loot row keeps the tier badge without art")
 	row.free(); row2.free(); w.free()
 	await process_frame

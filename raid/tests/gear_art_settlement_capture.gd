@@ -7,6 +7,9 @@ extends Node
 ## XDG_DATA_HOME=/tmp/x xvfb-run -a godot --rendering-driver opengl3 --path . res://raid/tests/gear_art_settlement_capture.tscn
 ## Env GEAR_OUT=<abs dir> (default raid/screenshots/gear_art_e0), GEAR_TIER=1|3 (default 3),
 ## GEAR_FMT=jpg (review JPEGs at q88). llvmpipe timings: relative only.
+## GEAR_TIERS=1,2,3 (E1 review sheets): one world load, then per tier only the idle third-person + side
+## shots ("S_t<N>_third_person", "S_t<N>_side") and the frame's draw calls; GEAR_VISOR=1 also wears the
+## same-tier visor.
 const Defs = preload("res://raid/scripts/gear_tiers/gear_defs.gd")
 const Store = preload("res://raid/scripts/gear_tiers/gear_locker_store.gd")
 const GearAvatar = preload("res://raid/scripts/gear_tiers/gear_avatar.gd")
@@ -97,6 +100,9 @@ func run():
 	# Face along the open plaza; the game's third-person camera sits 3.5 m behind, 1 m up.
 	p.update_camera_view()
 	for i in 3: await get_tree().process_frame
+	if OS.get_environment("GEAR_TIERS").strip_edges() != "":
+		await quick_tiers(p, holder)
+		return
 	# Before: the old capsule stand-in (the avatar now always shows in the default outfit, so it
 	# is hidden and the capsule put back on its layers for this one shot).
 	if av != null: av.visible = false
@@ -133,5 +139,35 @@ func run():
 		await shot("13_side_%s_%s" % [pr[1], pr[0]])
 	game_cam.current = true
 	print("GEAR_ART_SETTLEMENT_MS ", JSON.stringify(timing))
+	seed_locker(false)
+	get_tree().quit()
+
+## E1 review sheets: the settlement's own third-person avatar per tier (idle), one world load.
+func quick_tiers(p, holder: MeshInstance3D):
+	var side := Camera3D.new(); side.fov = 40; side.near = 0.05; world.add_child(side)
+	var game_cam: Camera3D = p.camera
+	var info := {}
+	for t in OS.get_environment("GEAR_TIERS").split(","):
+		var tier := int(t)
+		var worn := ["gear_helmet_t%d" % tier, "gear_body_armor_t%d" % tier]
+		if OS.get_environment("GEAR_VISOR") == "1": worn.append("gear_visor_t%d" % tier)
+		holder.layers = 0; holder.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var av = GearAvatar.install(p, worn)
+		av.visible = true
+		av.pose_override = "idle"; av.override_phase = PI * 0.5
+		game_cam.current = true
+		p.update_camera_view()
+		await shot("S_t%d_third_person" % tier)
+		info["t%d" % tier] = {"worn": av.attached_ids(), "draw_calls": RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
+			"primitives": RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)}
+		var c: Vector3 = p.global_position + Vector3(0, 1.0, 0)
+		var fwd: Vector3 = -p.global_transform.basis.z
+		var right: Vector3 = p.global_transform.basis.x
+		side.global_position = c + (fwd * 2.2 - right * 1.6) + Vector3(0, 0.3, 0)
+		side.look_at(c)
+		side.current = true
+		await shot("S_t%d_side" % tier)
+	game_cam.current = true
+	print("GEAR_SETTLE_TIERS ", JSON.stringify(info))
 	seed_locker(false)
 	get_tree().quit()

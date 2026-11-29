@@ -5,7 +5,8 @@ extends SceneTree
 ## Writes user://gear_locker.json, so use a disposable XDG profile:
 ## XDG_DATA_HOME=/tmp/x xvfb-run -a godot --rendering-driver opengl3 --path . --script res://raid/tests/gear_art_capture.gd
 ## Env GEAR_OUT=<abs dir> (default raid/screenshots/gear_art_e0), GEAR_PART=ui|studio (default both),
-## GEAR_TIER=1|3 (which art set is worn, default 3 = E0), GEAR_FMT=jpg (review JPEGs at q88, else PNG).
+## GEAR_TIER=1..4 (which art set is worn, default 3 = E0), GEAR_FMT=jpg (review JPEGs at q88, else PNG).
+## GEAR_PART is a comma list (ui, studio, select, psy); select / psy run only that part (E1 review sheets); GEAR_VISOR=1 also equips the same-tier visor.
 ## Third person in the settlement: gear_art_settlement_capture.gd. Timings: llvmpipe, relative only.
 const Defs = preload("res://raid/scripts/gear_tiers/gear_defs.gd")
 const Store = preload("res://raid/scripts/gear_tiers/gear_locker_store.gd")
@@ -97,28 +98,40 @@ func seed_t3():
 	var st = store.state
 	st.extractions = 8
 	st.shop.stock_iii = true
-	for slot in ["helmet", "body_armor", "tactical_rig", "backpack", "gloves", "boots"]:
+	var slots := ["helmet", "body_armor", "tactical_rig", "backpack", "gloves", "boots"]
+	if OS.get_environment("GEAR_VISOR") == "1": slots.append("visor")
+	for slot in slots:
 		st.equip(st.grant(Defs.item_id(slot, TIER)))
-	st.grant(Defs.item_id("body_armor", 2))
-	st.grant(Defs.item_id("helmet", 2))
+	if fallback_tier() > 0:
+		st.grant(Defs.item_id("body_armor", fallback_tier()))
+		st.grant(Defs.item_id("helmet", fallback_tier()))
 	store.save()
+
+## A tier other than TIER whose vest has no art yet (the try-on fallback shot), else 0 = skip it.
+func fallback_tier() -> int:
+	for t in [2, 4, 1, 3]:
+		if t != TIER and not GearArt.has_art(Defs.item_id("body_armor", t)): return t
+	return 0
 
 func run():
 	var tier_env := OS.get_environment("GEAR_TIER").strip_edges()
 	if tier_env != "": TIER = int(tier_env)
 	HELM = "gear_helmet_t%d" % TIER; VEST = "gear_body_armor_t%d" % TIER
-	WAVE = "E0" if TIER == 3 else "E1-A"
+	WAVE = {1: "E1", 2: "E1", 3: "E0", 4: "E1"}.get(TIER, "E1")
 	out = OS.get_environment("GEAR_OUT").strip_edges()
 	if out.is_empty(): out = ProjectSettings.globalize_path("res://raid/screenshots/gear_art_e0")
 	DirAccess.make_dir_recursive_absolute(out)
 	root.size = Vector2i(1440, 900)
 	DisplayServer.window_set_size(Vector2i(1440, 900))
 	var part := OS.get_environment("GEAR_PART").strip_edges()
-	if part in ["", "ui"]:
+	var parts := Array(part.split(",")) if part != "" else ["ui", "studio"]
+	if "ui" in parts or "select" in parts:
 		await select_shots()
+	if "ui" in parts or "psy" in parts:
 		await psy_shots()
+	if "ui" in parts:
 		await raid_shots()
-	if part in ["", "studio"]:
+	if "studio" in parts:
 		await studio_shots()
 	print("GEAR_ART_FRAME_MS ", JSON.stringify(timing))
 	wipe_locker()
@@ -191,10 +204,12 @@ func psy_shots():
 	cap.text = "Equip tab · worn %s + %s on the locker mannequin (LOD1); rendered icons in the rows" % [str(Defs.item(HELM).get("name", HELM)), str(Defs.item(VEST).get("name", VEST))]
 	for i in 6: await process_frame
 	await shot("03_inventory_psy_equip_mannequin")
-	ctl.tier_panel._select_item(ids[Defs.item_id("body_armor", 2)])
-	cap.text = "Equip tab · trying on the T2 vest: no art yet, so the mannequin drops the vest and its row keeps the tier chip"
-	for i in 6: await process_frame
-	await shot("04_inventory_psy_tryon_t2_fallback")
+	var fb := fallback_tier()
+	if fb > 0 and ids.has(Defs.item_id("body_armor", fb)):
+		ctl.tier_panel._select_item(ids[Defs.item_id("body_armor", fb)])
+		cap.text = "Equip tab · trying on the T%d vest: no art yet, so the mannequin drops the vest and its row keeps the tier chip" % fb
+		for i in 6: await process_frame
+		await shot("04_inventory_psy_tryon_t%d_fallback" % fb)
 	ctl.close()
 	ctl.free()
 	layer.queue_free()

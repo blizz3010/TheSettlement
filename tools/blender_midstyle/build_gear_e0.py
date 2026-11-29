@@ -125,8 +125,14 @@ def orient(obj, point, normal, up=Vector((0, 0, 1))):
     f = -normal.normalized(); x = up.cross(f).normalized()
     if x.length < 1e-4: x = Vector((1, 0, 0))
     u = f.cross(x).normalized()
-    obj.matrix_world = Matrix.Translation(point) @ Matrix((x, f, u)).transposed().to_4x4()
+    basis = Matrix((x, f, u)).transposed()
+    obj.matrix_world = Matrix.Translation(point) @ basis.to_4x4()
     sel(obj); bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    # E0-fix (orient): (x = up x f, f, u = f x x) is a MIRRORED frame (determinant -1): transform_apply leaves the part
+    # wound inside-out (negative signed volume, culled by Godot). Same placement, same UVs, same tris: reverse the winding.
+    if basis.determinant() < 0:
+        _bm = bmesh.new(); _bm.from_mesh(obj.data); bmesh.ops.reverse_faces(_bm, faces=_bm.faces[:])
+        _bm.to_mesh(obj.data); _bm.free(); obj.data.update()
 
 def mesh_obj(name, verts, faces):
     me = bpy.data.meshes.new(name); me.from_pydata([tuple(v) for v in verts], [], faces); me.update()
@@ -332,6 +338,13 @@ def transfer_weights(obj, body, allowed, smooth=6):
     for v in obj.data.vertices:
         if sum(g.weight for g in v.groups) < 1e-3: fallback.add([v.index], 1.0, "REPLACE")
 
+def sort_elements(o):
+    """E0-fix: deterministic vert/edge/face order (distance from a fixed off-axis point)."""
+    bpy.context.scene.cursor.location = (0.2137, -0.4519, 1.9031)
+    sel(o); bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.mesh.sort_elements(type="CURSOR_DISTANCE", elements={"VERT", "EDGE", "FACE"}); bpy.ops.object.mode_set(mode="OBJECT")
+    bpy.context.scene.cursor.location = (0, 0, 0)
+
 def make_lod1(obj, ratio):
     sel(obj); bpy.ops.object.duplicate(); lod = bpy.context.active_object
     lod.name = obj.name + "_LOD1"; lod.data.name = lod.name
@@ -436,7 +449,8 @@ def bulwark_carrier():
     # sinking into it.
     for side, y, pdir, z0, z1, cutz in (("Front", -0.45, 1, 0.945, 1.218, 1.125), ("Back", 0.45, -1, 0.945, 1.250, 1.150)):
         # Plate wraps the ribs (sagitta 2.4 x^2) instead of reading as a flat slab.
-        g = grid_panel("PlateBag" + side, plate_outline(z0, z1, 0.126, 0.064, cutz), y, (24, 30), pdir, torso, 0.025, plate_curve=2.4)
+        # E0-fix: grid (24, 30) -> (22, 27) for the 18k LOD0 budget; same outline, curve and bevel.
+        g = grid_panel("PlateBag" + side, plate_outline(z0, z1, 0.126, 0.064, cutz), y, (22, 27), pdir, torso, 0.025, plate_curve=2.4)
         set_mats(g, [cord, cord, web])
         so = g.modifiers.new("Solid", "SOLIDIFY"); so.thickness = 0.024; so.offset = 1.0; so.use_even_offset = True
         so.use_rim = True; so.material_offset_rim = 2
@@ -498,10 +512,12 @@ def bulwark_carrier():
             x = -0.096 + c * 0.032; loc, nor = sb.ray(Vector((x, 0.4, z)), Vector((0, -1, 0)))
             if loc is None: continue
             t = box((0.0045, 0.004, 0.027), (0, 0, 0), name="Tack"); orient(t, loc + nor * 0.0028, nor)
-            finish(t, [web], bevel=0.0008, segs=1, uv=True); parts.append(t)
+            finish(t, [web], uv=True); parts.append(t)   # E0-fix: no 0.8 mm bevel on the 28 bar tacks (-896 tris)
     # Front: triple magazine pouch row (flap, elastic band, pull tab) over the lower plate bag.
     for i, x in enumerate((-0.074, 0.0, 0.074)):
-        loc, nor = sf.ray(Vector((x, -0.4, 0.968)), Vector((0, 1, 0)))
+        # E0-fix: pouch row raised 20 mm (was z 0.968) so the pouch bottoms sit level with the plate-bag hem
+        # instead of 29 mm below it, where the thighs came up through them in crouch (-13.3 mm).
+        loc, nor = sf.ray(Vector((x, -0.4, 0.988)), Vector((0, 1, 0)))
         nor = Vector((nor.x * 0.4, nor.y, 0)).normalized()
         pouch = box((0.066, 0.034, 0.104), (0, -0.017, 0), name="Pouch")
         bm = bmesh.new(); bm.from_mesh(pouch.data)
@@ -558,14 +574,23 @@ def bulwark_carrier():
     for sgn in (-1, 1):
         loc, nor = sf.ray(Vector((sgn * 0.118, -0.4, 1.040)), Vector((0, 1, 0)))
         if loc is None: continue
-        dr = bpy.ops.mesh.primitive_torus_add(major_radius=0.010, minor_radius=0.0018, major_segments=20, minor_segments=8, location=(0, 0, 0), rotation=(math.pi / 2, 0, 0))
+        dr = bpy.ops.mesh.primitive_torus_add(major_radius=0.010, minor_radius=0.0018, major_segments=16, minor_segments=6, location=(0, 0, 0), rotation=(math.pi / 2, 0, 0))
         d = bpy.context.active_object; d.scale = (1, 1, 1.4); finish(d, [steel], uv=True)
         orient(d, loc + nor * 0.003, nor); parts.append(d)
     # Care label on the back bag interior edge (visible at the hem).
-    lab = grid_panel("CareLabel", [(-0.035, 0.912), (0.035, 0.912), (0.035, 0.950), (-0.035, 0.950)], 0.4, (6, 4), -1, back, 0.0012)
+    # E0-fix: the label outline (z 0.912-0.950) was almost entirely below the back bag (hem z 0.945), so its
+    # projection missed and the label was left floating 40 cm behind the wearer (y 0.4; Godot AABB z -0.4).
+    # Put it on the back bag between the MOLLE rows' top (z 1.077) and the drag handle.
+    lab = grid_panel("CareLabel", [(-0.035, 1.088), (0.035, 1.088), (0.035, 1.126), (-0.035, 1.126)], 0.4, (6, 4), -1, back, 0.0012)
     set_mats(lab, [dec]); decal_uv(lab, (512, 192, 1024, 512), Vector((-1, 0, 0)), Vector((0, 0, 1)))
     finish(lab, None, uv=False); parts.append(lab)
+    if os.environ.get("GEAR_E0_DEBUG"):
+        acc = {}
+        for o in parts: acc[o.name.split(".")[0]] = acc.get(o.name.split(".")[0], 0) + tris(o)
+        print("PARTTRIS", sorted(acc.items(), key=lambda kv: -kv[1]))
     vest = join(parts, "BulwarkCarrier"); merge_duplicate_slots(vest)
+    vs = [vest.matrix_world @ v.co for v in vest.data.vertices]
+    print("BBOX", [round(min(v[i] for v in vs), 3) for i in range(3)], [round(max(v[i] for v in vs), 3) for i in range(3)])
     sel(vest); bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     report = {"lod0_tris": tris(vest), "materials": [m.name for m in vest.data.materials]}
     report["clearance_m"], report["verts_inside_skin"] = clearance(vest, [body])
@@ -754,10 +779,15 @@ def warden_helm():
     sprof = [(0, -0.0085), (0.0016, -0.0085), (0.0016, 0.0085), (0, 0.0085)]
     for sgn in (-1, 1):
         j = Vector((sgn * 0.072, -0.095, 1.385))
-        for deg in (62, 128):
+        for deg in (72, 128):
             a = rim_point(deg, sgn)
-            mid = a.lerp(j, 0.5); mid = mid + Vector((sgn * 0.01, 0, 0))
-            path, nors = skin_path([a, mid, j], 0.0045)
+            # E0-fix (ported from build_gear_e1c.py): the front strap started at 62 deg and ran over the
+            # cheekbone; start it at 72 deg with more stand-off. The rear strap cut straight across the back of
+            # the ear (report clearance -0.0039 at the ear): route it behind the ear and under the lobe
+            # (ear spans y -0.053..-0.026, z 1.39..1.45).
+            if deg < 90: raw = [a, a.lerp(j, 0.5) + Vector((sgn * 0.014, 0.008, 0)), j]
+            else: raw = [a, Vector((sgn * 0.083, 0.004, 1.400)), Vector((sgn * 0.079, -0.040, 1.374)), j]
+            path, nors = skin_path(raw, 0.0065 if deg < 90 else 0.0045)
             s = sweep("Strap", path, nors, sprof); s.data.materials.append(web); finish(s, None, smooth_angle=60); parts.append(s)
         chin = [j, Vector((sgn * 0.045, -0.135, 1.352)), Vector((0.0, -0.150, 1.345))]
         path, nors = skin_path(chin, 0.0045)
@@ -797,7 +827,14 @@ def warden_helm():
     report["strap_points"] = len(strap_pts) + len(strap_edges); report["strap_points_in_hair"] = buried
     for o in (head, hb): bpy.data.objects.remove(o)
     rigid_weights(helm, "head"); bind(helm, rig, None)
+    sort_elements(helm)
     lod = make_lod1(helm, LOD1_RATIO); lod.parent = rig
+    # E0-fix: decimate COLLAPSE gives the same LOD1 geometry run to run but not the same element order or
+    # the last float bits of the interpolated UVs; sort and snap so the export is byte-reproducible.
+    sort_elements(lod)
+    for uvl in lod.data.uv_layers:
+        co = [0.0] * (len(uvl.data) * 2); uvl.data.foreach_get("uv", co)
+        uvl.data.foreach_set("uv", [round(c * 65536.0) / 65536.0 for c in co])
     report["lod1_tris"] = tris(lod); report["bones"] = ["head"]
     report.update(export("gear_helmet_t3", [helm, lod], rig))
     return report
