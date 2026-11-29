@@ -328,7 +328,9 @@ func scene_tests():
 	check(text.contains("T2 Scrapplate Vest · 70% × 1   (body armor · 3 haul units · 5.5 kg · Psy buys 90)"), "cache row shows the found vest")
 	check(text.contains("Composite insert × 1   (gear part · Psy's T3 → T4 upgrade · raid-only)"), "cache row shows the insert")
 	var badges: Array = scene.modal_content.find_children("TierBadge", "PanelContainer", true, false)
-	check(badges.size() == 1 and text.contains("T2"), "tier badge on the gear row")
+	# Pieces with rendered art (T2 vest from gear E1-1 on) show the icon instead of the tier badge.
+	var art_icons: Array = scene.modal_content.find_children("GearIcon", "TextureRect", true, false)
+	check(badges.size() + art_icons.size() == 1 and text.contains("T2"), "tier badge (or rendered art icon) on the gear row")
 	var take := modal_button(scene, "Loot_metal")
 	if take != null: take.pressed.emit()
 	await process_frame
