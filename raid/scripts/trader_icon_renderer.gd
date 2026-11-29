@@ -56,6 +56,12 @@ const ITEMS:={
 	"gear_body_armor_t1":{"trader":"Psy","name":"T1 Padded Vest","src":"gear","yaw":-28.0},
 	"gear_helmet_t2":{"trader":"Psy","name":"T2 Riveted Helm","src":"gear","yaw":-32.0},
 	"gear_body_armor_t2":{"trader":"Psy","name":"T2 Scrapplate Vest","src":"gear","yaw":-28.0},
+	"gear_helmet_t4":{"trader":"Psy","name":"T4 Crestline Helm","src":"gear","yaw":-32.0},
+	"gear_body_armor_t4":{"trader":"Psy","name":"T4 Ridgeline Composite","src":"gear","yaw":-28.0},
+	"gear_visor_t1":{"trader":"Psy","name":"T1 Clip Shade","src":"gear","yaw":-32.0},
+	"gear_visor_t2":{"trader":"Psy","name":"T2 Polycarb Shield","src":"gear","yaw":-32.0},
+	"gear_visor_t3":{"trader":"Psy","name":"T3 Smoked Faceguard","src":"gear","yaw":-32.0},
+	"gear_visor_t4":{"trader":"Psy","name":"T4 Prism Faceguard","src":"gear","yaw":-32.0},
 }
 var viewport:SubViewport
 var stage:Node3D

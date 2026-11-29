@@ -94,5 +94,76 @@
   "bytes_gltf": 40924,
   "bytes_bin": 1249924,
   "tool": "tools/blender_midstyle/build_gear_e0.py (gear art E0)"
+ },
+ "gear_visor_t3": {
+  "name": "Smoked Faceguard",
+  "mesh": "SmokedFaceguard",
+  "mesh_lod1": "SmokedFaceguard_LOD1",
+  "fitted_to": "gear_helmet_t3 WardenHelm from gear_t3_fix",
+  "lod0_tris": 3148,
+  "lod1_tris": 1258,
+  "lod1_ratio": 0.4,
+  "materials": [
+   "T3_Lens",
+   "T3_Polymer",
+   "T3_Steel"
+  ],
+  "surfaces": 3,
+  "bones": [
+   "head"
+  ],
+  "lens_material": {
+   "alphaMode": "BLEND",
+   "alpha": 0.72,
+   "godot_import": "transparency=ALPHA_DEPTH_PRE_PASS, cull back"
+  },
+  "MB_mesh": 0.243,
+  "MB_new_textures": 0.036,
+  "shared_textures": {
+   "images": [
+    "textures/t3_polymer_base.jpg",
+    "textures/t3_polymer_normal.jpg",
+    "textures/t3_polymer_orm.jpg",
+    "textures/t3_steel_base.jpg",
+    "textures/t3_steel_normal.jpg",
+    "textures/t3_steel_orm.jpg"
+   ],
+   "source": "repo raid/assets/gear/t3/textures (unchanged by gear_t3_fix)",
+   "MB": 1.288
+  },
+  "build_fit_rest": {
+   "face_min_dist_m": 0.0233,
+   "lod1_face_min_dist_m": 0.0234,
+   "helmet_min_dist_m_lens_frame": 0.003,
+   "mount_vs_helmet_min_signed_m": -0.0125,
+   "mount_verts_inside_helmet_confirmed": 30,
+   "mount_max_depth_in_helmet_m": 0.0031
+  },
+  "fit_blender_posed": {
+   "SmokedFaceguard": {
+    "face_skin_min_m": 0.0328,
+    "eyes_brows_min_m": 0.0449,
+    "max_in_skin_raw": 0,
+    "max_in_skin_confirmed": 0,
+    "max_in_hair": 0
+   },
+   "SmokedFaceguard_LOD1": {
+    "face_skin_min_m": 0.034,
+    "eyes_brows_min_m": 0.0458,
+    "max_in_skin_raw": 0,
+    "max_in_skin_confirmed": 0,
+    "max_in_hair": 0
+   }
+  },
+  "fit_godot_4_6_3_lod0": {
+   "skin_min_m": 0.0328,
+   "eyes_brows_min_m": 0.0439,
+   "max_in_skin": 0,
+   "max_in_hair": 0,
+   "helmet_min_m": 0.0,
+   "max_verts_in_helmet": 75,
+   "max_depth_in_helmet_m": 0.0031
+  },
+  "tool": "tools/blender_midstyle/build_gear_e1d.py (gear art E1-D visors; lens textures tools/gear_art_pbr/make_textures_visors.py)"
  }
 }

@@ -1,0 +1,149 @@
+{
+ "gear_helmet_t4": {
+  "name": "Crestline Helm",
+  "mesh": "CrestlineHelm",
+  "mesh_lod1": "CrestlineHelm_LOD1",
+  "gltf": "raid/assets/gear/t4/gear_helmet_t4.gltf",
+  "lod0_tris": 9958,
+  "lod1_tris": 3982,
+  "lod1_ratio": 0.4,
+  "budget": [
+   6000,
+   12000
+  ],
+  "materials": [
+   "T4_Weave",
+   "T4_Fabric",
+   "T4_Polymer",
+   "T4_Copper",
+   "T4_Decals"
+  ],
+  "surfaces_draw_calls": 5,
+  "bones": [
+   "head"
+  ],
+  "bytes_gltf": 37329,
+  "bytes_bin": 698604,
+  "strap_points": 291,
+  "strap_points_in_hair": 0,
+  "radii_m": [
+   0.1085,
+   0.1215,
+   0.1215
+  ],
+  "clearance_m": 0.0022,
+  "verts_inside_skin": 0,
+  "tool": "tools/blender_midstyle/build_gear_e1c.py (gear art E1-C; textures tools/gear_art_pbr/make_textures_t4.py)"
+ },
+ "gear_body_armor_t4": {
+  "name": "Ridgeline Composite",
+  "mesh": "RidgelineComposite",
+  "mesh_lod1": "RidgelineComposite_LOD1",
+  "gltf": "raid/assets/gear/t4/gear_body_armor_t4.gltf",
+  "lod0_tris": 17028,
+  "lod1_tris": 6810,
+  "lod1_ratio": 0.4,
+  "budget": [
+   10000,
+   18000
+  ],
+  "materials": [
+   "T4_Fabric",
+   "T4_Polymer",
+   "T4_Weave",
+   "T4_Copper",
+   "T4_Decals"
+  ],
+  "surfaces_draw_calls": 5,
+  "bones": [
+   "clavicle_l",
+   "clavicle_r",
+   "pelvis",
+   "spine_01",
+   "spine_02",
+   "spine_03"
+  ],
+  "bytes_gltf": 37408,
+  "bytes_bin": 1193808,
+  "shirt_clearance_m": 0.003,
+  "verts_inside_shirt": 0,
+  "clearance_m": 0.0149,
+  "verts_inside_skin": 0,
+  "tool": "tools/blender_midstyle/build_gear_e1c.py (gear art E1-C; textures tools/gear_art_pbr/make_textures_t4.py)"
+ },
+ "gear_visor_t4": {
+  "name": "Prism Faceguard",
+  "mesh": "PrismFaceguard",
+  "mesh_lod1": "PrismFaceguard_LOD1",
+  "fitted_to": "gear_helmet_t4 CrestlineHelm from gear_t4 handoff",
+  "lod0_tris": 3292,
+  "lod1_tris": 1316,
+  "lod1_ratio": 0.4,
+  "materials": [
+   "T4_Lens",
+   "T4_Weave",
+   "T4_Copper",
+   "T4_Polymer"
+  ],
+  "surfaces": 4,
+  "bones": [
+   "head"
+  ],
+  "lens_material": {
+   "alphaMode": "BLEND",
+   "alpha": 0.66,
+   "godot_import": "transparency=ALPHA_DEPTH_PRE_PASS, cull back"
+  },
+  "MB_mesh": 0.258,
+  "MB_new_textures": 0.042,
+  "shared_textures": {
+   "images": [
+    "textures/t4_copper_base.jpg",
+    "textures/t4_copper_normal.jpg",
+    "textures/t4_copper_orm.jpg",
+    "textures/t4_polymer_base.jpg",
+    "textures/t4_polymer_normal.jpg",
+    "textures/t4_polymer_orm.jpg",
+    "textures/t4_weave_base.jpg",
+    "textures/t4_weave_normal.jpg",
+    "textures/t4_weave_orm.jpg"
+   ],
+   "source": "gear_t4 handoff (polished) set",
+   "MB": 0.945
+  },
+  "build_fit_rest": {
+   "face_min_dist_m": 0.0233,
+   "lod1_face_min_dist_m": 0.0233,
+   "helmet_min_dist_m_lens_frame": 0.0049,
+   "mount_vs_helmet_min_signed_m": -0.0027,
+   "mount_verts_inside_helmet_confirmed": 9,
+   "mount_max_depth_in_helmet_m": 0.0016
+  },
+  "fit_blender_posed": {
+   "PrismFaceguard": {
+    "face_skin_min_m": 0.0388,
+    "eyes_brows_min_m": 0.0476,
+    "max_in_skin_raw": 0,
+    "max_in_skin_confirmed": 0,
+    "max_in_hair": 0
+   },
+   "PrismFaceguard_LOD1": {
+    "face_skin_min_m": 0.0412,
+    "eyes_brows_min_m": 0.0482,
+    "max_in_skin_raw": 0,
+    "max_in_skin_confirmed": 0,
+    "max_in_hair": 0
+   }
+  },
+  "fit_godot_4_6_3_lod0": {
+   "skin_min_m": 0.0388,
+   "eyes_brows_min_m": 0.047,
+   "max_in_skin": 0,
+   "max_in_hair": 0,
+   "helmet_min_m": 0.0001,
+   "max_verts_in_helmet": 29,
+   "max_depth_in_helmet_m": 0.0016
+  },
+  "tool": "tools/blender_midstyle/build_gear_e1d.py (gear art E1-D visors; lens textures tools/gear_art_pbr/make_textures_visors.py)"
+ }
+}
