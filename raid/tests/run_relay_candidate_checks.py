@@ -22,6 +22,7 @@ TESTS = [
     ("test_relay_contracts", "RELAY_CONTRACTS "),
     ("test_relay_scene", "RELAY_SCENE_TESTS "),
     ("test_ship_startup_contract", "SHIP_STARTUP_CONTRACT_TESTS "),
+    ("test_play_flow_entry", "PLAY_FLOW_ENTRY_TESTS "),
     ("test_ship_contract", "Ship contract: "),
     ("test_ship_flow", "Ship flow: "),
     ("test_ship_boarding_geometry", "SHIP_BOARDING_GEOMETRY_TESTS "),
@@ -31,6 +32,7 @@ TESTS = [
     ("test_relay_readiness", "RELAY_READINESS_TESTS "),
     ("test_relay_extraction_schedule", "RELAY_EXTRACTION_SCHEDULE_TESTS "),
     ("test_ship_selection", "RELAY_SHIP_SELECTION_TESTS "),
+    ("test_ship_takeoff_cutscene", "SHIP_TAKEOFF_CUTSCENE_TESTS "),
     ("test_cinder_contracts", "CINDER_CONTRACTS "),
     ("test_cinder_scene", "CINDER_SCENE_TESTS "),
     ("test_cinder_walkthrough", "CINDER_WALKTHROUGH_TESTS "),
@@ -47,7 +49,32 @@ TESTS = [
     ("test_field_supplies", "FIELD_SUPPLIES_TESTS "),
     ("test_cargo_scenery", "CARGO_SCENERY_TESTS "),
     ("test_raid_ui_lifecycle", "RAID_UI_LIFECYCLE_TESTS "),
+    ("test_health_damage", "HEALTH_DAMAGE_TESTS "),
+    ("test_trader_buy_menus", "TRADER_BUY_MENUS_TESTS "),
+    ("test_dan_player_listings", "DAN_PLAYER_LISTINGS_TESTS "),
+    ("test_atlas_recovery", "ATLAS_RECOVERY_TESTS "),
+    ("test_midstyle_rollout", "MIDSTYLE_ROLLOUT_TESTS "),
+    ("test_midstyle_rollout2", "MIDSTYLE_ROLLOUT2_TESTS "),
+    ("test_far_scenery", "FAR_SCENERY_TESTS "),
+    ("test_town_hall_stall", "TOWN_HALL_STALL_TESTS "),
+    ("test_gear_tiers", "GEAR_TIERS_TESTS "),
+    ("test_gear_raid", "GEAR_RAID_TESTS "),
+    ("test_gear_shop", "GEAR_SHOP_TESTS "),
+    ("test_raid_loot", "RAID_LOOT_TESTS "),
+    ("test_gear_storage", "GEAR_STORAGE_TESTS "),
+    ("test_gear_loot", "GEAR_LOOT_TESTS "),
+    ("test_gear_art", "GEAR_ART_TESTS "),
+    ("test_default_outfit", "DEFAULT_OUTFIT_TESTS "),
+    # Rendered: real Play flow + mouse capture (xvfb-run, opengl3). Skipped with SKIP_RENDERED=1.
+    ("test_ship_boarding_route", "SHIP_BOARDING_ROUTE_TESTS ", "rendered"),
+    ("test_jump_tuning", "JUMP_TUNING_TESTS "),
+    ("test_playtest_bundle", "PLAYTEST_BUNDLE_TESTS ", "rendered"),
+    ("test_p2_art", "P2_ART_TESTS ", "rendered"),
+    ("test_p1_visual", "P1_VISUAL_TESTS ", "rendered"),
+    ("test_camera_collision", "CAMERA_COLLISION_TESTS ", "rendered"),
+    ("test_p2_walls_fixes", "P2_WALLS_FIXES_TESTS ", "rendered"),
 ]
+RENDERED_TIMEOUT = 1800
 
 def main():
     if len(sys.argv) != 2 or not Path(sys.argv[1]).is_absolute():
@@ -57,15 +84,21 @@ def main():
     profiles = Path(tempfile.mkdtemp(prefix="relay-candidate-checks-"))
     results = []
 
-    def invoke(name, args):
+    def invoke(name, args, rendered=False):
         env = os.environ.copy()
         for variable, directory in [("XDG_DATA_HOME", "data"), ("XDG_CONFIG_HOME", "config"), ("XDG_CACHE_HOME", "cache")]:
             path = profiles / name / directory
             path.mkdir(parents=True)
             env[variable] = str(path)
         try:
-            process = subprocess.run(["godot", *args], cwd=PROJECT, env=env, capture_output=True, text=True, timeout=180)
-            log = process.stdout + process.stderr
+            command = ["xvfb-run", "-a", "-s", "-screen 0 1440x900x24", "godot", *args] if rendered else ["godot", *args]
+            if rendered:
+                # One interleaved stream, so errors can be ordered against the marker line.
+                process = subprocess.run(command, cwd=PROJECT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=RENDERED_TIMEOUT)
+                log = process.stdout
+            else:
+                process = subprocess.run(command, cwd=PROJECT, env=env, capture_output=True, text=True, timeout=180)
+                log = process.stdout + process.stderr
             code = process.returncode
         except subprocess.TimeoutExpired as error:
             log = "CHECK TIMED OUT\n" + str(error)
@@ -78,16 +111,28 @@ def main():
         raise SystemExit("Godot 4.6.3 required. See engine-version.log.")
     tests = list(TESTS)
     tests += [(f"{biome}-matrix-case-{i}", f"{biome.upper()}_SEED_MATRIX_TESTS ") for biome in ("relay", "cinder") for i in range(6)]
-    for name, marker in tests:
+    for entry in tests:
+        name, marker = entry[0], entry[1]
+        rendered = len(entry) > 2 and entry[2] == "rendered"
+        if rendered and os.environ.get("SKIP_RENDERED") == "1":
+            continue
         matrix = "-matrix-case-" in name
         script = "test_" + name.split("-", 1)[0] + "_seed_matrix" if matrix else name
-        args = ["--headless", "--fixed-fps", "60", "--path", str(PROJECT), "--script", f"res://raid/tests/{script}.gd"]
+        if rendered:
+            args = ["--rendering-driver", "opengl3", "--path", str(PROJECT), "--script", f"res://raid/tests/{script}.gd"]
+        else:
+            args = ["--headless", "--fixed-fps", "60", "--path", str(PROJECT), "--script", f"res://raid/tests/{script}.gd"]
         if matrix:
             args += ["--", f"--matrix-index={name.rsplit('-', 1)[1]}"]
-        code, log = invoke(name, args)
+        code, log = invoke(name, args, rendered)
         line = next((line for line in log.splitlines() if line.startswith(marker)), "")
         result = {"test": name, "exit_code": code, "marker_found": bool(line), "checks": 0}
         result["errors"] = [line for line in log.splitlines() if re.match(r"^(SCRIPT ERROR|ERROR):", line)]
+        if rendered and line:
+            # GLES3 teardown of the full settlement reports GPU buffer/RID leaks at exit, after the
+            # marker line. Only errors logged before the marker (during the test) count.
+            before = log.split(line, 1)[0]
+            result["errors"] = [l for l in before.splitlines() if re.match(r"^(SCRIPT ERROR|ERROR):", l)]
         try:
             payload = line[len(marker):]
             if marker.startswith("Ship "):

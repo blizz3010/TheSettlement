@@ -87,7 +87,11 @@ func _restore_title():
 	if is_instance_valid(raid):
 		raid.free()
 		raid = null
-	var title = load("res://raid/ship_title_preview.tscn").instantiate()
+	# Return still uses the official title startup so character bind, scenery
+	# gates and Town Hall login stay intact. ship_title_preview (which play_title
+	# extends) hides its card when return_binding is set and auto-launches the
+	# settlement preview.
+	var title = load("res://raid/play_title.tscn").instantiate() # normal play flow entry
 	title.return_binding = binding.duplicate(true)
 	get_tree().root.add_child(title)
 	get_tree().current_scene = title
@@ -95,5 +99,5 @@ func _restore_title():
 
 func _notification(what):
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		# Departure save is already committed; preview loot has no persistence.
+		# Departure save is already committed; a raid haul only comes home through extraction.
 		get_tree().quit()

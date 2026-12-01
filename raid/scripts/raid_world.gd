@@ -34,6 +34,20 @@ var generation_failure:=""
 var raid_audio
 var extraction_pulse_second:=0
 const EXTRACTION_RADIUS:=4.0
+## Health and damage (raid_health_controller.gd). Downed ends the raid through _request_return.
+const HealthController=preload("res://raid/scripts/raid_health_controller.gd")
+var health_controller
+## Tiered gear (TASKS item 22, PR B). Only added to the tree when something is equipped.
+const RaidGear=preload("res://raid/scripts/gear_tiers/raid_gear.gd")
+var gear
+var downed:=false
+## TASKS item 13: cache loot, raid haul, and the loot cue player (own files).
+const LootTable=preload("res://raid/scripts/raid_loot/loot_table.gd")
+const LootAudio=preload("res://raid/scripts/raid_loot/raid_loot_audio.gd")
+var loot_audio
+## PR D: rig/backpack storage (haul capacity, quick-use slots, load weight).
+const Storage=preload("res://raid/scripts/gear_tiers/gear_storage.gd")
+var storage:Dictionary={}
 func is_raid_ready()->bool:return ready_for_play
 func get_raid_failure()->String:return generation_failure
 # Overridable map adapters keep the first map as the default. Lifecycle, input,
@@ -47,7 +61,7 @@ func _saltflat_props()->bool:return false
 func _wild_region()->String:return "Woodland approaches"
 func _region_detail(_poi:Dictionary)->String:return ""
 func _extract_names()->Array:return ["North Gully Extract","East Service Extract"]
-func _pause_description()->String:return "Explore six POIs, two high-quality loot sites, key / keycard / code doors and a relay-sequence archive. Terrain and foliage use a repeatable seed."
+func _pause_description()->String:return "Explore six POIs, two high-quality loot sites, key / keycard / code doors and a relay-sequence archive. Loot you carry out through an extraction beacon comes home; being downed loses it. Terrain and foliage use a repeatable seed."
 func _locked_hint(poi:Dictionary)->String:return {"key":"the maintenance key","keycard":"the research keycard","puzzle":"the weather log and solve the nearby relay sequence"}[poi.lock]
 func _switch_feedback(solved:bool)->String:return "Hidden archive released. The station door can now open." if solved else "Relay sequence: %d / 3"%raid_state.switch_step
 func _switch_prompt(number:int)->String:return "Activate relay switch %s"%number
@@ -68,11 +82,20 @@ func _ready():
 	if not build_result.foliage.get("ok",false):_fail_generation(build_result.foliage.reason);return
 	for poi in generator.pois:_build_poi(poi)
 	_build_edges_and_extracts()
-	player=preload("res://scripts/player.gd").new();player.name="RaidPlayer";player.enabled=false;add_child(player)
+	gear=RaidGear.new();gear.load_locker()
+	storage=Storage.capacity(gear.store.state)
+	raid_state.haul_capacity=int(storage.total);raid_state.quick_capacity=int(storage.quick_slots)
+	player=gear.player_script().new();gear.configure_player(player);player.name="RaidPlayer";player.enabled=false;add_child(player)
+	# Queue item 2a: same raised jump as the settlement (player.gd is pinned).
+	preload("res://raid/scripts/jump_tuning.gd").attach(player)
 	var start:Vector2=settings.SPAWN;player.position=Vector3(start.x,generator.height_at(start)+0.06,start.y);player.rotation.y=0.25
 	var game_settings=preload("res://scripts/game_settings.gd").new();game_settings.apply(game_settings.load_settings(),player,get_viewport())
 	raid_audio=preload("res://raid/scripts/raid_audio.gd").new();raid_audio.name="RaidAudio";add_child(raid_audio)
+	loot_audio=LootAudio.new();loot_audio.name="RaidLootAudio";add_child(loot_audio)
 	_build_ui()
+	health_controller=HealthController.new();add_child(health_controller);health_controller.setup(self,status.get_parent())
+	if gear.active():add_child(gear);gear.setup(self,status.get_parent())
+	else:gear.free();gear=null
 	# Node-bound one-shot callbacks disappear when a loading raid is freed.
 	# A suspended _ready coroutine retains its Variant stack on cancellation in
 	# Godot 4.6.3. Keep the same two-physics-tick collision barrier without it.
@@ -247,6 +270,7 @@ func _process(delta):
 	note_time-=delta
 	if note_time<=0:toast.text=""
 	if player.position.y < -5 or maxf(absf(player.position.x),absf(player.position.z))>155:
+		if health_controller!=null:health_controller.out_of_bounds()
 		player.position=Vector3(settings.SPAWN.x,generator.height_at(settings.SPAWN)+0.1,settings.SPAWN.y);player.velocity=Vector3.ZERO
 	var region=_wild_region()
 	for poi in generator.pois:
@@ -255,20 +279,22 @@ func _process(delta):
 			var detail=_region_detail(poi)
 			if not detail.is_empty():region+="  |  "+detail
 			break
-	status.text=_map_name().to_upper()+"   /   DEVELOPMENT PREVIEW\n"+region+"\n"+_key("map")+" Map   •   Tab Field notes   •   Esc Pause   •   Visited %d/6   •   Caches %d/6"%[raid_state.visited.size(),raid_state.searched.size()]
+	status.text=_map_name().to_upper()+"   /   DEVELOPMENT PREVIEW\n"+region+"\n"+_key("map")+" Map   •   Tab Field notes   •   Esc Pause   •   Visited %d/6   •   Caches %d/6   •   Haul %d/%d"%[raid_state.visited.size(),raid_state.searched.size(),raid_state.haul_units(),raid_state.haul_capacity]+_quick_status()
 	navigation.text=map_panel.navigation_text()
 	navigation.visible=not modal.visible and not map_panel.visible
 	if modal.visible or map_panel.visible:hint.text="";map_panel.queue_redraw();return
 	active_target=_nearest_target()
 	hint.text=""
 	if not active_target.is_empty():
-		var prompts={"door":"Open %s door"%active_target.poi.get("lock",""),"clue":"Read / collect field supplies","cache":"Inspect prototype loot cache","extract":"Extract and return","switch":_switch_prompt(active_target.get("number",0))}
+		var prompts={"door":"Open %s door"%active_target.poi.get("lock",""),"clue":"Read / collect field supplies","cache":"Search supply cache","extract":"Extract and return","switch":_switch_prompt(active_target.get("number",0))}
 		hint.text=_key("interact")+"  "+prompts[active_target.kind]
-		if active_target.kind=="cache" and raid_state.searched.has(active_target.poi.id):hint.text="Cache searched this raid"
+		if active_target.kind=="cache" and raid_state.searched.has(active_target.poi.id):
+			var left=LootTable.units(raid_state.cache_items(active_target.poi.id))+LootTable.units(raid_state.supplies_in(active_target.poi.id))+LootTable.units(raid_state.gear_in(active_target.poi.id))
+			hint.text=_key("interact")+"  Open cache · %d left"%left if left>0 else "Cache emptied"
 		if active_target.kind=="extract" and not raid_state.extraction_id.is_empty():hint.text=_key("interact")+"  Cancel extraction"
 
 func _physics_process(delta:float):
-	if not ready_for_play or returning or not raid_state.extracted_at.is_empty():return
+	if not ready_for_play or returning or downed or not raid_state.extracted_at.is_empty():return
 	if player.enabled and not modal.visible and not map_panel.visible:
 		raid_state.advance_active_time(delta)
 		var at=Vector2(player.position.x,player.position.z)
@@ -330,7 +356,7 @@ func _begin_extraction(target:Dictionary):
 func _extraction_panel(target:Dictionary):
 	_start_modal("Request extraction?")
 	_text(target.poi.name+"\nStay grounded inside the green markers for 8 seconds. You can move and look around. Leaving the zone, opening a menu or losing focus cancels the countdown.")
-	_text("Results are a raid-only summary. No items, rewards or progression transfer to the settlement.")
+	_text(_haul_line()+" Extracting brings it home: materials go to your bag or stash, salvage is sold to Atlas.")
 	_button("Start 8-second extraction",func():_begin_extraction(target)).grab_focus()
 	_button("Keep exploring",_close_modal)
 
@@ -341,15 +367,29 @@ func _summary_text()->String:
 	for poi in generator.pois:
 		var progress="Not visited"
 		if raid_state.visited.has(poi.id):progress="Visited · Cache not searched"
-		if raid_state.searched.has(poi.id):progress="Sample quality %d"%raid_state.searched[poi.id]
+		if raid_state.searched.has(poi.id):
+			var left=LootTable.units(raid_state.cache_loot(poi.id))
+			progress="Cache quality %d · "%raid_state.searched[poi.id]+("%d left"%left if left>0 else "emptied")
 		lines+="\n"+poi.name+": "+progress
+	lines+="\n\n"+_haul_line()
+	if not raid_state.haul.is_empty():lines+="\n"+LootTable.describe(raid_state.haul)
 	return lines
 
+func _haul_line()->String:
+	var load_kg:=Storage.load_weight(raid_state.haul)
+	var load_text:=" · load %.1f kg"%load_kg if load_kg>0.0 else ""
+	return "Raid haul %d / %d units (%s)%s · worth about %d credits."%[raid_state.haul_units(),raid_state.haul_capacity,Storage.breakdown(_storage()),load_text,raid_state.haul_value()]
+
 func _extraction_complete():
+	var Outcome=preload("res://raid/scripts/raid_outcome.gd")
+	if Outcome.peek().get("outcome","")!="downed":
+		Outcome.record({"outcome":"extracted","map":_map_name(),"source":"extraction","visited":raid_state.visited.size(),"searched":raid_state.searched.size(),
+			"loot_persisted":true,"haul":raid_state.haul.duplicate(true),"haul_value":raid_state.haul_value(),"raid_uid":_raid_uid()})
 	_start_modal("Extraction complete")
 	_sound("beacon_complete")
 	_scroll_text(_summary_text())
-	_text("Preview results only. Keys and sample rolls reset on return. No settlement rewards or losses.")
+	if raid_state.haul.is_empty():_text("You extracted empty-handed. Keys and codes reset on return. Carried supplies stay with you. Unclaimed Atlas recoveries age by one raid.")
+	else:_text("Your haul comes home: materials go to your bag, then the stash (any overflow waits at Atlas); salvage is sold at Atlas's Salvage tab."+(" Found gear and composite inserts go to your gear locker (Psy · Equip / Upgrade)." if not raid_state.haul_gear().is_empty() else "")+" Keys and codes reset. Unclaimed Atlas recoveries age by one raid.")
 	_button("Return to settlement",_request_return).grab_focus()
 func _nearest_target()->Dictionary:
 	var best={};var distance=3.3
@@ -364,7 +404,7 @@ func _nearest_target()->Dictionary:
 		best=target;distance=offset.length()
 	return best
 func _unhandled_input(event):
-	if not ready_for_play:return
+	if not ready_for_play or downed:return
 	if not raid_state.extracted_at.is_empty():return
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode==KEY_ESCAPE or event.physical_keycode==KEY_ESCAPE:
@@ -378,6 +418,8 @@ func _unhandled_input(event):
 				map_panel.close_key=_key("map");map_panel.show();map_panel.grab_focus();player.enabled=false;player.velocity=Vector3.ZERO;Input.mouse_mode=Input.MOUSE_MODE_VISIBLE;map_panel.queue_redraw()
 			get_viewport().set_input_as_handled();return
 		if event.physical_keycode==KEY_TAB and not modal.visible and not map_panel.visible:_field_notes();get_viewport().set_input_as_handled();return
+		if event.physical_keycode in QUICK_KEYS and not modal.visible and not map_panel.visible and raid_state.quick_capacity>0:
+			use_quick_slot(QUICK_KEYS.find(event.physical_keycode));get_viewport().set_input_as_handled();return
 		if event.is_action_pressed("interact") and not modal.visible and not map_panel.visible and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
 			var target=_nearest_target()
 			if not target.is_empty():_interact(target)
@@ -408,9 +450,16 @@ func _interact(target:Dictionary):
 			if solved and not was_solved:_sound("puzzle_solved",target.node.global_position)
 			_notify(_switch_feedback(solved))
 		"cache":
+			if raid_state.searched.has(poi.id):
+				# Same toast as before loot persistence (the walkthroughs pin it); leftovers reopen.
+				_notify("Already searched this raid.")
+				if raid_state.cache_has_anything(poi.id):_cache_panel(target)
+				return
 			var result=raid_state.search_cache(poi)
-			if result.ok:Props.open_cache(target.node)
-			_notify("Prototype roll: quality %d (%d-%d band). No settlement inventory changed."%[result.quality,poi.loot[0],poi.loot[1]] if result.ok else result.reason,9)
+			if not result.ok:_notify(result.reason,9);return
+			Props.open_cache(target.node)
+			_loot_sound("loot_cache_open",target.node.global_position)
+			_cache_panel(target)
 		"extract":
 			if not raid_state.extraction_id.is_empty():_cancel_extraction("Extraction cancelled. Interact with a beacon to start again.")
 			else:_extraction_panel(target)
@@ -444,7 +493,7 @@ func _button(text:String,callback:Callable):
 		if _modal_callback_current(generation):callback.call())
 	modal_content.add_child(button);return button
 func _close_modal():
-	if returning or not raid_state.extracted_at.is_empty():return
+	if returning or downed or not raid_state.extracted_at.is_empty():return
 	modal_generation+=1
 	modal.hide();map_panel.hide();player.enabled=true;Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 func _code_panel(poi:Dictionary):
@@ -477,14 +526,15 @@ func _field_notes():
 	for id in raid_state.notes:lines+=id.capitalize()+" code: "+raid_state.notes[id]+"\n"
 	for id in raid_state.clues:lines+=raid_state.clues[id]+"\n"
 	if lines.is_empty():lines="No keys, cards or codes found yet. Search field supplies within each POI."
-	_scroll_text(lines+"\n\n"+_summary_text());_text("Loot quality rolls are samples only. Find an extraction beacon on the map when you are ready to leave. No item transfer, combat, loss or progression yet.")
+	_scroll_text(lines+"\n\n"+_summary_text());_text(_haul_line()+" "+_quick_line()+" Reach an extraction beacon to bring your haul home. Being downed or leaving early loses it.")
 	_button("Close",_close_modal).grab_focus()
+	if not raid_state.haul.is_empty():_button("Manage haul (drop items)",_haul_panel)
 func _pause_menu():
 	_start_modal(_map_name()+" preview paused")
 	_text(_pause_description())
 	_button("Resume",_close_modal).grab_focus();_button("Return from preview",func():_exit_panel("Leave preview?"))
 func _exit_panel(title:String):
-	_start_modal(title);_text("The preview ends here. Keys, door states and sample loot rolls reset. Settlement items and progress are unchanged by this raid.")
+	_start_modal(title);_text("Leaving without extracting abandons this raid. Keys, door states and your raid haul (%d units) are lost. Settlement items and progress are unchanged."%raid_state.haul_units())
 	_button("Return to settlement",_request_return).grab_focus();_button("Keep exploring",_close_modal)
 func _request_return():
 	if returning or (not ready_for_play and generation_failure.is_empty()):return
@@ -497,8 +547,164 @@ func _request_return():
 	else:return_requested.emit()
 func _notification(what):
 	if what==NOTIFICATION_APPLICATION_FOCUS_IN and is_instance_valid(raid_audio):raid_audio.resume()
-	if what==NOTIFICATION_APPLICATION_FOCUS_OUT and ready_for_play and is_instance_valid(modal):
+	if what==NOTIFICATION_APPLICATION_FOCUS_OUT and ready_for_play and not downed and is_instance_valid(modal):
 		if is_instance_valid(raid_audio):raid_audio.suspend()
 		if not modal.visible and not map_panel.visible:_pause_menu()
 		player.enabled=false
 		Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
+
+# ---------------------------------------------------------------- TASKS item 13: loot
+func _loot_sound(cue:String,position:Vector3=Vector3.INF):
+	if is_instance_valid(loot_audio):loot_audio.play(cue,position)
+
+func _raid_uid()->String:
+	return "%s-%d-%d-%d"%[_map_name().to_lower().replace(" ","_"),raid_state.seed_value,int(Time.get_unix_time_from_system()),Time.get_ticks_usec()%1000000]
+
+func _loot_row_text(id:String,qty:int)->String:
+	# Gear PR F: found gear and composite inserts.
+	if LootTable.is_gear(id):
+		var g=LootTable.parse_gear(id);var def=GearDefs.item(g.def)
+		return "%s × %d   (%s · %d haul units · %.1f kg · Psy buys %d)"%[LootTable.display_name(id),qty,str(def.slot).replace("_"," "),LootTable.unit_size(id),float(def.weight),int(def.sell_price)]
+	if LootTable.is_part(id):return "%s × %d   (gear part · Psy's T3 → T4 upgrade · raid-only)"%[LootTable.display_name(id),qty]
+	var tag="salvage · %d cr each"%LootTable.value(id) if LootTable.is_salvage(id) else ("material · Rook pays %d"%LootTable.value(id) if LootTable.value(id)>0 else "material · upgrades")
+	return "%s × %d   (%s)"%[LootTable.display_name(id),qty,tag]
+
+func _loot_list(items:Dictionary,verb:String,callback:Callable,enabled:bool)->ScrollContainer:
+	var generation=modal_generation
+	var scroll=ScrollContainer.new();scroll.custom_minimum_size=Vector2(490,190);scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;modal_content.add_child(scroll)
+	var list=VBoxContainer.new();list.size_flags_horizontal=Control.SIZE_EXPAND_FILL;list.custom_minimum_size.x=466;scroll.add_child(list)
+	if items.is_empty():
+		var empty=Label.new();empty.text="Nothing here.";list.add_child(empty)
+	for id in items:
+		var row=HBoxContainer.new();list.add_child(row)
+		_gear_badge(row,str(id))
+		var label=Label.new();label.text=_loot_row_text(str(id),int(items[id]));label.size_flags_horizontal=Control.SIZE_EXPAND_FILL;label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;row.add_child(label)
+		var button=Button.new();button.text=verb;button.custom_minimum_size=Vector2(92,36);button.disabled=not enabled;button.name="Loot_"+str(id).replace("@","_c");row.add_child(button)
+		if verb=="Take" and enabled and not raid_state.fits(str(id)):
+			button.disabled=true;button.text="Needs %d"%LootTable.unit_size(str(id));button.tooltip_text="Needs %d free haul units."%LootTable.unit_size(str(id))
+		var item_id=str(id)
+		button.pressed.connect(func():
+			if _modal_callback_current(generation):callback.call(item_id))
+	return scroll
+
+func _cache_panel(target:Dictionary):
+	var poi:Dictionary=target.poi
+	_start_modal("%s cache · quality %d"%[poi.name,int(raid_state.searched.get(poi.id,0))])
+	var items=raid_state.cache_loot(poi.id)
+	var space=raid_state.haul_space()
+	_text(_haul_line()+(" Haul full: drop something (Tab › Manage haul) to make room." if space<=0 else " Loot comes home only if you extract."))
+	_loot_list(items,"Take",func(id:String):
+		var n=raid_state.take_from_cache(poi.id,id)
+		if n>0:_loot_sound("loot_pickup");_haul_changed()
+		_cache_panel(target),space>0)
+	_supply_rows(target)
+	var take_all=_button("Take all that fits",func():
+		var taken=raid_state.take_all(poi.id)
+		if not taken.is_empty():_loot_sound("loot_pickup");_haul_changed()
+		_cache_panel(target))
+	take_all.disabled=space<=0 or items.is_empty()
+	var close=_button("Close",_close_modal)
+	if take_all.disabled:close.grab_focus()
+	else:take_all.grab_focus()
+
+func _haul_panel():
+	_start_modal("Raid haul")
+	_text(_haul_line()+" Dropped items stay behind in this raid.")
+	_loot_list(raid_state.haul,"Drop 1",func(id:String):
+		if raid_state.drop_from_haul(id,1)>0:_loot_sound("loot_drop");_haul_changed()
+		_haul_panel(),true)
+	_button("Back to field notes",_field_notes)
+	_button("Close",_close_modal).grab_focus()
+
+# ------------------------------------------------- TASKS item 22, PR F: gear as raid loot
+const GearDefs=preload("res://raid/scripts/gear_tiers/gear_defs.gd")
+const GearArt=preload("res://raid/scripts/gear_tiers/gear_art.gd")
+## Tier badge (gear) or part icon (composite insert) in front of a loot row.
+func _gear_badge(row:HBoxContainer,id:String):
+	if LootTable.is_gear(id):
+		var tier:int=int(LootTable.parse_gear(id).tier)
+		# Gear art E0: rendered icon for pieces with real art; tier badge for the rest.
+		var art_icon:Texture2D=GearArt.icon(GearDefs.item_id(str(LootTable.parse_gear(id).slot),tier))
+		if art_icon!=null:
+			var ic=TextureRect.new();ic.name="GearIcon";ic.texture=art_icon;ic.custom_minimum_size=Vector2(40,40);ic.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;ic.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;row.add_child(ic)
+			return
+		var badge=PanelContainer.new();badge.name="TierBadge";badge.custom_minimum_size=Vector2(40,36)
+		var sb=StyleBoxFlat.new();sb.bg_color=GearDefs.TIER_COLORS[tier];sb.border_color=GearDefs.TIER_TRIM[tier];sb.set_border_width_all(3);sb.set_corner_radius_all(5)
+		badge.add_theme_stylebox_override("panel",sb)
+		var t=Label.new();t.text="T%d"%tier;t.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;t.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+		t.add_theme_font_size_override("font_size",15);t.add_theme_color_override("font_color",Color("f4efe2"));badge.add_child(t);row.add_child(badge)
+	elif LootTable.is_part(id):
+		var path:="res://raid/assets/trader_icons/%s.png"%id
+		var tex=load(path) if ResourceLoader.exists(path) else null
+		if tex is Texture2D:
+			var icon=TextureRect.new();icon.texture=tex;icon.custom_minimum_size=Vector2(40,40);icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;row.add_child(icon)
+
+# ------------------------------------------------- TASKS item 22, PR D: rig/backpack storage
+const QUICK_KEYS:=[KEY_1,KEY_2,KEY_3]
+func _storage()->Dictionary:
+	if storage.is_empty():storage=Storage.capacity(null)
+	return storage
+
+## Haul changed: refresh the load-based movement band and the gear HUD.
+func _haul_changed():
+	if gear!=null and is_instance_valid(gear):gear.refresh_load(raid_state.haul)
+
+func _quick_status()->String:
+	if raid_state.quick_capacity<=0:return ""
+	var parts:PackedStringArray=[]
+	for i in raid_state.quick_capacity:
+		parts.append("[%d] %s"%[i+1,LootTable.supply_name(raid_state.quick_slots[i]) if i<raid_state.quick_slots.size() else "—"])
+	return "   •   Quick "+"  ".join(parts)
+
+func _quick_line()->String:
+	if raid_state.quick_capacity<=0:return "No rig quick-use slots: field dressings are used on the spot."
+	return "Rig quick-use: %d / %d filled (keys 1-%d)."%[raid_state.quick_slots.size(),raid_state.quick_capacity,raid_state.quick_capacity]
+
+func _health_full()->bool:
+	var h=health_controller.health if health_controller!=null else null
+	return h==null or h.current()>=h.max_hp-0.001
+
+func _heal_with(id:String)->float:
+	var h=health_controller.health
+	var restored:float=h.heal(float(LootTable.SUPPLIES[id].heal))
+	_loot_sound("loot_pickup")
+	return restored
+
+## Uses rig quick-use slot index (0-based). Returns health restored (0 if nothing used).
+func use_quick_slot(index:int)->float:
+	if index<0 or index>=raid_state.quick_slots.size():_notify("Quick slot %d is empty."%(index+1),3);return 0.0
+	if _health_full():_notify("Already at full health.",3);return 0.0
+	var id=raid_state.use_quick(index)
+	if id.is_empty():return 0.0
+	var restored=_heal_with(id)
+	_notify("%s used · +%d health."%[LootTable.supply_name(id),roundi(restored)],4)
+	return restored
+
+func _supply_rows(target:Dictionary):
+	var poi:Dictionary=target.poi
+	var supplies=raid_state.supplies_in(poi.id)
+	if supplies.is_empty():return
+	var generation=modal_generation
+	for id in supplies:
+		var row=HBoxContainer.new();modal_content.add_child(row)
+		# Plain load (no static icon cache) so raid scenes never hold textures past exit.
+		var icon_path:="res://raid/assets/trader_icons/%s.png"%str(id)
+		var tex=load(icon_path) if ResourceLoader.exists(icon_path) else null
+		if tex is Texture2D:
+			var icon=TextureRect.new();icon.texture=tex;icon.custom_minimum_size=Vector2(40,40);icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;row.add_child(icon)
+		var label=Label.new();label.size_flags_horizontal=Control.SIZE_EXPAND_FILL;label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+		label.text="%s × %d   (restores %d health · raid-only)"%[LootTable.supply_name(id),int(supplies[id]),int(LootTable.SUPPLIES[id].heal)];row.add_child(label)
+		var stow=Button.new();stow.name="Stow_"+str(id);stow.custom_minimum_size=Vector2(118,36);row.add_child(stow)
+		stow.text="Stow in rig" if raid_state.quick_capacity>0 else "No rig"
+		if raid_state.quick_capacity>0 and raid_state.quick_space()<=0:stow.text="Rig slots full"
+		stow.disabled=raid_state.quick_space()<=0
+		var use=Button.new();use.name="UseNow_"+str(id);use.text="Use now";use.custom_minimum_size=Vector2(92,36);use.disabled=_health_full();row.add_child(use)
+		var sid=str(id)
+		stow.pressed.connect(func():
+			if not _modal_callback_current(generation):return
+			if raid_state.stow_supply(poi.id,sid):_loot_sound("loot_pickup")
+			_cache_panel(target))
+		use.pressed.connect(func():
+			if not _modal_callback_current(generation):return
+			if not _health_full() and raid_state.use_supply_from_cache(poi.id,sid):_heal_with(sid)
+			_cache_panel(target))

@@ -1,0 +1,172 @@
+{
+ "gear_helmet_t2": {
+  "lod0_tris": 10340,
+  "materials": [
+   "T2_Canvas",
+   "T2_Leather",
+   "T2_Plate",
+   "T2_Steel",
+   "T2_Decals",
+   "T2_Strap"
+  ],
+  "radii_m": [
+   0.1092,
+   0.1219,
+   0.1196
+  ],
+  "clearance_m": 0.0011,
+  "verts_inside_skin": 0,
+  "strap_points": 150,
+  "strap_points_in_hair": 0,
+  "lod1_tris": 4136,
+  "bones": [
+   "head"
+  ],
+  "gltf": "raid/assets/gear/t2/gear_helmet_t2.gltf",
+  "images": [
+   "textures/t2_canvas_base.jpg",
+   "textures/t2_canvas_normal.jpg",
+   "textures/t2_canvas_orm.jpg",
+   "textures/t2_decals_base.jpg",
+   "textures/t2_decals_normal.jpg",
+   "textures/t2_decals_orm.jpg",
+   "textures/t2_leather_base.jpg",
+   "textures/t2_leather_normal.jpg",
+   "textures/t2_leather_orm.jpg",
+   "textures/t2_plate_base.jpg",
+   "textures/t2_plate_normal.jpg",
+   "textures/t2_plate_orm.jpg",
+   "textures/t2_steel_base.jpg",
+   "textures/t2_steel_normal.jpg",
+   "textures/t2_steel_orm.jpg"
+  ],
+  "bytes_gltf": 40473,
+  "bytes_bin": 773892,
+  "lod1_ratio": 0.4,
+  "mesh_MB": 0.81,
+  "draw_calls_lod0": 6,
+  "tool": "tools/blender_midstyle/build_gear_e1b.py (gear art E1-B, olive textures: tools/gear_art_pbr/make_textures_t2.py)"
+ },
+ "gear_body_armor_t2": {
+  "lod0_tris": 16176,
+  "materials": [
+   "T2_Canvas",
+   "T2_Leather",
+   "T2_Steel",
+   "T2_Plate",
+   "T2_Decals"
+  ],
+  "clearance_m": 0.014,
+  "verts_inside_skin": 0,
+  "shirt_clearance_m": 0.0053,
+  "verts_inside_shirt": 0,
+  "lod1_tris": 6470,
+  "bones": [
+   "clavicle_l",
+   "clavicle_r",
+   "pelvis",
+   "spine_01",
+   "spine_02",
+   "spine_03"
+  ],
+  "gltf": "raid/assets/gear/t2/gear_body_armor_t2.gltf",
+  "images": [
+   "textures/t2_canvas_base.jpg",
+   "textures/t2_canvas_normal.jpg",
+   "textures/t2_canvas_orm.jpg",
+   "textures/t2_decals_base.jpg",
+   "textures/t2_decals_normal.jpg",
+   "textures/t2_decals_orm.jpg",
+   "textures/t2_leather_base.jpg",
+   "textures/t2_leather_normal.jpg",
+   "textures/t2_leather_orm.jpg",
+   "textures/t2_plate_base.jpg",
+   "textures/t2_plate_normal.jpg",
+   "textures/t2_plate_orm.jpg",
+   "textures/t2_steel_base.jpg",
+   "textures/t2_steel_normal.jpg",
+   "textures/t2_steel_orm.jpg"
+  ],
+  "bytes_gltf": 37325,
+  "bytes_bin": 1313896,
+  "lod1_ratio": 0.4,
+  "mesh_MB": 1.351,
+  "draw_calls_lod0": 5,
+  "shell_faces": 5674,
+  "shell_edges_bent_over_90deg": 2,
+  "shell_edges_bent_over_60deg": 49,
+  "shell_max_edge_bend_deg": 98.6,
+  "tool": "tools/blender_midstyle/build_gear_e1b.py (gear art E1-B, olive textures: tools/gear_art_pbr/make_textures_t2.py)"
+ },
+ "gear_visor_t2": {
+  "name": "Polycarb Shield",
+  "mesh": "PolycarbShield",
+  "mesh_lod1": "PolycarbShield_LOD1",
+  "fitted_to": "gear_helmet_t2 RivetedHelm (gear_t2 handoff = feat/gear-e1-t2)",
+  "lod0_tris": 3368,
+  "lod1_tris": 1346,
+  "lod1_ratio": 0.4,
+  "materials": [
+   "T2_Lens",
+   "T2_Steel",
+   "T2_Leather"
+  ],
+  "surfaces": 3,
+  "bones": [
+   "head"
+  ],
+  "lens_material": {
+   "alphaMode": "BLEND",
+   "alpha": 0.3,
+   "godot_import": "transparency=ALPHA_DEPTH_PRE_PASS, cull back"
+  },
+  "MB_mesh": 0.285,
+  "MB_new_textures": 0.062,
+  "shared_textures": {
+   "images": [
+    "textures/t2_leather_base.jpg",
+    "textures/t2_leather_normal.jpg",
+    "textures/t2_leather_orm.jpg",
+    "textures/t2_steel_base.jpg",
+    "textures/t2_steel_normal.jpg",
+    "textures/t2_steel_orm.jpg"
+   ],
+   "source": "gear_t2 handoff olive set (= feat/gear-e1-t2 ddd82ad)",
+   "MB": 0.486
+  },
+  "build_fit_rest": {
+   "face_min_dist_m": 0.0194,
+   "lod1_face_min_dist_m": 0.0194,
+   "helmet_min_dist_m_lens_frame": 0.0059,
+   "mount_vs_helmet_min_signed_m": -0.0014,
+   "mount_verts_inside_helmet_confirmed": 18,
+   "mount_max_depth_in_helmet_m": 0.0014
+  },
+  "fit_blender_posed": {
+   "PolycarbShield": {
+    "face_skin_min_m": 0.0194,
+    "eyes_brows_min_m": 0.0332,
+    "max_in_skin_raw": 0,
+    "max_in_skin_confirmed": 0,
+    "max_in_hair": 0
+   },
+   "PolycarbShield_LOD1": {
+    "face_skin_min_m": 0.0194,
+    "eyes_brows_min_m": 0.0371,
+    "max_in_skin_raw": 0,
+    "max_in_skin_confirmed": 0,
+    "max_in_hair": 0
+   }
+  },
+  "fit_godot_4_6_3_lod0": {
+   "skin_min_m": 0.0194,
+   "eyes_brows_min_m": 0.0323,
+   "max_in_skin": 0,
+   "max_in_hair": 0,
+   "helmet_min_m": 0.0,
+   "max_verts_in_helmet": 47,
+   "max_depth_in_helmet_m": 0.0014
+  },
+  "tool": "tools/blender_midstyle/build_gear_e1d.py (gear art E1-D visors; lens textures tools/gear_art_pbr/make_textures_visors.py)"
+ }
+}
