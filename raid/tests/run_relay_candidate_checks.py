@@ -65,6 +65,7 @@ TESTS = [
     ("test_gear_loot", "GEAR_LOOT_TESTS "),
     ("test_gear_art", "GEAR_ART_TESTS "),
     ("test_default_outfit", "DEFAULT_OUTFIT_TESTS "),
+    ("test_inventory_model", "INVENTORY_MODEL_TESTS "),
     # Rendered: real Play flow + mouse capture (xvfb-run, opengl3). Skipped with SKIP_RENDERED=1.
     ("test_ship_boarding_route", "SHIP_BOARDING_ROUTE_TESTS ", "rendered"),
     ("test_jump_tuning", "JUMP_TUNING_TESTS "),
