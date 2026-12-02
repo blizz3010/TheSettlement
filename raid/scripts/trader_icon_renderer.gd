@@ -62,6 +62,23 @@ const ITEMS:={
 	"gear_visor_t2":{"trader":"Psy","name":"T2 Polycarb Shield","src":"gear","yaw":-32.0},
 	"gear_visor_t3":{"trader":"Psy","name":"T3 Smoked Faceguard","src":"gear","yaw":-32.0},
 	"gear_visor_t4":{"trader":"Psy","name":"T4 Prism Faceguard","src":"gear","yaw":-32.0},
+	# Gear art E2: headset, face cover, rig, backpack (packs from behind, so the pockets and stencil read).
+	"gear_headset_t1":{"trader":"Psy","name":"T1 Earmuff Set","src":"gear","yaw":-40.0},
+	"gear_face_cover_t1":{"trader":"Psy","name":"T1 Cloth Wrap","src":"gear","yaw":-32.0},
+	"gear_tactical_rig_t1":{"trader":"Psy","name":"T1 Strap Rig","src":"gear","yaw":-28.0},
+	"gear_backpack_t1":{"trader":"Psy","name":"T1 Satchel","src":"gear","yaw":152.0},
+	"gear_headset_t2":{"trader":"Psy","name":"T2 Relay Cans","src":"gear","yaw":-40.0},
+	"gear_face_cover_t2":{"trader":"Psy","name":"T2 Filter Mask","src":"gear","yaw":-32.0},
+	"gear_tactical_rig_t2":{"trader":"Psy","name":"T2 Pouch Rig","src":"gear","yaw":-28.0},
+	"gear_backpack_t2":{"trader":"Psy","name":"T2 Field Pack","src":"gear","yaw":152.0},
+	"gear_headset_t3":{"trader":"Psy","name":"T3 Signal Hearing Set","src":"gear","yaw":-40.0},
+	"gear_face_cover_t3":{"trader":"Psy","name":"T3 Respirator Half-mask","src":"gear","yaw":-32.0},
+	"gear_tactical_rig_t3":{"trader":"Psy","name":"T3 Assault Rig","src":"gear","yaw":-28.0},
+	"gear_backpack_t3":{"trader":"Psy","name":"T3 Hauler Pack","src":"gear","yaw":152.0},
+	"gear_headset_t4":{"trader":"Psy","name":"T4 Echoline Set","src":"gear","yaw":-40.0},
+	"gear_face_cover_t4":{"trader":"Psy","name":"T4 Sealed Respirator","src":"gear","yaw":-32.0},
+	"gear_tactical_rig_t4":{"trader":"Psy","name":"T4 Modular Rig","src":"gear","yaw":-28.0},
+	"gear_backpack_t4":{"trader":"Psy","name":"T4 Expedition Frame","src":"gear","yaw":152.0},
 }
 var viewport:SubViewport
 var stage:Node3D

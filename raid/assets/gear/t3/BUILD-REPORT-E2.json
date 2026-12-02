@@ -1,0 +1,1065 @@
+{
+ "job": "E2 T3: headset, face cover, tactical rig, backpack (gear_tiers_plan.md 7b), dark ranger: Cordura, webbing, steel, polymer, shell composite",
+ "tool": "tools/blender_midstyle/build_gear_e2_t3.py; imports build_gear_e2.py (T1 E2 script, library; gained one optional arg strap_over(verts=None)) -> build_gear_e1.py -> build_outfit.py -> build_gear_e0.py; right-handed orient installed in the T3 script (see README)",
+ "blender": "4.2.9",
+ "godot": "4.6.3-stable",
+ "budgets_used": {
+  "headset": "3-6k",
+  "face_cover": "2-4k",
+  "tactical_rig": "8-14k",
+  "backpack": "8-16k",
+  "source": "gear_tiers_plan.md 7b; tri_budget in the proposed rows = upper bound",
+  "lod1": "~0.40 (E.LOD1_RATIO)"
+ },
+ "cells": {
+  "tactical_rig_t3_pouches": 4,
+  "backpack_t3_pockets": 9
+ },
+ "assets": {
+  "gear_headset_t3": {
+   "name": "Signal Hearing Set",
+   "mesh": "SignalHearingSet",
+   "mesh_lod1": "SignalHearingSet_LOD1",
+   "lod0_tris": 4402,
+   "lod1_tris": 1760,
+   "lod1_ratio": 0.4,
+   "budget_lod0": "3000-6000",
+   "within_budget": true,
+   "materials": [
+    "T3_Webbing",
+    "T3_Polymer",
+    "T3_Steel",
+    "T3_Shell",
+    "T3_Cordura"
+   ],
+   "surfaces": 5,
+   "bones": [
+    "head"
+   ],
+   "files": {
+    "raid/assets/gear/t3/gear_headset_t3.gltf": {
+     "bytes": 37356,
+     "sha256": "ee5172240970258df63398bee6c970a424a0ced9d681e7f1ad6c398a2a23660b"
+    },
+    "raid/assets/gear/t3/gear_headset_t3.bin": {
+     "bytes": 357928,
+     "sha256": "7322ae0954adff0cf1bb4d3406f9b70335c30554c63d0c2ebf213422785237fe"
+    }
+   },
+   "MB_mesh": 0.395,
+   "textures": {
+    "raid/assets/gear/t3/textures/t3_webbing_base.jpg": {
+     "size": "1024x1024",
+     "bytes": 184146,
+     "sha256": "0f001ba09d5ed69b476846e2ead7ceeead07b2959ef22ec00a9c1017f258b5e2",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_webbing_normal.jpg": {
+     "size": "1024x1024",
+     "bytes": 452219,
+     "sha256": "1c5f0d16ccc21103cfbe66cbbfa7034cb7ba2a2a546cc9894a415e9f2560ca10",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_webbing_orm.jpg": {
+     "size": "1024x1024",
+     "bytes": 179088,
+     "sha256": "5b052b0fb5a5e54cce90c62944f158da54c70a593bc5ef6fbdac9af739c34859",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_polymer_base.jpg": {
+     "size": "1024x1024",
+     "bytes": 45297,
+     "sha256": "7e15f3fd0f310f6e36366ced8bceea5bf2c2333f6b7ce34b3138d52962e0ac92",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_polymer_normal.jpg": {
+     "size": "1024x1024",
+     "bytes": 261733,
+     "sha256": "29737749c75a9deb2d2e6fd1f327f4202d3a10096b22c76be90f2da10bde1ff9",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_polymer_orm.jpg": {
+     "size": "1024x1024",
+     "bytes": 95819,
+     "sha256": "c916e47a6bcc273e830a5023dc10a13c0beecbc656d4c72703cf34dac6b8379b",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_steel_base.jpg": {
+     "size": "1024x1024",
+     "bytes": 183860,
+     "sha256": "366ac124aebcbe8b78359264e1c2f301c79cd44d9be2aeae92789fe2fa4f9a22",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_steel_normal.jpg": {
+     "size": "1024x1024",
+     "bytes": 515237,
+     "sha256": "502cae7cd59251890b65e261b93b85d06706fd40b8390d5e7a9256b192645b3a",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_steel_orm.jpg": {
+     "size": "1024x1024",
+     "bytes": 185970,
+     "sha256": "4009c37cf329da3aa817ea3313c57a52ad1d91fd2b55359815382f860017eee4",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_shell_base.jpg": {
+     "size": "2048x2048",
+     "bytes": 202197,
+     "sha256": "9aff82afd1f1ada3fb60bda32f1d21bf45b765cf7f45b50a545269f1f009dbe3",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_shell_normal.jpg": {
+     "size": "2048x2048",
+     "bytes": 1461799,
+     "sha256": "9409fd20946a2512c337f7de025adeb20c535731dfd6a71a88dbdf5d4c4b2148",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_shell_orm.jpg": {
+     "size": "2048x2048",
+     "bytes": 374310,
+     "sha256": "2804b33c8145a7b3acc692eba0b70c8a1e6fcb840ed4748b8f766fe374240b2c",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_cordura_base.jpg": {
+     "size": "2048x2048",
+     "bytes": 1107057,
+     "sha256": "0e95dda11216c9c9a361c26e941101e1540ac9dc1fbb1fb80b7a572a325a3ad0",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_cordura_normal.jpg": {
+     "size": "2048x2048",
+     "bytes": 3394081,
+     "sha256": "f8fcfcd0962a79087a0be55ad35b646d93b616191f4a3f452286ad4724d9deb3",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_cordura_orm.jpg": {
+     "size": "2048x2048",
+     "bytes": 445207,
+     "sha256": "36cf2a003617b3ee15714830d0d960b072486f81101acfd46592353eee54a669",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    }
+   },
+   "new_textures": [],
+   "rest_fit_build": {
+    "skin": {
+     "min_m": 0.008,
+     "verts_inside": 0
+    },
+    "eyes_brows": {
+     "min_m": 0.0542,
+     "verts_inside": 0
+    },
+    "hair": {
+     "min_m": 0.0051,
+     "verts_inside": 0
+    },
+    "helmet": {
+     "min_m": 0.0032,
+     "verts_inside": 0
+    },
+    "visor": {
+     "min_m": 0.0076,
+     "verts_inside": 0
+    },
+    "face_cover": {
+     "min_m": 0.0063,
+     "verts_inside": 0
+    },
+    "vest": {
+     "min_m": 0.0535,
+     "verts_inside": 0
+    }
+   },
+   "fit_blender_posed": {
+    "LOD0": {
+     "skin_min_m_by_region": {
+      "ear": 0.008,
+      "face": 0.0196,
+      "torso": 0.1009
+     },
+     "in_skin_confirmed_max": 0,
+     "in_skin_sign_only_total": 672,
+     "in_hair_total": 0,
+     "eyes_brows_min_m": 0.0542,
+     "gear_min_m": {
+      "WardenHelm": 0.0032,
+      "BulwarkCarrier": 0.0535,
+      "SmokedFaceguard": 0.0076,
+      "RespiratorHalfMask": 0.0063,
+      "AssaultRig": 0.039,
+      "HaulerPack": 0.0312
+     },
+     "gear_inside_closed_total": 0
+    },
+    "LOD1": {
+     "skin_min_m_by_region": {
+      "ear": 0.0087,
+      "face": 0.0198,
+      "torso": 0.1009
+     },
+     "in_skin_confirmed_max": 0,
+     "in_skin_sign_only_total": 406,
+     "in_hair_total": 0,
+     "eyes_brows_min_m": 0.0543,
+     "gear_min_m": {
+      "WardenHelm": 0.0048,
+      "BulwarkCarrier": 0.0536,
+      "SmokedFaceguard": 0.0075,
+      "RespiratorHalfMask": 0.0063,
+      "AssaultRig": 0.0388,
+      "HaulerPack": 0.0311
+     },
+     "gear_inside_closed_total": 0
+    }
+   },
+   "fit_godot_4_6_3_lod0": {
+    "skin_min_m": 0.008,
+    "in_skin_confirmed_total": 0,
+    "in_skin_sign_only_total": 656,
+    "in_hair_total": 0,
+    "eyes_brows_min_m": 0.0576,
+    "gear_on_gear": {
+     "gear_backpack_t3": {
+      "min_m": 0.0312,
+      "inside_closed_total": 0
+     },
+     "gear_body_armor_t3": {
+      "min_m": 0.0535,
+      "inside_closed_total": 0
+     },
+     "gear_face_cover_t3": {
+      "min_m": 0.0063,
+      "inside_closed_total": 0
+     },
+     "gear_helmet_t3": {
+      "min_m": 0.0032,
+      "inside_closed_total": 0
+     },
+     "gear_tactical_rig_t3": {
+      "min_m": 0.039,
+      "inside_closed_total": 0
+     },
+     "gear_visor_t3": {
+      "min_m": 0.0076,
+      "inside_closed_total": 0
+     }
+    }
+   },
+   "cups": {
+    "search": {
+     "tried": 117,
+     "clear": 117,
+     "ear_coverage": 0.97,
+     "yc": -0.037,
+     "ry": 0.03,
+     "rz": 0.031,
+     "shell_depth": 0.018,
+     "clear_shield_m": 0.0142,
+     "clear_helmet_m": 0.0094,
+     "zc": 1.428,
+     "cushion": 0.01,
+     "full_cup_candidates_checked": 1
+    },
+    "cup_l": {
+     "zc": 1.428,
+     "yc": -0.037,
+     "x_inner": 0.0844,
+     "clear_shield_m": 0.0092,
+     "clear_helmet_m": 0.0094,
+     "clear_face_cover_m": 0.0063
+    },
+    "cup_r": {
+     "zc": 1.428,
+     "yc": -0.037,
+     "x_inner": -0.0862,
+     "clear_shield_m": 0.0076,
+     "clear_helmet_m": 0.0094,
+     "clear_face_cover_m": 0.0075
+    },
+    "relay_box": {
+     "phi_off_rad": 0.55,
+     "antenna_down_deg": 35,
+     "clear_m": 0.0077
+    }
+   },
+   "band_back_z": 1.405
+  },
+  "gear_face_cover_t3": {
+   "name": "Respirator Half-mask",
+   "mesh": "RespiratorHalfMask",
+   "mesh_lod1": "RespiratorHalfMask_LOD1",
+   "lod0_tris": 3920,
+   "lod1_tris": 1568,
+   "lod1_ratio": 0.4,
+   "budget_lod0": "2000-4000",
+   "within_budget": true,
+   "materials": [
+    "T3_Polymer",
+    "T3_Steel",
+    "T3_Webbing"
+   ],
+   "surfaces": 3,
+   "bones": [
+    "head"
+   ],
+   "files": {
+    "raid/assets/gear/t3/gear_face_cover_t3.gltf": {
+     "bytes": 30273,
+     "sha256": "f113e54291dbe36195d36c1cbd165b735eefdac05ea5cac7dfd94116680f3fb0"
+    },
+    "raid/assets/gear/t3/gear_face_cover_t3.bin": {
+     "bytes": 308540,
+     "sha256": "ac4ebc40576e9c844cdd2e4a86e0af21b05b18e91a6c95907a893b26c88e1312"
+    }
+   },
+   "MB_mesh": 0.339,
+   "textures": {
+    "raid/assets/gear/t3/textures/t3_polymer_base.jpg": {
+     "size": "1024x1024",
+     "bytes": 45297,
+     "sha256": "7e15f3fd0f310f6e36366ced8bceea5bf2c2333f6b7ce34b3138d52962e0ac92",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_polymer_normal.jpg": {
+     "size": "1024x1024",
+     "bytes": 261733,
+     "sha256": "29737749c75a9deb2d2e6fd1f327f4202d3a10096b22c76be90f2da10bde1ff9",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_polymer_orm.jpg": {
+     "size": "1024x1024",
+     "bytes": 95819,
+     "sha256": "c916e47a6bcc273e830a5023dc10a13c0beecbc656d4c72703cf34dac6b8379b",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_steel_base.jpg": {
+     "size": "1024x1024",
+     "bytes": 183860,
+     "sha256": "366ac124aebcbe8b78359264e1c2f301c79cd44d9be2aeae92789fe2fa4f9a22",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_steel_normal.jpg": {
+     "size": "1024x1024",
+     "bytes": 515237,
+     "sha256": "502cae7cd59251890b65e261b93b85d06706fd40b8390d5e7a9256b192645b3a",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_steel_orm.jpg": {
+     "size": "1024x1024",
+     "bytes": 185970,
+     "sha256": "4009c37cf329da3aa817ea3313c57a52ad1d91fd2b55359815382f860017eee4",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_webbing_base.jpg": {
+     "size": "1024x1024",
+     "bytes": 184146,
+     "sha256": "0f001ba09d5ed69b476846e2ead7ceeead07b2959ef22ec00a9c1017f258b5e2",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_webbing_normal.jpg": {
+     "size": "1024x1024",
+     "bytes": 452219,
+     "sha256": "1c5f0d16ccc21103cfbe66cbbfa7034cb7ba2a2a546cc9894a415e9f2560ca10",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_webbing_orm.jpg": {
+     "size": "1024x1024",
+     "bytes": 179088,
+     "sha256": "5b052b0fb5a5e54cce90c62944f158da54c70a593bc5ef6fbdac9af739c34859",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    }
+   },
+   "new_textures": [],
+   "rest_fit_build": {
+    "skin": {
+     "min_m": 0.0058,
+     "verts_inside": 0
+    },
+    "eyes_brows": {
+     "min_m": 0.0154,
+     "verts_inside": 0
+    },
+    "hair": {
+     "min_m": 0.0092,
+     "verts_inside": 0
+    },
+    "helmet": {
+     "min_m": 0.0034,
+     "verts_inside": 0
+    },
+    "visor": {
+     "min_m": 0.0199,
+     "verts_inside": 0
+    },
+    "shirt": {
+     "min_m": 0.0426,
+     "verts_inside": 0
+    },
+    "vest": {
+     "min_m": 0.0213,
+     "verts_inside": 0
+    }
+   },
+   "fit_blender_posed": {
+    "LOD0": {
+     "skin_min_m_by_region": {
+      "face": 0.0058,
+      "ear": 0.0067
+     },
+     "in_skin_confirmed_max": 0,
+     "in_skin_sign_only_total": 0,
+     "in_hair_total": 0,
+     "eyes_brows_min_m": 0.0154,
+     "gear_min_m": {
+      "WardenHelm": 0.0034,
+      "BulwarkCarrier": 0.0213,
+      "SmokedFaceguard": 0.0199,
+      "SignalHearingSet": 0.0064,
+      "AssaultRig": 0.007,
+      "HaulerPack": 0.015
+     },
+     "gear_inside_closed_total": 0
+    },
+    "LOD1": {
+     "skin_min_m_by_region": {
+      "face": 0.0058,
+      "ear": 0.0069
+     },
+     "in_skin_confirmed_max": 0,
+     "in_skin_sign_only_total": 0,
+     "in_hair_total": 0,
+     "eyes_brows_min_m": 0.0166,
+     "gear_min_m": {
+      "WardenHelm": 0.004,
+      "BulwarkCarrier": 0.0209,
+      "SmokedFaceguard": 0.0194,
+      "SignalHearingSet": 0.0066,
+      "AssaultRig": 0.0072,
+      "HaulerPack": 0.0161
+     },
+     "gear_inside_closed_total": 0
+    }
+   },
+   "fit_godot_4_6_3_lod0": {
+    "skin_min_m": 0.0058,
+    "in_skin_confirmed_total": 0,
+    "in_skin_sign_only_total": 0,
+    "in_hair_total": 0,
+    "eyes_brows_min_m": 0.0154,
+    "gear_on_gear": {
+     "gear_backpack_t3": {
+      "min_m": 0.015,
+      "inside_closed_total": 0
+     },
+     "gear_body_armor_t3": {
+      "min_m": 0.0213,
+      "inside_closed_total": 0
+     },
+     "gear_headset_t3": {
+      "min_m": 0.0064,
+      "inside_closed_total": 0
+     },
+     "gear_helmet_t3": {
+      "min_m": 0.0034,
+      "inside_closed_total": 0
+     },
+     "gear_tactical_rig_t3": {
+      "min_m": 0.007,
+      "inside_closed_total": 0
+     },
+     "gear_visor_t3": {
+      "min_m": 0.0199,
+      "inside_closed_total": 0
+     }
+    }
+   },
+   "cartridges": 2,
+   "cartridge_placement": {
+    "angle_deg": 28,
+    "z": 1.352,
+    "tilt_down_deg": 35,
+    "clear_obstacles_m": 0.0065,
+    "clear_skin_m": 0.019,
+    "candidates": 90
+   },
+   "shield_clamp": {
+    "shield_limited_cells": 0,
+    "max_pull_in_m": 0.0,
+    "req_over_limit_cells": 0
+   }
+  },
+  "gear_tactical_rig_t3": {
+   "name": "Assault Rig",
+   "mesh": "AssaultRig",
+   "mesh_lod1": "AssaultRig_LOD1",
+   "lod0_tris": 10346,
+   "lod1_tris": 4138,
+   "lod1_ratio": 0.4,
+   "budget_lod0": "8000-14000",
+   "within_budget": true,
+   "materials": [
+    "T3_Cordura",
+    "T3_Steel",
+    "T3_Polymer",
+    "T3_Webbing",
+    "T3_Shell"
+   ],
+   "surfaces": 5,
+   "bones": [
+    "clavicle_l",
+    "clavicle_r",
+    "pelvis",
+    "spine_01",
+    "spine_02",
+    "spine_03"
+   ],
+   "files": {
+    "raid/assets/gear/t3/gear_tactical_rig_t3.gltf": {
+     "bytes": 37394,
+     "sha256": "ec04e353ba88436330204d8ea1225e1dede8ade30b508bcf84892896aec4323f"
+    },
+    "raid/assets/gear/t3/gear_tactical_rig_t3.bin": {
+     "bytes": 887768,
+     "sha256": "3358cc6352e7515a2e7e2a6a59e8d9b86dc259602f53ee3cd77b5b445470117e"
+    }
+   },
+   "MB_mesh": 0.925,
+   "textures": {
+    "raid/assets/gear/t3/textures/t3_cordura_base.jpg": {
+     "size": "2048x2048",
+     "bytes": 1107057,
+     "sha256": "0e95dda11216c9c9a361c26e941101e1540ac9dc1fbb1fb80b7a572a325a3ad0",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_cordura_normal.jpg": {
+     "size": "2048x2048",
+     "bytes": 3394081,
+     "sha256": "f8fcfcd0962a79087a0be55ad35b646d93b616191f4a3f452286ad4724d9deb3",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_cordura_orm.jpg": {
+     "size": "2048x2048",
+     "bytes": 445207,
+     "sha256": "36cf2a003617b3ee15714830d0d960b072486f81101acfd46592353eee54a669",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_steel_base.jpg": {
+     "size": "1024x1024",
+     "bytes": 183860,
+     "sha256": "366ac124aebcbe8b78359264e1c2f301c79cd44d9be2aeae92789fe2fa4f9a22",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_steel_normal.jpg": {
+     "size": "1024x1024",
+     "bytes": 515237,
+     "sha256": "502cae7cd59251890b65e261b93b85d06706fd40b8390d5e7a9256b192645b3a",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_steel_orm.jpg": {
+     "size": "1024x1024",
+     "bytes": 185970,
+     "sha256": "4009c37cf329da3aa817ea3313c57a52ad1d91fd2b55359815382f860017eee4",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_polymer_base.jpg": {
+     "size": "1024x1024",
+     "bytes": 45297,
+     "sha256": "7e15f3fd0f310f6e36366ced8bceea5bf2c2333f6b7ce34b3138d52962e0ac92",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_polymer_normal.jpg": {
+     "size": "1024x1024",
+     "bytes": 261733,
+     "sha256": "29737749c75a9deb2d2e6fd1f327f4202d3a10096b22c76be90f2da10bde1ff9",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_polymer_orm.jpg": {
+     "size": "1024x1024",
+     "bytes": 95819,
+     "sha256": "c916e47a6bcc273e830a5023dc10a13c0beecbc656d4c72703cf34dac6b8379b",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_webbing_base.jpg": {
+     "size": "1024x1024",
+     "bytes": 184146,
+     "sha256": "0f001ba09d5ed69b476846e2ead7ceeead07b2959ef22ec00a9c1017f258b5e2",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_webbing_normal.jpg": {
+     "size": "1024x1024",
+     "bytes": 452219,
+     "sha256": "1c5f0d16ccc21103cfbe66cbbfa7034cb7ba2a2a546cc9894a415e9f2560ca10",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_webbing_orm.jpg": {
+     "size": "1024x1024",
+     "bytes": 179088,
+     "sha256": "5b052b0fb5a5e54cce90c62944f158da54c70a593bc5ef6fbdac9af739c34859",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_shell_base.jpg": {
+     "size": "2048x2048",
+     "bytes": 202197,
+     "sha256": "9aff82afd1f1ada3fb60bda32f1d21bf45b765cf7f45b50a545269f1f009dbe3",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_shell_normal.jpg": {
+     "size": "2048x2048",
+     "bytes": 1461799,
+     "sha256": "9409fd20946a2512c337f7de025adeb20c535731dfd6a71a88dbdf5d4c4b2148",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_shell_orm.jpg": {
+     "size": "2048x2048",
+     "bytes": 374310,
+     "sha256": "2804b33c8145a7b3acc692eba0b70c8a1e6fcb840ed4748b8f766fe374240b2c",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    }
+   },
+   "new_textures": [],
+   "rest_fit_build": {
+    "skin": {
+     "min_m": 0.0134,
+     "verts_inside": 0
+    },
+    "shirt": {
+     "min_m": 0.0173,
+     "verts_inside": 0
+    },
+    "vest": {
+     "min_m": 0.0012,
+     "verts_inside": 0
+    }
+   },
+   "fit_blender_posed": {
+    "LOD0": {
+     "skin_min_m_by_region": {
+      "torso": 0.0254,
+      "face": 0.0132,
+      "arm": 0.0235
+     },
+     "in_skin_confirmed_max": 0,
+     "in_skin_sign_only_total": 0,
+     "in_hair_total": 0,
+     "eyes_brows_min_m": 0.108,
+     "gear_min_m": {
+      "WardenHelm": 0.0296,
+      "BulwarkCarrier": 0.0012,
+      "SmokedFaceguard": 0.0754,
+      "SignalHearingSet": 0.0391,
+      "RespiratorHalfMask": 0.0074,
+      "HaulerPack": 0.0001
+     },
+     "gear_inside_closed_total": 0,
+     "under_vest_total": 0
+    },
+    "LOD1": {
+     "skin_min_m_by_region": {
+      "torso": 0.0259,
+      "face": 0.0132,
+      "arm": 0.0239
+     },
+     "in_skin_confirmed_max": 0,
+     "in_skin_sign_only_total": 0,
+     "in_hair_total": 0,
+     "eyes_brows_min_m": 0.1078,
+     "gear_min_m": {
+      "WardenHelm": 0.0303,
+      "BulwarkCarrier": 0.0012,
+      "SmokedFaceguard": 0.0756,
+      "SignalHearingSet": 0.039,
+      "RespiratorHalfMask": 0.0076,
+      "HaulerPack": 0.0001
+     },
+     "gear_inside_closed_total": 0,
+     "under_vest_total": 0
+    }
+   },
+   "fit_godot_4_6_3_lod0": {
+    "skin_min_m": 0.0132,
+    "in_skin_confirmed_total": 0,
+    "in_skin_sign_only_total": 0,
+    "in_hair_total": 0,
+    "eyes_brows_min_m": 0.108,
+    "gear_on_gear": {
+     "gear_backpack_t3": {
+      "min_m": 0.0001,
+      "inside_closed_total": 0
+     },
+     "gear_body_armor_t3": {
+      "min_m": 0.0012,
+      "inside_closed_total": 0
+     },
+     "gear_face_cover_t3": {
+      "min_m": 0.0074,
+      "inside_closed_total": 0
+     },
+     "gear_headset_t3": {
+      "min_m": 0.0391,
+      "inside_closed_total": 0
+     },
+     "gear_helmet_t3": {
+      "min_m": 0.0296,
+      "inside_closed_total": 0
+     },
+     "gear_visor_t3": {
+      "min_m": 0.0754,
+      "inside_closed_total": 0
+     }
+    }
+   },
+   "pouches": 4,
+   "pouch_info": [
+    {
+     "row": "chest_rail",
+     "x": -0.066,
+     "kind": "mag",
+     "lift_m": 0.0079
+    },
+    {
+     "row": "chest_rail",
+     "x": -0.022,
+     "kind": "utility",
+     "lift_m": 0.0018
+    },
+    {
+     "row": "chest_rail",
+     "x": 0.022,
+     "kind": "utility",
+     "lift_m": 0.0018
+    },
+    {
+     "row": "chest_rail",
+     "x": 0.066,
+     "kind": "mag",
+     "lift_m": 0.0079
+    }
+   ],
+   "band_buckle": "front, 36 deg off centre",
+   "chest_rail_z": 1.17,
+   "verts_under_vest_ray": 0
+  },
+  "gear_backpack_t3": {
+   "name": "Hauler Pack",
+   "mesh": "HaulerPack",
+   "mesh_lod1": "HaulerPack_LOD1",
+   "lod0_tris": 13482,
+   "lod1_tris": 5391,
+   "lod1_ratio": 0.4,
+   "budget_lod0": "8000-16000",
+   "within_budget": true,
+   "materials": [
+    "T3_Cordura",
+    "T3_Shell",
+    "T3_Steel",
+    "T3_Decals",
+    "T3_Polymer",
+    "T3_Webbing"
+   ],
+   "surfaces": 6,
+   "bones": [
+    "clavicle_l",
+    "clavicle_r",
+    "pelvis",
+    "spine_01",
+    "spine_02",
+    "spine_03"
+   ],
+   "files": {
+    "raid/assets/gear/t3/gear_backpack_t3.gltf": {
+     "bytes": 40954,
+     "sha256": "f37364d33367fba72a5ff7159801ff8de487fa2716d09c2fbdea7e488d125fb9"
+    },
+    "raid/assets/gear/t3/gear_backpack_t3.bin": {
+     "bytes": 1029544,
+     "sha256": "f8dbd6b76aab94ccd8b3439c6e5e989ef32005bcb752a98112d1be18b2d3cda1"
+    }
+   },
+   "MB_mesh": 1.07,
+   "textures": {
+    "raid/assets/gear/t3/textures/t3_cordura_base.jpg": {
+     "size": "2048x2048",
+     "bytes": 1107057,
+     "sha256": "0e95dda11216c9c9a361c26e941101e1540ac9dc1fbb1fb80b7a572a325a3ad0",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_cordura_normal.jpg": {
+     "size": "2048x2048",
+     "bytes": 3394081,
+     "sha256": "f8fcfcd0962a79087a0be55ad35b646d93b616191f4a3f452286ad4724d9deb3",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_cordura_orm.jpg": {
+     "size": "2048x2048",
+     "bytes": 445207,
+     "sha256": "36cf2a003617b3ee15714830d0d960b072486f81101acfd46592353eee54a669",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_shell_base.jpg": {
+     "size": "2048x2048",
+     "bytes": 202197,
+     "sha256": "9aff82afd1f1ada3fb60bda32f1d21bf45b765cf7f45b50a545269f1f009dbe3",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_shell_normal.jpg": {
+     "size": "2048x2048",
+     "bytes": 1461799,
+     "sha256": "9409fd20946a2512c337f7de025adeb20c535731dfd6a71a88dbdf5d4c4b2148",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_shell_orm.jpg": {
+     "size": "2048x2048",
+     "bytes": 374310,
+     "sha256": "2804b33c8145a7b3acc692eba0b70c8a1e6fcb840ed4748b8f766fe374240b2c",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_steel_base.jpg": {
+     "size": "1024x1024",
+     "bytes": 183860,
+     "sha256": "366ac124aebcbe8b78359264e1c2f301c79cd44d9be2aeae92789fe2fa4f9a22",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_steel_normal.jpg": {
+     "size": "1024x1024",
+     "bytes": 515237,
+     "sha256": "502cae7cd59251890b65e261b93b85d06706fd40b8390d5e7a9256b192645b3a",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_steel_orm.jpg": {
+     "size": "1024x1024",
+     "bytes": 185970,
+     "sha256": "4009c37cf329da3aa817ea3313c57a52ad1d91fd2b55359815382f860017eee4",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_decals_base.jpg": {
+     "size": "1024x512",
+     "bytes": 88281,
+     "sha256": "46d75d244abdf51583ce9be08c740e78792675c866caab19f3f041a36b71b0d4",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_decals_normal.jpg": {
+     "size": "1024x512",
+     "bytes": 57967,
+     "sha256": "1f7d718aebbedd66d46074849a544c97bf9799d22ea590ef087c4decb05b99de",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_decals_orm.jpg": {
+     "size": "1024x512",
+     "bytes": 14528,
+     "sha256": "ca653c5a47ef8e2ccfeca9e2d2ec73184568532655ea0f6ffda5b05018b3509b",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_polymer_base.jpg": {
+     "size": "1024x1024",
+     "bytes": 45297,
+     "sha256": "7e15f3fd0f310f6e36366ced8bceea5bf2c2333f6b7ce34b3138d52962e0ac92",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_polymer_normal.jpg": {
+     "size": "1024x1024",
+     "bytes": 261733,
+     "sha256": "29737749c75a9deb2d2e6fd1f327f4202d3a10096b22c76be90f2da10bde1ff9",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_polymer_orm.jpg": {
+     "size": "1024x1024",
+     "bytes": 95819,
+     "sha256": "c916e47a6bcc273e830a5023dc10a13c0beecbc656d4c72703cf34dac6b8379b",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_webbing_base.jpg": {
+     "size": "1024x1024",
+     "bytes": 184146,
+     "sha256": "0f001ba09d5ed69b476846e2ead7ceeead07b2959ef22ec00a9c1017f258b5e2",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_webbing_normal.jpg": {
+     "size": "1024x1024",
+     "bytes": 452219,
+     "sha256": "1c5f0d16ccc21103cfbe66cbbfa7034cb7ba2a2a546cc9894a415e9f2560ca10",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t3/textures/t3_webbing_orm.jpg": {
+     "size": "1024x1024",
+     "bytes": 179088,
+     "sha256": "5b052b0fb5a5e54cce90c62944f158da54c70a593bc5ef6fbdac9af739c34859",
+     "status": "T3 repo texture set (settlement_bundle/repo, read only), byte-identical to the gear_e2 working copy, not shipped here"
+    }
+   },
+   "new_textures": [],
+   "rest_fit_build": {
+    "skin": {
+     "min_m": 0.036,
+     "verts_inside": 0
+    },
+    "shirt": {
+     "min_m": 0.0396,
+     "verts_inside": 0
+    },
+    "vest": {
+     "min_m": 0.0082,
+     "verts_inside": 0
+    },
+    "rig": {
+     "min_m": 0.0031,
+     "verts_inside": 0
+    }
+   },
+   "fit_blender_posed": {
+    "LOD0": {
+     "skin_min_m_by_region": {
+      "torso": 0.0516,
+      "face": 0.036,
+      "ear": 0.0531,
+      "arm": 0.039
+     },
+     "in_skin_confirmed_max": 0,
+     "in_skin_sign_only_total": 0,
+     "in_hair_total": 0,
+     "eyes_brows_min_m": 0.1063,
+     "gear_min_m": {
+      "WardenHelm": 0.0335,
+      "BulwarkCarrier": 0.0082,
+      "SmokedFaceguard": 0.0629,
+      "SignalHearingSet": 0.0324,
+      "RespiratorHalfMask": 0.015,
+      "AssaultRig": 0.0031
+     },
+     "gear_inside_closed_total": 0,
+     "under_vest_total": 0,
+     "under_rig_total": 0
+    },
+    "LOD1": {
+     "skin_min_m_by_region": {
+      "torso": 0.0516,
+      "face": 0.036,
+      "ear": 0.0539,
+      "arm": 0.039
+     },
+     "in_skin_confirmed_max": 0,
+     "in_skin_sign_only_total": 0,
+     "in_hair_total": 0,
+     "eyes_brows_min_m": 0.1062,
+     "gear_min_m": {
+      "WardenHelm": 0.0336,
+      "BulwarkCarrier": 0.0085,
+      "SmokedFaceguard": 0.063,
+      "SignalHearingSet": 0.0325,
+      "RespiratorHalfMask": 0.0151,
+      "AssaultRig": 0.0034
+     },
+     "gear_inside_closed_total": 0,
+     "under_vest_total": 0,
+     "under_rig_total": 0
+    }
+   },
+   "fit_godot_4_6_3_lod0": {
+    "skin_min_m": 0.036,
+    "in_skin_confirmed_total": 0,
+    "in_skin_sign_only_total": 0,
+    "in_hair_total": 0,
+    "eyes_brows_min_m": 0.1063,
+    "gear_on_gear": {
+     "gear_body_armor_t3": {
+      "min_m": 0.0082,
+      "inside_closed_total": 0
+     },
+     "gear_face_cover_t3": {
+      "min_m": 0.015,
+      "inside_closed_total": 0
+     },
+     "gear_headset_t3": {
+      "min_m": 0.0324,
+      "inside_closed_total": 0
+     },
+     "gear_helmet_t3": {
+      "min_m": 0.0335,
+      "inside_closed_total": 0
+     },
+     "gear_tactical_rig_t3": {
+      "min_m": 0.0031,
+      "inside_closed_total": 0
+     },
+     "gear_visor_t3": {
+      "min_m": 0.0629,
+      "inside_closed_total": 0
+     }
+    }
+   },
+   "pockets": 9,
+   "cells": [
+    {
+     "pocket": "lid",
+     "x": 0.0,
+     "z_top": 1.285
+    },
+    {
+     "pocket": "front",
+     "row": 0,
+     "x": -0.074,
+     "z_top": 1.152
+    },
+    {
+     "pocket": "front",
+     "row": 0,
+     "x": 0.0,
+     "z_top": 1.152
+    },
+    {
+     "pocket": "front",
+     "row": 0,
+     "x": 0.074,
+     "z_top": 1.152
+    },
+    {
+     "pocket": "front",
+     "row": 1,
+     "x": -0.074,
+     "z_top": 1.088
+    },
+    {
+     "pocket": "front",
+     "row": 1,
+     "x": 0.0,
+     "z_top": 1.088
+    },
+    {
+     "pocket": "front",
+     "row": 1,
+     "x": 0.074,
+     "z_top": 1.088
+    },
+    {
+     "pocket": "side",
+     "side": -1,
+     "row": 0,
+     "x": -1,
+     "z_top": 1.2
+    },
+    {
+     "pocket": "side",
+     "side": 1,
+     "row": 0,
+     "x": 1,
+     "z_top": 1.2
+    }
+   ],
+   "verts_under_vest_ray": 0,
+   "verts_under_rig_ray": 0
+  }
+ },
+ "totals": {
+  "lod0_tris": 32150,
+  "lod1_tris": 12857,
+  "MB_mesh": 2.73,
+  "surfaces": 19,
+  "new_texture_MB": 0.0
+ },
+ "winding_check": "fit/winding_t3.txt (winding_check.py) and fit/winding2_t3.txt (winding2_check.py): closed parts all positive signed volume (0 inverted, 4 pieces); winding_check reports 1 inward open sheet (120 tris) on the pack and winding2 reports 2 (88 tris), both ambiguous thin strips at outward fraction ~0.49-0.5 (strict-culling Godot render is clean)",
+ "godot_strict_culling": "previews/godot_strict/*.jpg: Godot 4.6.3 render with CULL_BACK forced on every gear material (STRICT=1), full T3 kit",
+ "reproducibility": "two clean full builds -> byte-identical gltf/bin (md5 compared, 4 pieces)",
+ "fit_method": {
+  "blender": "tools/fit_check/fit_all.py t3: full T3 kit (WardenHelm+BulwarkCarrier+SmokedFaceguard+4 E2) on Appearance-Proof, default outfit, hair_short02_v1, poses idle/walk+-pi/2/sprint+-pi/2/crouch (torso_gear arms), LOD0 and LOD1; skin sign + 3-ray parity, eyes/brows, hair, gear-on-gear inside closed parts, under_vest/under_rig layer test",
+  "godot": "tools/fit_check/check.gd: gear_avatar.gd (unchanged copy) + gear_art.with_e2_t3_rows.gd, full T3 kit worn, CPU-skinned dumps per pose, analysed by godot_fit_all.py (E2_TIER=t3)"
+ }
+}
