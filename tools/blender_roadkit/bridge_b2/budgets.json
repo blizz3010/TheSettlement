@@ -1,0 +1,52 @@
+{
+ "city_bridge_b2_deck_8m": [
+  200,
+  12000,
+  3000
+ ],
+ "city_bridge_b2_deck_8m_police": [
+  200,
+  12000,
+  3000
+ ],
+ "city_bridge_b2_taper_24m": [
+  200,
+  12000,
+  3000
+ ],
+ "city_bridge_b2_truss_8m": [
+  200,
+  12000,
+  3000
+ ],
+ "city_bridge_b2_truss_end_8m": [
+  200,
+  12000,
+  3000
+ ],
+ "city_bridge_b2_abutment": [
+  200,
+  12000,
+  3000
+ ],
+ "city_bridge_b2_pier": [
+  200,
+  12000,
+  3000
+ ],
+ "city_bridge_b2_barrier_block": [
+  200,
+  12000,
+  3000
+ ],
+ "city_bridge_b2_spike_strip": [
+  200,
+  12000,
+  3000
+ ],
+ "city_bridge_b2_checkpoint_gate": [
+  200,
+  12000,
+  3000
+ ]
+}

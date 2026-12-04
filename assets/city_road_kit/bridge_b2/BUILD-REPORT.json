@@ -1,0 +1,5166 @@
+{
+ "asset_group": "city_bridge_b2",
+ "units": "meters",
+ "up": "+Y (glTF)",
+ "front": "+Z (glTF) = Blender -Y",
+ "budget_source": "docs/raid_city/05_tech_and_budgets.md + city_asset_plan.md section 3",
+ "vram_model": "RGBA8 with full mip chain = w*h*4*4/3 bytes (uncompressed); VRAM-compressed (BC7/DXT) estimated at 1/4. Textures shared between assets are counted once in the folder total and in full for each asset that uses them.",
+ "low_budget_vram_MB": 1500,
+ "assets": {
+  "city_bridge_b2_abutment": {
+   "nodes": {
+    "city_bridge_b2_abutment_LOD1": {
+     "tris": 264,
+     "primitives": 2,
+     "materials": 2,
+     "size_xyz_m": [
+      23.0,
+      10.64,
+      11.45
+     ],
+     "min": [
+      -11.5,
+      -10.5,
+      -9
+     ],
+     "max": [
+      11.5,
+      0.14,
+      2.45
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_bridge_b2_abutment_LOD2": {
+     "tris": 48,
+     "primitives": 2,
+     "materials": 2,
+     "size_xyz_m": [
+      22.6,
+      9.5,
+      11.4
+     ],
+     "min": [
+      -11.3,
+      -9.5,
+      -9
+     ],
+     "max": [
+      11.3,
+      0,
+      2.4
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_bridge_b2_abutment_LOD0": {
+     "tris": 1708,
+     "primitives": 2,
+     "materials": 2,
+     "size_xyz_m": [
+      23.0,
+      10.64,
+      11.45
+     ],
+     "min": [
+      -11.5,
+      -10.5,
+      -9
+     ],
+     "max": [
+      11.5,
+      0.14,
+      2.45
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_bridge_b2_abutment_col": {
+     "tris": 60,
+     "primitives": 1,
+     "materials": 0,
+     "size_xyz_m": [
+      23.0,
+      10.64,
+      11.4
+     ],
+     "min": [
+      -11.5,
+      -10.5,
+      -9
+     ],
+     "max": [
+      11.5,
+      0.14,
+      2.4
+     ],
+     "hidden_KHR_node_visibility": true
+    }
+   },
+   "markers": {
+    "mk_bearing_line": {
+     "translation_m": [
+      0,
+      -1.45,
+      0.55
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_service_walkway_1": {
+     "translation_m": [
+      -8,
+      -2.95,
+      1.65
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_service_walkway_2": {
+     "translation_m": [
+      8,
+      -2.95,
+      1.65
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_stash_1": {
+     "translation_m": [
+      -9.2,
+      -2.95,
+      1.65
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_stash_2": {
+     "translation_m": [
+      0,
+      -2.95,
+      1.65
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_ladder_bottom": {
+     "translation_m": [
+      10.3,
+      -2.95,
+      1.35
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_ladder_top": {
+     "translation_m": [
+      10.3,
+      0,
+      1.35
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_escape_route": {
+     "translation_m": [
+      10.3,
+      -2.95,
+      1.9
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_river_edge": {
+     "translation_m": [
+      0,
+      -9.5,
+      3
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_cam_1": {
+     "translation_m": [
+      0,
+      -1,
+      1.15
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_light_u1": {
+     "translation_m": [
+      -5,
+      -2.1,
+      1.7
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_light_u2": {
+     "translation_m": [
+      5,
+      -2.1,
+      1.7
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "snaps": {
+    "snap_deck": {
+     "translation_m": [
+      0,
+      0,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    }
+   },
+   "lod1_ratio": 0.155,
+   "budget": {
+    "LOD0_range": [
+     200,
+     12000
+    ],
+    "LOD1_max": 3000,
+    "LOD0_ok": true,
+    "LOD0_below_range": false,
+    "LOD1_ok": true
+   },
+   "material_count": 2,
+   "materials": [
+    "CT_Concrete",
+    "CT_Dark"
+   ],
+   "draw_calls_per_LOD": 2,
+   "double_sided_materials": [],
+   "emissive_materials": [],
+   "alpha_mask_materials": [],
+   "textures": [
+    "textures/ct_concrete_base.jpg",
+    "textures/ct_concrete_normal.jpg",
+    "textures/ct_concrete_orm.jpg",
+    "textures/ct_dark_base.jpg",
+    "textures/ct_dark_normal.jpg",
+    "textures/ct_dark_orm.jpg"
+   ],
+   "vram_MB": {
+    "uncompressed_with_mips": 33.6,
+    "vram_compressed_est": 8.4
+   },
+   "bytes_gltf": 11000,
+   "bytes_bin": 126592,
+   "sha256": {
+    "city_bridge_b2_abutment.gltf": "2f2c411eaa55585232a96c198826dec84894bd5f9dcf145ad31309c034d4e6d8",
+    "city_bridge_b2_abutment.bin": "f9ffc782d9ce010e5af19540f2fbda59ea54ec1f4df6d3ef54f97a9d6b0f7beb"
+   },
+   "tris_all_nodes": {
+    "LOD0": 1708,
+    "LOD1": 264,
+    "LOD2": 48
+   },
+   "draws_all_nodes_est": {
+    "LOD0": 2,
+    "LOD1": 2,
+    "LOD2": 2
+   },
+   "gameplay_markers": [
+    "mk_bearing_line",
+    "mk_cam_1",
+    "mk_escape_route",
+    "mk_ladder_bottom",
+    "mk_ladder_top",
+    "mk_light_u1",
+    "mk_light_u2",
+    "mk_river_edge",
+    "mk_service_walkway_1",
+    "mk_service_walkway_2",
+    "mk_stash_1",
+    "mk_stash_2"
+   ],
+   "col_bodies": [
+    {
+     "node": "city_bridge_b2_abutment",
+     "tris": 60,
+     "child_of_leaf_node": false
+    }
+   ]
+  },
+  "city_bridge_b2_barrier_block": {
+   "nodes": {
+    "city_bridge_b2_barrier_block_LOD1": {
+     "tris": 40,
+     "primitives": 2,
+     "materials": 2,
+     "size_xyz_m": [
+      3.4,
+      0.9,
+      0.6
+     ],
+     "min": [
+      -1.7,
+      0,
+      -0.3
+     ],
+     "max": [
+      1.7,
+      0.9,
+      0.3
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_bridge_b2_barrier_block_LOD0": {
+     "tris": 632,
+     "primitives": 4,
+     "materials": 4,
+     "size_xyz_m": [
+      3.48,
+      0.99,
+      0.6
+     ],
+     "min": [
+      -1.74,
+      0,
+      -0.3
+     ],
+     "max": [
+      1.74,
+      0.99,
+      0.3
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_bridge_b2_barrier_block_col": {
+     "tris": 12,
+     "primitives": 1,
+     "materials": 0,
+     "size_xyz_m": [
+      3.4,
+      0.9,
+      0.6
+     ],
+     "min": [
+      -1.7,
+      0,
+      -0.3
+     ],
+     "max": [
+      1.7,
+      0.9,
+      0.3
+     ],
+     "hidden_KHR_node_visibility": true
+    }
+   },
+   "markers": {
+    "mk_stand": {
+     "translation_m": [
+      0,
+      0,
+      1.2
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_cover": {
+     "translation_m": [
+      0,
+      0,
+      -0.9
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "mk_light": {
+     "translation_m": [
+      0,
+      1,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "snaps": {},
+   "lod1_ratio": 0.063,
+   "budget": {
+    "LOD0_range": [
+     200,
+     12000
+    ],
+    "LOD1_max": 3000,
+    "LOD0_ok": true,
+    "LOD0_below_range": false,
+    "LOD1_ok": true
+   },
+   "material_count": 4,
+   "materials": [
+    "CT_Concrete",
+    "CT_NGoods",
+    "CT_NSigns",
+    "CT_Dark"
+   ],
+   "draw_calls_per_LOD": 4,
+   "double_sided_materials": [],
+   "emissive_materials": [
+    "CT_NSigns"
+   ],
+   "alpha_mask_materials": [],
+   "textures": [
+    "textures/ct_concrete_base.jpg",
+    "textures/ct_concrete_normal.jpg",
+    "textures/ct_concrete_orm.jpg",
+    "textures/ct_dark_base.jpg",
+    "textures/ct_dark_normal.jpg",
+    "textures/ct_dark_orm.jpg",
+    "textures/ct_ngoods_base.jpg",
+    "textures/ct_ngoods_normal.jpg",
+    "textures/ct_ngoods_orm.jpg",
+    "textures/ct_nsigns_base.jpg",
+    "textures/ct_nsigns_emit.jpg",
+    "textures/ct_nsigns_normal.jpg",
+    "textures/ct_nsigns_orm.jpg"
+   ],
+   "vram_MB": {
+    "uncompressed_with_mips": 47.5,
+    "vram_compressed_est": 11.9
+   },
+   "bytes_gltf": 10994,
+   "bytes_bin": 41160,
+   "sha256": {
+    "city_bridge_b2_barrier_block.gltf": "ad29375544db607d7bd948f990c701e8bbbab27dd172a9826899bf97cb98a7bd",
+    "city_bridge_b2_barrier_block.bin": "a0b19a6a051527cbf0b7655366c72839ddac7d455c6f5be482d11f6b79274d22"
+   },
+   "tris_all_nodes": {
+    "LOD0": 632,
+    "LOD1": 40,
+    "LOD2": 0
+   },
+   "draws_all_nodes_est": {
+    "LOD0": 4,
+    "LOD1": 2,
+    "LOD2": 0
+   },
+   "gameplay_markers": [
+    "mk_cover",
+    "mk_light",
+    "mk_stand"
+   ],
+   "col_bodies": [
+    {
+     "node": "city_bridge_b2_barrier_block",
+     "tris": 12,
+     "child_of_leaf_node": false
+    }
+   ]
+  },
+  "city_bridge_b2_checkpoint_gate": {
+   "nodes": {
+    "city_bridge_b2_checkpoint_gate_LOD1": {
+     "tris": 84,
+     "primitives": 3,
+     "materials": 3,
+     "size_xyz_m": [
+      4.02,
+      1.3,
+      0.68
+     ],
+     "min": [
+      -0.34,
+      0,
+      -0.34
+     ],
+     "max": [
+      3.68,
+      1.3,
+      0.34
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_bridge_b2_checkpoint_gate_arm_LOD1": {
+     "tris": 120,
+     "primitives": 3,
+     "materials": 3,
+     "size_xyz_m": [
+      3.3,
+      0.18,
+      0.14
+     ],
+     "min": [
+      -0.08,
+      -0.08,
+      -0.07
+     ],
+     "max": [
+      3.22,
+      0.1,
+      0.07
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_bridge_b2_checkpoint_gate_LOD0": {
+     "tris": 312,
+     "primitives": 3,
+     "materials": 3,
+     "size_xyz_m": [
+      4.02,
+      1.3,
+      0.68
+     ],
+     "min": [
+      -0.34,
+      0,
+      -0.34
+     ],
+     "max": [
+      3.68,
+      1.3,
+      0.34
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_bridge_b2_checkpoint_gate_arm_col": {
+     "tris": 12,
+     "primitives": 1,
+     "materials": 0,
+     "size_xyz_m": [
+      3.3,
+      0.18,
+      0.14
+     ],
+     "min": [
+      0.22,
+      0.92,
+      -0.07
+     ],
+     "max": [
+      3.52,
+      1.1,
+      0.07
+     ],
+     "hidden_KHR_node_visibility": true
+    },
+    "city_bridge_b2_checkpoint_gate_arm_LOD0": {
+     "tris": 408,
+     "primitives": 3,
+     "materials": 3,
+     "size_xyz_m": [
+      3.3,
+      0.18,
+      0.14
+     ],
+     "min": [
+      -0.08,
+      -0.08,
+      -0.07
+     ],
+     "max": [
+      3.22,
+      0.1,
+      0.07
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_bridge_b2_checkpoint_gate_col": {
+     "tris": 24,
+     "primitives": 1,
+     "materials": 0,
+     "size_xyz_m": [
+      4.02,
+      1.3,
+      0.68
+     ],
+     "min": [
+      -0.34,
+      0,
+      -0.34
+     ],
+     "max": [
+      3.68,
+      1.3,
+      0.34
+     ],
+     "hidden_KHR_node_visibility": true
+    }
+   },
+   "markers": {
+    "mk_hinge": {
+     "translation_m": [
+      0.3,
+      1,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_stand": {
+     "translation_m": [
+      -0.2,
+      0,
+      1
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_lock": {
+     "translation_m": [
+      0,
+      0.8,
+      -0.28
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "mk_light": {
+     "translation_m": [
+      0,
+      1.32,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_boom_closed": {
+     "translation_m": [
+      3.2,
+      1,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "snaps": {},
+   "lod1_ratio": 0.283,
+   "budget": {
+    "LOD0_range": [
+     200,
+     12000
+    ],
+    "LOD1_max": 3000,
+    "LOD0_ok": true,
+    "LOD0_below_range": false,
+    "LOD1_ok": true
+   },
+   "material_count": 3,
+   "materials": [
+    "CT_NGoods",
+    "CT_Dark",
+    "CT_NSigns"
+   ],
+   "draw_calls_per_LOD": 3,
+   "double_sided_materials": [],
+   "emissive_materials": [
+    "CT_NSigns"
+   ],
+   "alpha_mask_materials": [],
+   "textures": [
+    "textures/ct_dark_base.jpg",
+    "textures/ct_dark_normal.jpg",
+    "textures/ct_dark_orm.jpg",
+    "textures/ct_ngoods_base.jpg",
+    "textures/ct_ngoods_normal.jpg",
+    "textures/ct_ngoods_orm.jpg",
+    "textures/ct_nsigns_base.jpg",
+    "textures/ct_nsigns_emit.jpg",
+    "textures/ct_nsigns_normal.jpg",
+    "textures/ct_nsigns_orm.jpg"
+   ],
+   "vram_MB": {
+    "uncompressed_with_mips": 30.8,
+    "vram_compressed_est": 7.7
+   },
+   "bytes_gltf": 18261,
+   "bytes_bin": 49280,
+   "sha256": {
+    "city_bridge_b2_checkpoint_gate.gltf": "77d4585d9a04cac4c0baa705c234c4cb9efc6c77a97994c76ddc8cc0a99752e1",
+    "city_bridge_b2_checkpoint_gate.bin": "2788ae79fdad729b7c4bf12427356d78f02ec632386268b7ec01ec2ed2bc02e5"
+   },
+   "tris_all_nodes": {
+    "LOD0": 720,
+    "LOD1": 204,
+    "LOD2": 0
+   },
+   "draws_all_nodes_est": {
+    "LOD0": 6,
+    "LOD1": 6,
+    "LOD2": 0
+   },
+   "gameplay_markers": [
+    "mk_boom_closed",
+    "mk_hinge",
+    "mk_light",
+    "mk_lock",
+    "mk_stand"
+   ],
+   "col_bodies": [
+    {
+     "node": "city_bridge_b2_checkpoint_gate_arm",
+     "tris": 12,
+     "child_of_leaf_node": true
+    },
+    {
+     "node": "city_bridge_b2_checkpoint_gate",
+     "tris": 24,
+     "child_of_leaf_node": false
+    }
+   ]
+  },
+  "city_bridge_b2_deck_8m": {
+   "nodes": {
+    "city_bridge_b2_deck_8m_LOD1": {
+     "tris": 430,
+     "primitives": 6,
+     "materials": 6,
+     "size_xyz_m": [
+      19.0,
+      2.65,
+      8
+     ],
+     "min": [
+      -9.5,
+      -1.4,
+      0
+     ],
+     "max": [
+      9.5,
+      1.25,
+      8
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_bridge_b2_deck_8m_LOD2": {
+     "tris": 48,
+     "primitives": 3,
+     "materials": 3,
+     "size_xyz_m": [
+      19.0,
+      0.6,
+      8
+     ],
+     "min": [
+      -9.5,
+      -0.45,
+      0
+     ],
+     "max": [
+      9.5,
+      0.15,
+      8
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_bridge_b2_deck_8m_LOD0": {
+     "tris": 4658,
+     "primitives": 8,
+     "materials": 8,
+     "size_xyz_m": [
+      19.0,
+      3.35,
+      8.088
+     ],
+     "min": [
+      -9.5,
+      -2.1,
+      -0.044
+     ],
+     "max": [
+      9.5,
+      1.25,
+      8.044
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_bridge_b2_deck_8m_col": {
+     "tris": 84,
+     "primitives": 1,
+     "materials": 0,
+     "size_xyz_m": [
+      19.0,
+      1.71,
+      8
+     ],
+     "min": [
+      -9.5,
+      -0.45,
+      0
+     ],
+     "max": [
+      9.5,
+      1.26,
+      8
+     ],
+     "hidden_KHR_node_visibility": true
+    }
+   },
+   "markers": {
+    "mk_drain_1": {
+     "translation_m": [
+      -6.85,
+      0,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_drain_2": {
+     "translation_m": [
+      6.85,
+      0,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_lane_l1": {
+     "translation_m": [
+      -5.25,
+      0,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_lane_l2": {
+     "translation_m": [
+      -1.75,
+      0,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_lane_r1": {
+     "translation_m": [
+      1.75,
+      0,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "mk_lane_r2": {
+     "translation_m": [
+      5.25,
+      0,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    }
+   },
+   "snaps": {
+    "snap_start": {
+     "translation_m": [
+      0,
+      0,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "snap_end": {
+     "translation_m": [
+      0,
+      0,
+      8
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "lod1_ratio": 0.092,
+   "budget": {
+    "LOD0_range": [
+     200,
+     12000
+    ],
+    "LOD1_max": 3000,
+    "LOD0_ok": true,
+    "LOD0_below_range": false,
+    "LOD1_ok": true
+   },
+   "material_count": 8,
+   "materials": [
+    "CT_Concrete",
+    "CT_Paint",
+    "CT_Asphalt",
+    "CT_Pavers",
+    "CT_Dark",
+    "CT_RoadMark",
+    "CT_NGoods",
+    "CT_NSigns"
+   ],
+   "draw_calls_per_LOD": 8,
+   "double_sided_materials": [],
+   "emissive_materials": [
+    "CT_NSigns"
+   ],
+   "alpha_mask_materials": [
+    "CT_RoadMark"
+   ],
+   "textures": [
+    "textures/ct_asphalt_base.jpg",
+    "textures/ct_asphalt_normal.jpg",
+    "textures/ct_asphalt_orm.jpg",
+    "textures/ct_concrete_base.jpg",
+    "textures/ct_concrete_normal.jpg",
+    "textures/ct_concrete_orm.jpg",
+    "textures/ct_dark_base.jpg",
+    "textures/ct_dark_normal.jpg",
+    "textures/ct_dark_orm.jpg",
+    "textures/ct_ngoods_base.jpg",
+    "textures/ct_ngoods_normal.jpg",
+    "textures/ct_ngoods_orm.jpg",
+    "textures/ct_nsigns_base.jpg",
+    "textures/ct_nsigns_emit.jpg",
+    "textures/ct_nsigns_normal.jpg",
+    "textures/ct_nsigns_orm.jpg",
+    "textures/ct_paint_base.jpg",
+    "textures/ct_paint_normal.jpg",
+    "textures/ct_paint_orm.jpg",
+    "textures/ct_pavers_base.jpg",
+    "textures/ct_pavers_normal.jpg",
+    "textures/ct_pavers_orm.jpg",
+    "textures/ct_roadmark_base.png"
+   ],
+   "vram_MB": {
+    "uncompressed_with_mips": 159.4,
+    "vram_compressed_est": 39.8
+   },
+   "bytes_gltf": 24875,
+   "bytes_bin": 295728,
+   "sha256": {
+    "city_bridge_b2_deck_8m.gltf": "e72a81391b367ca892a9052f2e4b2fcaa2710b47b34f9ab3b529e4283e1b02ce",
+    "city_bridge_b2_deck_8m.bin": "f8e002795287b165c0c2eb49df9cf60fdb174543ffc86579ce78479c6a1efb4c"
+   },
+   "tris_all_nodes": {
+    "LOD0": 4658,
+    "LOD1": 430,
+    "LOD2": 48
+   },
+   "draws_all_nodes_est": {
+    "LOD0": 8,
+    "LOD1": 6,
+    "LOD2": 3
+   },
+   "gameplay_markers": [
+    "mk_drain_1",
+    "mk_drain_2",
+    "mk_lane_l1",
+    "mk_lane_l2",
+    "mk_lane_r1",
+    "mk_lane_r2"
+   ],
+   "col_bodies": [
+    {
+     "node": "city_bridge_b2_deck_8m",
+     "tris": 84,
+     "child_of_leaf_node": false
+    }
+   ]
+  },
+  "city_bridge_b2_deck_8m_police": {
+   "nodes": {
+    "city_bridge_b2_deck_8m_police_LOD1": {
+     "tris": 430,
+     "primitives": 6,
+     "materials": 6,
+     "size_xyz_m": [
+      19.0,
+      2.65,
+      8
+     ],
+     "min": [
+      -9.5,
+      -1.4,
+      0
+     ],
+     "max": [
+      9.5,
+      1.25,
+      8
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_bridge_b2_deck_8m_police_LOD2": {
+     "tris": 48,
+     "primitives": 3,
+     "materials": 3,
+     "size_xyz_m": [
+      19.0,
+      0.6,
+      8
+     ],
+     "min": [
+      -9.5,
+      -0.45,
+      0
+     ],
+     "max": [
+      9.5,
+      0.15,
+      8
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_bridge_b2_deck_8m_police_LOD0": {
+     "tris": 4658,
+     "primitives": 8,
+     "materials": 8,
+     "size_xyz_m": [
+      19.0,
+      3.35,
+      8.088
+     ],
+     "min": [
+      -9.5,
+      -2.1,
+      -0.044
+     ],
+     "max": [
+      9.5,
+      1.25,
+      8.044
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_bridge_b2_deck_8m_police_col": {
+     "tris": 84,
+     "primitives": 1,
+     "materials": 0,
+     "size_xyz_m": [
+      19.0,
+      1.71,
+      8
+     ],
+     "min": [
+      -9.5,
+      -0.45,
+      0
+     ],
+     "max": [
+      9.5,
+      1.26,
+      8
+     ],
+     "hidden_KHR_node_visibility": true
+    }
+   },
+   "markers": {
+    "mk_drain_1": {
+     "translation_m": [
+      -6.85,
+      0,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_drain_2": {
+     "translation_m": [
+      6.85,
+      0,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_lane_l1": {
+     "translation_m": [
+      -5.25,
+      0,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_lane_l2": {
+     "translation_m": [
+      -1.75,
+      0,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_lane_r1": {
+     "translation_m": [
+      1.75,
+      0,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "mk_lane_r2": {
+     "translation_m": [
+      5.25,
+      0,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "mk_prop_barrier_block_1": {
+     "translation_m": [
+      -1.75,
+      0,
+      5
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "mk_prop_barrier_block_2": {
+     "translation_m": [
+      -1.75,
+      0,
+      6.2
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "mk_police_car_1": {
+     "translation_m": [
+      -2.2,
+      0,
+      3
+     ],
+     "rotation_quat": [
+      0,
+      0.766,
+      0,
+      0.6428
+     ]
+    },
+    "mk_police_car_2": {
+     "translation_m": [
+      -0.9,
+      0,
+      2.2
+     ],
+     "rotation_quat": [
+      0,
+      0.6428,
+      0,
+      0.766
+     ]
+    },
+    "mk_prop_spike_strip_1": {
+     "translation_m": [
+      -5.25,
+      0,
+      1.8
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "mk_prop_checkpoint_gate_1": {
+     "translation_m": [
+      -7.62,
+      0,
+      5
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_lane_open": {
+     "translation_m": [
+      -5.25,
+      0,
+      5
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_checkpoint_stand": {
+     "translation_m": [
+      -4,
+      0,
+      5.6
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "mk_officer_1": {
+     "translation_m": [
+      -3,
+      0,
+      4.2
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "mk_officer_2": {
+     "translation_m": [
+      -0.4,
+      0,
+      4.2
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "mk_roadblock_center": {
+     "translation_m": [
+      -3.5,
+      0,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    }
+   },
+   "snaps": {
+    "snap_start": {
+     "translation_m": [
+      0,
+      0,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "snap_end": {
+     "translation_m": [
+      0,
+      0,
+      8
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "lod1_ratio": 0.092,
+   "budget": {
+    "LOD0_range": [
+     200,
+     12000
+    ],
+    "LOD1_max": 3000,
+    "LOD0_ok": true,
+    "LOD0_below_range": false,
+    "LOD1_ok": true
+   },
+   "material_count": 8,
+   "materials": [
+    "CT_Concrete",
+    "CT_Paint",
+    "CT_Asphalt",
+    "CT_Pavers",
+    "CT_Dark",
+    "CT_RoadMark",
+    "CT_NGoods",
+    "CT_NSigns"
+   ],
+   "draw_calls_per_LOD": 8,
+   "double_sided_materials": [],
+   "emissive_materials": [
+    "CT_NSigns"
+   ],
+   "alpha_mask_materials": [
+    "CT_RoadMark"
+   ],
+   "textures": [
+    "textures/ct_asphalt_base.jpg",
+    "textures/ct_asphalt_normal.jpg",
+    "textures/ct_asphalt_orm.jpg",
+    "textures/ct_concrete_base.jpg",
+    "textures/ct_concrete_normal.jpg",
+    "textures/ct_concrete_orm.jpg",
+    "textures/ct_dark_base.jpg",
+    "textures/ct_dark_normal.jpg",
+    "textures/ct_dark_orm.jpg",
+    "textures/ct_ngoods_base.jpg",
+    "textures/ct_ngoods_normal.jpg",
+    "textures/ct_ngoods_orm.jpg",
+    "textures/ct_nsigns_base.jpg",
+    "textures/ct_nsigns_emit.jpg",
+    "textures/ct_nsigns_normal.jpg",
+    "textures/ct_nsigns_orm.jpg",
+    "textures/ct_paint_base.jpg",
+    "textures/ct_paint_normal.jpg",
+    "textures/ct_paint_orm.jpg",
+    "textures/ct_pavers_base.jpg",
+    "textures/ct_pavers_normal.jpg",
+    "textures/ct_pavers_orm.jpg",
+    "textures/ct_roadmark_base.png"
+   ],
+   "vram_MB": {
+    "uncompressed_with_mips": 159.4,
+    "vram_compressed_est": 39.8
+   },
+   "bytes_gltf": 26834,
+   "bytes_bin": 295728,
+   "sha256": {
+    "city_bridge_b2_deck_8m_police.gltf": "5a394df1db2d3cf89be5038cc4df46fb7ff8adee1058a5779bd0b2480ce1608c",
+    "city_bridge_b2_deck_8m_police.bin": "f8e002795287b165c0c2eb49df9cf60fdb174543ffc86579ce78479c6a1efb4c"
+   },
+   "tris_all_nodes": {
+    "LOD0": 4658,
+    "LOD1": 430,
+    "LOD2": 48
+   },
+   "draws_all_nodes_est": {
+    "LOD0": 8,
+    "LOD1": 6,
+    "LOD2": 3
+   },
+   "gameplay_markers": [
+    "mk_checkpoint_stand",
+    "mk_drain_1",
+    "mk_drain_2",
+    "mk_lane_l1",
+    "mk_lane_l2",
+    "mk_lane_open",
+    "mk_lane_r1",
+    "mk_lane_r2",
+    "mk_officer_1",
+    "mk_officer_2",
+    "mk_police_car_1",
+    "mk_police_car_2",
+    "mk_prop_barrier_block_1",
+    "mk_prop_barrier_block_2",
+    "mk_prop_checkpoint_gate_1",
+    "mk_prop_spike_strip_1",
+    "mk_roadblock_center"
+   ],
+   "col_bodies": [
+    {
+     "node": "city_bridge_b2_deck_8m_police",
+     "tris": 84,
+     "child_of_leaf_node": false
+    }
+   ]
+  },
+  "city_bridge_b2_pier": {
+   "nodes": {
+    "city_bridge_b2_pier_LOD1": {
+     "tris": 396,
+     "primitives": 2,
+     "materials": 2,
+     "size_xyz_m": [
+      21.5,
+      9.1,
+      5.2
+     ],
+     "min": [
+      -10.75,
+      -10.5,
+      -2.6
+     ],
+     "max": [
+      10.75,
+      -1.4,
+      2.6
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_bridge_b2_pier_LOD2": {
+     "tris": 48,
+     "primitives": 1,
+     "materials": 1,
+     "size_xyz_m": [
+      21.2,
+      8.05,
+      3.0
+     ],
+     "min": [
+      -10.6,
+      -9.5,
+      -1.5
+     ],
+     "max": [
+      10.6,
+      -1.45,
+      1.5
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_bridge_b2_pier_LOD0": {
+     "tris": 2052,
+     "primitives": 2,
+     "materials": 2,
+     "size_xyz_m": [
+      21.5,
+      9.1,
+      5.2
+     ],
+     "min": [
+      -10.75,
+      -10.5,
+      -2.6
+     ],
+     "max": [
+      10.75,
+      -1.4,
+      2.6
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_bridge_b2_pier_col": {
+     "tris": 60,
+     "primitives": 1,
+     "materials": 0,
+     "size_xyz_m": [
+      21.2,
+      9.05,
+      5.2
+     ],
+     "min": [
+      -10.6,
+      -10.5,
+      -2.6
+     ],
+     "max": [
+      10.6,
+      -1.45,
+      2.6
+     ],
+     "hidden_KHR_node_visibility": true
+    }
+   },
+   "markers": {
+    "mk_bearing_line": {
+     "translation_m": [
+      0,
+      -1.45,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_service_walkway_1": {
+     "translation_m": [
+      0,
+      -3.5,
+      1.85
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_stash_1": {
+     "translation_m": [
+      -6.5,
+      -3.5,
+      1.85
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_stash_2": {
+     "translation_m": [
+      6.5,
+      -3.5,
+      1.85
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_river_edge": {
+     "translation_m": [
+      0,
+      -9.5,
+      3
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "snaps": {
+    "snap_deck": {
+     "translation_m": [
+      0,
+      0,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    }
+   },
+   "lod1_ratio": 0.193,
+   "budget": {
+    "LOD0_range": [
+     200,
+     12000
+    ],
+    "LOD1_max": 3000,
+    "LOD0_ok": true,
+    "LOD0_below_range": false,
+    "LOD1_ok": true
+   },
+   "material_count": 2,
+   "materials": [
+    "CT_Concrete",
+    "CT_Dark"
+   ],
+   "draw_calls_per_LOD": 2,
+   "double_sided_materials": [],
+   "emissive_materials": [],
+   "alpha_mask_materials": [],
+   "textures": [
+    "textures/ct_concrete_base.jpg",
+    "textures/ct_concrete_normal.jpg",
+    "textures/ct_concrete_orm.jpg",
+    "textures/ct_dark_base.jpg",
+    "textures/ct_dark_normal.jpg",
+    "textures/ct_dark_orm.jpg"
+   ],
+   "vram_MB": {
+    "uncompressed_with_mips": 33.6,
+    "vram_compressed_est": 8.4
+   },
+   "bytes_gltf": 9144,
+   "bytes_bin": 104072,
+   "sha256": {
+    "city_bridge_b2_pier.gltf": "8b29d645a6a3e92d7b06da67361667be4c3750ccb6494ab995e77077bb34ba0e",
+    "city_bridge_b2_pier.bin": "5e3661d011417824818e0aa37a60219ed24c509c805a3706a3709292e3d25a7b"
+   },
+   "tris_all_nodes": {
+    "LOD0": 2052,
+    "LOD1": 396,
+    "LOD2": 48
+   },
+   "draws_all_nodes_est": {
+    "LOD0": 2,
+    "LOD1": 2,
+    "LOD2": 1
+   },
+   "gameplay_markers": [
+    "mk_bearing_line",
+    "mk_river_edge",
+    "mk_service_walkway_1",
+    "mk_stash_1",
+    "mk_stash_2"
+   ],
+   "col_bodies": [
+    {
+     "node": "city_bridge_b2_pier",
+     "tris": 60,
+     "child_of_leaf_node": false
+    }
+   ]
+  },
+  "city_bridge_b2_spike_strip": {
+   "nodes": {
+    "city_bridge_b2_spike_strip_LOD1": {
+     "tris": 36,
+     "primitives": 2,
+     "materials": 2,
+     "size_xyz_m": [
+      3.5,
+      0.1,
+      0.4
+     ],
+     "min": [
+      -1.75,
+      0,
+      -0.2
+     ],
+     "max": [
+      1.75,
+      0.1,
+      0.2
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_bridge_b2_spike_strip_LOD0": {
+     "tris": 988,
+     "primitives": 2,
+     "materials": 2,
+     "size_xyz_m": [
+      3.68,
+      0.12,
+      0.52
+     ],
+     "min": [
+      -1.84,
+      0,
+      -0.3
+     ],
+     "max": [
+      1.84,
+      0.12,
+      0.22
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_bridge_b2_spike_strip_col": {
+     "tris": 12,
+     "primitives": 1,
+     "materials": 0,
+     "size_xyz_m": [
+      3.6,
+      0.1,
+      0.44
+     ],
+     "min": [
+      -1.8,
+      0,
+      -0.22
+     ],
+     "max": [
+      1.8,
+      0.1,
+      0.22
+     ],
+     "hidden_KHR_node_visibility": true
+    }
+   },
+   "markers": {
+    "mk_stand": {
+     "translation_m": [
+      0,
+      0,
+      1
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_trigger": {
+     "translation_m": [
+      0,
+      0.05,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_tyre_zone": {
+     "translation_m": [
+      0,
+      0.05,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "snaps": {},
+   "lod1_ratio": 0.036,
+   "budget": {
+    "LOD0_range": [
+     200,
+     12000
+    ],
+    "LOD1_max": 3000,
+    "LOD0_ok": true,
+    "LOD0_below_range": false,
+    "LOD1_ok": true
+   },
+   "material_count": 2,
+   "materials": [
+    "CT_NGoods",
+    "CT_Dark"
+   ],
+   "draw_calls_per_LOD": 2,
+   "double_sided_materials": [],
+   "emissive_materials": [],
+   "alpha_mask_materials": [],
+   "textures": [
+    "textures/ct_dark_base.jpg",
+    "textures/ct_dark_normal.jpg",
+    "textures/ct_dark_orm.jpg",
+    "textures/ct_ngoods_base.jpg",
+    "textures/ct_ngoods_normal.jpg",
+    "textures/ct_ngoods_orm.jpg"
+   ],
+   "vram_MB": {
+    "uncompressed_with_mips": 23.1,
+    "vram_compressed_est": 5.8
+   },
+   "bytes_gltf": 7496,
+   "bytes_bin": 65088,
+   "sha256": {
+    "city_bridge_b2_spike_strip.gltf": "5a8d8de3eab9a57de6f046fa4d3b2095d563333ff3bbcbe8396e61746e20f8b0",
+    "city_bridge_b2_spike_strip.bin": "05bc7bf779a49efa50df2204f3a25c73a566c59f56e066739e49e3f598ca9b79"
+   },
+   "tris_all_nodes": {
+    "LOD0": 988,
+    "LOD1": 36,
+    "LOD2": 0
+   },
+   "draws_all_nodes_est": {
+    "LOD0": 2,
+    "LOD1": 2,
+    "LOD2": 0
+   },
+   "gameplay_markers": [
+    "mk_stand",
+    "mk_trigger",
+    "mk_tyre_zone"
+   ],
+   "col_bodies": [
+    {
+     "node": "city_bridge_b2_spike_strip",
+     "tris": 12,
+     "child_of_leaf_node": false
+    }
+   ]
+  },
+  "city_bridge_b2_taper_24m": {
+   "nodes": {
+    "city_bridge_b2_taper_24m_LOD1": {
+     "tris": 682,
+     "primitives": 4,
+     "materials": 4,
+     "size_xyz_m": [
+      22,
+      0.6,
+      24
+     ],
+     "min": [
+      -11,
+      -0.45,
+      0
+     ],
+     "max": [
+      11,
+      0.15,
+      24
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_bridge_b2_taper_24m_LOD2": {
+     "tris": 48,
+     "primitives": 3,
+     "materials": 3,
+     "size_xyz_m": [
+      22,
+      0.6,
+      24
+     ],
+     "min": [
+      -11,
+      -0.45,
+      0
+     ],
+     "max": [
+      11,
+      0.15,
+      24
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_bridge_b2_taper_24m_LOD0": {
+     "tris": 2410,
+     "primitives": 4,
+     "materials": 4,
+     "size_xyz_m": [
+      22,
+      0.6,
+      24
+     ],
+     "min": [
+      -11,
+      -0.45,
+      0
+     ],
+     "max": [
+      11,
+      0.15,
+      24
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_bridge_b2_taper_24m_col": {
+     "tris": 72,
+     "primitives": 1,
+     "materials": 0,
+     "size_xyz_m": [
+      21.995,
+      0.6,
+      24.167
+     ],
+     "min": [
+      -10.997,
+      -0.45,
+      -0.042
+     ],
+     "max": [
+      10.997,
+      0.15,
+      24.125
+     ],
+     "hidden_KHR_node_visibility": true
+    }
+   },
+   "markers": {
+    "mk_arterial_match": {
+     "translation_m": [
+      0,
+      0,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "mk_deck_match": {
+     "translation_m": [
+      0,
+      0,
+      24
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "snaps": {
+    "snap_start": {
+     "translation_m": [
+      0,
+      0,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "snap_end": {
+     "translation_m": [
+      0,
+      0,
+      24
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "lod1_ratio": 0.283,
+   "budget": {
+    "LOD0_range": [
+     200,
+     12000
+    ],
+    "LOD1_max": 3000,
+    "LOD0_ok": true,
+    "LOD0_below_range": false,
+    "LOD1_ok": true
+   },
+   "material_count": 4,
+   "materials": [
+    "CT_Asphalt",
+    "CT_Concrete",
+    "CT_Pavers",
+    "CT_RoadMark"
+   ],
+   "draw_calls_per_LOD": 4,
+   "double_sided_materials": [],
+   "emissive_materials": [],
+   "alpha_mask_materials": [
+    "CT_RoadMark"
+   ],
+   "textures": [
+    "textures/ct_asphalt_base.jpg",
+    "textures/ct_asphalt_normal.jpg",
+    "textures/ct_asphalt_orm.jpg",
+    "textures/ct_concrete_base.jpg",
+    "textures/ct_concrete_normal.jpg",
+    "textures/ct_concrete_orm.jpg",
+    "textures/ct_pavers_base.jpg",
+    "textures/ct_pavers_normal.jpg",
+    "textures/ct_pavers_orm.jpg",
+    "textures/ct_roadmark_base.png"
+   ],
+   "vram_MB": {
+    "uncompressed_with_mips": 111.8,
+    "vram_compressed_est": 28.0
+   },
+   "bytes_gltf": 15556,
+   "bytes_bin": 223556,
+   "sha256": {
+    "city_bridge_b2_taper_24m.gltf": "6804cf529ed8e799993dfb8096d4a323412df5cb99a48a28ad4e88682d7d910c",
+    "city_bridge_b2_taper_24m.bin": "910b30b00ba26e5186dcf08848de899ddd60842a25b0cf792af9a6a55c4d9b48"
+   },
+   "tris_all_nodes": {
+    "LOD0": 2410,
+    "LOD1": 682,
+    "LOD2": 48
+   },
+   "draws_all_nodes_est": {
+    "LOD0": 4,
+    "LOD1": 4,
+    "LOD2": 3
+   },
+   "gameplay_markers": [
+    "mk_arterial_match",
+    "mk_deck_match"
+   ],
+   "col_bodies": [
+    {
+     "node": "city_bridge_b2_taper_24m",
+     "tris": 72,
+     "child_of_leaf_node": false
+    }
+   ]
+  },
+  "city_bridge_b2_truss_8m": {
+   "nodes": {
+    "city_bridge_b2_truss_8m_LOD1": {
+     "tris": 556,
+     "primitives": 3,
+     "materials": 3,
+     "size_xyz_m": [
+      20,
+      6.75,
+      8.327
+     ],
+     "min": [
+      -10,
+      -0.45,
+      -0.164
+     ],
+     "max": [
+      10,
+      6.3,
+      8.164
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_bridge_b2_truss_8m_LOD2": {
+     "tris": 132,
+     "primitives": 1,
+     "materials": 1,
+     "size_xyz_m": [
+      20,
+      6.75,
+      8.264
+     ],
+     "min": [
+      -10,
+      -0.45,
+      -0.132
+     ],
+     "max": [
+      10,
+      6.3,
+      8.132
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_bridge_b2_truss_8m_LOD0": {
+     "tris": 4660,
+     "primitives": 3,
+     "materials": 3,
+     "size_xyz_m": [
+      20.04,
+      6.78,
+      8.327
+     ],
+     "min": [
+      -10.02,
+      -0.45,
+      -0.164
+     ],
+     "max": [
+      10.02,
+      6.33,
+      8.164
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_bridge_b2_truss_8m_col": {
+     "tris": 132,
+     "primitives": 1,
+     "materials": 0,
+     "size_xyz_m": [
+      20,
+      6.75,
+      8.28
+     ],
+     "min": [
+      -10,
+      -0.45,
+      -0.14
+     ],
+     "max": [
+      10,
+      6.3,
+      8.14
+     ],
+     "hidden_KHR_node_visibility": true
+    }
+   },
+   "markers": {
+    "mk_light_lamp_1": {
+     "translation_m": [
+      -8.55,
+      4.35,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_light_lamp_2": {
+     "translation_m": [
+      -3.5,
+      4.85,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_light_lamp_3": {
+     "translation_m": [
+      3.5,
+      4.85,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_light_lamp_4": {
+     "translation_m": [
+      8.55,
+      4.35,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_cam_1": {
+     "translation_m": [
+      0,
+      5,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "snaps": {
+    "snap_start": {
+     "translation_m": [
+      0,
+      0,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "snap_end": {
+     "translation_m": [
+      0,
+      0,
+      8
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "lod1_ratio": 0.119,
+   "budget": {
+    "LOD0_range": [
+     200,
+     12000
+    ],
+    "LOD1_max": 3000,
+    "LOD0_ok": true,
+    "LOD0_below_range": false,
+    "LOD1_ok": true
+   },
+   "material_count": 3,
+   "materials": [
+    "CT_Paint",
+    "CT_Dark",
+    "CT_NSigns"
+   ],
+   "draw_calls_per_LOD": 3,
+   "double_sided_materials": [],
+   "emissive_materials": [
+    "CT_NSigns"
+   ],
+   "alpha_mask_materials": [],
+   "textures": [
+    "textures/ct_dark_base.jpg",
+    "textures/ct_dark_normal.jpg",
+    "textures/ct_dark_orm.jpg",
+    "textures/ct_nsigns_base.jpg",
+    "textures/ct_nsigns_emit.jpg",
+    "textures/ct_nsigns_normal.jpg",
+    "textures/ct_nsigns_orm.jpg",
+    "textures/ct_paint_base.jpg",
+    "textures/ct_paint_normal.jpg",
+    "textures/ct_paint_orm.jpg"
+   ],
+   "vram_MB": {
+    "uncompressed_with_mips": 41.2,
+    "vram_compressed_est": 10.3
+   },
+   "bytes_gltf": 12111,
+   "bytes_bin": 351984,
+   "sha256": {
+    "city_bridge_b2_truss_8m.gltf": "3d0e304cef8b30cf3ae5216dabedbf5b974f57e2c15c10917448141eeab24539",
+    "city_bridge_b2_truss_8m.bin": "a28e91beacb464a9f0f2e0625f7f7a19082a3961ae1601e48ac274a3cbeb483a"
+   },
+   "tris_all_nodes": {
+    "LOD0": 4660,
+    "LOD1": 556,
+    "LOD2": 132
+   },
+   "draws_all_nodes_est": {
+    "LOD0": 3,
+    "LOD1": 3,
+    "LOD2": 1
+   },
+   "gameplay_markers": [
+    "mk_cam_1",
+    "mk_light_lamp_1",
+    "mk_light_lamp_2",
+    "mk_light_lamp_3",
+    "mk_light_lamp_4"
+   ],
+   "col_bodies": [
+    {
+     "node": "city_bridge_b2_truss_8m",
+     "tris": 132,
+     "child_of_leaf_node": false
+    }
+   ]
+  },
+  "city_bridge_b2_truss_end_8m": {
+   "nodes": {
+    "city_bridge_b2_truss_end_8m_LOD1": {
+     "tris": 436,
+     "primitives": 3,
+     "materials": 3,
+     "size_xyz_m": [
+      20,
+      6.75,
+      8.345
+     ],
+     "min": [
+      -10,
+      -0.45,
+      -0.182
+     ],
+     "max": [
+      10,
+      6.3,
+      8.164
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_bridge_b2_truss_end_8m_LOD2": {
+     "tris": 132,
+     "primitives": 1,
+     "materials": 1,
+     "size_xyz_m": [
+      20,
+      6.75,
+      8.311
+     ],
+     "min": [
+      -10,
+      -0.45,
+      -0.179
+     ],
+     "max": [
+      10,
+      6.3,
+      8.132
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_bridge_b2_truss_end_8m_LOD0": {
+     "tris": 3644,
+     "primitives": 3,
+     "materials": 3,
+     "size_xyz_m": [
+      20.04,
+      6.78,
+      8.345
+     ],
+     "min": [
+      -10.02,
+      -0.45,
+      -0.182
+     ],
+     "max": [
+      10.02,
+      6.33,
+      8.164
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_bridge_b2_truss_end_8m_col": {
+     "tris": 132,
+     "primitives": 1,
+     "materials": 0,
+     "size_xyz_m": [
+      20,
+      6.75,
+      8.319
+     ],
+     "min": [
+      -10,
+      -0.45,
+      -0.179
+     ],
+     "max": [
+      10,
+      6.3,
+      8.14
+     ],
+     "hidden_KHR_node_visibility": true
+    }
+   },
+   "markers": {
+    "mk_light_lamp_1": {
+     "translation_m": [
+      -8.55,
+      4.35,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_light_lamp_2": {
+     "translation_m": [
+      8.55,
+      4.35,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "mk_portal_sign": {
+     "translation_m": [
+      0,
+      4.95,
+      3.9
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "mk_banner": {
+     "translation_m": [
+      0,
+      5,
+      3.9
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "mk_cam_1": {
+     "translation_m": [
+      0,
+      4.55,
+      3.9
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    }
+   },
+   "snaps": {
+    "snap_start": {
+     "translation_m": [
+      0,
+      0,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "snap_end": {
+     "translation_m": [
+      0,
+      0,
+      8
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "lod1_ratio": 0.12,
+   "budget": {
+    "LOD0_range": [
+     200,
+     12000
+    ],
+    "LOD1_max": 3000,
+    "LOD0_ok": true,
+    "LOD0_below_range": false,
+    "LOD1_ok": true
+   },
+   "material_count": 3,
+   "materials": [
+    "CT_Paint",
+    "CT_Dark",
+    "CT_NSigns"
+   ],
+   "draw_calls_per_LOD": 3,
+   "double_sided_materials": [],
+   "emissive_materials": [
+    "CT_NSigns"
+   ],
+   "alpha_mask_materials": [],
+   "textures": [
+    "textures/ct_dark_base.jpg",
+    "textures/ct_dark_normal.jpg",
+    "textures/ct_dark_orm.jpg",
+    "textures/ct_nsigns_base.jpg",
+    "textures/ct_nsigns_emit.jpg",
+    "textures/ct_nsigns_normal.jpg",
+    "textures/ct_nsigns_orm.jpg",
+    "textures/ct_paint_base.jpg",
+    "textures/ct_paint_normal.jpg",
+    "textures/ct_paint_orm.jpg"
+   ],
+   "vram_MB": {
+    "uncompressed_with_mips": 41.2,
+    "vram_compressed_est": 10.3
+   },
+   "bytes_gltf": 12553,
+   "bytes_bin": 279040,
+   "sha256": {
+    "city_bridge_b2_truss_end_8m.gltf": "a10fecf462cce8ef3150db664f922e0f9c631b80bae093b16966740230de8650",
+    "city_bridge_b2_truss_end_8m.bin": "e6405c49c1c4e1b7d18e61f8df3e3ea3e263db9f8965abf4c9344b24acf2e706"
+   },
+   "tris_all_nodes": {
+    "LOD0": 3644,
+    "LOD1": 436,
+    "LOD2": 132
+   },
+   "draws_all_nodes_est": {
+    "LOD0": 3,
+    "LOD1": 3,
+    "LOD2": 1
+   },
+   "gameplay_markers": [
+    "mk_banner",
+    "mk_cam_1",
+    "mk_light_lamp_1",
+    "mk_light_lamp_2",
+    "mk_portal_sign"
+   ],
+   "col_bodies": [
+    {
+     "node": "city_bridge_b2_truss_end_8m",
+     "tris": 132,
+     "child_of_leaf_node": false
+    }
+   ]
+  }
+ },
+ "textures": {
+  "ct_asphalt_base.jpg": {
+   "size": [
+    2048,
+    2048
+   ],
+   "bytes": 1216291,
+   "sha256": "4e865ebb718d2f557c87de45916e9a60c7c2c1a101f0d0c1f977d673254d6879",
+   "vram_MB_uncompressed": 22.37,
+   "vram_MB_compressed_est": 5.59,
+   "used_by_this_folder": true
+  },
+  "ct_asphalt_normal.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 812002,
+   "sha256": "35dde4e85a9da3bfbbeadc149307c6b8dd61327cdd33c86960e974ad244ad1bc",
+   "vram_MB_uncompressed": 5.59,
+   "vram_MB_compressed_est": 1.4,
+   "used_by_this_folder": true
+  },
+  "ct_asphalt_orm.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 314984,
+   "sha256": "77b9af9849c76a4b1a9cdf0d0089aec8f88831bbdf18b5783b2131dce09aab1e",
+   "vram_MB_uncompressed": 5.59,
+   "vram_MB_compressed_est": 1.4,
+   "used_by_this_folder": true
+  },
+  "ct_concrete_base.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 226706,
+   "sha256": "ce30b93fed84df6ea794a2422ef49f8d0bed001a9f358f64ed57fc8e1bc842b9",
+   "vram_MB_uncompressed": 5.59,
+   "vram_MB_compressed_est": 1.4,
+   "used_by_this_folder": true
+  },
+  "ct_concrete_normal.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 642066,
+   "sha256": "d233d30f83ba4cf4215b304a599df4dd60a2e3c25fd1a7788abba2369326372a",
+   "vram_MB_uncompressed": 5.59,
+   "vram_MB_compressed_est": 1.4,
+   "used_by_this_folder": true
+  },
+  "ct_concrete_orm.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 272240,
+   "sha256": "36b771c3a09fa00626425ce73c6212e5b39c636a23f6d08d415ea27b5904aacf",
+   "vram_MB_uncompressed": 5.59,
+   "vram_MB_compressed_est": 1.4,
+   "used_by_this_folder": true
+  },
+  "ct_dark_base.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 42633,
+   "sha256": "20f81742d8c68b2a6872ee41314feaa551ed5111bcf830251df2dbe3eed28dad",
+   "vram_MB_uncompressed": 5.59,
+   "vram_MB_compressed_est": 1.4,
+   "used_by_this_folder": true
+  },
+  "ct_dark_normal.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 182556,
+   "sha256": "cdb343a8ce115157f3d6a1613491e634e312adc4a32a41608547b32e4cd9e072",
+   "vram_MB_uncompressed": 5.59,
+   "vram_MB_compressed_est": 1.4,
+   "used_by_this_folder": true
+  },
+  "ct_dark_orm.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 149638,
+   "sha256": "3325554fd10da8018216d8448a144e6ac082df6c57b67de4f4705edff756e341",
+   "vram_MB_uncompressed": 5.59,
+   "vram_MB_compressed_est": 1.4,
+   "used_by_this_folder": true
+  },
+  "ct_ngoods_base.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 227995,
+   "sha256": "41ec4cf257865422b94094b9b3f17fb5693633978522f0ce864c78b7ad6e9f73",
+   "vram_MB_uncompressed": 5.59,
+   "vram_MB_compressed_est": 1.4,
+   "used_by_this_folder": true
+  },
+  "ct_ngoods_normal.jpg": {
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 2421,
+   "sha256": "e4b462ddc9351902ecbd9ea46357d651a8c138b9ccd9c379c12ae7c799e4abd6",
+   "vram_MB_uncompressed": 0.35,
+   "vram_MB_compressed_est": 0.09,
+   "used_by_this_folder": true
+  },
+  "ct_ngoods_orm.jpg": {
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 5347,
+   "sha256": "402a8a8dd858436ff8639bce97efc68d0687356814d0d928e67dc574e1d65f4b",
+   "vram_MB_uncompressed": 0.35,
+   "vram_MB_compressed_est": 0.09,
+   "used_by_this_folder": true
+  },
+  "ct_nsigns_base.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 376227,
+   "sha256": "0faa2d32a0e73166b8b46dd4962d7825322b1cf6a466f4b333f7114799632916",
+   "vram_MB_uncompressed": 5.59,
+   "vram_MB_compressed_est": 1.4,
+   "used_by_this_folder": true
+  },
+  "ct_nsigns_emit.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 129325,
+   "sha256": "115be7be3e2161ca1cb2fb09ac7aa95be8534fd6c536ae1a7432bf88acb2b80e",
+   "vram_MB_uncompressed": 1.4,
+   "vram_MB_compressed_est": 0.35,
+   "used_by_this_folder": true
+  },
+  "ct_nsigns_normal.jpg": {
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 2421,
+   "sha256": "e4b462ddc9351902ecbd9ea46357d651a8c138b9ccd9c379c12ae7c799e4abd6",
+   "vram_MB_uncompressed": 0.35,
+   "vram_MB_compressed_est": 0.09,
+   "used_by_this_folder": true
+  },
+  "ct_nsigns_orm.jpg": {
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 3467,
+   "sha256": "18c1d162fde1dd8667b6679199f199c4f041ceacdef518aa8cbc8a6d5456f680",
+   "vram_MB_uncompressed": 0.35,
+   "vram_MB_compressed_est": 0.09,
+   "used_by_this_folder": true
+  },
+  "ct_paint_base.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 53271,
+   "sha256": "1ccd6ecfa7c01a1567cbda117f93375acf0a73a842c4eda32f05c03bed2f7a6c",
+   "vram_MB_uncompressed": 5.59,
+   "vram_MB_compressed_est": 1.4,
+   "used_by_this_folder": true
+  },
+  "ct_paint_normal.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 128400,
+   "sha256": "954727eda513805cd908568e75d15515af965edec0e61fb1359737e43ff19f24",
+   "vram_MB_uncompressed": 5.59,
+   "vram_MB_compressed_est": 1.4,
+   "used_by_this_folder": true
+  },
+  "ct_paint_orm.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 127666,
+   "sha256": "9f44baebc6a52126ac52b6eba7ffb1d8534429f5c634479c65e5f5b4113560cc",
+   "vram_MB_uncompressed": 5.59,
+   "vram_MB_compressed_est": 1.4,
+   "used_by_this_folder": true
+  },
+  "ct_pavers_base.jpg": {
+   "size": [
+    2048,
+    2048
+   ],
+   "bytes": 624838,
+   "sha256": "6963c270a47b330112f1b040936f50b5a697d19433f0232f56a64203c7af9d92",
+   "vram_MB_uncompressed": 22.37,
+   "vram_MB_compressed_est": 5.59,
+   "used_by_this_folder": true
+  },
+  "ct_pavers_normal.jpg": {
+   "size": [
+    2048,
+    2048
+   ],
+   "bytes": 1498239,
+   "sha256": "215317b95835c124ae65bff015bd41dbe957d5980318e55ff0834b930d5310d8",
+   "vram_MB_uncompressed": 22.37,
+   "vram_MB_compressed_est": 5.59,
+   "used_by_this_folder": true
+  },
+  "ct_pavers_orm.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 177735,
+   "sha256": "3dd06104a5a8166f63fb465bfc772561fefde8de84bf1a7f0009dc7d2900883c",
+   "vram_MB_uncompressed": 5.59,
+   "vram_MB_compressed_est": 1.4,
+   "used_by_this_folder": true
+  },
+  "ct_roadmark_base.png": {
+   "size": [
+    2048,
+    1024
+   ],
+   "bytes": 320991,
+   "sha256": "1dfe42af8dac1b53bc3d0ad3e2f627816e0bbfdfc7b6e411f4ceebe35cc3cb49",
+   "vram_MB_uncompressed": 11.18,
+   "vram_MB_compressed_est": 2.8,
+   "used_by_this_folder": true
+  }
+ },
+ "folder_texture_vram_MB": {
+  "uncompressed_with_mips": 159.4,
+  "vram_compressed_est": 39.8,
+  "share_of_Low_1500MB_uncompressed_pct": 10.6,
+  "share_of_Low_1500MB_compressed_pct": 2.7
+ },
+ "total_MB_runtime": 9.519,
+ "total_MB_folder": 13.245,
+ "godot": {
+  "city_bridge_b2_abutment": {
+   "col": {
+    "bodies": [
+     {
+      "parent": "city_bridge_b2_abutment",
+      "shapes": [
+       "ConcavePolygonShape3D (faces=60)"
+      ],
+      "tris": 60,
+      "under_leaf_node": false,
+      "visible": false
+     }
+    ],
+    "col_mesh_tris": 60,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=60)"
+    ],
+    "static_bodies": 1
+   },
+   "markers": {
+    "mk_bearing_line": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, -1.45, 0.55)"
+    },
+    "mk_cam_1": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, -1.0, 1.15)"
+    },
+    "mk_escape_route": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(10.3, -2.95, 1.9)"
+    },
+    "mk_ladder_bottom": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(10.3, -2.95, 1.35)"
+    },
+    "mk_ladder_top": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(10.3, 0.0, 1.35)"
+    },
+    "mk_light_u1": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(-5.0, -2.1, 1.7)"
+    },
+    "mk_light_u2": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(5.0, -2.1, 1.7)"
+    },
+    "mk_river_edge": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, -9.5, 3.0)"
+    },
+    "mk_service_walkway_1": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(-8.0, -2.95, 1.65)"
+    },
+    "mk_service_walkway_2": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(8.0, -2.95, 1.65)"
+    },
+    "mk_stash_1": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(-9.2, -2.95, 1.65)"
+    },
+    "mk_stash_2": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, -2.95, 1.65)"
+    },
+    "snap_deck": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "materials": {
+    "": {
+     "albedo_tex": false,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Concrete": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Dark": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    }
+   },
+   "nodes": {
+    "city_bridge_b2_abutment": {
+     "aabb_pos": "(-11.5, -10.5, -9.0)",
+     "aabb_size": "(23.0, 10.64, 11.4)",
+     "surfaces": [
+      ""
+     ],
+     "tris": 60,
+     "visible": false
+    },
+    "city_bridge_b2_abutment_LOD0": {
+     "aabb_pos": "(-11.5, -10.5, -9.0)",
+     "aabb_size": "(23.0, 10.64, 11.45)",
+     "surfaces": [
+      "CT_Concrete",
+      "CT_Dark"
+     ],
+     "tris": 1708,
+     "visible": true
+    },
+    "city_bridge_b2_abutment_LOD1": {
+     "aabb_pos": "(-11.5, -10.5, -9.0)",
+     "aabb_size": "(23.0, 10.64, 11.45)",
+     "surfaces": [
+      "CT_Concrete",
+      "CT_Dark"
+     ],
+     "tris": 264,
+     "visible": true
+    },
+    "city_bridge_b2_abutment_LOD2": {
+     "aabb_pos": "(-11.3, -9.5, -9.0)",
+     "aabb_size": "(22.6, 9.5, 11.4)",
+     "surfaces": [
+      "CT_Concrete",
+      "CT_Dark"
+     ],
+     "tris": 48,
+     "visible": true
+    }
+   }
+  },
+  "city_bridge_b2_barrier_block": {
+   "col": {
+    "bodies": [
+     {
+      "parent": "city_bridge_b2_barrier_block",
+      "shapes": [
+       "ConcavePolygonShape3D (faces=12)"
+      ],
+      "tris": 12,
+      "under_leaf_node": false,
+      "visible": false
+     }
+    ],
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "markers": {
+    "mk_cover": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, -0.9)"
+    },
+    "mk_light": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 1.0, 0.0)"
+    },
+    "mk_stand": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 1.2)"
+    }
+   },
+   "materials": {
+    "": {
+     "albedo_tex": false,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Concrete": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Dark": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_NGoods": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_NSigns": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": true,
+     "emission_tex": true,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    }
+   },
+   "nodes": {
+    "city_bridge_b2_barrier_block": {
+     "aabb_pos": "(-1.7, 0.0, -0.3)",
+     "aabb_size": "(3.4, 0.9, 0.6)",
+     "surfaces": [
+      ""
+     ],
+     "tris": 12,
+     "visible": false
+    },
+    "city_bridge_b2_barrier_block_LOD0": {
+     "aabb_pos": "(-1.74, 0.0, -0.3)",
+     "aabb_size": "(3.48, 0.99, 0.6)",
+     "surfaces": [
+      "CT_Concrete",
+      "CT_NGoods",
+      "CT_NSigns",
+      "CT_Dark"
+     ],
+     "tris": 632,
+     "visible": true
+    },
+    "city_bridge_b2_barrier_block_LOD1": {
+     "aabb_pos": "(-1.7, 0.0, -0.3)",
+     "aabb_size": "(3.4, 0.9, 0.6)",
+     "surfaces": [
+      "CT_Concrete",
+      "CT_NGoods"
+     ],
+     "tris": 40,
+     "visible": true
+    }
+   }
+  },
+  "city_bridge_b2_checkpoint_gate": {
+   "col": {
+    "bodies": [
+     {
+      "leaf_parent": "city_bridge_b2_checkpoint_gate_arm_LOD0",
+      "parent": "city_bridge_b2_checkpoint_gate_arm",
+      "shapes": [
+       "ConcavePolygonShape3D (faces=12)"
+      ],
+      "tris": 12,
+      "under_leaf_node": true,
+      "visible": false
+     },
+     {
+      "parent": "city_bridge_b2_checkpoint_gate",
+      "shapes": [
+       "ConcavePolygonShape3D (faces=24)"
+      ],
+      "tris": 24,
+      "under_leaf_node": false,
+      "visible": false
+     }
+    ],
+    "col_mesh_tris": 36,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)",
+     "ConcavePolygonShape3D (faces=24)"
+    ],
+    "static_bodies": 2
+   },
+   "markers": {
+    "mk_boom_closed": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(3.2, 1.0, 0.0)"
+    },
+    "mk_hinge": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.3, 1.0, 0.0)"
+    },
+    "mk_light": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 1.32, 0.0)"
+    },
+    "mk_lock": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.8, -0.28)"
+    },
+    "mk_stand": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(-0.2, 0.0, 1.0)"
+    }
+   },
+   "materials": {
+    "": {
+     "albedo_tex": false,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Dark": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_NGoods": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_NSigns": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": true,
+     "emission_tex": true,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    }
+   },
+   "nodes": {
+    "city_bridge_b2_checkpoint_gate": {
+     "aabb_pos": "(-0.34, 0.0, -0.34)",
+     "aabb_size": "(4.02, 1.3, 0.68)",
+     "surfaces": [
+      ""
+     ],
+     "tris": 24,
+     "visible": false
+    },
+    "city_bridge_b2_checkpoint_gate_LOD0": {
+     "aabb_pos": "(-0.34, 0.0, -0.34)",
+     "aabb_size": "(4.02, 1.3, 0.68)",
+     "surfaces": [
+      "CT_NGoods",
+      "CT_Dark",
+      "CT_NSigns"
+     ],
+     "tris": 312,
+     "visible": true
+    },
+    "city_bridge_b2_checkpoint_gate_LOD1": {
+     "aabb_pos": "(-0.34, 0.0, -0.34)",
+     "aabb_size": "(4.02, 1.3, 0.68)",
+     "surfaces": [
+      "CT_NGoods",
+      "CT_Dark",
+      "CT_NSigns"
+     ],
+     "tris": 84,
+     "visible": true
+    },
+    "city_bridge_b2_checkpoint_gate_arm": {
+     "aabb_pos": "(0.22, 0.92, -0.07)",
+     "aabb_size": "(3.3, 0.18, 0.14)",
+     "surfaces": [
+      ""
+     ],
+     "tris": 12,
+     "visible": false
+    },
+    "city_bridge_b2_checkpoint_gate_arm_LOD0": {
+     "aabb_pos": "(-0.08, -0.08, -0.07)",
+     "aabb_size": "(3.3, 0.18, 0.14)",
+     "surfaces": [
+      "CT_NGoods",
+      "CT_NSigns",
+      "CT_Dark"
+     ],
+     "tris": 408,
+     "visible": true
+    },
+    "city_bridge_b2_checkpoint_gate_arm_LOD1": {
+     "aabb_pos": "(-0.08, -0.08, -0.07)",
+     "aabb_size": "(3.3, 0.18, 0.14)",
+     "surfaces": [
+      "CT_NGoods",
+      "CT_NSigns",
+      "CT_Dark"
+     ],
+     "tris": 120,
+     "visible": true
+    }
+   }
+  },
+  "city_bridge_b2_deck_8m": {
+   "col": {
+    "bodies": [
+     {
+      "parent": "city_bridge_b2_deck_8m",
+      "shapes": [
+       "ConcavePolygonShape3D (faces=84)"
+      ],
+      "tris": 84,
+      "under_leaf_node": false,
+      "visible": false
+     }
+    ],
+    "col_mesh_tris": 84,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=84)"
+    ],
+    "static_bodies": 1
+   },
+   "markers": {
+    "mk_drain_1": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(-6.85, 0.0, 4.0)"
+    },
+    "mk_drain_2": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(6.85, 0.0, 4.0)"
+    },
+    "mk_lane_l1": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(-5.25, 0.0, 4.0)"
+    },
+    "mk_lane_l2": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(-1.75, 0.0, 4.0)"
+    },
+    "mk_lane_r1": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(1.75, 0.0, 4.0)"
+    },
+    "mk_lane_r2": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(5.25, 0.0, 4.0)"
+    },
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 8.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "materials": {
+    "": {
+     "albedo_tex": false,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Asphalt": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Concrete": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Dark": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_NGoods": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_NSigns": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": true,
+     "emission_tex": true,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Paint": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Pavers": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_RoadMark": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 0.550000011920929,
+     "transparency": 2
+    }
+   },
+   "nodes": {
+    "city_bridge_b2_deck_8m": {
+     "aabb_pos": "(-9.5, -0.45, 0.0)",
+     "aabb_size": "(19.0, 1.71, 8.0)",
+     "surfaces": [
+      ""
+     ],
+     "tris": 84,
+     "visible": false
+    },
+    "city_bridge_b2_deck_8m_LOD0": {
+     "aabb_pos": "(-9.5, -2.1, -0.043994)",
+     "aabb_size": "(19.0, 3.35, 8.087988)",
+     "surfaces": [
+      "CT_Concrete",
+      "CT_Paint",
+      "CT_Dark",
+      "CT_Asphalt",
+      "CT_Pavers",
+      "CT_NGoods",
+      "CT_NSigns",
+      "CT_RoadMark"
+     ],
+     "tris": 4658,
+     "visible": true
+    },
+    "city_bridge_b2_deck_8m_LOD1": {
+     "aabb_pos": "(-9.5, -1.4, 0.0)",
+     "aabb_size": "(19.0, 2.65, 8.0)",
+     "surfaces": [
+      "CT_Concrete",
+      "CT_Paint",
+      "CT_Asphalt",
+      "CT_Pavers",
+      "CT_Dark",
+      "CT_RoadMark"
+     ],
+     "tris": 430,
+     "visible": true
+    },
+    "city_bridge_b2_deck_8m_LOD2": {
+     "aabb_pos": "(-9.5, -0.45, 0.0)",
+     "aabb_size": "(19.0, 0.6, 8.0)",
+     "surfaces": [
+      "CT_Concrete",
+      "CT_Asphalt",
+      "CT_Pavers"
+     ],
+     "tris": 48,
+     "visible": true
+    }
+   }
+  },
+  "city_bridge_b2_deck_8m_police": {
+   "col": {
+    "bodies": [
+     {
+      "parent": "city_bridge_b2_deck_8m_police",
+      "shapes": [
+       "ConcavePolygonShape3D (faces=84)"
+      ],
+      "tris": 84,
+      "under_leaf_node": false,
+      "visible": false
+     }
+    ],
+    "col_mesh_tris": 84,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=84)"
+    ],
+    "static_bodies": 1
+   },
+   "markers": {
+    "mk_checkpoint_stand": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(-4.0, 0.0, 5.6)"
+    },
+    "mk_drain_1": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(-6.85, 0.0, 4.0)"
+    },
+    "mk_drain_2": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(6.85, 0.0, 4.0)"
+    },
+    "mk_lane_l1": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(-5.25, 0.0, 4.0)"
+    },
+    "mk_lane_l2": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(-1.75, 0.0, 4.0)"
+    },
+    "mk_lane_open": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(-5.25, 0.0, 5.0)"
+    },
+    "mk_lane_r1": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(1.75, 0.0, 4.0)"
+    },
+    "mk_lane_r2": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(5.25, 0.0, 4.0)"
+    },
+    "mk_officer_1": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(-3.0, 0.0, 4.2)"
+    },
+    "mk_officer_2": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(-0.4, 0.0, 4.2)"
+    },
+    "mk_police_car_1": {
+     "out(+Z)": "(0.984808, 0.0, -0.173648)",
+     "pos": "(-2.2, 0.0, 3.0)"
+    },
+    "mk_police_car_2": {
+     "out(+Z)": "(0.984808, 0.0, 0.173648)",
+     "pos": "(-0.9, 0.0, 2.2)"
+    },
+    "mk_prop_barrier_block_1": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(-1.75, 0.0, 5.0)"
+    },
+    "mk_prop_barrier_block_2": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(-1.75, 0.0, 6.2)"
+    },
+    "mk_prop_checkpoint_gate_1": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(-7.62, 0.0, 5.0)"
+    },
+    "mk_prop_spike_strip_1": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(-5.25, 0.0, 1.8)"
+    },
+    "mk_roadblock_center": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(-3.5, 0.0, 4.0)"
+    },
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 8.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "materials": {
+    "": {
+     "albedo_tex": false,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Asphalt": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Concrete": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Dark": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_NGoods": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_NSigns": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": true,
+     "emission_tex": true,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Paint": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Pavers": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_RoadMark": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 0.550000011920929,
+     "transparency": 2
+    }
+   },
+   "nodes": {
+    "city_bridge_b2_deck_8m_police": {
+     "aabb_pos": "(-9.5, -0.45, 0.0)",
+     "aabb_size": "(19.0, 1.71, 8.0)",
+     "surfaces": [
+      ""
+     ],
+     "tris": 84,
+     "visible": false
+    },
+    "city_bridge_b2_deck_8m_police_LOD0": {
+     "aabb_pos": "(-9.5, -2.1, -0.043994)",
+     "aabb_size": "(19.0, 3.35, 8.087988)",
+     "surfaces": [
+      "CT_Concrete",
+      "CT_Paint",
+      "CT_Dark",
+      "CT_Asphalt",
+      "CT_Pavers",
+      "CT_NGoods",
+      "CT_NSigns",
+      "CT_RoadMark"
+     ],
+     "tris": 4658,
+     "visible": true
+    },
+    "city_bridge_b2_deck_8m_police_LOD1": {
+     "aabb_pos": "(-9.5, -1.4, 0.0)",
+     "aabb_size": "(19.0, 2.65, 8.0)",
+     "surfaces": [
+      "CT_Concrete",
+      "CT_Paint",
+      "CT_Asphalt",
+      "CT_Pavers",
+      "CT_Dark",
+      "CT_RoadMark"
+     ],
+     "tris": 430,
+     "visible": true
+    },
+    "city_bridge_b2_deck_8m_police_LOD2": {
+     "aabb_pos": "(-9.5, -0.45, 0.0)",
+     "aabb_size": "(19.0, 0.6, 8.0)",
+     "surfaces": [
+      "CT_Concrete",
+      "CT_Asphalt",
+      "CT_Pavers"
+     ],
+     "tris": 48,
+     "visible": true
+    }
+   }
+  },
+  "city_bridge_b2_pier": {
+   "col": {
+    "bodies": [
+     {
+      "parent": "city_bridge_b2_pier",
+      "shapes": [
+       "ConcavePolygonShape3D (faces=60)"
+      ],
+      "tris": 60,
+      "under_leaf_node": false,
+      "visible": false
+     }
+    ],
+    "col_mesh_tris": 60,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=60)"
+    ],
+    "static_bodies": 1
+   },
+   "markers": {
+    "mk_bearing_line": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, -1.45, 0.0)"
+    },
+    "mk_river_edge": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, -9.5, 3.0)"
+    },
+    "mk_service_walkway_1": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, -3.5, 1.85)"
+    },
+    "mk_stash_1": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(-6.5, -3.5, 1.85)"
+    },
+    "mk_stash_2": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(6.5, -3.5, 1.85)"
+    },
+    "snap_deck": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "materials": {
+    "": {
+     "albedo_tex": false,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Concrete": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Dark": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    }
+   },
+   "nodes": {
+    "city_bridge_b2_pier": {
+     "aabb_pos": "(-10.6, -10.5, -2.6)",
+     "aabb_size": "(21.2, 9.05, 5.2)",
+     "surfaces": [
+      ""
+     ],
+     "tris": 60,
+     "visible": false
+    },
+    "city_bridge_b2_pier_LOD0": {
+     "aabb_pos": "(-10.75, -10.5, -2.6)",
+     "aabb_size": "(21.5, 9.1, 5.2)",
+     "surfaces": [
+      "CT_Concrete",
+      "CT_Dark"
+     ],
+     "tris": 2052,
+     "visible": true
+    },
+    "city_bridge_b2_pier_LOD1": {
+     "aabb_pos": "(-10.75, -10.5, -2.6)",
+     "aabb_size": "(21.5, 9.1, 5.2)",
+     "surfaces": [
+      "CT_Concrete",
+      "CT_Dark"
+     ],
+     "tris": 396,
+     "visible": true
+    },
+    "city_bridge_b2_pier_LOD2": {
+     "aabb_pos": "(-10.6, -9.5, -1.5)",
+     "aabb_size": "(21.2, 8.05, 3.0)",
+     "surfaces": [
+      "CT_Concrete"
+     ],
+     "tris": 48,
+     "visible": true
+    }
+   }
+  },
+  "city_bridge_b2_spike_strip": {
+   "col": {
+    "bodies": [
+     {
+      "parent": "city_bridge_b2_spike_strip",
+      "shapes": [
+       "ConcavePolygonShape3D (faces=12)"
+      ],
+      "tris": 12,
+      "under_leaf_node": false,
+      "visible": false
+     }
+    ],
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "markers": {
+    "mk_stand": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 1.0)"
+    },
+    "mk_trigger": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.05, 0.0)"
+    },
+    "mk_tyre_zone": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.05, 0.0)"
+    }
+   },
+   "materials": {
+    "": {
+     "albedo_tex": false,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Dark": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_NGoods": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    }
+   },
+   "nodes": {
+    "city_bridge_b2_spike_strip": {
+     "aabb_pos": "(-1.8, 0.0, -0.22)",
+     "aabb_size": "(3.6, 0.1, 0.44)",
+     "surfaces": [
+      ""
+     ],
+     "tris": 12,
+     "visible": false
+    },
+    "city_bridge_b2_spike_strip_LOD0": {
+     "aabb_pos": "(-1.84, 0.0, -0.3)",
+     "aabb_size": "(3.68, 0.12, 0.52)",
+     "surfaces": [
+      "CT_NGoods",
+      "CT_Dark"
+     ],
+     "tris": 988,
+     "visible": true
+    },
+    "city_bridge_b2_spike_strip_LOD1": {
+     "aabb_pos": "(-1.75, 0.0, -0.2)",
+     "aabb_size": "(3.5, 0.1, 0.4)",
+     "surfaces": [
+      "CT_NGoods",
+      "CT_Dark"
+     ],
+     "tris": 36,
+     "visible": true
+    }
+   }
+  },
+  "city_bridge_b2_taper_24m": {
+   "col": {
+    "bodies": [
+     {
+      "parent": "city_bridge_b2_taper_24m",
+      "shapes": [
+       "ConcavePolygonShape3D (faces=72)"
+      ],
+      "tris": 72,
+      "under_leaf_node": false,
+      "visible": false
+     }
+    ],
+    "col_mesh_tris": 72,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=72)"
+    ],
+    "static_bodies": 1
+   },
+   "markers": {
+    "mk_arterial_match": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    },
+    "mk_deck_match": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 24.0)"
+    },
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 24.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "materials": {
+    "": {
+     "albedo_tex": false,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Asphalt": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Concrete": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Pavers": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_RoadMark": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 0.550000011920929,
+     "transparency": 2
+    }
+   },
+   "nodes": {
+    "city_bridge_b2_taper_24m": {
+     "aabb_pos": "(-10.9974, -0.45, -0.04163)",
+     "aabb_size": "(21.9948, 0.6, 24.16652)",
+     "surfaces": [
+      ""
+     ],
+     "tris": 72,
+     "visible": false
+    },
+    "city_bridge_b2_taper_24m_LOD0": {
+     "aabb_pos": "(-11.0, -0.45, 0.0)",
+     "aabb_size": "(22.0, 0.6, 24.0)",
+     "surfaces": [
+      "CT_Asphalt",
+      "CT_Concrete",
+      "CT_Pavers",
+      "CT_RoadMark"
+     ],
+     "tris": 2410,
+     "visible": true
+    },
+    "city_bridge_b2_taper_24m_LOD1": {
+     "aabb_pos": "(-11.0, -0.45, 0.0)",
+     "aabb_size": "(22.0, 0.6, 24.0)",
+     "surfaces": [
+      "CT_Asphalt",
+      "CT_Concrete",
+      "CT_Pavers",
+      "CT_RoadMark"
+     ],
+     "tris": 682,
+     "visible": true
+    },
+    "city_bridge_b2_taper_24m_LOD2": {
+     "aabb_pos": "(-11.0, -0.45, 0.0)",
+     "aabb_size": "(22.0, 0.6, 24.0)",
+     "surfaces": [
+      "CT_Asphalt",
+      "CT_Pavers",
+      "CT_Concrete"
+     ],
+     "tris": 48,
+     "visible": true
+    }
+   }
+  },
+  "city_bridge_b2_truss_8m": {
+   "col": {
+    "bodies": [
+     {
+      "parent": "city_bridge_b2_truss_8m",
+      "shapes": [
+       "ConcavePolygonShape3D (faces=132)"
+      ],
+      "tris": 132,
+      "under_leaf_node": false,
+      "visible": false
+     }
+    ],
+    "col_mesh_tris": 132,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=132)"
+    ],
+    "static_bodies": 1
+   },
+   "markers": {
+    "mk_cam_1": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 5.0, 4.0)"
+    },
+    "mk_light_lamp_1": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(-8.55, 4.35, 4.0)"
+    },
+    "mk_light_lamp_2": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(-3.5, 4.85, 4.0)"
+    },
+    "mk_light_lamp_3": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(3.5, 4.85, 4.0)"
+    },
+    "mk_light_lamp_4": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(8.55, 4.35, 4.0)"
+    },
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 8.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "materials": {
+    "": {
+     "albedo_tex": false,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Dark": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_NSigns": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": true,
+     "emission_tex": true,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Paint": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    }
+   },
+   "nodes": {
+    "city_bridge_b2_truss_8m": {
+     "aabb_pos": "(-10.0, -0.45, -0.140003)",
+     "aabb_size": "(20.0, 6.75, 8.280006)",
+     "surfaces": [
+      ""
+     ],
+     "tris": 132,
+     "visible": false
+    },
+    "city_bridge_b2_truss_8m_LOD0": {
+     "aabb_pos": "(-10.02, -0.45, -0.163651)",
+     "aabb_size": "(20.04, 6.78, 8.327301)",
+     "surfaces": [
+      "CT_Paint",
+      "CT_Dark",
+      "CT_NSigns"
+     ],
+     "tris": 4660,
+     "visible": true
+    },
+    "city_bridge_b2_truss_8m_LOD1": {
+     "aabb_pos": "(-10.0, -0.45, -0.163651)",
+     "aabb_size": "(20.0, 6.75, 8.327301)",
+     "surfaces": [
+      "CT_Paint",
+      "CT_Dark",
+      "CT_NSigns"
+     ],
+     "tris": 556,
+     "visible": true
+    },
+    "city_bridge_b2_truss_8m_LOD2": {
+     "aabb_pos": "(-10.0, -0.45, -0.132225)",
+     "aabb_size": "(20.0, 6.75, 8.26445)",
+     "surfaces": [
+      "CT_Paint"
+     ],
+     "tris": 132,
+     "visible": true
+    }
+   }
+  },
+  "city_bridge_b2_truss_end_8m": {
+   "col": {
+    "bodies": [
+     {
+      "parent": "city_bridge_b2_truss_end_8m",
+      "shapes": [
+       "ConcavePolygonShape3D (faces=132)"
+      ],
+      "tris": 132,
+      "under_leaf_node": false,
+      "visible": false
+     }
+    ],
+    "col_mesh_tris": 132,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=132)"
+    ],
+    "static_bodies": 1
+   },
+   "markers": {
+    "mk_banner": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 5.0, 3.9)"
+    },
+    "mk_cam_1": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 4.55, 3.9)"
+    },
+    "mk_light_lamp_1": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(-8.55, 4.35, 4.0)"
+    },
+    "mk_light_lamp_2": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(8.55, 4.35, 4.0)"
+    },
+    "mk_portal_sign": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 4.95, 3.9)"
+    },
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 8.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "materials": {
+    "": {
+     "albedo_tex": false,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Dark": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_NSigns": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": true,
+     "emission_tex": true,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Paint": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    }
+   },
+   "nodes": {
+    "city_bridge_b2_truss_end_8m": {
+     "aabb_pos": "(-10.0, -0.45, -0.178892)",
+     "aabb_size": "(20.0, 6.75, 8.318895)",
+     "surfaces": [
+      ""
+     ],
+     "tris": 132,
+     "visible": false
+    },
+    "city_bridge_b2_truss_end_8m_LOD0": {
+     "aabb_pos": "(-10.02, -0.45, -0.181646)",
+     "aabb_size": "(20.04, 6.78, 8.345297)",
+     "surfaces": [
+      "CT_Paint",
+      "CT_Dark",
+      "CT_NSigns"
+     ],
+     "tris": 3644,
+     "visible": true
+    },
+    "city_bridge_b2_truss_end_8m_LOD1": {
+     "aabb_pos": "(-10.0, -0.45, -0.181646)",
+     "aabb_size": "(20.0, 6.75, 8.345297)",
+     "surfaces": [
+      "CT_Paint",
+      "CT_Dark",
+      "CT_NSigns"
+     ],
+     "tris": 436,
+     "visible": true
+    },
+    "city_bridge_b2_truss_end_8m_LOD2": {
+     "aabb_pos": "(-10.0, -0.45, -0.178892)",
+     "aabb_size": "(20.0, 6.75, 8.311117)",
+     "surfaces": [
+      "CT_Paint"
+     ],
+     "tris": 132,
+     "visible": true
+    }
+   }
+  }
+ },
+ "winding": {
+  "city_bridge_b2_abutment.gltf": {
+   "pass": true,
+   "bad_normals": [],
+   "inside_out_closed": [],
+   "meshes": {
+    "city_bridge_b2_abutment_LOD1": {
+     "kind": "LOD1",
+     "tris": 264,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 20,
+     "open_components": 0
+    },
+    "city_bridge_b2_abutment_LOD2": {
+     "kind": "LOD0",
+     "tris": 48,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 4,
+     "open_components": 0
+    },
+    "city_bridge_b2_abutment_LOD0": {
+     "kind": "LOD0",
+     "tris": 1708,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 78,
+     "open_components": 0
+    },
+    "city_bridge_b2_abutment_col": {
+     "kind": "col",
+     "tris": 60,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 5,
+     "open_components": 0
+    }
+   },
+   "open_components": []
+  },
+  "city_bridge_b2_barrier_block.gltf": {
+   "pass": true,
+   "bad_normals": [],
+   "inside_out_closed": [],
+   "meshes": {
+    "city_bridge_b2_barrier_block_LOD1": {
+     "kind": "LOD1",
+     "tris": 40,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 2,
+     "open_components": 0
+    },
+    "city_bridge_b2_barrier_block_LOD0": {
+     "kind": "LOD0",
+     "tris": 632,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 30,
+     "open_components": 0
+    },
+    "city_bridge_b2_barrier_block_col": {
+     "kind": "col",
+     "tris": 12,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 1,
+     "open_components": 0
+    }
+   },
+   "open_components": []
+  },
+  "city_bridge_b2_checkpoint_gate.gltf": {
+   "pass": true,
+   "bad_normals": [],
+   "inside_out_closed": [],
+   "meshes": {
+    "city_bridge_b2_checkpoint_gate_LOD1": {
+     "kind": "LOD1",
+     "tris": 84,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 7,
+     "open_components": 0
+    },
+    "city_bridge_b2_checkpoint_gate_arm_LOD1": {
+     "kind": "LOD1",
+     "tris": 120,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 3,
+     "open_components": 0
+    },
+    "city_bridge_b2_checkpoint_gate_LOD0": {
+     "kind": "LOD0",
+     "tris": 312,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 10,
+     "open_components": 0
+    },
+    "city_bridge_b2_checkpoint_gate_arm_col": {
+     "kind": "col",
+     "tris": 12,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 1,
+     "open_components": 0
+    },
+    "city_bridge_b2_checkpoint_gate_arm_LOD0": {
+     "kind": "LOD0",
+     "tris": 408,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 3,
+     "open_components": 0
+    },
+    "city_bridge_b2_checkpoint_gate_col": {
+     "kind": "col",
+     "tris": 24,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 2,
+     "open_components": 0
+    }
+   },
+   "open_components": []
+  },
+  "city_bridge_b2_deck_8m.gltf": {
+   "pass": true,
+   "bad_normals": [],
+   "inside_out_closed": [],
+   "meshes": {
+    "city_bridge_b2_deck_8m_LOD1": {
+     "kind": "LOD1",
+     "tris": 430,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 26,
+     "open_components": 5
+    },
+    "city_bridge_b2_deck_8m_LOD2": {
+     "kind": "LOD0",
+     "tris": 48,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 1,
+     "open_components": 0
+    },
+    "city_bridge_b2_deck_8m_LOD0": {
+     "kind": "LOD0",
+     "tris": 4658,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 148,
+     "open_components": 7
+    },
+    "city_bridge_b2_deck_8m_col": {
+     "kind": "col",
+     "tris": 84,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 5,
+     "open_components": 0
+    }
+   },
+   "open_components": [
+    [
+     "city_bridge_b2_deck_8m_LOD0",
+     2,
+     2.0,
+     [
+      0.0,
+      0.006,
+      4.0
+     ],
+     0.004
+    ],
+    [
+     "city_bridge_b2_deck_8m_LOD0",
+     2,
+     1.0,
+     [
+      6.6,
+      0.006,
+      4.0
+     ],
+     0.002
+    ],
+    [
+     "city_bridge_b2_deck_8m_LOD0",
+     2,
+     1.0,
+     [
+      -6.6,
+      0.006,
+      4.0
+     ],
+     0.002
+    ],
+    [
+     "city_bridge_b2_deck_8m_LOD0",
+     2,
+     1.0,
+     [
+      3.5,
+      0.006,
+      4.0
+     ],
+     0.002
+    ],
+    [
+     "city_bridge_b2_deck_8m_LOD0",
+     2,
+     1.0,
+     [
+      -3.5,
+      0.006,
+      4.0
+     ],
+     0.002
+    ],
+    [
+     "city_bridge_b2_deck_8m_LOD0",
+     2,
+     0.27,
+     [
+      -6.85,
+      0.009,
+      4.0
+     ],
+     0.00081
+    ],
+    [
+     "city_bridge_b2_deck_8m_LOD0",
+     2,
+     0.27,
+     [
+      6.85,
+      0.009,
+      4.0
+     ],
+     0.00081
+    ]
+   ]
+  },
+  "city_bridge_b2_deck_8m_police.gltf": {
+   "pass": true,
+   "bad_normals": [],
+   "inside_out_closed": [],
+   "meshes": {
+    "city_bridge_b2_deck_8m_police_LOD1": {
+     "kind": "LOD1",
+     "tris": 430,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 26,
+     "open_components": 5
+    },
+    "city_bridge_b2_deck_8m_police_LOD2": {
+     "kind": "LOD0",
+     "tris": 48,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 1,
+     "open_components": 0
+    },
+    "city_bridge_b2_deck_8m_police_LOD0": {
+     "kind": "LOD0",
+     "tris": 4658,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 148,
+     "open_components": 7
+    },
+    "city_bridge_b2_deck_8m_police_col": {
+     "kind": "col",
+     "tris": 84,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 5,
+     "open_components": 0
+    }
+   },
+   "open_components": [
+    [
+     "city_bridge_b2_deck_8m_police_LOD0",
+     2,
+     2.0,
+     [
+      0.0,
+      0.006,
+      4.0
+     ],
+     0.004
+    ],
+    [
+     "city_bridge_b2_deck_8m_police_LOD0",
+     2,
+     1.0,
+     [
+      6.6,
+      0.006,
+      4.0
+     ],
+     0.002
+    ],
+    [
+     "city_bridge_b2_deck_8m_police_LOD0",
+     2,
+     1.0,
+     [
+      -6.6,
+      0.006,
+      4.0
+     ],
+     0.002
+    ],
+    [
+     "city_bridge_b2_deck_8m_police_LOD0",
+     2,
+     1.0,
+     [
+      3.5,
+      0.006,
+      4.0
+     ],
+     0.002
+    ],
+    [
+     "city_bridge_b2_deck_8m_police_LOD0",
+     2,
+     1.0,
+     [
+      -3.5,
+      0.006,
+      4.0
+     ],
+     0.002
+    ],
+    [
+     "city_bridge_b2_deck_8m_police_LOD0",
+     2,
+     0.27,
+     [
+      -6.85,
+      0.009,
+      4.0
+     ],
+     0.00081
+    ],
+    [
+     "city_bridge_b2_deck_8m_police_LOD0",
+     2,
+     0.27,
+     [
+      6.85,
+      0.009,
+      4.0
+     ],
+     0.00081
+    ]
+   ]
+  },
+  "city_bridge_b2_pier.gltf": {
+   "pass": true,
+   "bad_normals": [],
+   "inside_out_closed": [],
+   "meshes": {
+    "city_bridge_b2_pier_LOD1": {
+     "kind": "LOD1",
+     "tris": 396,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 12,
+     "open_components": 0
+    },
+    "city_bridge_b2_pier_LOD2": {
+     "kind": "LOD0",
+     "tris": 48,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 4,
+     "open_components": 0
+    },
+    "city_bridge_b2_pier_LOD0": {
+     "kind": "LOD0",
+     "tris": 2052,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 18,
+     "open_components": 0
+    },
+    "city_bridge_b2_pier_col": {
+     "kind": "col",
+     "tris": 60,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 5,
+     "open_components": 0
+    }
+   },
+   "open_components": []
+  },
+  "city_bridge_b2_spike_strip.gltf": {
+   "pass": true,
+   "bad_normals": [],
+   "inside_out_closed": [],
+   "meshes": {
+    "city_bridge_b2_spike_strip_LOD1": {
+     "kind": "LOD1",
+     "tris": 36,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 3,
+     "open_components": 0
+    },
+    "city_bridge_b2_spike_strip_LOD0": {
+     "kind": "LOD0",
+     "tris": 988,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 57,
+     "open_components": 0
+    },
+    "city_bridge_b2_spike_strip_col": {
+     "kind": "col",
+     "tris": 12,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 1,
+     "open_components": 0
+    }
+   },
+   "open_components": []
+  },
+  "city_bridge_b2_taper_24m.gltf": {
+   "pass": true,
+   "bad_normals": [],
+   "inside_out_closed": [],
+   "meshes": {
+    "city_bridge_b2_taper_24m_LOD1": {
+     "kind": "LOD1",
+     "tris": 682,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 2,
+     "open_components": 5
+    },
+    "city_bridge_b2_taper_24m_LOD2": {
+     "kind": "LOD0",
+     "tris": 48,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 1,
+     "open_components": 0
+    },
+    "city_bridge_b2_taper_24m_LOD0": {
+     "kind": "LOD0",
+     "tris": 2410,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 2,
+     "open_components": 5
+    },
+    "city_bridge_b2_taper_24m_col": {
+     "kind": "col",
+     "tris": 72,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 2,
+     "open_components": 0
+    }
+   },
+   "open_components": [
+    [
+     "city_bridge_b2_taper_24m_LOD0",
+     2,
+     3.0,
+     [
+      -4.0,
+      0.006,
+      12.0
+     ],
+     0.006
+    ],
+    [
+     "city_bridge_b2_taper_24m_LOD0",
+     2,
+     3.0,
+     [
+      -7.1,
+      0.006,
+      12.0
+     ],
+     0.006
+    ],
+    [
+     "city_bridge_b2_taper_24m_LOD0",
+     2,
+     3.0,
+     [
+      4.0,
+      0.006,
+      12.0
+     ],
+     0.006
+    ],
+    [
+     "city_bridge_b2_taper_24m_LOD0",
+     2,
+     3.0,
+     [
+      7.1,
+      0.006,
+      12.0
+     ],
+     0.006
+    ],
+    [
+     "city_bridge_b2_taper_24m_LOD0",
+     2,
+     3.375,
+     [
+      0.0,
+      0.006,
+      17.25
+     ],
+     0.00675
+    ]
+   ]
+  },
+  "city_bridge_b2_truss_8m.gltf": {
+   "pass": true,
+   "bad_normals": [],
+   "inside_out_closed": [],
+   "meshes": {
+    "city_bridge_b2_truss_8m_LOD1": {
+     "kind": "LOD1",
+     "tris": 556,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 47,
+     "open_components": 0
+    },
+    "city_bridge_b2_truss_8m_LOD2": {
+     "kind": "LOD0",
+     "tris": 132,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 11,
+     "open_components": 0
+    },
+    "city_bridge_b2_truss_8m_LOD0": {
+     "kind": "LOD0",
+     "tris": 4660,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 249,
+     "open_components": 0
+    },
+    "city_bridge_b2_truss_8m_col": {
+     "kind": "col",
+     "tris": 132,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 9,
+     "open_components": 0
+    }
+   },
+   "open_components": []
+  },
+  "city_bridge_b2_truss_end_8m.gltf": {
+   "pass": true,
+   "bad_normals": [],
+   "inside_out_closed": [],
+   "meshes": {
+    "city_bridge_b2_truss_end_8m_LOD1": {
+     "kind": "LOD1",
+     "tris": 436,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 35,
+     "open_components": 0
+    },
+    "city_bridge_b2_truss_end_8m_LOD2": {
+     "kind": "LOD0",
+     "tris": 132,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 9,
+     "open_components": 0
+    },
+    "city_bridge_b2_truss_end_8m_LOD0": {
+     "kind": "LOD0",
+     "tris": 3644,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 195,
+     "open_components": 0
+    },
+    "city_bridge_b2_truss_end_8m_col": {
+     "kind": "col",
+     "tris": 132,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 7,
+     "open_components": 0
+    }
+   },
+   "open_components": []
+  }
+ },
+ "rebuild": {
+  "fresh_build_1": {
+   "files": 43,
+   "identical_to_handoff": true,
+   "mismatches": []
+  },
+  "fresh_build_2": {
+   "files": 43,
+   "identical_to_handoff": true,
+   "mismatches": []
+  },
+  "build_from_shipped_tools": {
+   "files": 43,
+   "identical_to_handoff": true,
+   "mismatches": []
+  },
+  "textures_collected_from_source_handoffs": {
+   "files": 23,
+   "identical_to_handoff": true,
+   "note": "tools/collect_textures.sh re-copies every texture from city_road_kit / city_atm / city_bank into a scratch dir; compared byte for byte with textures/ (no texture is generated in this folder)"
+  },
+  "files_compared_per_build": 43
+ },
+ "store_totals": {
+  "shell_plus_interior": {
+   "pieces": [
+    "city_bridge_b2_deck_8m",
+    "city_bridge_b2_truss_8m",
+    "city_bridge_b2_truss_end_8m",
+    "city_bridge_b2_taper_24m",
+    "city_bridge_b2_abutment",
+    "city_bridge_b2_pier"
+   ],
+   "tris": {
+    "LOD0": 19132,
+    "LOD1": 2764,
+    "LOD2": 48
+   },
+   "draws_est": {
+    "LOD0": 22,
+    "LOD1": 20
+   }
+  },
+  "fully_dressed_as_in_previews": {
+   "pieces": [
+    "city_bridge_b2_deck_8m",
+    "city_bridge_b2_deck_8m",
+    "city_bridge_b2_deck_8m",
+    "city_bridge_b2_deck_8m",
+    "city_bridge_b2_deck_8m",
+    "city_bridge_b2_deck_8m_police",
+    "city_bridge_b2_truss_end_8m",
+    "city_bridge_b2_truss_end_8m",
+    "city_bridge_b2_truss_8m",
+    "city_bridge_b2_truss_8m",
+    "city_bridge_b2_truss_8m",
+    "city_bridge_b2_truss_8m",
+    "city_bridge_b2_barrier_block",
+    "city_bridge_b2_barrier_block",
+    "city_bridge_b2_spike_strip",
+    "city_bridge_b2_checkpoint_gate"
+   ],
+   "tris": {
+    "LOD0": 56848,
+    "LOD1": 5996
+   },
+   "draws_est": {
+    "LOD0": 82,
+    "LOD1": 66
+   },
+   "note": "ONE 48 m span as in the previews: 5 deck_8m + 1 deck_8m_police + 4 truss_8m + 2 truss_end_8m, plus the heat-3 police-block props (2 barrier blocks, 1 spike strip, 1 checkpoint gate). Taper (x2), abutments (x2), approach decks and the optional pier sit outside the 50 m span the doc budgets and are not counted"
+  },
+  "doc_budget": {
+   "LOD0": [
+    40000,
+    60000
+   ],
+   "LOD1": 15000,
+   "source": "05_tech_and_budgets.md, Bridge (per 50 m span): 40-60k LOD0 / 15k LOD1 / 3k LOD2"
+  },
+  "dressed_LOD0_in_range": true,
+  "dressed_LOD1_ok": true,
+  "note": "Draw estimate = (mesh node x material) pairs per LOD, shadows excluded, no instancing. Repeated props are MultiMesh-able."
+ },
+ "texture_vram_city_wide": {
+  "unique_textures_over_all_handoffs": 101,
+  "uncompressed_with_mips_MB": 436.2,
+  "compressed_est_MB": 109.1,
+  "new_in_this_folder_uncompressed_MB": 0,
+  "new_in_this_folder_compressed_est_MB": 0.0,
+  "plan_target_MB": {
+   "uncompressed": 200,
+   "compressed": 60
+  },
+  "note": "same model as the other hand-offs; shared sets counted once; the held cuts (pavers / brick / asphalt) are NOT applied; Gamer imports with VRAM compression"
+ },
+ "day_night": {
+  "rule": "Every material reads in full daylight (albedo / roughness / normal carry the look). The truss pendants use the CT_NSigns led_white swatch (emissive map: lit day and night; scale emission_energy_multiplier by day) and the portal light bar is led_cyan; the barrier lamps use led_amber, the gate cabinet light bar led_red + led_cyan. The assets contain no light nodes: put an OmniLight3D / SpotLight3D at every mk_light_* marker at dusk (previews do exactly that: lamps_dusk-style omni 2.6 energy / 12 m at each mk_light_lamp_*).",
+  "night_renders": "previews/*dusk* use preview-only lights; the assets contain no lights, only mk_light_* markers."
+ }
+}
