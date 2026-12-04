@@ -1,0 +1,38 @@
+{
+ "folder": "city_bridge_b2",
+ "group": "city_bridge_b2",
+ "base": [
+  "city_bridge_b2_deck_8m",
+  "city_bridge_b2_truss_8m",
+  "city_bridge_b2_truss_end_8m",
+  "city_bridge_b2_taper_24m",
+  "city_bridge_b2_abutment",
+  "city_bridge_b2_pier"
+ ],
+ "dressed": [
+  "city_bridge_b2_deck_8m",
+  "city_bridge_b2_deck_8m",
+  "city_bridge_b2_deck_8m",
+  "city_bridge_b2_deck_8m",
+  "city_bridge_b2_deck_8m",
+  "city_bridge_b2_deck_8m_police",
+  "city_bridge_b2_truss_end_8m",
+  "city_bridge_b2_truss_end_8m",
+  "city_bridge_b2_truss_8m",
+  "city_bridge_b2_truss_8m",
+  "city_bridge_b2_truss_8m",
+  "city_bridge_b2_truss_8m",
+  "city_bridge_b2_barrier_block",
+  "city_bridge_b2_barrier_block",
+  "city_bridge_b2_spike_strip",
+  "city_bridge_b2_checkpoint_gate"
+ ],
+ "dressed_note": "ONE 48 m span as in the previews: 5 deck_8m + 1 deck_8m_police + 4 truss_8m + 2 truss_end_8m, plus the heat-3 police-block props (2 barrier blocks, 1 spike strip, 1 checkpoint gate). Taper (x2), abutments (x2), approach decks and the optional pier sit outside the 50 m span the doc budgets and are not counted",
+ "doc_lod0": [
+  40000,
+  60000
+ ],
+ "doc_lod1": 15000,
+ "doc_source": "05_tech_and_budgets.md, Bridge (per 50 m span): 40-60k LOD0 / 15k LOD1 / 3k LOD2",
+ "day_night": "Every material reads in full daylight (albedo / roughness / normal carry the look). The truss pendants use the CT_NSigns led_white swatch (emissive map: lit day and night; scale emission_energy_multiplier by day) and the portal light bar is led_cyan; the barrier lamps use led_amber, the gate cabinet light bar led_red + led_cyan. The assets contain no light nodes: put an OmniLight3D / SpotLight3D at every mk_light_* marker at dusk (previews do exactly that: lamps_dusk-style omni 2.6 energy / 12 m at each mk_light_lamp_*)."
+}
