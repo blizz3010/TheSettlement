@@ -2,7 +2,7 @@
 
 [Raid City index](../raid_city_design.md) · related: [2. World layout](../raid_city/02_world_layout.md) · [3. Vehicles](../raid_city/03_vehicles.md) §3.5 · [5. Tech](../raid_city/05_tech_and_budgets.md) · [7. Build plan](../raid_city/07_build_plan.md)
 
-Status: **R1 started: PR 1, paved spine on Relay Ridge ([§2.2.1](#221-r1-pr-1-relay-ridge-paved-spine-measured)).** R0 (c)(d) measurements are in §7. The class / route / phase plan is unchanged (Ori's 14 defaults stand). Dec 7 2026.
+Status: **R1: paved spine on Relay Ridge ([§2.2.1](#221-r1-pr-1-relay-ridge-paved-spine-measured)), graded to ≤ 12% with no trail U-turns ([§2.2.2](#222-r1-grading-pr-spine--spawn-link-graded-u-turns-removed-measured)).** R0 (c)(d) measurements are in §7. The class / route / phase plan is unchanged (Ori's 14 defaults stand). Dec 7 2026.
 Q21 combat is decided ([§4.8](../raid_city/04_systems_integration.md#48-combat-q21-decided)) and is not reopened here.
 
 **Ask behind this doc.** Michael, Nov 16 via Ori: "roads on all the maps like going to the POI's etc" and "a variety, like some dirt roads to smaller POIs, guardrails, road signs, stop signs, traffic lights, etc."
@@ -142,6 +142,33 @@ Code: `raid/scripts/road_wild.gd` (built from `raid_world.gd` after the terrain)
 | ground_east | 447.3 → 468.8 (+4.8%) | 651 → 661 | 917,125 → 919,421 |
 
 The draw cost is +9 to +17 per frame. The ground_corner rise is mostly fill: textured PBR asphalt covers half the screen, and llvmpipe shades it on the CPU. Recheck on min-spec before reading it as a GPU cost.
+
+#### 2.2.2 R1 grading PR: spine + spawn link graded, U-turns removed (measured)
+
+- **Grading** (`road_wild.grade_plan` / `graded_height`, hooked into `relay_generator.height_at`, so the terrain mesh, the collider, props and POIs all see the same ground):
+  - Each road gets a longitudinal profile with slope ≤ 9%. It is the average of the two 9%-Lipschitz envelopes of the smoothed natural height, clamped to the pad heights, and the spine is held at the spawn junction within reach of the spawn link.
+  - Across the carriageway plus a 1 m verge, the terrain is that profile, so the road is flat across. It then blends back to natural ground over a shoulder of 4 m + 4 m per metre of cut/fill.
+  - POI pads (inside r − 2 m) and the spawn/extraction cores (6 m) are not regraded. Terrain away from the corridors is bit-identical.
+- **Before → after** (shipped seed):
+
+| | before (main 208f524, draped) | after |
+|---|---|---|
+| spine max grade over 4 m | 0.314 | **0.091** |
+| spine samples over 12% | 27.9% | **0%** |
+| spawn link max grade | 0.092 | 0.045 |
+| cross grade, spine | 0.199 | 0.017 |
+| trail U-turns (≥ 150°) | 4 | **0** |
+| smallest fillet an off-pad trail corner fits | 2.8 m | **24 m** (asserted ≥ 12 m, RQ7) |
+| spine fillet radius | 15 m | 15 m |
+
+- **Earthworks.** Max cut/fill is 1.62 m, at (−128, −91) on the south leg. About 11,400 m² of terrain is touched. The steepest terrain triangle near the roads is 0.615 (the trail limit is 0.7), up from 0.503 for the same area ungraded; that's the shoulders.
+- **Matrix seeds.** Graded spine ≤ 9.2% on seeds 0, 1, 241108 and 2147483647, plus the sparse amplitude-12 fixture (seed 42), all asserted. On the dense amplitude-12 "unsafe" fixture (seed 7) the link reaches 12.5%. That fixture is expected not-ready anyway, and the travel-layout verdicts are unchanged on all six.
+- **U-turns.** The old trails doubled back at the spawn junction (150.6°), the substation spur (180°), the weather junction (155.8°) and the yard junction (164.4°). `routes()` now splits those into separate routes over the same segments (11 routes), with three short chords: spawn → (−120,100), (−115,−40) → (−100,−62), and (117,78) → extraction 1, +61 m in total. Every through path now turns gently, and the substation spur ends on its pad (r 18) for a turnaround.
+- **Edge lines.** `EDGE_V` sampled the drain-grate rows of the CT_RoadMark atlas (v 0.875–0.953). It now samples `solid_white` (rows 622–654 of 1024, v 0.609–0.637). The kit's solid line has painted wear gaps by design.
+- **Cost.**
+  - Draw calls are unchanged (the same 34 road chunks; terrain chunk count unchanged).
+  - Frame time on llvmpipe is within noise (`r1_grade_bench.json`).
+  - Headless scene ready goes from about 5.3 s to about 7.3 s, because `height_at` costs about 16 µs instead of 9 µs inside road cells.
 
 ### 2.3 Raid city street grid
 

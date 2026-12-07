@@ -227,7 +227,7 @@ func scene_checks(item: Dictionary, settings: Resource, output: Dictionary):
 	check(counts_match, item.name + ": scene foliage matches deterministic generation")
 	collision_checks(item, output)
 	# Spawn approach, both entrances to each extraction, plus the steepest segment.
-	var selected: Array = [[0, 0], [0, 9], [1, 6], [5, 3], [6, 0]]
+	var selected: Array = [[0, 0], [8, 4], [1, 6], [5, 3], [6, 0]]
 	var steepest = [output.steepest_segment.route, output.steepest_segment.segment]
 	if not selected.has(steepest):
 		selected.append(steepest)

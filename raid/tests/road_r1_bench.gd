@@ -12,6 +12,12 @@ const VIEWS := {
 	"ground_corner": [Vector3(-117, 1.7, 60), Vector3(-112, 0.5, 104), 60.0],
 	"ground_east": [Vector3(-30, 1.7, 110), Vector3(40, 0.5, 100), 60.0],
 	"ground_south": [Vector3(-126, 1.7, -20), Vector3(-131, 0.5, -70), 60.0],
+	# grading PR: the deepest fill (-127.7, -91.2), the steep east leg, and an edge-line close-up
+	"overhead_cut": [Vector3(-128, 70, -88), Vector3(-128, 0, -87.5), 50.0],
+	"ground_cut": [Vector3(-131, 1.7, -60), Vector3(-127, 0.5, -100), 60.0],
+	"ground_side_cut": [Vector3(-150, 4.0, -85), Vector3(-127, 0.0, -92), 55.0],
+	"ground_j_east": [Vector3(-84, 1.7, 103), Vector3(-50, 0.5, 106), 60.0],
+	"closeup_edge": [Vector3(-118.2, 1.1, 54), Vector3(-116.9, 0.0, 59), 50.0],
 }
 
 func _initialize():

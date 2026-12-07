@@ -1,0 +1,196 @@
+{
+ "method": "R0: 1280x720, scene sun+shadows, median of 40 frames x 3 rounds; roads shown in both; before = main 208f524 worktree, after = this branch; processes alternated main, branch, main, branch. Round 2 ran while the box was loaded (main spawn 577 -> 1218 ms) and is kept for honesty only.",
+ "runs": {
+  "main1": {
+   "ground_corner__after": {
+    "ms_median": 224.82,
+    "ms": [
+     222.09,
+     224.82,
+     229.52
+    ],
+    "draw_calls": 307,
+    "primitives": 385035
+   },
+   "ground_east__after": {
+    "ms_median": 469.31,
+    "ms": [
+     468.56,
+     469.31,
+     517.74
+    ],
+    "draw_calls": 661,
+    "primitives": 919421
+   },
+   "ground_spawn__after": {
+    "ms_median": 577.21,
+    "ms": [
+     576.91,
+     577.21,
+     608.01
+    ],
+    "draw_calls": 1184,
+    "primitives": 1256541
+   },
+   "overhead_map__after": {
+    "ms_median": 171.22,
+    "ms": [
+     163.71,
+     171.22,
+     179.01
+    ],
+    "draw_calls": 562,
+    "primitives": 116946
+   }
+  },
+  "branch1": {
+   "ground_corner__after": {
+    "ms_median": 250.7,
+    "ms": [
+     241.33,
+     250.7,
+     429.47
+    ],
+    "draw_calls": 307,
+    "primitives": 384683
+   },
+   "ground_east__after": {
+    "ms_median": 527.49,
+    "ms": [
+     484.29,
+     527.49,
+     546.21
+    ],
+    "draw_calls": 659,
+    "primitives": 913802
+   },
+   "ground_spawn__after": {
+    "ms_median": 587.49,
+    "ms": [
+     586.95,
+     587.49,
+     920.07
+    ],
+    "draw_calls": 1184,
+    "primitives": 1256189
+   },
+   "overhead_map__after": {
+    "ms_median": 164.25,
+    "ms": [
+     158.97,
+     164.25,
+     166.24
+    ],
+    "draw_calls": 562,
+    "primitives": 116946
+   }
+  },
+  "main2": {
+   "ground_corner__after": {
+    "ms_median": 236.96,
+    "ms": [
+     229.63,
+     236.96,
+     258.27
+    ],
+    "draw_calls": 307,
+    "primitives": 385035
+   },
+   "ground_east__after": {
+    "ms_median": 492.93,
+    "ms": [
+     458.47,
+     492.93,
+     494.72
+    ],
+    "draw_calls": 661,
+    "primitives": 919421
+   },
+   "ground_spawn__after": {
+    "ms_median": 1218.31,
+    "ms": [
+     1071.42,
+     1218.31,
+     1250.96
+    ],
+    "draw_calls": 1184,
+    "primitives": 1256541
+   },
+   "overhead_map__after": {
+    "ms_median": 368.57,
+    "ms": [
+     349.28,
+     368.57,
+     413.47
+    ],
+    "draw_calls": 562,
+    "primitives": 116946
+   }
+  },
+  "branch2": {
+   "ground_corner__after": {
+    "ms_median": 271.51,
+    "ms": [
+     245.8,
+     271.51,
+     534.22
+    ],
+    "draw_calls": 307,
+    "primitives": 384683
+   },
+   "ground_east__after": {
+    "ms_median": 507.25,
+    "ms": [
+     456.16,
+     507.25,
+     538.41
+    ],
+    "draw_calls": 659,
+    "primitives": 913802
+   },
+   "ground_spawn__after": {
+    "ms_median": 934.77,
+    "ms": [
+     635.5,
+     934.77,
+     986.02
+    ],
+    "draw_calls": 1184,
+    "primitives": 1256189
+   },
+   "overhead_map__after": {
+    "ms_median": 343.76,
+    "ms": [
+     203.44,
+     343.76,
+     392.14
+    ],
+    "draw_calls": 562,
+    "primitives": 116946
+   }
+  }
+ },
+ "ready_ms_headless": {
+  "main": [
+   6058,
+   5790,
+   4789,
+   5792,
+   5105,
+   5251
+  ],
+  "branch_before_opt": [
+   11875,
+   8294,
+   9221,
+   9575,
+   8711,
+   8412
+  ],
+  "branch": [
+   7293,
+   7655,
+   6898
+  ]
+ }
+}
