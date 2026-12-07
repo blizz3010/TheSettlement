@@ -1,0 +1,491 @@
+{
+ "method": "llvmpipe (no GPU), 1280x720, 6 rigs in the default outfit wearing the kit, 40 frames x 3 rounds, median of rounds; raid/tests/gear_e1_bench.gd kit@mode. Relative only.",
+ "modes": {
+  "raw": "per-piece nodes, every piece casts (before R0)",
+  "policy": "per-piece, shadow budget only",
+  "fast": "per-piece colour + shadow budget + one LOD1 shadow proxy (what the raid avatar wears)",
+  "piecesoff": "diagnostic: per-piece, the kit casts nothing"
+ },
+ "final": {
+  "frames": 40,
+  "kits": {
+   "none": {
+    "draw_calls": 511,
+    "ms": [
+     276.45,
+     283.32,
+     298.71
+    ],
+    "ms_median": 283.32,
+    "primitives": 1485337,
+    "shown": []
+   },
+   "t1ve@fast": {
+    "draw_calls": 685,
+    "ms": [
+     387.47,
+     397.36,
+     412.59
+    ],
+    "ms_median": 397.36,
+    "primitives": 1981513,
+    "shown": [
+     "gear_helmet_t1",
+     "gear_body_armor_t1",
+     "gear_visor_t1",
+     "gear_headset_t1",
+     "gear_face_cover_t1",
+     "gear_tactical_rig_t1",
+     "gear_backpack_t1"
+    ]
+   },
+   "t1ve@raw": {
+    "draw_calls": 1261,
+    "ms": [
+     407.16,
+     414.06,
+     415.81
+    ],
+    "ms_median": 414.06,
+    "primitives": 2282497,
+    "shown": [
+     "gear_helmet_t1",
+     "gear_body_armor_t1",
+     "gear_visor_t1",
+     "gear_headset_t1",
+     "gear_face_cover_t1",
+     "gear_tactical_rig_t1",
+     "gear_backpack_t1"
+    ]
+   },
+   "t1vec@fast": {
+    "draw_calls": 503,
+    "ms": [
+     414.54,
+     430.85,
+     462.61
+    ],
+    "ms_median": 430.85,
+    "primitives": 1631518,
+    "shown": [
+     "gear_helmet_t1",
+     "gear_body_armor_t1",
+     "gear_visor_t1",
+     "gear_headset_t1",
+     "gear_face_cover_t1",
+     "gear_tactical_rig_t1",
+     "gear_backpack_t1",
+     "gear_jacket_t1",
+     "gear_pants_t1",
+     "gear_gloves_t1",
+     "gear_boots_t1"
+    ]
+   },
+   "t1vec@piecesoff": {
+    "draw_calls": 479,
+    "ms": [
+     372.43,
+     382.45,
+     394.0
+    ],
+    "ms_median": 382.45,
+    "primitives": 1062910,
+    "shown": [
+     "gear_helmet_t1",
+     "gear_body_armor_t1",
+     "gear_visor_t1",
+     "gear_headset_t1",
+     "gear_face_cover_t1",
+     "gear_tactical_rig_t1",
+     "gear_backpack_t1",
+     "gear_jacket_t1",
+     "gear_pants_t1",
+     "gear_gloves_t1",
+     "gear_boots_t1"
+    ]
+   },
+   "t1vec@policy": {
+    "draw_calls": 980,
+    "ms": [
+     432.33,
+     461.93,
+     471.63
+    ],
+    "ms_median": 461.93,
+    "primitives": 1953388,
+    "shown": [
+     "gear_helmet_t1",
+     "gear_body_armor_t1",
+     "gear_visor_t1",
+     "gear_headset_t1",
+     "gear_face_cover_t1",
+     "gear_tactical_rig_t1",
+     "gear_backpack_t1",
+     "gear_jacket_t1",
+     "gear_pants_t1",
+     "gear_gloves_t1",
+     "gear_boots_t1"
+    ]
+   },
+   "t1vec@raw": {
+    "draw_calls": 1528,
+    "ms": [
+     495.8,
+     505.62,
+     547.94
+    ],
+    "ms_median": 505.62,
+    "primitives": 3037099,
+    "shown": [
+     "gear_helmet_t1",
+     "gear_body_armor_t1",
+     "gear_visor_t1",
+     "gear_headset_t1",
+     "gear_face_cover_t1",
+     "gear_tactical_rig_t1",
+     "gear_backpack_t1",
+     "gear_jacket_t1",
+     "gear_pants_t1",
+     "gear_gloves_t1",
+     "gear_boots_t1"
+    ]
+   },
+   "t4vec@fast": {
+    "draw_calls": 551,
+    "ms": [
+     425.32,
+     428.17,
+     432.37
+    ],
+    "ms_median": 428.17,
+    "primitives": 1750818,
+    "shown": [
+     "gear_helmet_t4",
+     "gear_body_armor_t4",
+     "gear_visor_t4",
+     "gear_headset_t4",
+     "gear_face_cover_t4",
+     "gear_tactical_rig_t4",
+     "gear_backpack_t4",
+     "gear_jacket_t4",
+     "gear_pants_t4",
+     "gear_gloves_t4",
+     "gear_boots_t4"
+    ]
+   },
+   "t4vec@raw": {
+    "draw_calls": 1768,
+    "ms": [
+     519.96,
+     527.44,
+     528.44
+    ],
+    "ms_median": 527.44,
+    "primitives": 3316267,
+    "shown": [
+     "gear_helmet_t4",
+     "gear_body_armor_t4",
+     "gear_visor_t4",
+     "gear_headset_t4",
+     "gear_face_cover_t4",
+     "gear_tactical_rig_t4",
+     "gear_backpack_t4",
+     "gear_jacket_t4",
+     "gear_pants_t4",
+     "gear_gloves_t4",
+     "gear_boots_t4"
+    ]
+   }
+  },
+  "rigs": 6
+ },
+ "diagnostic_2rounds_20frames": {
+  "frames": 20,
+  "kits": {
+   "t1vec@merged": {
+    "draw_calls": 353,
+    "ms": [
+     449.46,
+     457.67
+    ],
+    "ms_median": 457.67,
+    "primitives": 1840738,
+    "shown": [
+     "gear_helmet_t1",
+     "gear_body_armor_t1",
+     "gear_visor_t1",
+     "gear_headset_t1",
+     "gear_face_cover_t1",
+     "gear_tactical_rig_t1",
+     "gear_backpack_t1",
+     "gear_jacket_t1",
+     "gear_pants_t1",
+     "gear_gloves_t1",
+     "gear_boots_t1"
+    ]
+   },
+   "t1vec@mergedcolor": {
+    "draw_calls": 329,
+    "ms": [
+     402.06,
+     423.08
+    ],
+    "ms_median": 423.08,
+    "primitives": 1272130,
+    "shown": [
+     "gear_helmet_t1",
+     "gear_body_armor_t1",
+     "gear_visor_t1",
+     "gear_headset_t1",
+     "gear_face_cover_t1",
+     "gear_tactical_rig_t1",
+     "gear_backpack_t1",
+     "gear_jacket_t1",
+     "gear_pants_t1",
+     "gear_gloves_t1",
+     "gear_boots_t1"
+    ]
+   },
+   "t1vec@piecesoff": {
+    "draw_calls": 479,
+    "ms": [
+     341.14,
+     351.94
+    ],
+    "ms_median": 351.94,
+    "primitives": 1062910,
+    "shown": [
+     "gear_helmet_t1",
+     "gear_body_armor_t1",
+     "gear_visor_t1",
+     "gear_headset_t1",
+     "gear_face_cover_t1",
+     "gear_tactical_rig_t1",
+     "gear_backpack_t1",
+     "gear_jacket_t1",
+     "gear_pants_t1",
+     "gear_gloves_t1",
+     "gear_boots_t1"
+    ]
+   },
+   "t1vec@policy": {
+    "draw_calls": 980,
+    "ms": [
+     396.91,
+     418.82
+    ],
+    "ms_median": 418.82,
+    "primitives": 1953388,
+    "shown": [
+     "gear_helmet_t1",
+     "gear_body_armor_t1",
+     "gear_visor_t1",
+     "gear_headset_t1",
+     "gear_face_cover_t1",
+     "gear_tactical_rig_t1",
+     "gear_backpack_t1",
+     "gear_jacket_t1",
+     "gear_pants_t1",
+     "gear_gloves_t1",
+     "gear_boots_t1"
+    ]
+   },
+   "t1vec@raw": {
+    "draw_calls": 1528,
+    "ms": [
+     450.62,
+     480.06
+    ],
+    "ms_median": 480.06,
+    "primitives": 3037099,
+    "shown": [
+     "gear_helmet_t1",
+     "gear_body_armor_t1",
+     "gear_visor_t1",
+     "gear_headset_t1",
+     "gear_face_cover_t1",
+     "gear_tactical_rig_t1",
+     "gear_backpack_t1",
+     "gear_jacket_t1",
+     "gear_pants_t1",
+     "gear_gloves_t1",
+     "gear_boots_t1"
+    ]
+   }
+  },
+  "rigs": 6
+ },
+ "rejected_colour_merge_designs": {
+  "note": "merging the colour meshes (one mesh per material) cut draws further but measured slower on llvmpipe; see plan section 7",
+  "merged_colour_plus_shadow_mesh_3rounds": {
+   "frames": 40,
+   "kits": {
+    "none": {
+     "draw_calls": 511,
+     "ms": [
+      249.78,
+      255.82,
+      262.44
+     ],
+     "ms_median": 255.82,
+     "primitives": 1485337,
+     "shown": []
+    },
+    "t1ve@merged": {
+     "draw_calls": 583,
+     "ms": [
+      428.52,
+      433.66,
+      442.58
+     ],
+     "ms_median": 433.66,
+     "primitives": 2168377,
+     "shown": [
+      "gear_helmet_t1",
+      "gear_body_armor_t1",
+      "gear_visor_t1",
+      "gear_headset_t1",
+      "gear_face_cover_t1",
+      "gear_tactical_rig_t1",
+      "gear_backpack_t1"
+     ]
+    },
+    "t1ve@raw": {
+     "draw_calls": 1261,
+     "ms": [
+      378.2,
+      381.16,
+      394.41
+     ],
+     "ms_median": 381.16,
+     "primitives": 2282497,
+     "shown": [
+      "gear_helmet_t1",
+      "gear_body_armor_t1",
+      "gear_visor_t1",
+      "gear_headset_t1",
+      "gear_face_cover_t1",
+      "gear_tactical_rig_t1",
+      "gear_backpack_t1"
+     ]
+    },
+    "t1vec@merged": {
+     "draw_calls": 353,
+     "ms": [
+      442.97,
+      465.99,
+      492.38
+     ],
+     "ms_median": 465.99,
+     "primitives": 1840738,
+     "shown": [
+      "gear_helmet_t1",
+      "gear_body_armor_t1",
+      "gear_visor_t1",
+      "gear_headset_t1",
+      "gear_face_cover_t1",
+      "gear_tactical_rig_t1",
+      "gear_backpack_t1",
+      "gear_jacket_t1",
+      "gear_pants_t1",
+      "gear_gloves_t1",
+      "gear_boots_t1"
+     ]
+    },
+    "t1vec@policy": {
+     "draw_calls": 980,
+     "ms": [
+      407.95,
+      410.87,
+      426.03
+     ],
+     "ms_median": 410.87,
+     "primitives": 1953388,
+     "shown": [
+      "gear_helmet_t1",
+      "gear_body_armor_t1",
+      "gear_visor_t1",
+      "gear_headset_t1",
+      "gear_face_cover_t1",
+      "gear_tactical_rig_t1",
+      "gear_backpack_t1",
+      "gear_jacket_t1",
+      "gear_pants_t1",
+      "gear_gloves_t1",
+      "gear_boots_t1"
+     ]
+    },
+    "t1vec@raw": {
+     "draw_calls": 1528,
+     "ms": [
+      459.88,
+      464.4,
+      483.48
+     ],
+     "ms_median": 464.4,
+     "primitives": 3037099,
+     "shown": [
+      "gear_helmet_t1",
+      "gear_body_armor_t1",
+      "gear_visor_t1",
+      "gear_headset_t1",
+      "gear_face_cover_t1",
+      "gear_tactical_rig_t1",
+      "gear_backpack_t1",
+      "gear_jacket_t1",
+      "gear_pants_t1",
+      "gear_gloves_t1",
+      "gear_boots_t1"
+     ]
+    },
+    "t4vec@merged": {
+     "draw_calls": 365,
+     "ms": [
+      420.08,
+      433.16,
+      446.11
+     ],
+     "ms_median": 433.16,
+     "primitives": 1956046,
+     "shown": [
+      "gear_helmet_t4",
+      "gear_body_armor_t4",
+      "gear_visor_t4",
+      "gear_headset_t4",
+      "gear_face_cover_t4",
+      "gear_tactical_rig_t4",
+      "gear_backpack_t4",
+      "gear_jacket_t4",
+      "gear_pants_t4",
+      "gear_gloves_t4",
+      "gear_boots_t4"
+     ]
+    },
+    "t4vec@raw": {
+     "draw_calls": 1768,
+     "ms": [
+      455.5,
+      477.04,
+      513.05
+     ],
+     "ms_median": 477.04,
+     "primitives": 3316267,
+     "shown": [
+      "gear_helmet_t4",
+      "gear_body_armor_t4",
+      "gear_visor_t4",
+      "gear_headset_t4",
+      "gear_face_cover_t4",
+      "gear_tactical_rig_t4",
+      "gear_backpack_t4",
+      "gear_jacket_t4",
+      "gear_pants_t4",
+      "gear_gloves_t4",
+      "gear_boots_t4"
+     ]
+    }
+   },
+   "rigs": 6
+  }
+ }
+}

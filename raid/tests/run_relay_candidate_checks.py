@@ -70,6 +70,7 @@ TESTS = [
     ("test_item12_medium", "ITEM12_MEDIUM_TESTS "),
     ("test_item12_low", "ITEM12_LOW_TESTS "),
     ("test_road_kit", "ROAD_KIT_TESTS "),
+    ("test_road_batch", "ROAD_BATCH_TESTS "),
     # Rendered: real Play flow + mouse capture (xvfb-run, opengl3). Skipped with SKIP_RENDERED=1.
     ("test_ship_boarding_route", "SHIP_BOARDING_ROUTE_TESTS ", "rendered"),
     ("test_jump_tuning", "JUMP_TUNING_TESTS "),
@@ -80,6 +81,7 @@ TESTS = [
     ("test_p2_walls_fixes", "P2_WALLS_FIXES_TESTS ", "rendered"),
     ("test_gear_e2_art", "GEAR_E2_ART_TESTS ", "rendered"),
     ("test_gear_e3_art", "GEAR_E3_ART_TESTS ", "rendered"),
+    ("test_gear_batch", "GEAR_BATCH_TESTS "),
 ]
 RENDERED_TIMEOUT = 1800
 

@@ -95,14 +95,14 @@ func _ready():
 	scale = Vector3.ONE * SCALE
 	if skeleton != null:
 		_rest_foot = skeleton.get_bone_global_rest(skeleton.find_bone("foot_r")).origin.y
-		GearArt.show_worn(skeleton, worn, 0)
+		GearArt.show_worn_fast(skeleton, worn, 0)
 
 func _torso_gear() -> bool:
 	return "jacket_torso" in GearArt.covered(worn)
 
 func set_worn(ids: Array) -> void:
 	worn = ids.duplicate()
-	if skeleton != null: GearArt.show_worn(skeleton, worn, 0)
+	if skeleton != null: GearArt.show_worn_fast(skeleton, worn, 0)
 
 func outfit_pieces() -> Array:
 	return DefaultOutfit.pieces_on(skeleton)

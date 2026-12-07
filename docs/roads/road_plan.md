@@ -2,7 +2,7 @@
 
 [Raid City index](../raid_city_design.md) · related: [2. World layout](../raid_city/02_world_layout.md) · [3. Vehicles](../raid_city/03_vehicles.md) §3.5 · [5. Tech](../raid_city/05_tech_and_budgets.md) · [7. Build plan](../raid_city/07_build_plan.md)
 
-Status: **draft for review (Ori)**. Docs only; no game code, no assets, no pinned files touched. Dec 3 2026.
+Status: **R0 (c)(d) measurements added.** The class / route / phase plan is unchanged (Ori's 14 defaults stand). Frame-time figures in §7 now include a measured llvmpipe spike (relative only). Dec 7 2026.
 Q21 combat is decided ([§4.8](../raid_city/04_systems_integration.md#48-combat-q21-decided)) and is not reopened here.
 
 **Ask behind this doc.** Michael, Nov 16 via Ori: "roads on all the maps like going to the POI's etc" and "a variety, like some dirt roads to smaller POIs, guardrails, road signs, stop signs, traffic lights, etc."
@@ -352,10 +352,58 @@ Totals from [5.6](../raid_city/05_tech_and_budgets.md): draw calls ≤ 900 / 1,5
 
 VRAM line: the existing kit + B2 is **39.8 MB compressed** (*Artie estimate*); new sets in §3 are budgeted at ≤ 40 MB more, so about 80 MB total, **5.3% of the 1.5 GB Low ceiling**.
 
-**Why merging is the whole game (*estimate*).** Every Artie piece uses 4 materials, so 4 draws per instance. A straight 400 m arterial sightline is 50 runs. Unmerged, that is **200 draws, more than the Low road share by itself**. Merged into 32 m sub-chunks near the player and 128 m chunks beyond, the same sightline is about 4 materials × (4 near + 3 far chunks) = **28 draws**.
+**Why merging is the whole game (pre-measure estimate, kept for the record).** Every Artie piece uses 4 materials, so 4 draws per instance. A straight 400 m arterial sightline is 50 runs. Unmerged, that is **200 draws, more than the Low road share by itself**. Merged into 32 m sub-chunks near the player and 128 m chunks beyond, the same sightline is about 4 materials × (4 near + 3 far chunks) = **28 draws**.
 Triangles are not the problem: an arterial LOD0 run is 1,372 tris and LOD1 is 94, so 15 LOD0 runs plus a junction is about 23k tris, and the LOD1 tail to 300 m is under 10k per sightline. Draw calls and lights are the limits, as the Compatibility notes in [5.3](../raid_city/05_tech_and_budgets.md) already warn.
 
-**Honest status:** every figure above is a budget or an estimate. The Phase R0 spike measures a fixed camera path on the min-spec machine and replaces them with real numbers. `llvmpipe` results from the box are relative only.
+**R0 measurements (Dec 2026, this PR).** llvmpipe (software GL), Compatibility renderer, sun shadows on (4 cascades), 1280×720, median of 40 frames × 3 rounds. Same cameras and street / B2 scenes as the #44 bench (`raid/screenshots/road_kit/frame_time_bench.json`). These numbers are **relative only**; the box has no GPU, and min-spec machine numbers will replace them when that machine runs the same script (`raid/tests/road_r0_bench.gd`). Full JSON: `raid/screenshots/road_r0/frame_time_bench.json`.
+
+Street over baseline: **#44 raw +50.7 ms** (202 draws) → **this PR merged +37.0 ms** (40 draws). Full B2 bridge over baseline: **#44 raw +129.7 ms** (402 draws) → **this PR merged +73.6 ms** (86 draws). This re-run's own raw street LOD0 was 75.23 ms / 202 draws (should be close to #44).
+
+| Scene | Raw pieces (this re-run) | vs empty | Merged 32 m chunks + shadow budget | vs empty | MultiMesh instancing | Change (merged vs raw) |
+|---|---|---|---|---|---|---|
+| Street, all LOD0 | 202 draws, 75.23 ms  (#44 was 202 draws, 74.8 ms) | +50.56 ms | 40 draws, 68.27 ms | +43.60 ms | — | −9% frame time; draws 202→40 |
+| Street, LOD ranges | 202 draws, 68.07 ms  (#44 was 202 draws, 68.29 ms) | +43.40 ms | 40 draws, 61.67 ms | +37.00 ms | 202 draws, 73.8 ms | −9% frame time; draws 202→40 |
+| B2 bridge, all LOD0 | 402 draws, 153.41 ms  (#44 was 402 draws, 153.77 ms) | +128.74 ms | 96 draws, 138.12 ms | +113.45 ms | — | −10% frame time; draws 402→96 |
+| B2 bridge, LOD ranges | 351 draws, 119.59 ms  (#44 was 351 draws, 114.74 ms) | +94.92 ms | 86 draws, 98.27 ms | +73.60 ms | 237 draws, 107.13 ms | −18% frame time; draws 351→86 |
+| 400 m arterial sightline, LOD ranges | 457 draws, 59.86 ms | +35.19 ms | 70 draws, 51.71 ms | +27.04 ms | 369 draws, 64.14 ms | −14% frame time; draws 457→70 |
+| Empty ground (baseline) | 18 draws, 24.67 ms  (#44 was 18 draws, 24.11 ms) | — | — | — | — | — |
+
+Merge accounting (LOD0 surfaces after 32 m chunking: street: 68→24 LOD0 surfaces, 24 chunk meshes, 18 no-shadow surfaces; bridge: 102→31 LOD0 surfaces, 30 chunk meshes, 16 no-shadow surfaces; sightline: 204→52 LOD0 surfaces, 52 chunk meshes, 39 no-shadow surfaces). The plan's pre-measure estimate for a 400 m arterial was 200 unmerged draws vs 28 merged. Measured on this bench: **457 draws / 59.86 ms** raw vs **70 draws / 51.71 ms** merged. Turning the shadow budget off (every surface casts) on the street ranges view was 71.99 ms / 70 draws vs 61.67 ms / 40 with the budget on. MultiMesh instancing on the same street view was 73.8 ms / 202 draws (raw 68.07 ms / 202; merged 61.67 ms / 40).
+
+Chunk merging is the default going into R2. The MultiMesh path stays in the helper for props and glow quads (and as a comparison row). The shadow budget (flat road surfaces and small props cast no shadow; kerbs, trusses, rails, barriers and abutments still do) is on by default.
+
+
+**Lamp spike (R0 (d)), same B2 dusk camera, 24 `mk_light_*` markers.** Unshadowed lights, Compatibility cap 8 per mesh.
+
+| Setup | Draws | Frame time | Lights on | Max lights on one merged chunk | Glow quads |
+|---|---|---|---|---|---|
+| Raw pieces, no lamp lights | 326 | 144.97 ms | 0 | -1 | — |
+| Raw pieces, 24 marker lights (as #44 dusk shots) | 326 | 152.45 ms | 24 | -1 | — |
+| Merged, no lamp lights | 87 | 154.25 ms | 0 | 0 | — |
+| Merged, 24 marker lights | 87 | 165.07 ms | 24 | 22 | — |
+| Merged + lamp pool Low (4 + glow) | 88 | 157.3 ms | 4 | 4 | 20 |
+| Merged + lamp pool Medium (8 + glow) | 88 | 162.04 ms | 8 | 8 | 16 |
+| Merged + lamp pool High (12 + glow) | 88 | 162.04 ms | 10 | 8 | 14 |
+
+Lamp markers counted: 24. The Medium pool is the default (plan §6).
+
+**Gear (E3 full kit) draw budget, 6 rigs (R0, gear part).** Same box, same method as the E1/E2/E3 bench (`raid/tests/gear_e1_bench.gd`, 6 rigs in the default outfit, 40 frames × 3 rounds, median; relative only, llvmpipe). Kit = T1 "vec" (all 11 pieces) unless noted. Full JSON: `raid/screenshots/road_r0_gear/gear_frame_time_bench.json`.
+
+| Mode | Draws | Primitives | Frame time | What it is |
+|---|---|---|---|---|
+| Empty kit (default outfit only) | 511 | 1.49 M | 283 ms | baseline |
+| **Before**: per-piece nodes, every piece casts (E3, T1 full kit) | 1528 | 3.04 M | **505.6 ms** | |
+| Shadow budget only (small slots and covered outfit stop casting) | 980 | 1.95 M | 461.9 ms | `show_worn` default |
+| **After**: shadow budget + one LOD1 shadow proxy (`show_worn_fast`, the raid avatar) | 503 | 1.63 M | **430.9 ms** | −15% frame time, draws ÷3.0 |
+| T4 full kit before → after | 1768 → 551 | 3.32 M → 1.75 M | 527.4 → 428.2 ms | −19% |
+| T1 E1+E2 only ("ve") before → after | 1261 → 685 | 2.28 M → 1.98 M | 414.1 → 397.4 ms | −4% (these pieces are mostly small) |
+| Diagnostic: the kit casts nothing at all | 479 | 1.06 M | 382.5 ms | lower bound for any shadow trick |
+
+What changed: (1) gloves, visor, headset, face cover and the tactical rig cast no shadow (small, inside another layer's silhouette), and the default shirt / pants / boots stop casting once the E3 jacket / pants / boots cover them; (2) the casting pieces no longer cast themselves, one `GearShadowProxy` does: their LOD1 meshes (~40% of the triangles) merged into one skinned surface, `SHADOWS_ONLY`. The colour pass stays one node per piece, so ids, LOD, fit and the select stage are unchanged. All 44 gear glTFs share one 53-joint skin, so the proxy needs no bone remap (`test_gear_batch.gd` proves it). Pixel diff of the 5 review views against the old draw: mean 0.1–1.1 of 255, 0.4–2.8% of pixels differ by more than 8 levels (shadow edges only; max 171 at silhouette edges), see `gear_pixel_diff.json`.
+
+Dead ends, measured, not shipped: merging the gear's **colour** meshes into one surface per material (T1 full kit 34 → 9 surfaces, 1528 → 329 draws) was **slower** on llvmpipe than per-piece colour (423 vs 352 ms with shadows off), and one merged mesh that also casts doubled the shadow work (4.09 M prims vs 3.04 M) because per-piece culling per cascade is lost. Draw count alone is not the llvmpipe cost; the box can't judge a real GPU, where fewer draws should help more. Re-run the same script on the min-spec machine.
+
+Worth knowing for R2: the same lesson holds for roads. Chunk merging cut draws 4–6.5× but frame time only 9–18% on llvmpipe, and the merged dusk bridge is not faster than raw on llvmpipe (154 vs 145 ms without lamp lights). Treat draw counts as the CPU-side budget and the frame times above as relative.
 
 ## 8. Phases
 

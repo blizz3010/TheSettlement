@@ -1,0 +1,94 @@
+{
+ "frames": 40,
+ "lamp_markers": 24,
+ "res": "1280x720",
+ "results": {
+  "dusk_bridge_merged_all24": {
+   "draw_calls": 87,
+   "lights_on": 24,
+   "max_lights_per_chunk": 22,
+   "ms": [
+    168.21,
+    159.57,
+    165.07
+   ],
+   "ms_median": 165.07,
+   "primitives": 198690
+  },
+  "dusk_bridge_merged_nolights": {
+   "draw_calls": 87,
+   "lights_on": 0,
+   "max_lights_per_chunk": 0,
+   "ms": [
+    154.25,
+    161.65,
+    150.11
+   ],
+   "ms_median": 154.25,
+   "primitives": 198690
+  },
+  "dusk_bridge_merged_pool_high": {
+   "draw_calls": 88,
+   "glow_quads": 14,
+   "lights_on": 10,
+   "max_lights_per_chunk": 8,
+   "ms": [
+    184.83,
+    162.04,
+    151.43
+   ],
+   "ms_median": 162.04,
+   "primitives": 198718
+  },
+  "dusk_bridge_merged_pool_low": {
+   "draw_calls": 88,
+   "glow_quads": 20,
+   "lights_on": 4,
+   "max_lights_per_chunk": 4,
+   "ms": [
+    167.24,
+    155.16,
+    157.3
+   ],
+   "ms_median": 157.3,
+   "primitives": 198730
+  },
+  "dusk_bridge_merged_pool_medium": {
+   "draw_calls": 88,
+   "glow_quads": 16,
+   "lights_on": 8,
+   "max_lights_per_chunk": 8,
+   "ms": [
+    169.44,
+    162.04,
+    151.89
+   ],
+   "ms_median": 162.04,
+   "primitives": 198722
+  },
+  "dusk_bridge_raw_all24": {
+   "draw_calls": 326,
+   "lights_on": 24,
+   "max_lights_per_chunk": -1,
+   "ms": [
+    152.45,
+    160.46,
+    150.87
+   ],
+   "ms_median": 152.45,
+   "primitives": 115928
+  },
+  "dusk_bridge_raw_nolights": {
+   "draw_calls": 326,
+   "lights_on": 0,
+   "max_lights_per_chunk": -1,
+   "ms": [
+    148.9,
+    144.97,
+    139.12
+   ],
+   "ms_median": 144.97,
+   "primitives": 115928
+  }
+ }
+}
