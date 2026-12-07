@@ -6,6 +6,9 @@ extends RefCounted
 ## gear_body_armor_t4 "Ridgeline Composite" and the four visors gear_visor_t1..t4).
 ## E2 = headset, face cover, tactical rig and backpack for T1-T4 (16 pieces, Artie's gear_e2 handoff), with the
 ## e2_shown default show rule (rig / pack over the same-tier vest; head pieces not under another tier's helmet).
+## E3 = jacket, pants, gloves and boots for T1-T4 (16 pieces, Artie's gear_e3 handoff): clothing, always shown, worn
+## over the default outfit (the shirt / pants / boots stay on underneath, everywhere) and under E1 / E2. On the select
+## stage an E3 piece covers its procedural clothing-slot garment, so the default piece comes back under it.
 ## Each entry points at a skinned .gltf built by tools/blender_midstyle/build_gear_e0.py / _e1*.py on the
 ## Appearance-Proof rig (same bone names/rest pose as models/Appearance-Proof.glb), with an
 ## explicit LOD1 mesh (~40%) for the Psy mannequin, and an optional rendered icon.
@@ -80,6 +83,41 @@ const ART := {
 		"icon": "res://raid/assets/trader_icons/gear_tactical_rig_t4.png", "covers": [], "tri_budget": 14000},
 	"gear_backpack_t4": {"scene": "res://raid/assets/gear/t4/gear_backpack_t4.gltf", "mesh": "ExpeditionFrame",
 		"icon": "res://raid/assets/trader_icons/gear_backpack_t4.png", "covers": [], "tri_budget": 16000},
+	# E3 (Artie's gear_e3 handoff): jacket, pants, gloves, boots x T1-T4, skinned to the whole body (no show rule:
+	# clothing is always drawn). "covers" = the select stage's procedural garment for the same clothing slot.
+	# tri_budget = gear_tiers_plan.md 7b upper bound (jacket 8-14k, pants 6-10k, gloves 3-5k, boots 4-8k per pair).
+	"gear_jacket_t1": {"scene": "res://raid/assets/gear/t1/gear_jacket_t1.gltf", "mesh": "WorkJacket",
+		"icon": "res://raid/assets/trader_icons/gear_jacket_t1.png", "covers": ["jacket"], "tri_budget": 14000},
+	"gear_pants_t1": {"scene": "res://raid/assets/gear/t1/gear_pants_t1.gltf", "mesh": "WorkTrousers",
+		"icon": "res://raid/assets/trader_icons/gear_pants_t1.png", "covers": ["pants"], "tri_budget": 10000},
+	"gear_gloves_t1": {"scene": "res://raid/assets/gear/t1/gear_gloves_t1.gltf", "mesh": "KnitGloves",
+		"icon": "res://raid/assets/trader_icons/gear_gloves_t1.png", "covers": ["gloves"], "tri_budget": 5000},
+	"gear_boots_t1": {"scene": "res://raid/assets/gear/t1/gear_boots_t1.gltf", "mesh": "TrailBoots",
+		"icon": "res://raid/assets/trader_icons/gear_boots_t1.png", "covers": ["boots"], "tri_budget": 8000},
+	"gear_jacket_t2": {"scene": "res://raid/assets/gear/t2/gear_jacket_t2.gltf", "mesh": "LinedJacket",
+		"icon": "res://raid/assets/trader_icons/gear_jacket_t2.png", "covers": ["jacket"], "tri_budget": 14000},
+	"gear_pants_t2": {"scene": "res://raid/assets/gear/t2/gear_pants_t2.gltf", "mesh": "ReinforcedTrousers",
+		"icon": "res://raid/assets/trader_icons/gear_pants_t2.png", "covers": ["pants"], "tri_budget": 10000},
+	"gear_gloves_t2": {"scene": "res://raid/assets/gear/t2/gear_gloves_t2.gltf", "mesh": "LeatherGloves",
+		"icon": "res://raid/assets/trader_icons/gear_gloves_t2.png", "covers": ["gloves"], "tri_budget": 5000},
+	"gear_boots_t2": {"scene": "res://raid/assets/gear/t2/gear_boots_t2.gltf", "mesh": "HobnailBoots",
+		"icon": "res://raid/assets/trader_icons/gear_boots_t2.png", "covers": ["boots"], "tri_budget": 8000},
+	"gear_jacket_t3": {"scene": "res://raid/assets/gear/t3/gear_jacket_t3.gltf", "mesh": "RipstopShell",
+		"icon": "res://raid/assets/trader_icons/gear_jacket_t3.png", "covers": ["jacket"], "tri_budget": 14000},
+	"gear_pants_t3": {"scene": "res://raid/assets/gear/t3/gear_pants_t3.gltf", "mesh": "RipstopTrousers",
+		"icon": "res://raid/assets/trader_icons/gear_pants_t3.png", "covers": ["pants"], "tri_budget": 10000},
+	"gear_gloves_t3": {"scene": "res://raid/assets/gear/t3/gear_gloves_t3.gltf", "mesh": "InsulatedGloves",
+		"icon": "res://raid/assets/trader_icons/gear_gloves_t3.png", "covers": ["gloves"], "tri_budget": 5000},
+	"gear_boots_t3": {"scene": "res://raid/assets/gear/t3/gear_boots_t3.gltf", "mesh": "DropBoots",
+		"icon": "res://raid/assets/trader_icons/gear_boots_t3.png", "covers": ["boots"], "tri_budget": 8000},
+	"gear_jacket_t4": {"scene": "res://raid/assets/gear/t4/gear_jacket_t4.gltf", "mesh": "StormweaveShell",
+		"icon": "res://raid/assets/trader_icons/gear_jacket_t4.png", "covers": ["jacket"], "tri_budget": 14000},
+	"gear_pants_t4": {"scene": "res://raid/assets/gear/t4/gear_pants_t4.gltf", "mesh": "StormweaveTrousers",
+		"icon": "res://raid/assets/trader_icons/gear_pants_t4.png", "covers": ["pants"], "tri_budget": 10000},
+	"gear_gloves_t4": {"scene": "res://raid/assets/gear/t4/gear_gloves_t4.gltf", "mesh": "ShockproofGauntlets",
+		"icon": "res://raid/assets/trader_icons/gear_gloves_t4.png", "covers": ["gloves"], "tri_budget": 5000},
+	"gear_boots_t4": {"scene": "res://raid/assets/gear/t4/gear_boots_t4.gltf", "mesh": "ShockstepBoots",
+		"icon": "res://raid/assets/trader_icons/gear_boots_t4.png", "covers": ["boots"], "tri_budget": 8000},
 }
 const LOD1_SUFFIX := "_LOD1"
 static var _icons := {}
@@ -184,8 +222,14 @@ static func visor_shown(def_id: String, worn_ids: Array) -> bool:
 ## - face cover tN: hidden under a helmet of ANOTHER tier (no helmet, or the same tier, shows it).
 ## - headset tN: hidden under another tier's helmet, or next to a shown face cover of another tier (the cups
 ##   are placed around their own tier's helmet rim, visor flange and face cover).
-## Non-E2 ids always pass.
+## Non-E2 ids always pass (E3 clothing has no show rule: it is always drawn, under E1 / E2).
 const E2_SLOTS := ["headset", "face_cover", "tactical_rig", "backpack"]
+
+## E3 clothing slots (Defs.CLOTHING_SLOTS); "" for any other id.
+static func e3_slot(def_id: String) -> String:
+	for s in Defs.CLOTHING_SLOTS:
+		if def_id.begins_with("gear_" + s + "_t"): return s
+	return ""
 
 static func e2_slot(def_id: String) -> String:
 	for s in E2_SLOTS:

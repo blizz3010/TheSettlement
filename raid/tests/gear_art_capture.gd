@@ -8,6 +8,7 @@ extends SceneTree
 ## GEAR_TIER=1..4 (which art set is worn, default 3 = E0), GEAR_FMT=jpg (review JPEGs at q88, else PNG).
 ## GEAR_PART is a comma list (ui, studio, select, psy); select / psy run only that part (E1 review sheets); GEAR_VISOR=1 also equips the same-tier visor.
 ## GEAR_E2=1 also equips the same-tier headset + face cover (the rig + backpack are always equipped; E2 gave them art).
+## GEAR_E3=1 also equips the same-tier jacket + pants (gloves + boots are always equipped; E3 gave all four art).
 ## Third person in the settlement: gear_art_settlement_capture.gd. Timings: llvmpipe, relative only.
 const Defs = preload("res://raid/scripts/gear_tiers/gear_defs.gd")
 const Store = preload("res://raid/scripts/gear_tiers/gear_locker_store.gd")
@@ -102,6 +103,7 @@ func seed_t3():
 	var slots := ["helmet", "body_armor", "tactical_rig", "backpack", "gloves", "boots"]
 	if OS.get_environment("GEAR_VISOR") == "1": slots.append("visor")
 	if OS.get_environment("GEAR_E2") == "1": slots += ["headset", "face_cover"]   # E2 review: the full 7-piece kit
+	if OS.get_environment("GEAR_E3") == "1": slots += ["jacket", "pants"]   # E3 review: the full 11-piece kit (gloves / boots always equipped)
 	for slot in slots:
 		st.equip(st.grant(Defs.item_id(slot, TIER)))
 	if fallback_tier() > 0:

@@ -1,0 +1,96 @@
+{
+ "tier": 1,
+ "wave": "e3",
+ "tool": "tools/blender_midstyle/build_gear_e3.py",
+ "godot": "GODOT_E3_OK",
+ "godot_import": "t1/fit/godot_import_e3.json and gear_e3/godot_import_e3.json",
+ "byte_identical_rebuild": true,
+ "byte_identical_rebuild_report": "gear_e3/byte_identical_rebuild.json",
+ "textures": "referenced existing tier set, not shipped",
+ "texture_reuse_bytes": 1973544,
+ "pieces": {
+  "jacket": {
+   "id": "gear_jacket_t1",
+   "mesh": "WorkJacket",
+   "lod0_tris": 9542,
+   "lod1_tris": 3815,
+   "materials": [
+    "T1_Canvas",
+    "T1_Webbing",
+    "T1_Steel"
+   ]
+  },
+  "pants": {
+   "id": "gear_pants_t1",
+   "mesh": "WorkTrousers",
+   "lod0_tris": 6698,
+   "lod1_tris": 2679,
+   "materials": [
+    "T1_Canvas",
+    "T1_Webbing"
+   ]
+  },
+  "gloves": {
+   "id": "gear_gloves_t1",
+   "mesh": "KnitGloves",
+   "lod0_tris": 4920,
+   "lod1_tris": 1967,
+   "materials": [
+    "T1_Webbing"
+   ]
+  },
+  "boots": {
+   "id": "gear_boots_t1",
+   "mesh": "TrailBoots",
+   "lod0_tris": 7920,
+   "lod1_tris": 3167,
+   "materials": [
+    "T1_Canvas",
+    "T1_Webbing",
+    "T1_Steel"
+   ]
+  }
+ },
+ "files": {
+  "gear_jacket_t1.gltf": {
+   "bytes": 30868,
+   "md5": "af403be71056386e915e807311de1a3f"
+  },
+  "gear_jacket_t1.bin": {
+   "bytes": 620384,
+   "md5": "aa7b5ce183217c023ffcc2af5eac0b63"
+  },
+  "gear_pants_t1.gltf": {
+   "bytes": 27222,
+   "md5": "d92eb6de00b42d10edf30371da2cb927"
+  },
+  "gear_pants_t1.bin": {
+   "bytes": 440036,
+   "md5": "c52056326597b2c59bd846b1662ee5b6"
+  },
+  "gear_gloves_t1.gltf": {
+   "bytes": 23542,
+   "md5": "87b121d2b8013875ab80f711cd2a6e36"
+  },
+  "gear_gloves_t1.bin": {
+   "bytes": 413916,
+   "md5": "2563e77d6f99b6ae4f30d9dc98bd49b9"
+  },
+  "gear_boots_t1.gltf": {
+   "bytes": 30897,
+   "md5": "aef730e8a7acd95f998a746c13de7cf8"
+  },
+  "gear_boots_t1.bin": {
+   "bytes": 750492,
+   "md5": "d2cd32010a3a6f4615a0754d00375654"
+  }
+ },
+ "fit_summary": {
+  "under_pass": true,
+  "under_worst_mm": 1.2,
+  "under_worst": "jacket vs BulwarkCarrier idle +1.2 mm, 0 pokes all poses / vest\u00d7rig",
+  "skin": "pants, boots, gloves PASS vs default-outfit baseline; jacket armpit known limit (~10 mm deeper than shirt, fold only)"
+ },
+ "winding": "0 closed_neg, 0 open_inward on all four pieces",
+ "updated": "Sunday, Dec 6, 10:53 PM America/New_York"
+}
