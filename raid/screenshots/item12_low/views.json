@@ -1,0 +1,8 @@
+{
+ "hall_lantern_mount": [[0.7, -1.1, 1.0], [0, 0.1, 0], false, "mount"],
+ "hall_lantern_mount_wide": [[2.6, -2.2, 3.2], [0, -0.6, 0], true, "mount"],
+ "flowers_close": [[0.28, 0.22, 0.30], [0, 0.07, 0], false, "flower", 0],
+ "flowers_mid": [[0.9, 0.55, 1.1], [0, 0.05, 0], true, "flower", 0],
+ "stair_railing": [[-3.4, 1.5, 3.4], [0.8, 1.3, -1.6], true, "stair"],
+ "stair_close": [[-1.7, 1.2, 1.2], [0.0, 0.7, -1.2], false, "stair"]
+}

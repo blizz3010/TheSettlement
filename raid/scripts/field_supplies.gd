@@ -1,6 +1,7 @@
 extends RefCounted
 ## Visual-only, exact-scale field supplies. Credentials and text stay in raid_state.
 const STANDS=[preload("res://raid/assets/field_supplies/supply_stand_woodland.glb"),preload("res://raid/assets/field_supplies/supply_stand_saltflat.glb")]
+const Item12Low=preload("res://raid/scripts/item12/item12_low.gd")
 const PICKUPS={
 	"key":[preload("res://raid/assets/field_supplies/maintenance_key_woodland.glb"),preload("res://raid/assets/field_supplies/maintenance_key_saltflat.glb")],
 	"keycard":[preload("res://raid/assets/field_supplies/access_card_woodland.glb"),preload("res://raid/assets/field_supplies/access_card_saltflat.glb")],
@@ -12,7 +13,8 @@ const STAND_GROUND:=0.03
 const PICKUP_CENTRE:=0.9
 
 static func attach_stand(body:Node3D,saltflat:bool)->Node3D:
-	var art=STANDS[int(saltflat)].instantiate()
+	# Item 12 low #18: bevelled stand + tarp roll when the ship settlement turned it on (render-only).
+	var art=Item12Low.stand(STANDS[int(saltflat)],saltflat).instantiate()
 	art.name="SupplyStandArt";art.position.y=-0.4;body.add_child(art)
 	return art
 

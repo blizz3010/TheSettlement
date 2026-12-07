@@ -1,0 +1,56 @@
+{
+ "supply_stand_woodland": {
+  "tris_before": 564,
+  "tris_after": 6292,
+  "dims_before": [
+   1.4,
+   1.0,
+   0.8
+  ],
+  "dims_after": [
+   1.4025,
+   1.0,
+   0.8
+  ],
+  "shelf_z": 0.2,
+  "shelves": [
+   0.2,
+   0.201,
+   0.792
+  ],
+  "slots": [
+   "Stand_Steel_Woodland",
+   "Stand_Paint_Woodland",
+   "Stand_Trim_Woodland",
+   "Stand_Rust_Woodland",
+   "Stand_Tarp_Woodland"
+  ]
+ },
+ "supply_stand_saltflat": {
+  "tris_before": 564,
+  "tris_after": 6292,
+  "dims_before": [
+   1.4,
+   1.0,
+   0.8
+  ],
+  "dims_after": [
+   1.4025,
+   1.0,
+   0.8
+  ],
+  "shelf_z": 0.2,
+  "shelves": [
+   0.2,
+   0.201,
+   0.792
+  ],
+  "slots": [
+   "Stand_Steel_SaltFlat",
+   "Stand_Paint_SaltFlat",
+   "Stand_Trim_SaltFlat",
+   "Stand_Rust_SaltFlat",
+   "Stand_Tarp_Saltflat"
+  ]
+ }
+}
