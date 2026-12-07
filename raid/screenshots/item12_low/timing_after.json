@@ -1,0 +1,32 @@
+{
+ "flowers_mid": {
+  "draws": 4414,
+  "median_ms": 10756.5,
+  "prims": 15597683,
+  "runs": [
+   8980.63,
+   10756.5,
+   11177.47
+  ]
+ },
+ "hall_lantern_mount_wide": {
+  "draws": 1588,
+  "median_ms": 2650.95,
+  "prims": 4947367,
+  "runs": [
+   2282.85,
+   2650.95,
+   2766.76
+  ]
+ },
+ "stair_railing": {
+  "draws": 9979,
+  "median_ms": 7744.45,
+  "prims": 15323257,
+  "runs": [
+   6280.3,
+   7744.45,
+   7934.34
+  ]
+ }
+}

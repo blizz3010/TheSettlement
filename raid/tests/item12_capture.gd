@@ -74,11 +74,12 @@ func run():
 		await get_tree().process_frame
 	world = get_tree().current_scene
 	var has_i12 := ResourceLoader.exists("res://raid/scripts/item12/item12_medium.gd") and OS.get_environment("ITEM12_MEDIUM") != "off"
+	var has_low := ResourceLoader.exists("res://raid/scripts/item12/item12_low.gd") and OS.get_environment("ITEM12_LOW") != "off"
 	var settle := Time.get_ticks_msec() + 900000
 	while Time.get_ticks_msec() < settle:
-		if world.has_meta("staff_npcs") and (world.has_meta("item12_medium") or not has_i12): break
+		if world.has_meta("staff_npcs") and (world.has_meta("item12_medium") or not has_i12) and (world.has_meta("item12_low") or not has_low): break
 		await get_tree().process_frame
-	log_("staff " + str(world.has_meta("staff_npcs")) + " item12_medium " + str(world.get_meta("item12_medium", "n/a")))
+	log_("staff " + str(world.has_meta("staff_npcs")) + " item12_medium " + str(world.has_meta("item12_medium")) + " item12_low " + str(world.get_meta("item12_low", "n/a")))
 	for i in 30: await get_tree().process_frame
 	world.player.enabled = false
 	for child in world.get_children():
@@ -141,14 +142,59 @@ func aabb_of(n: Node3D) -> AABB:
 func shots():
 	# Fixed hand-picked views (I12_VIEWS json: name -> [camera, look-at, time it?]) so before/after match.
 	var views: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(OS.get_environment("I12_VIEWS").strip_edges()))
+	# I12_PIECES=1: place a code-native stair + railing on the first clear plaza spot (same spot before/after)
+	var spawn: Vector3 = world.player.global_position
+	var stair_at := Vector3.ZERO
+	if OS.get_environment("I12_PIECES") == "1" and world.get("pieces") is Node:
+		var space: PhysicsDirectSpaceState3D = world.get_world_3d().direct_space_state
+		await get_tree().physics_frame
+		for c in [Vector2(6, -4), Vector2(-6, -4), Vector2(10, 0), Vector2(-10, 0), Vector2(6, 4), Vector2(-6, 4), Vector2(0, 7), Vector2(12, -8), Vector2(-12, -8), Vector2(0, -8)]:
+			var ray := PhysicsRayQueryParameters3D.create(Vector3(c.x, 6.0, c.y), Vector3(c.x, -3.0, c.y))
+			var hit: Dictionary = space.intersect_ray(ray)
+			if hit.is_empty(): continue
+			var g: Vector3 = hit.position
+			var box := PhysicsShapeQueryParameters3D.new()
+			var bs := BoxShape3D.new(); bs.size = Vector3(7.0, 3.6, 8.0); box.shape = bs
+			box.transform = Transform3D(Basis.IDENTITY, g + Vector3(1.0, 0.3 + 1.8, -1.5))
+			if space.intersect_shape(box, 4).is_empty() and g.y < 1.0:
+				stair_at = g; break
+		log_("stair spot " + str(stair_at))
+		if stair_at != Vector3.ZERO:
+			var st = load("res://scripts/stair_geometry.gd").assembly(true, Vector2i.ZERO); st.name = "StairsCapture"
+			world.pieces.add_child(st); st.global_position = stair_at
+			var rl = load("res://scripts/railing_geometry.gd").assembly(true, Vector2i.ZERO, 0); rl.name = "RailingCapture"
+			world.pieces.add_child(rl); rl.global_position = stair_at + Vector3(2.4, 0, -0.5)
+		for i in 4: await get_tree().process_frame
 	var cam := Camera3D.new(); cam.fov = 55; cam.near = 0.05; cam.far = 800; world.add_child(cam)
 	var timing := {}
 	var only := OS.get_environment("I12_ONLY").strip_edges()
 	for id in views:
 		if only != "" and not (id in only.split(",")): continue
 		var p: Array = views[id]
-		cam.global_position = Vector3(p[0][0], p[0][1], p[0][2]); cam.current = true
-		cam.look_at(Vector3(p[1][0], p[1][1], p[1][2]))
+		var kind: String = str(p[3]) if p.size() > 3 else ""
+		var cpos := Vector3(p[0][0], p[0][1], p[0][2]); var tpos := Vector3(p[1][0], p[1][1], p[1][2])
+		if kind == "stair":
+			if stair_at == Vector3.ZERO: continue
+			cpos += stair_at; tpos += stair_at
+		elif kind == "mount":
+			var mm: Node = world.get_node_or_null("TownHallLanternMounts")
+			if mm == null: continue
+			var ms: Array = mm.find_children("*", "MeshInstance3D", true, false)
+			var acc := Vector3.ZERO
+			for k in mini(4, ms.size()): acc += (ms[k].global_transform * ms[k].get_aabb()).get_center()
+			acc /= float(mini(4, ms.size()))
+			cpos += acc; tpos += acc
+		elif kind == "flower":
+			var tgt := Vector3.ZERO; var found := false
+			for mmi in world.find_children("*ground_flowers_purple*", "MultiMeshInstance3D", true, false):
+				if String(mmi.name).ends_with("_Item12Near") or mmi.multimesh == null or mmi.multimesh.instance_count < 1: continue
+				tgt = mmi.global_transform * mmi.multimesh.get_instance_transform(mini(int(p[4]) if p.size() > 4 else 0, mmi.multimesh.instance_count - 1)).origin
+				found = true; break
+			if not found: continue
+			cpos += tgt; tpos += tgt
+			log_("flower target " + str(tgt))
+		cam.global_position = cpos; cam.current = true
+		cam.look_at(tpos)
 		await shot(id)
 		if p[2]:
 			var runs := []
