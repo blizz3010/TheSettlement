@@ -37,6 +37,8 @@ The plan starts with **one city district** and ends with flying cars and parties
 | 8 | [Open questions](raid_city/08_open_questions.md) | 23 questions for Michael, with proposed defaults; Q21 resolved |
 
 Also included: [`raid_city/region_sketch.png`](raid_city/region_sketch.png) (generated top-down sketch; script in `raid_city/tools/region_sketch.py`) and the four mockups.
+
+Road plan for TASKS item 20 (road classes, route network, props, traffic and police chase, day-night, budget, phases): [`roads/road_plan.md`](roads/road_plan.md).
 The `raid_city/.gdignore` file keeps Godot from importing any of it.
 
 ## Recently decided

@@ -1,0 +1,9219 @@
+{
+ "asset_group": "city_road_kit",
+ "units": "meters",
+ "up": "+Y (glTF)",
+ "front": "+Z (glTF) = Blender -Y",
+ "budget_source": "docs/raid_city/05_tech_and_budgets.md + city_asset_plan.md section 3",
+ "vram_model": "RGBA8 with full mip chain = w*h*4*4/3 bytes (uncompressed); VRAM-compressed (BC7/DXT) estimated at 1/4. Textures shared between assets are counted once in the folder total and in full for each asset that uses them.",
+ "low_budget_vram_MB": 1500,
+ "assets": {
+  "city_junction_art_3way": {
+   "nodes": {
+    "city_junction_art_3way_LOD1": {
+     "tris": 277,
+     "primitives": 4,
+     "materials": 4,
+     "size_xyz_m": [
+      22,
+      0.15,
+      22
+     ],
+     "min": [
+      -11,
+      0,
+      -11
+     ],
+     "max": [
+      11,
+      0.15,
+      11
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_junction_art_3way_LOD0": {
+     "tris": 2611,
+     "primitives": 4,
+     "materials": 4,
+     "size_xyz_m": [
+      22,
+      0.15,
+      22
+     ],
+     "min": [
+      -11,
+      0,
+      -11
+     ],
+     "max": [
+      11,
+      0.15,
+      11
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_junction_art_3way_col": {
+     "tris": 92,
+     "primitives": 1,
+     "materials": 0,
+     "size_xyz_m": [
+      23.0,
+      0.35,
+      22.5
+     ],
+     "min": [
+      -11.5,
+      -0.2,
+      -11.5
+     ],
+     "max": [
+      11.5,
+      0.15,
+      11
+     ],
+     "hidden_KHR_node_visibility": true
+    }
+   },
+   "markers": {},
+   "snaps": {
+    "snap_east": {
+     "translation_m": [
+      11,
+      0,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ]
+    },
+    "snap_west": {
+     "translation_m": [
+      -11,
+      0,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ]
+    },
+    "snap_south": {
+     "translation_m": [
+      0,
+      0,
+      -11
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    }
+   },
+   "lod1_ratio": 0.106,
+   "budget": {
+    "LOD0_range": [
+     1000,
+     3000
+    ],
+    "LOD1_max": 500,
+    "LOD0_ok": true,
+    "LOD0_below_range": false,
+    "LOD1_ok": true
+   },
+   "material_count": 4,
+   "materials": [
+    "CT_Asphalt",
+    "CT_Concrete",
+    "CT_Pavers",
+    "CT_RoadMark"
+   ],
+   "draw_calls_per_LOD": 4,
+   "double_sided_materials": [],
+   "emissive_materials": [],
+   "alpha_mask_materials": [
+    "CT_RoadMark"
+   ],
+   "textures": [
+    "textures/ct_asphalt_base.jpg",
+    "textures/ct_asphalt_normal.jpg",
+    "textures/ct_asphalt_orm.jpg",
+    "textures/ct_concrete_base.jpg",
+    "textures/ct_concrete_normal.jpg",
+    "textures/ct_concrete_orm.jpg",
+    "textures/ct_pavers_base.jpg",
+    "textures/ct_pavers_normal.jpg",
+    "textures/ct_pavers_orm.jpg",
+    "textures/ct_roadmark_base.png"
+   ],
+   "vram_MB": {
+    "uncompressed_with_mips": 111.8,
+    "vram_compressed_est": 28.0
+   },
+   "bytes_gltf": 12551,
+   "bytes_bin": 160916,
+   "sha256": {
+    "city_junction_art_3way.gltf": "516891e1ff565d1399f77507b9514e45400a7aa0a6355adb89fe257713c02ed2",
+    "city_junction_art_3way.bin": "ddacd106d1c729c9c991c072e80afca44672936297ef062f55172de9ff485e62"
+   }
+  },
+  "city_junction_art_4way": {
+   "nodes": {
+    "city_junction_art_4way_LOD1": {
+     "tris": 392,
+     "primitives": 4,
+     "materials": 4,
+     "size_xyz_m": [
+      22,
+      0.15,
+      22
+     ],
+     "min": [
+      -11,
+      0,
+      -11
+     ],
+     "max": [
+      11,
+      0.15,
+      11
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_junction_art_4way_LOD0": {
+     "tris": 2208,
+     "primitives": 4,
+     "materials": 4,
+     "size_xyz_m": [
+      22,
+      0.15,
+      22
+     ],
+     "min": [
+      -11,
+      0,
+      -11
+     ],
+     "max": [
+      11,
+      0.15,
+      11
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_junction_art_4way_col": {
+     "tris": 124,
+     "primitives": 1,
+     "materials": 0,
+     "size_xyz_m": [
+      23.0,
+      0.35,
+      23.0
+     ],
+     "min": [
+      -11.5,
+      -0.2,
+      -11.5
+     ],
+     "max": [
+      11.5,
+      0.15,
+      11.5
+     ],
+     "hidden_KHR_node_visibility": true
+    }
+   },
+   "markers": {},
+   "snaps": {
+    "snap_east": {
+     "translation_m": [
+      11,
+      0,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ]
+    },
+    "snap_north": {
+     "translation_m": [
+      0,
+      0,
+      11
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "snap_west": {
+     "translation_m": [
+      -11,
+      0,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ]
+    },
+    "snap_south": {
+     "translation_m": [
+      0,
+      0,
+      -11
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    }
+   },
+   "lod1_ratio": 0.178,
+   "budget": {
+    "LOD0_range": [
+     1000,
+     3000
+    ],
+    "LOD1_max": 500,
+    "LOD0_ok": true,
+    "LOD0_below_range": false,
+    "LOD1_ok": true
+   },
+   "material_count": 4,
+   "materials": [
+    "CT_Asphalt",
+    "CT_Concrete",
+    "CT_Pavers",
+    "CT_RoadMark"
+   ],
+   "draw_calls_per_LOD": 4,
+   "double_sided_materials": [],
+   "emissive_materials": [],
+   "alpha_mask_materials": [
+    "CT_RoadMark"
+   ],
+   "textures": [
+    "textures/ct_asphalt_base.jpg",
+    "textures/ct_asphalt_normal.jpg",
+    "textures/ct_asphalt_orm.jpg",
+    "textures/ct_concrete_base.jpg",
+    "textures/ct_concrete_normal.jpg",
+    "textures/ct_concrete_orm.jpg",
+    "textures/ct_pavers_base.jpg",
+    "textures/ct_pavers_normal.jpg",
+    "textures/ct_pavers_orm.jpg",
+    "textures/ct_roadmark_base.png"
+   ],
+   "vram_MB": {
+    "uncompressed_with_mips": 111.8,
+    "vram_compressed_est": 28.0
+   },
+   "bytes_gltf": 12662,
+   "bytes_bin": 129976,
+   "sha256": {
+    "city_junction_art_4way.gltf": "a2f1c43199d5e0308b42f04cea4481b5385cfb471e123c39564863e8baf351f0",
+    "city_junction_art_4way.bin": "60a6f1465bbb5c8edc383150a149af5d90beea21204754b5a58679b0c2366d26"
+   }
+  },
+  "city_junction_res_3way": {
+   "nodes": {
+    "city_junction_res_3way_LOD1": {
+     "tris": 94,
+     "primitives": 4,
+     "materials": 4,
+     "size_xyz_m": [
+      10.5,
+      0.15,
+      10.5
+     ],
+     "min": [
+      -5.25,
+      0,
+      -5.25
+     ],
+     "max": [
+      5.25,
+      0.15,
+      5.25
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_junction_res_3way_LOD0": {
+     "tris": 846,
+     "primitives": 4,
+     "materials": 4,
+     "size_xyz_m": [
+      10.5,
+      0.15,
+      10.5
+     ],
+     "min": [
+      -5.25,
+      0,
+      -5.25
+     ],
+     "max": [
+      5.25,
+      0.15,
+      5.25
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_junction_res_3way_col": {
+     "tris": 56,
+     "primitives": 1,
+     "materials": 0,
+     "size_xyz_m": [
+      10.5,
+      0.35,
+      10.5
+     ],
+     "min": [
+      -5.25,
+      -0.2,
+      -5.25
+     ],
+     "max": [
+      5.25,
+      0.15,
+      5.25
+     ],
+     "hidden_KHR_node_visibility": true
+    }
+   },
+   "markers": {},
+   "snaps": {
+    "snap_east": {
+     "translation_m": [
+      5.25,
+      0,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ]
+    },
+    "snap_west": {
+     "translation_m": [
+      -5.25,
+      0,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ]
+    },
+    "snap_south": {
+     "translation_m": [
+      0,
+      0,
+      -5.25
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    }
+   },
+   "lod1_ratio": 0.111,
+   "budget": {
+    "LOD0_range": [
+     1000,
+     3000
+    ],
+    "LOD1_max": 500,
+    "LOD0_ok": false,
+    "LOD0_below_range": true,
+    "LOD1_ok": true
+   },
+   "material_count": 4,
+   "materials": [
+    "CT_Asphalt",
+    "CT_Concrete",
+    "CT_Pavers",
+    "CT_RoadMark"
+   ],
+   "draw_calls_per_LOD": 4,
+   "double_sided_materials": [],
+   "emissive_materials": [],
+   "alpha_mask_materials": [
+    "CT_RoadMark"
+   ],
+   "textures": [
+    "textures/ct_asphalt_base.jpg",
+    "textures/ct_asphalt_normal.jpg",
+    "textures/ct_asphalt_orm.jpg",
+    "textures/ct_concrete_base.jpg",
+    "textures/ct_concrete_normal.jpg",
+    "textures/ct_concrete_orm.jpg",
+    "textures/ct_pavers_base.jpg",
+    "textures/ct_pavers_normal.jpg",
+    "textures/ct_pavers_orm.jpg",
+    "textures/ct_roadmark_base.png"
+   ],
+   "vram_MB": {
+    "uncompressed_with_mips": 111.8,
+    "vram_compressed_est": 28.0
+   },
+   "bytes_gltf": 12551,
+   "bytes_bin": 58356,
+   "sha256": {
+    "city_junction_res_3way.gltf": "22808efeeeb52008e6444a06af4927e13939680517dbe370b934ef05dc00011a",
+    "city_junction_res_3way.bin": "9c6d9d6a7e0f67b274f256d63163da3ec2ac26d733a32cc58bdc4853de250d0c"
+   }
+  },
+  "city_junction_res_4way": {
+   "nodes": {
+    "city_junction_res_4way_LOD1": {
+     "tris": 148,
+     "primitives": 4,
+     "materials": 4,
+     "size_xyz_m": [
+      10.5,
+      0.15,
+      10.5
+     ],
+     "min": [
+      -5.25,
+      0,
+      -5.25
+     ],
+     "max": [
+      5.25,
+      0.15,
+      5.25
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_junction_res_4way_LOD0": {
+     "tris": 516,
+     "primitives": 4,
+     "materials": 4,
+     "size_xyz_m": [
+      10.5,
+      0.15,
+      10.5
+     ],
+     "min": [
+      -5.25,
+      0,
+      -5.25
+     ],
+     "max": [
+      5.25,
+      0.15,
+      5.25
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_junction_res_4way_col": {
+     "tris": 76,
+     "primitives": 1,
+     "materials": 0,
+     "size_xyz_m": [
+      10.5,
+      0.35,
+      10.5
+     ],
+     "min": [
+      -5.25,
+      -0.2,
+      -5.25
+     ],
+     "max": [
+      5.25,
+      0.15,
+      5.25
+     ],
+     "hidden_KHR_node_visibility": true
+    }
+   },
+   "markers": {},
+   "snaps": {
+    "snap_east": {
+     "translation_m": [
+      5.25,
+      0,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ]
+    },
+    "snap_north": {
+     "translation_m": [
+      0,
+      0,
+      5.25
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "snap_west": {
+     "translation_m": [
+      -5.25,
+      0,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ]
+    },
+    "snap_south": {
+     "translation_m": [
+      0,
+      0,
+      -5.25
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    }
+   },
+   "lod1_ratio": 0.287,
+   "budget": {
+    "LOD0_range": [
+     1000,
+     3000
+    ],
+    "LOD1_max": 500,
+    "LOD0_ok": false,
+    "LOD0_below_range": true,
+    "LOD1_ok": true
+   },
+   "material_count": 4,
+   "materials": [
+    "CT_Asphalt",
+    "CT_Concrete",
+    "CT_Pavers",
+    "CT_RoadMark"
+   ],
+   "draw_calls_per_LOD": 4,
+   "double_sided_materials": [],
+   "emissive_materials": [],
+   "alpha_mask_materials": [
+    "CT_RoadMark"
+   ],
+   "textures": [
+    "textures/ct_asphalt_base.jpg",
+    "textures/ct_asphalt_normal.jpg",
+    "textures/ct_asphalt_orm.jpg",
+    "textures/ct_concrete_base.jpg",
+    "textures/ct_concrete_normal.jpg",
+    "textures/ct_concrete_orm.jpg",
+    "textures/ct_pavers_base.jpg",
+    "textures/ct_pavers_normal.jpg",
+    "textures/ct_pavers_orm.jpg",
+    "textures/ct_roadmark_base.png"
+   ],
+   "vram_MB": {
+    "uncompressed_with_mips": 111.8,
+    "vram_compressed_est": 28.0
+   },
+   "bytes_gltf": 12674,
+   "bytes_bin": 36456,
+   "sha256": {
+    "city_junction_res_4way.gltf": "6f6f7b497e630385b87254642f162f12385b196650fb006077ada96d67d269b3",
+    "city_junction_res_4way.bin": "faff74b5160fa838e8473f1a2df9de881ac770a616dd44f41d0dffac6f272ef3"
+   }
+  },
+  "city_kerb_8m": {
+   "nodes": {
+    "city_kerb_8m_LOD1": {
+     "tris": 12,
+     "primitives": 1,
+     "materials": 1,
+     "size_xyz_m": [
+      0.55,
+      0.15,
+      8
+     ],
+     "min": [
+      -0.3,
+      0,
+      0
+     ],
+     "max": [
+      0.25,
+      0.15,
+      8
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_kerb_8m_LOD0": {
+     "tris": 178,
+     "primitives": 1,
+     "materials": 1,
+     "size_xyz_m": [
+      0.55,
+      0.15,
+      8
+     ],
+     "min": [
+      -0.3,
+      0,
+      0
+     ],
+     "max": [
+      0.25,
+      0.15,
+      8
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_kerb_8m_col": {
+     "tris": 12,
+     "primitives": 1,
+     "materials": 0,
+     "size_xyz_m": [
+      0.25,
+      0.15,
+      8
+     ],
+     "min": [
+      0,
+      0,
+      0
+     ],
+     "max": [
+      0.25,
+      0.15,
+      8
+     ],
+     "hidden_KHR_node_visibility": true
+    }
+   },
+   "markers": {},
+   "snaps": {
+    "snap_start": {
+     "translation_m": [
+      0,
+      0,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "snap_end": {
+     "translation_m": [
+      0,
+      0,
+      8
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "lod1_ratio": 0.067,
+   "budget": {
+    "LOD0_range": [
+     400,
+     1000
+    ],
+    "LOD1_max": 200,
+    "LOD0_ok": false,
+    "LOD0_below_range": true,
+    "LOD1_ok": true
+   },
+   "material_count": 1,
+   "materials": [
+    "CT_Concrete"
+   ],
+   "draw_calls_per_LOD": 1,
+   "double_sided_materials": [],
+   "emissive_materials": [],
+   "alpha_mask_materials": [],
+   "textures": [
+    "textures/ct_concrete_base.jpg",
+    "textures/ct_concrete_normal.jpg",
+    "textures/ct_concrete_orm.jpg"
+   ],
+   "vram_MB": {
+    "uncompressed_with_mips": 16.8,
+    "vram_compressed_est": 4.2
+   },
+   "bytes_gltf": 4537,
+   "bytes_bin": 11388,
+   "sha256": {
+    "city_kerb_8m.gltf": "4a4961292ca1f2d517122ed9bf9571cac1540e59bef0e0d9c453b981f267ae24",
+    "city_kerb_8m.bin": "06f2277ae81be11751b904b687313da02dddf278d087ebfd5a19d90cc6770879"
+   }
+  },
+  "city_road_alley_8m": {
+   "nodes": {
+    "city_road_alley_8m_LOD1": {
+     "tris": 20,
+     "primitives": 2,
+     "materials": 2,
+     "size_xyz_m": [
+      4,
+      0.04,
+      8
+     ],
+     "min": [
+      -2,
+      -0.04,
+      0
+     ],
+     "max": [
+      2,
+      0,
+      8
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_road_alley_8m_LOD0": {
+     "tris": 162,
+     "primitives": 3,
+     "materials": 3,
+     "size_xyz_m": [
+      4,
+      0.168,
+      8
+     ],
+     "min": [
+      -2,
+      -0.16,
+      0
+     ],
+     "max": [
+      2,
+      0.008,
+      8
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_road_alley_8m_col": {
+     "tris": 12,
+     "primitives": 1,
+     "materials": 0,
+     "size_xyz_m": [
+      4,
+      0.2,
+      8
+     ],
+     "min": [
+      -2,
+      -0.2,
+      0
+     ],
+     "max": [
+      2,
+      0,
+      8
+     ],
+     "hidden_KHR_node_visibility": true
+    }
+   },
+   "markers": {},
+   "snaps": {
+    "snap_start": {
+     "translation_m": [
+      0,
+      0,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "snap_end": {
+     "translation_m": [
+      0,
+      0,
+      8
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "snap_left": {
+     "translation_m": [
+      2,
+      0,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ]
+    },
+    "snap_right": {
+     "translation_m": [
+      -2,
+      0,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ]
+    }
+   },
+   "lod1_ratio": 0.123,
+   "material_count": 3,
+   "materials": [
+    "CT_Asphalt",
+    "CT_Concrete",
+    "CT_RoadMark"
+   ],
+   "draw_calls_per_LOD": 3,
+   "double_sided_materials": [],
+   "emissive_materials": [],
+   "alpha_mask_materials": [
+    "CT_RoadMark"
+   ],
+   "textures": [
+    "textures/ct_asphalt_base.jpg",
+    "textures/ct_asphalt_normal.jpg",
+    "textures/ct_asphalt_orm.jpg",
+    "textures/ct_concrete_base.jpg",
+    "textures/ct_concrete_normal.jpg",
+    "textures/ct_concrete_orm.jpg",
+    "textures/ct_roadmark_base.png"
+   ],
+   "vram_MB": {
+    "uncompressed_with_mips": 61.5,
+    "vram_compressed_est": 15.4
+   },
+   "bytes_gltf": 8946,
+   "bytes_bin": 11948,
+   "sha256": {
+    "city_road_alley_8m.gltf": "8d946628f5aa513e9125c6eb7fbf93a8e477967c3b9a50ef01b3288bcc13bac4",
+    "city_road_alley_8m.bin": "a16a384fa01e8e8f216f304870c6249acd85becc98da3558d919f348150e7943"
+   }
+  },
+  "city_road_art_8m": {
+   "nodes": {
+    "city_road_art_8m_LOD1": {
+     "tris": 82,
+     "primitives": 4,
+     "materials": 4,
+     "size_xyz_m": [
+      22,
+      0.15,
+      8
+     ],
+     "min": [
+      -11,
+      0,
+      0
+     ],
+     "max": [
+      11,
+      0.15,
+      8
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_road_art_8m_LOD0": {
+     "tris": 1328,
+     "primitives": 4,
+     "materials": 4,
+     "size_xyz_m": [
+      22,
+      0.29,
+      8
+     ],
+     "min": [
+      -11,
+      -0.14,
+      0
+     ],
+     "max": [
+      11,
+      0.15,
+      8
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_road_art_8m_col": {
+     "tris": 48,
+     "primitives": 1,
+     "materials": 0,
+     "size_xyz_m": [
+      22,
+      0.35,
+      8
+     ],
+     "min": [
+      -11,
+      -0.2,
+      0
+     ],
+     "max": [
+      11,
+      0.15,
+      8
+     ],
+     "hidden_KHR_node_visibility": true
+    }
+   },
+   "markers": {},
+   "snaps": {
+    "snap_start": {
+     "translation_m": [
+      0,
+      0,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "snap_end": {
+     "translation_m": [
+      0,
+      0,
+      8
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "snap_left": {
+     "translation_m": [
+      11,
+      0,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ]
+    },
+    "snap_right": {
+     "translation_m": [
+      -11,
+      0,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ]
+    }
+   },
+   "lod1_ratio": 0.062,
+   "budget": {
+    "LOD0_range": [
+     800,
+     1500
+    ],
+    "LOD1_max": 300,
+    "LOD0_ok": true,
+    "LOD0_below_range": false,
+    "LOD1_ok": true
+   },
+   "material_count": 4,
+   "materials": [
+    "CT_Asphalt",
+    "CT_Concrete",
+    "CT_Pavers",
+    "CT_RoadMark"
+   ],
+   "draw_calls_per_LOD": 4,
+   "double_sided_materials": [],
+   "emissive_materials": [],
+   "alpha_mask_materials": [
+    "CT_RoadMark"
+   ],
+   "textures": [
+    "textures/ct_asphalt_base.jpg",
+    "textures/ct_asphalt_normal.jpg",
+    "textures/ct_asphalt_orm.jpg",
+    "textures/ct_concrete_base.jpg",
+    "textures/ct_concrete_normal.jpg",
+    "textures/ct_concrete_orm.jpg",
+    "textures/ct_pavers_base.jpg",
+    "textures/ct_pavers_normal.jpg",
+    "textures/ct_pavers_orm.jpg",
+    "textures/ct_roadmark_base.png"
+   ],
+   "vram_MB": {
+    "uncompressed_with_mips": 111.8,
+    "vram_compressed_est": 28.0
+   },
+   "bytes_gltf": 12667,
+   "bytes_bin": 90252,
+   "sha256": {
+    "city_road_art_8m.gltf": "0868dfe14b1a3e80acb6aad540ed8463353a53652c1cc7f1f2f91c6dc996b871",
+    "city_road_art_8m.bin": "b85be50e4a7f6a78d99caf0a44a0bed68461ef62dba242e528582b1e45fa15a4"
+   }
+  },
+  "city_road_art_8m_b": {
+   "nodes": {
+    "city_road_art_8m_b_LOD1": {
+     "tris": 82,
+     "primitives": 4,
+     "materials": 4,
+     "size_xyz_m": [
+      22,
+      0.15,
+      8
+     ],
+     "min": [
+      -11,
+      0,
+      0
+     ],
+     "max": [
+      11,
+      0.15,
+      8
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_road_art_8m_b_LOD0": {
+     "tris": 1380,
+     "primitives": 4,
+     "materials": 4,
+     "size_xyz_m": [
+      22,
+      0.29,
+      8
+     ],
+     "min": [
+      -11,
+      -0.14,
+      0
+     ],
+     "max": [
+      11,
+      0.15,
+      8
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_road_art_8m_b_col": {
+     "tris": 48,
+     "primitives": 1,
+     "materials": 0,
+     "size_xyz_m": [
+      22,
+      0.35,
+      8
+     ],
+     "min": [
+      -11,
+      -0.2,
+      0
+     ],
+     "max": [
+      11,
+      0.15,
+      8
+     ],
+     "hidden_KHR_node_visibility": true
+    }
+   },
+   "markers": {},
+   "snaps": {
+    "snap_start": {
+     "translation_m": [
+      0,
+      0,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "snap_end": {
+     "translation_m": [
+      0,
+      0,
+      8
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "snap_left": {
+     "translation_m": [
+      11,
+      0,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ]
+    },
+    "snap_right": {
+     "translation_m": [
+      -11,
+      0,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ]
+    }
+   },
+   "lod1_ratio": 0.059,
+   "budget": {
+    "LOD0_range": [
+     800,
+     1500
+    ],
+    "LOD1_max": 300,
+    "LOD0_ok": true,
+    "LOD0_below_range": false,
+    "LOD1_ok": true
+   },
+   "material_count": 4,
+   "materials": [
+    "CT_Asphalt",
+    "CT_Concrete",
+    "CT_Pavers",
+    "CT_RoadMark"
+   ],
+   "draw_calls_per_LOD": 4,
+   "double_sided_materials": [],
+   "emissive_materials": [],
+   "alpha_mask_materials": [
+    "CT_RoadMark"
+   ],
+   "textures": [
+    "textures/ct_asphalt_base.jpg",
+    "textures/ct_asphalt_normal.jpg",
+    "textures/ct_asphalt_orm.jpg",
+    "textures/ct_concrete_base.jpg",
+    "textures/ct_concrete_normal.jpg",
+    "textures/ct_concrete_orm.jpg",
+    "textures/ct_pavers_base.jpg",
+    "textures/ct_pavers_normal.jpg",
+    "textures/ct_pavers_orm.jpg",
+    "textures/ct_roadmark_base.png"
+   ],
+   "vram_MB": {
+    "uncompressed_with_mips": 111.8,
+    "vram_compressed_est": 28.0
+   },
+   "bytes_gltf": 12702,
+   "bytes_bin": 92644,
+   "sha256": {
+    "city_road_art_8m_b.gltf": "2a6a65f37695d541be5286a21419bbe3426ba3a968fd25c2cd9d20748875bb6c",
+    "city_road_art_8m_b.bin": "e9cb3017021ae1e01aaa71626b279c82a7bd3876c34e00bc18f44014565fd0fc"
+   }
+  },
+  "city_road_art_crosswalk_8m": {
+   "nodes": {
+    "city_road_art_crosswalk_8m_LOD1": {
+     "tris": 90,
+     "primitives": 4,
+     "materials": 4,
+     "size_xyz_m": [
+      22,
+      0.15,
+      8
+     ],
+     "min": [
+      -11,
+      0,
+      0
+     ],
+     "max": [
+      11,
+      0.15,
+      8
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_road_art_crosswalk_8m_LOD0": {
+     "tris": 1336,
+     "primitives": 4,
+     "materials": 4,
+     "size_xyz_m": [
+      22,
+      0.29,
+      8
+     ],
+     "min": [
+      -11,
+      -0.14,
+      0
+     ],
+     "max": [
+      11,
+      0.15,
+      8
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_road_art_crosswalk_8m_col": {
+     "tris": 48,
+     "primitives": 1,
+     "materials": 0,
+     "size_xyz_m": [
+      22,
+      0.35,
+      8
+     ],
+     "min": [
+      -11,
+      -0.2,
+      0
+     ],
+     "max": [
+      11,
+      0.15,
+      8
+     ],
+     "hidden_KHR_node_visibility": true
+    }
+   },
+   "markers": {},
+   "snaps": {
+    "snap_start": {
+     "translation_m": [
+      0,
+      0,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "snap_end": {
+     "translation_m": [
+      0,
+      0,
+      8
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "snap_left": {
+     "translation_m": [
+      11,
+      0,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ]
+    },
+    "snap_right": {
+     "translation_m": [
+      -11,
+      0,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ]
+    }
+   },
+   "lod1_ratio": 0.067,
+   "budget": {
+    "LOD0_range": [
+     800,
+     1500
+    ],
+    "LOD1_max": 300,
+    "LOD0_ok": true,
+    "LOD0_below_range": false,
+    "LOD1_ok": true
+   },
+   "material_count": 4,
+   "materials": [
+    "CT_Asphalt",
+    "CT_Concrete",
+    "CT_Pavers",
+    "CT_RoadMark"
+   ],
+   "draw_calls_per_LOD": 4,
+   "double_sided_materials": [],
+   "emissive_materials": [],
+   "alpha_mask_materials": [
+    "CT_RoadMark"
+   ],
+   "textures": [
+    "textures/ct_asphalt_base.jpg",
+    "textures/ct_asphalt_normal.jpg",
+    "textures/ct_asphalt_orm.jpg",
+    "textures/ct_concrete_base.jpg",
+    "textures/ct_concrete_normal.jpg",
+    "textures/ct_concrete_orm.jpg",
+    "textures/ct_pavers_base.jpg",
+    "textures/ct_pavers_normal.jpg",
+    "textures/ct_pavers_orm.jpg",
+    "textures/ct_roadmark_base.png"
+   ],
+   "vram_MB": {
+    "uncompressed_with_mips": 111.8,
+    "vram_compressed_est": 28.0
+   },
+   "bytes_gltf": 12739,
+   "bytes_bin": 91436,
+   "sha256": {
+    "city_road_art_crosswalk_8m.gltf": "8a4ff2bf07e830852fc5be59897262060e537d2443f74c31e76f19bdb63bfd83",
+    "city_road_art_crosswalk_8m.bin": "44980a96fa42cb017ab7847400d240c685f0a6108b909fbeb259956e168c603b"
+   }
+  },
+  "city_road_res_8m": {
+   "nodes": {
+    "city_road_res_8m_LOD1": {
+     "tris": 44,
+     "primitives": 4,
+     "materials": 4,
+     "size_xyz_m": [
+      10.5,
+      0.15,
+      8
+     ],
+     "min": [
+      -5.25,
+      0,
+      0
+     ],
+     "max": [
+      5.25,
+      0.15,
+      8
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_road_res_8m_LOD0": {
+     "tris": 880,
+     "primitives": 4,
+     "materials": 4,
+     "size_xyz_m": [
+      10.5,
+      0.29,
+      8
+     ],
+     "min": [
+      -5.25,
+      -0.14,
+      0
+     ],
+     "max": [
+      5.25,
+      0.15,
+      8
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_road_res_8m_col": {
+     "tris": 36,
+     "primitives": 1,
+     "materials": 0,
+     "size_xyz_m": [
+      10.5,
+      0.35,
+      8
+     ],
+     "min": [
+      -5.25,
+      -0.2,
+      0
+     ],
+     "max": [
+      5.25,
+      0.15,
+      8
+     ],
+     "hidden_KHR_node_visibility": true
+    }
+   },
+   "markers": {},
+   "snaps": {
+    "snap_start": {
+     "translation_m": [
+      0,
+      0,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "snap_end": {
+     "translation_m": [
+      0,
+      0,
+      8
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "snap_left": {
+     "translation_m": [
+      5.25,
+      0,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ]
+    },
+    "snap_right": {
+     "translation_m": [
+      -5.25,
+      0,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ]
+    }
+   },
+   "lod1_ratio": 0.05,
+   "budget": {
+    "LOD0_range": [
+     800,
+     1500
+    ],
+    "LOD1_max": 300,
+    "LOD0_ok": true,
+    "LOD0_below_range": false,
+    "LOD1_ok": true
+   },
+   "material_count": 4,
+   "materials": [
+    "CT_Asphalt",
+    "CT_Concrete",
+    "CT_Pavers",
+    "CT_RoadMark"
+   ],
+   "draw_calls_per_LOD": 4,
+   "double_sided_materials": [],
+   "emissive_materials": [],
+   "alpha_mask_materials": [
+    "CT_RoadMark"
+   ],
+   "textures": [
+    "textures/ct_asphalt_base.jpg",
+    "textures/ct_asphalt_normal.jpg",
+    "textures/ct_asphalt_orm.jpg",
+    "textures/ct_concrete_base.jpg",
+    "textures/ct_concrete_normal.jpg",
+    "textures/ct_concrete_orm.jpg",
+    "textures/ct_pavers_base.jpg",
+    "textures/ct_pavers_normal.jpg",
+    "textures/ct_pavers_orm.jpg",
+    "textures/ct_roadmark_base.png"
+   ],
+   "vram_MB": {
+    "uncompressed_with_mips": 111.8,
+    "vram_compressed_est": 28.0
+   },
+   "bytes_gltf": 12460,
+   "bytes_bin": 60820,
+   "sha256": {
+    "city_road_res_8m.gltf": "568fd35849fb41fb43d52d8efba88e3c9f6bac61b6ec80b6c25effdd0c567a3f",
+    "city_road_res_8m.bin": "2756d7893fadf067ce82f2ecad94e75ee57dc3fbcc2850fca25b041ba848d96e"
+   }
+  },
+  "city_road_res_8m_b": {
+   "nodes": {
+    "city_road_res_8m_b_LOD1": {
+     "tris": 44,
+     "primitives": 4,
+     "materials": 4,
+     "size_xyz_m": [
+      10.5,
+      0.15,
+      8
+     ],
+     "min": [
+      -5.25,
+      0,
+      0
+     ],
+     "max": [
+      5.25,
+      0.15,
+      8
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_road_res_8m_b_LOD0": {
+     "tris": 932,
+     "primitives": 4,
+     "materials": 4,
+     "size_xyz_m": [
+      10.5,
+      0.29,
+      8
+     ],
+     "min": [
+      -5.25,
+      -0.14,
+      0
+     ],
+     "max": [
+      5.25,
+      0.15,
+      8
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_road_res_8m_b_col": {
+     "tris": 36,
+     "primitives": 1,
+     "materials": 0,
+     "size_xyz_m": [
+      10.5,
+      0.35,
+      8
+     ],
+     "min": [
+      -5.25,
+      -0.2,
+      0
+     ],
+     "max": [
+      5.25,
+      0.15,
+      8
+     ],
+     "hidden_KHR_node_visibility": true
+    }
+   },
+   "markers": {},
+   "snaps": {
+    "snap_start": {
+     "translation_m": [
+      0,
+      0,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "snap_end": {
+     "translation_m": [
+      0,
+      0,
+      8
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "snap_left": {
+     "translation_m": [
+      5.25,
+      0,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ]
+    },
+    "snap_right": {
+     "translation_m": [
+      -5.25,
+      0,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ]
+    }
+   },
+   "lod1_ratio": 0.047,
+   "budget": {
+    "LOD0_range": [
+     800,
+     1500
+    ],
+    "LOD1_max": 300,
+    "LOD0_ok": true,
+    "LOD0_below_range": false,
+    "LOD1_ok": true
+   },
+   "material_count": 4,
+   "materials": [
+    "CT_Asphalt",
+    "CT_Concrete",
+    "CT_Pavers",
+    "CT_RoadMark"
+   ],
+   "draw_calls_per_LOD": 4,
+   "double_sided_materials": [],
+   "emissive_materials": [],
+   "alpha_mask_materials": [
+    "CT_RoadMark"
+   ],
+   "textures": [
+    "textures/ct_asphalt_base.jpg",
+    "textures/ct_asphalt_normal.jpg",
+    "textures/ct_asphalt_orm.jpg",
+    "textures/ct_concrete_base.jpg",
+    "textures/ct_concrete_normal.jpg",
+    "textures/ct_concrete_orm.jpg",
+    "textures/ct_pavers_base.jpg",
+    "textures/ct_pavers_normal.jpg",
+    "textures/ct_pavers_orm.jpg",
+    "textures/ct_roadmark_base.png"
+   ],
+   "vram_MB": {
+    "uncompressed_with_mips": 111.8,
+    "vram_compressed_est": 28.0
+   },
+   "bytes_gltf": 12495,
+   "bytes_bin": 63148,
+   "sha256": {
+    "city_road_res_8m_b.gltf": "77d125873fc6726e23d80000a43959490417a69e60c310de610494c882cd40bd",
+    "city_road_res_8m_b.bin": "0ac97884499009979c608ed19c4bde40c43ed20edd72d332d8eae3d9c6080432"
+   }
+  },
+  "city_road_res_crosswalk_8m": {
+   "nodes": {
+    "city_road_res_crosswalk_8m_LOD1": {
+     "tris": 48,
+     "primitives": 4,
+     "materials": 4,
+     "size_xyz_m": [
+      10.5,
+      0.15,
+      8
+     ],
+     "min": [
+      -5.25,
+      0,
+      0
+     ],
+     "max": [
+      5.25,
+      0.15,
+      8
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_road_res_crosswalk_8m_LOD0": {
+     "tris": 884,
+     "primitives": 4,
+     "materials": 4,
+     "size_xyz_m": [
+      10.5,
+      0.29,
+      8
+     ],
+     "min": [
+      -5.25,
+      -0.14,
+      0
+     ],
+     "max": [
+      5.25,
+      0.15,
+      8
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_road_res_crosswalk_8m_col": {
+     "tris": 36,
+     "primitives": 1,
+     "materials": 0,
+     "size_xyz_m": [
+      10.5,
+      0.35,
+      8
+     ],
+     "min": [
+      -5.25,
+      -0.2,
+      0
+     ],
+     "max": [
+      5.25,
+      0.15,
+      8
+     ],
+     "hidden_KHR_node_visibility": true
+    }
+   },
+   "markers": {},
+   "snaps": {
+    "snap_start": {
+     "translation_m": [
+      0,
+      0,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "snap_end": {
+     "translation_m": [
+      0,
+      0,
+      8
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "snap_left": {
+     "translation_m": [
+      5.25,
+      0,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ]
+    },
+    "snap_right": {
+     "translation_m": [
+      -5.25,
+      0,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ]
+    }
+   },
+   "lod1_ratio": 0.054,
+   "budget": {
+    "LOD0_range": [
+     800,
+     1500
+    ],
+    "LOD1_max": 300,
+    "LOD0_ok": true,
+    "LOD0_below_range": false,
+    "LOD1_ok": true
+   },
+   "material_count": 4,
+   "materials": [
+    "CT_Asphalt",
+    "CT_Concrete",
+    "CT_Pavers",
+    "CT_RoadMark"
+   ],
+   "draw_calls_per_LOD": 4,
+   "double_sided_materials": [],
+   "emissive_materials": [],
+   "alpha_mask_materials": [
+    "CT_RoadMark"
+   ],
+   "textures": [
+    "textures/ct_asphalt_base.jpg",
+    "textures/ct_asphalt_normal.jpg",
+    "textures/ct_asphalt_orm.jpg",
+    "textures/ct_concrete_base.jpg",
+    "textures/ct_concrete_normal.jpg",
+    "textures/ct_concrete_orm.jpg",
+    "textures/ct_pavers_base.jpg",
+    "textures/ct_pavers_normal.jpg",
+    "textures/ct_pavers_orm.jpg",
+    "textures/ct_roadmark_base.png"
+   ],
+   "vram_MB": {
+    "uncompressed_with_mips": 111.8,
+    "vram_compressed_est": 28.0
+   },
+   "bytes_gltf": 12713,
+   "bytes_bin": 61392,
+   "sha256": {
+    "city_road_res_crosswalk_8m.gltf": "7b0e8cb8f3aca0670dd0e0363069b1084945a80cdef9175a7f3e6ecac5e1e137",
+    "city_road_res_crosswalk_8m.bin": "71d975203dc6454cf31dd4c63f120b56f4e295a6eb012f9706e6ab3c08a0b01c"
+   }
+  },
+  "city_sidewalk_2m_8m": {
+   "nodes": {
+    "city_sidewalk_2m_8m_LOD1": {
+     "tris": 16,
+     "primitives": 2,
+     "materials": 2,
+     "size_xyz_m": [
+      2.3,
+      0.15,
+      8
+     ],
+     "min": [
+      -0.3,
+      0,
+      0
+     ],
+     "max": [
+      2,
+      0.15,
+      8
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_sidewalk_2m_8m_LOD0": {
+     "tris": 340,
+     "primitives": 2,
+     "materials": 2,
+     "size_xyz_m": [
+      2.3,
+      0.15,
+      8
+     ],
+     "min": [
+      -0.3,
+      0,
+      0
+     ],
+     "max": [
+      2,
+      0.15,
+      8
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_sidewalk_2m_8m_col": {
+     "tris": 12,
+     "primitives": 1,
+     "materials": 0,
+     "size_xyz_m": [
+      2,
+      0.15,
+      8
+     ],
+     "min": [
+      0,
+      0,
+      0
+     ],
+     "max": [
+      2,
+      0.15,
+      8
+     ],
+     "hidden_KHR_node_visibility": true
+    }
+   },
+   "markers": {},
+   "snaps": {
+    "snap_start": {
+     "translation_m": [
+      0,
+      0,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "snap_end": {
+     "translation_m": [
+      0,
+      0,
+      8
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "snap_back": {
+     "translation_m": [
+      2,
+      0,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ]
+    }
+   },
+   "lod1_ratio": 0.047,
+   "budget": {
+    "LOD0_range": [
+     1000,
+     2000
+    ],
+    "LOD1_max": 400,
+    "LOD0_ok": false,
+    "LOD0_below_range": true,
+    "LOD1_ok": true
+   },
+   "material_count": 2,
+   "materials": [
+    "CT_Concrete",
+    "CT_Pavers"
+   ],
+   "draw_calls_per_LOD": 2,
+   "double_sided_materials": [],
+   "emissive_materials": [],
+   "alpha_mask_materials": [],
+   "textures": [
+    "textures/ct_concrete_base.jpg",
+    "textures/ct_concrete_normal.jpg",
+    "textures/ct_concrete_orm.jpg",
+    "textures/ct_pavers_base.jpg",
+    "textures/ct_pavers_normal.jpg",
+    "textures/ct_pavers_orm.jpg"
+   ],
+   "vram_MB": {
+    "uncompressed_with_mips": 67.1,
+    "vram_compressed_est": 16.8
+   },
+   "bytes_gltf": 7416,
+   "bytes_bin": 22944,
+   "sha256": {
+    "city_sidewalk_2m_8m.gltf": "bbc0f433407c580037a57eeb25af54680bbb96b59382f160141cfca8d5bd2392",
+    "city_sidewalk_2m_8m.bin": "e4f1acbbd730c8b33a096b948c19b103558acbdb9fb02a7548710cdbe125ce16"
+   }
+  },
+  "city_sidewalk_3m_8m": {
+   "nodes": {
+    "city_sidewalk_3m_8m_LOD1": {
+     "tris": 16,
+     "primitives": 2,
+     "materials": 2,
+     "size_xyz_m": [
+      3.3,
+      0.15,
+      8
+     ],
+     "min": [
+      -0.3,
+      0,
+      0
+     ],
+     "max": [
+      3,
+      0.15,
+      8
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_sidewalk_3m_8m_LOD0": {
+     "tris": 420,
+     "primitives": 2,
+     "materials": 2,
+     "size_xyz_m": [
+      3.3,
+      0.15,
+      8
+     ],
+     "min": [
+      -0.3,
+      0,
+      0
+     ],
+     "max": [
+      3,
+      0.15,
+      8
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_sidewalk_3m_8m_col": {
+     "tris": 12,
+     "primitives": 1,
+     "materials": 0,
+     "size_xyz_m": [
+      3,
+      0.15,
+      8
+     ],
+     "min": [
+      0,
+      0,
+      0
+     ],
+     "max": [
+      3,
+      0.15,
+      8
+     ],
+     "hidden_KHR_node_visibility": true
+    }
+   },
+   "markers": {},
+   "snaps": {
+    "snap_start": {
+     "translation_m": [
+      0,
+      0,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "snap_end": {
+     "translation_m": [
+      0,
+      0,
+      8
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "snap_back": {
+     "translation_m": [
+      3,
+      0,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ]
+    }
+   },
+   "lod1_ratio": 0.038,
+   "budget": {
+    "LOD0_range": [
+     1000,
+     2000
+    ],
+    "LOD1_max": 400,
+    "LOD0_ok": false,
+    "LOD0_below_range": true,
+    "LOD1_ok": true
+   },
+   "material_count": 2,
+   "materials": [
+    "CT_Concrete",
+    "CT_Pavers"
+   ],
+   "draw_calls_per_LOD": 2,
+   "double_sided_materials": [],
+   "emissive_materials": [],
+   "alpha_mask_materials": [],
+   "textures": [
+    "textures/ct_concrete_base.jpg",
+    "textures/ct_concrete_normal.jpg",
+    "textures/ct_concrete_orm.jpg",
+    "textures/ct_pavers_base.jpg",
+    "textures/ct_pavers_normal.jpg",
+    "textures/ct_pavers_orm.jpg"
+   ],
+   "vram_MB": {
+    "uncompressed_with_mips": 67.1,
+    "vram_compressed_est": 16.8
+   },
+   "bytes_gltf": 7417,
+   "bytes_bin": 28608,
+   "sha256": {
+    "city_sidewalk_3m_8m.gltf": "643640881943b52fc6ea1156edb8d77a3e5ad712a45a88f2578960d4234d07d1",
+    "city_sidewalk_3m_8m.bin": "168ecb2e51d0ce8e1e35d38294c1c8c05d8359e2c328894b730b82a59eeb2c0c"
+   }
+  },
+  "city_sidewalk_3m_treepit_8m": {
+   "nodes": {
+    "city_sidewalk_3m_treepit_8m_LOD1": {
+     "tris": 18,
+     "primitives": 3,
+     "materials": 3,
+     "size_xyz_m": [
+      3.3,
+      0.152,
+      8
+     ],
+     "min": [
+      -0.3,
+      0,
+      0
+     ],
+     "max": [
+      3,
+      0.152,
+      8
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_sidewalk_3m_treepit_8m_LOD0": {
+     "tris": 420,
+     "primitives": 3,
+     "materials": 3,
+     "size_xyz_m": [
+      3.3,
+      0.15,
+      8
+     ],
+     "min": [
+      -0.3,
+      0,
+      0
+     ],
+     "max": [
+      3,
+      0.15,
+      8
+     ],
+     "hidden_KHR_node_visibility": false
+    },
+    "city_sidewalk_3m_treepit_8m_col": {
+     "tris": 12,
+     "primitives": 1,
+     "materials": 0,
+     "size_xyz_m": [
+      3,
+      0.15,
+      8
+     ],
+     "min": [
+      0,
+      0,
+      0
+     ],
+     "max": [
+      3,
+      0.15,
+      8
+     ],
+     "hidden_KHR_node_visibility": true
+    }
+   },
+   "markers": {
+    "mk_tree_base": {
+     "translation_m": [
+      1.5,
+      0.03,
+      3.5
+     ],
+     "rotation_quat": [
+      -0.7071,
+      0,
+      0,
+      0.7071
+     ]
+    }
+   },
+   "snaps": {
+    "snap_start": {
+     "translation_m": [
+      0,
+      0,
+      0
+     ],
+     "rotation_quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "snap_end": {
+     "translation_m": [
+      0,
+      0,
+      8
+     ],
+     "rotation_quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "snap_back": {
+     "translation_m": [
+      3,
+      0,
+      4
+     ],
+     "rotation_quat": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ]
+    }
+   },
+   "lod1_ratio": 0.043,
+   "budget": {
+    "LOD0_range": [
+     1000,
+     2000
+    ],
+    "LOD1_max": 400,
+    "LOD0_ok": false,
+    "LOD0_below_range": true,
+    "LOD1_ok": true
+   },
+   "material_count": 3,
+   "materials": [
+    "CT_Asphalt",
+    "CT_Concrete",
+    "CT_Pavers"
+   ],
+   "draw_calls_per_LOD": 3,
+   "double_sided_materials": [],
+   "emissive_materials": [],
+   "alpha_mask_materials": [],
+   "textures": [
+    "textures/ct_asphalt_base.jpg",
+    "textures/ct_asphalt_normal.jpg",
+    "textures/ct_asphalt_orm.jpg",
+    "textures/ct_concrete_base.jpg",
+    "textures/ct_concrete_normal.jpg",
+    "textures/ct_concrete_orm.jpg",
+    "textures/ct_pavers_base.jpg",
+    "textures/ct_pavers_normal.jpg",
+    "textures/ct_pavers_orm.jpg"
+   ],
+   "vram_MB": {
+    "uncompressed_with_mips": 100.7,
+    "vram_compressed_est": 25.2
+   },
+   "bytes_gltf": 10134,
+   "bytes_bin": 28672,
+   "sha256": {
+    "city_sidewalk_3m_treepit_8m.gltf": "6a0effcc0acc9cc31f11d7e938b710f0b629712b703df7bcfb4ba239522af15d",
+    "city_sidewalk_3m_treepit_8m.bin": "a415eb98f45884620c2635741717294b751936c2eb1571aa362959af315955c4"
+   }
+  }
+ },
+ "textures": {
+  "ct_asphalt_base.jpg": {
+   "size": [
+    2048,
+    2048
+   ],
+   "bytes": 1216291,
+   "sha256": "4e865ebb718d2f557c87de45916e9a60c7c2c1a101f0d0c1f977d673254d6879",
+   "vram_MB_uncompressed": 22.37,
+   "vram_MB_compressed_est": 5.59,
+   "used_by_this_folder": true
+  },
+  "ct_asphalt_normal.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 812002,
+   "sha256": "35dde4e85a9da3bfbbeadc149307c6b8dd61327cdd33c86960e974ad244ad1bc",
+   "vram_MB_uncompressed": 5.59,
+   "vram_MB_compressed_est": 1.4,
+   "used_by_this_folder": true
+  },
+  "ct_asphalt_orm.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 314984,
+   "sha256": "77b9af9849c76a4b1a9cdf0d0089aec8f88831bbdf18b5783b2131dce09aab1e",
+   "vram_MB_uncompressed": 5.59,
+   "vram_MB_compressed_est": 1.4,
+   "used_by_this_folder": true
+  },
+  "ct_concrete_base.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 226706,
+   "sha256": "ce30b93fed84df6ea794a2422ef49f8d0bed001a9f358f64ed57fc8e1bc842b9",
+   "vram_MB_uncompressed": 5.59,
+   "vram_MB_compressed_est": 1.4,
+   "used_by_this_folder": true
+  },
+  "ct_concrete_normal.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 642066,
+   "sha256": "d233d30f83ba4cf4215b304a599df4dd60a2e3c25fd1a7788abba2369326372a",
+   "vram_MB_uncompressed": 5.59,
+   "vram_MB_compressed_est": 1.4,
+   "used_by_this_folder": true
+  },
+  "ct_concrete_orm.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 272240,
+   "sha256": "36b771c3a09fa00626425ce73c6212e5b39c636a23f6d08d415ea27b5904aacf",
+   "vram_MB_uncompressed": 5.59,
+   "vram_MB_compressed_est": 1.4,
+   "used_by_this_folder": true
+  },
+  "ct_pavers_base.jpg": {
+   "size": [
+    2048,
+    2048
+   ],
+   "bytes": 624838,
+   "sha256": "6963c270a47b330112f1b040936f50b5a697d19433f0232f56a64203c7af9d92",
+   "vram_MB_uncompressed": 22.37,
+   "vram_MB_compressed_est": 5.59,
+   "used_by_this_folder": true
+  },
+  "ct_pavers_normal.jpg": {
+   "size": [
+    2048,
+    2048
+   ],
+   "bytes": 1498239,
+   "sha256": "215317b95835c124ae65bff015bd41dbe957d5980318e55ff0834b930d5310d8",
+   "vram_MB_uncompressed": 22.37,
+   "vram_MB_compressed_est": 5.59,
+   "used_by_this_folder": true
+  },
+  "ct_pavers_orm.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 177735,
+   "sha256": "3dd06104a5a8166f63fb465bfc772561fefde8de84bf1a7f0009dc7d2900883c",
+   "vram_MB_uncompressed": 5.59,
+   "vram_MB_compressed_est": 1.4,
+   "used_by_this_folder": true
+  },
+  "ct_roadmark_base.png": {
+   "size": [
+    2048,
+    1024
+   ],
+   "bytes": 320991,
+   "sha256": "1dfe42af8dac1b53bc3d0ad3e2f627816e0bbfdfc7b6e411f4ceebe35cc3cb49",
+   "vram_MB_uncompressed": 11.18,
+   "vram_MB_compressed_est": 2.8,
+   "used_by_this_folder": true
+  }
+ },
+ "folder_texture_vram_MB": {
+  "uncompressed_with_mips": 111.8,
+  "vram_compressed_est": 28.0,
+  "share_of_Low_1500MB_uncompressed_pct": 7.5,
+  "share_of_Low_1500MB_compressed_pct": 1.9
+ },
+ "total_MB_runtime": 7.22,
+ "total_MB_folder": 37.979,
+ "godot": {
+  "city_junction_art_3way": {
+   "col": {
+    "col_mesh_tris": 92,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=92)"
+    ],
+    "static_bodies": 1
+   },
+   "markers": {
+    "snap_east": {
+     "out(+Z)": "(1.0, 0.0, 0.0)",
+     "pos": "(11.0, 0.0, 0.0)"
+    },
+    "snap_south": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, -11.0)"
+    },
+    "snap_west": {
+     "out(+Z)": "(-1.0, 0.0, 0.0)",
+     "pos": "(-11.0, 0.0, 0.0)"
+    }
+   },
+   "materials": {
+    "": {
+     "albedo_tex": false,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Asphalt": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Concrete": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Pavers": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_RoadMark": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 0.550000011920929,
+     "transparency": 2
+    }
+   },
+   "nodes": {
+    "city_junction_art_3way": {
+     "aabb_pos": "(-11.5, -0.2, -11.5)",
+     "aabb_size": "(23.0, 0.35, 22.5)",
+     "surfaces": [
+      ""
+     ],
+     "tris": 92,
+     "visible": false
+    },
+    "city_junction_art_3way_LOD0": {
+     "aabb_pos": "(-11.0, 0.0, -11.0)",
+     "aabb_size": "(22.0, 0.15, 22.0)",
+     "surfaces": [
+      "CT_Asphalt",
+      "CT_Concrete",
+      "CT_Pavers",
+      "CT_RoadMark"
+     ],
+     "tris": 2611,
+     "visible": true
+    },
+    "city_junction_art_3way_LOD1": {
+     "aabb_pos": "(-11.0, 0.0, -11.0)",
+     "aabb_size": "(22.0, 0.15, 22.0)",
+     "surfaces": [
+      "CT_Asphalt",
+      "CT_Concrete",
+      "CT_Pavers",
+      "CT_RoadMark"
+     ],
+     "tris": 277,
+     "visible": true
+    }
+   }
+  },
+  "city_junction_art_4way": {
+   "col": {
+    "col_mesh_tris": 124,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=124)"
+    ],
+    "static_bodies": 1
+   },
+   "markers": {
+    "snap_east": {
+     "out(+Z)": "(1.0, 0.0, 0.0)",
+     "pos": "(11.0, 0.0, 0.0)"
+    },
+    "snap_north": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 11.0)"
+    },
+    "snap_south": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, -11.0)"
+    },
+    "snap_west": {
+     "out(+Z)": "(-1.0, 0.0, 0.0)",
+     "pos": "(-11.0, 0.0, 0.0)"
+    }
+   },
+   "materials": {
+    "": {
+     "albedo_tex": false,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Asphalt": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Concrete": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Pavers": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_RoadMark": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 0.550000011920929,
+     "transparency": 2
+    }
+   },
+   "nodes": {
+    "city_junction_art_4way": {
+     "aabb_pos": "(-11.5, -0.2, -11.5)",
+     "aabb_size": "(23.0, 0.35, 23.0)",
+     "surfaces": [
+      ""
+     ],
+     "tris": 124,
+     "visible": false
+    },
+    "city_junction_art_4way_LOD0": {
+     "aabb_pos": "(-11.0, 0.0, -11.0)",
+     "aabb_size": "(22.0, 0.15001, 22.0)",
+     "surfaces": [
+      "CT_Asphalt",
+      "CT_Concrete",
+      "CT_Pavers",
+      "CT_RoadMark"
+     ],
+     "tris": 2208,
+     "visible": true
+    },
+    "city_junction_art_4way_LOD1": {
+     "aabb_pos": "(-11.0, 0.0, -11.0)",
+     "aabb_size": "(22.0, 0.15001, 22.0)",
+     "surfaces": [
+      "CT_Asphalt",
+      "CT_Concrete",
+      "CT_Pavers",
+      "CT_RoadMark"
+     ],
+     "tris": 392,
+     "visible": true
+    }
+   }
+  },
+  "city_junction_res_3way": {
+   "col": {
+    "col_mesh_tris": 56,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=56)"
+    ],
+    "static_bodies": 1
+   },
+   "markers": {
+    "snap_east": {
+     "out(+Z)": "(1.0, 0.0, 0.0)",
+     "pos": "(5.25, 0.0, 0.0)"
+    },
+    "snap_south": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, -5.25)"
+    },
+    "snap_west": {
+     "out(+Z)": "(-1.0, 0.0, 0.0)",
+     "pos": "(-5.25, 0.0, 0.0)"
+    }
+   },
+   "materials": {
+    "": {
+     "albedo_tex": false,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Asphalt": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Concrete": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Pavers": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_RoadMark": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 0.550000011920929,
+     "transparency": 2
+    }
+   },
+   "nodes": {
+    "city_junction_res_3way": {
+     "aabb_pos": "(-5.25, -0.2, -5.25)",
+     "aabb_size": "(10.5, 0.35, 10.5)",
+     "surfaces": [
+      ""
+     ],
+     "tris": 56,
+     "visible": false
+    },
+    "city_junction_res_3way_LOD0": {
+     "aabb_pos": "(-5.25, 0.0, -5.25)",
+     "aabb_size": "(10.5, 0.15, 10.5)",
+     "surfaces": [
+      "CT_Asphalt",
+      "CT_Concrete",
+      "CT_Pavers",
+      "CT_RoadMark"
+     ],
+     "tris": 846,
+     "visible": true
+    },
+    "city_junction_res_3way_LOD1": {
+     "aabb_pos": "(-5.25, 0.0, -5.25)",
+     "aabb_size": "(10.5, 0.15, 10.5)",
+     "surfaces": [
+      "CT_Asphalt",
+      "CT_Concrete",
+      "CT_Pavers",
+      "CT_RoadMark"
+     ],
+     "tris": 94,
+     "visible": true
+    }
+   }
+  },
+  "city_junction_res_4way": {
+   "col": {
+    "col_mesh_tris": 76,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=76)"
+    ],
+    "static_bodies": 1
+   },
+   "markers": {
+    "snap_east": {
+     "out(+Z)": "(1.0, 0.0, 0.0)",
+     "pos": "(5.25, 0.0, 0.0)"
+    },
+    "snap_north": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 5.25)"
+    },
+    "snap_south": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, -5.25)"
+    },
+    "snap_west": {
+     "out(+Z)": "(-1.0, 0.0, 0.0)",
+     "pos": "(-5.25, 0.0, 0.0)"
+    }
+   },
+   "materials": {
+    "": {
+     "albedo_tex": false,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Asphalt": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Concrete": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Pavers": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_RoadMark": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 0.550000011920929,
+     "transparency": 2
+    }
+   },
+   "nodes": {
+    "city_junction_res_4way": {
+     "aabb_pos": "(-5.25, -0.2, -5.25)",
+     "aabb_size": "(10.5, 0.35, 10.5)",
+     "surfaces": [
+      ""
+     ],
+     "tris": 76,
+     "visible": false
+    },
+    "city_junction_res_4way_LOD0": {
+     "aabb_pos": "(-5.25, 0.0, -5.25)",
+     "aabb_size": "(10.5, 0.15001, 10.5)",
+     "surfaces": [
+      "CT_Asphalt",
+      "CT_Concrete",
+      "CT_Pavers",
+      "CT_RoadMark"
+     ],
+     "tris": 516,
+     "visible": true
+    },
+    "city_junction_res_4way_LOD1": {
+     "aabb_pos": "(-5.25, 0.0, -5.25)",
+     "aabb_size": "(10.5, 0.15001, 10.5)",
+     "surfaces": [
+      "CT_Asphalt",
+      "CT_Concrete",
+      "CT_Pavers",
+      "CT_RoadMark"
+     ],
+     "tris": 148,
+     "visible": true
+    }
+   }
+  },
+  "city_kerb_8m": {
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "markers": {
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 8.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "materials": {
+    "": {
+     "albedo_tex": false,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Concrete": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    }
+   },
+   "nodes": {
+    "city_kerb_8m": {
+     "aabb_pos": "(0.0, 0.0, 0.0)",
+     "aabb_size": "(0.25, 0.15, 8.0)",
+     "surfaces": [
+      ""
+     ],
+     "tris": 12,
+     "visible": false
+    },
+    "city_kerb_8m_LOD0": {
+     "aabb_pos": "(-0.3, 0.0, 0.0)",
+     "aabb_size": "(0.55, 0.15, 8.0)",
+     "surfaces": [
+      "CT_Concrete"
+     ],
+     "tris": 178,
+     "visible": true
+    },
+    "city_kerb_8m_LOD1": {
+     "aabb_pos": "(-0.3, 0.0, 0.0)",
+     "aabb_size": "(0.55, 0.15, 8.0)",
+     "surfaces": [
+      "CT_Concrete"
+     ],
+     "tris": 12,
+     "visible": true
+    }
+   }
+  },
+  "city_road_alley_8m": {
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "markers": {
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 8.0)"
+    },
+    "snap_left": {
+     "out(+Z)": "(1.0, 0.0, 0.0)",
+     "pos": "(2.0, 0.0, 4.0)"
+    },
+    "snap_right": {
+     "out(+Z)": "(-1.0, 0.0, 0.0)",
+     "pos": "(-2.0, 0.0, 4.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "materials": {
+    "": {
+     "albedo_tex": false,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Asphalt": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Concrete": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_RoadMark": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 0.550000011920929,
+     "transparency": 2
+    }
+   },
+   "nodes": {
+    "city_road_alley_8m": {
+     "aabb_pos": "(-2.0, -0.2, 0.0)",
+     "aabb_size": "(4.0, 0.2, 8.0)",
+     "surfaces": [
+      ""
+     ],
+     "tris": 12,
+     "visible": false
+    },
+    "city_road_alley_8m_LOD0": {
+     "aabb_pos": "(-2.0, -0.16, 0.0)",
+     "aabb_size": "(4.0, 0.168, 8.0)",
+     "surfaces": [
+      "CT_Asphalt",
+      "CT_Concrete",
+      "CT_RoadMark"
+     ],
+     "tris": 162,
+     "visible": true
+    },
+    "city_road_alley_8m_LOD1": {
+     "aabb_pos": "(-2.0, -0.04, 0.0)",
+     "aabb_size": "(4.0, 0.04001, 8.0)",
+     "surfaces": [
+      "CT_Asphalt",
+      "CT_Concrete"
+     ],
+     "tris": 20,
+     "visible": true
+    }
+   }
+  },
+  "city_road_art_8m": {
+   "col": {
+    "col_mesh_tris": 48,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=48)"
+    ],
+    "static_bodies": 1
+   },
+   "markers": {
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 8.0)"
+    },
+    "snap_left": {
+     "out(+Z)": "(1.0, 0.0, 0.0)",
+     "pos": "(11.0, 0.0, 4.0)"
+    },
+    "snap_right": {
+     "out(+Z)": "(-1.0, 0.0, 0.0)",
+     "pos": "(-11.0, 0.0, 4.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "materials": {
+    "": {
+     "albedo_tex": false,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Asphalt": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Concrete": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Pavers": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_RoadMark": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 0.550000011920929,
+     "transparency": 2
+    }
+   },
+   "nodes": {
+    "city_road_art_8m": {
+     "aabb_pos": "(-11.0, -0.2, 0.0)",
+     "aabb_size": "(22.0, 0.35, 8.0)",
+     "surfaces": [
+      ""
+     ],
+     "tris": 48,
+     "visible": false
+    },
+    "city_road_art_8m_LOD0": {
+     "aabb_pos": "(-11.0, -0.14, 0.0)",
+     "aabb_size": "(22.0, 0.29, 8.0)",
+     "surfaces": [
+      "CT_Asphalt",
+      "CT_Concrete",
+      "CT_Pavers",
+      "CT_RoadMark"
+     ],
+     "tris": 1328,
+     "visible": true
+    },
+    "city_road_art_8m_LOD1": {
+     "aabb_pos": "(-11.0, 0.0, 0.0)",
+     "aabb_size": "(22.0, 0.15, 8.0)",
+     "surfaces": [
+      "CT_Asphalt",
+      "CT_Concrete",
+      "CT_Pavers",
+      "CT_RoadMark"
+     ],
+     "tris": 82,
+     "visible": true
+    }
+   }
+  },
+  "city_road_art_8m_b": {
+   "col": {
+    "col_mesh_tris": 48,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=48)"
+    ],
+    "static_bodies": 1
+   },
+   "markers": {
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 8.0)"
+    },
+    "snap_left": {
+     "out(+Z)": "(1.0, 0.0, 0.0)",
+     "pos": "(11.0, 0.0, 4.0)"
+    },
+    "snap_right": {
+     "out(+Z)": "(-1.0, 0.0, 0.0)",
+     "pos": "(-11.0, 0.0, 4.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "materials": {
+    "": {
+     "albedo_tex": false,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Asphalt": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Concrete": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Pavers": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_RoadMark": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 0.550000011920929,
+     "transparency": 2
+    }
+   },
+   "nodes": {
+    "city_road_art_8m_b": {
+     "aabb_pos": "(-11.0, -0.2, 0.0)",
+     "aabb_size": "(22.0, 0.35, 8.0)",
+     "surfaces": [
+      ""
+     ],
+     "tris": 48,
+     "visible": false
+    },
+    "city_road_art_8m_b_LOD0": {
+     "aabb_pos": "(-11.0, -0.14, 0.0)",
+     "aabb_size": "(22.0, 0.29, 8.0)",
+     "surfaces": [
+      "CT_Asphalt",
+      "CT_Concrete",
+      "CT_Pavers",
+      "CT_RoadMark"
+     ],
+     "tris": 1380,
+     "visible": true
+    },
+    "city_road_art_8m_b_LOD1": {
+     "aabb_pos": "(-11.0, 0.0, 0.0)",
+     "aabb_size": "(22.0, 0.15, 8.0)",
+     "surfaces": [
+      "CT_Asphalt",
+      "CT_Concrete",
+      "CT_Pavers",
+      "CT_RoadMark"
+     ],
+     "tris": 82,
+     "visible": true
+    }
+   }
+  },
+  "city_road_art_crosswalk_8m": {
+   "col": {
+    "col_mesh_tris": 48,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=48)"
+    ],
+    "static_bodies": 1
+   },
+   "markers": {
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 8.0)"
+    },
+    "snap_left": {
+     "out(+Z)": "(1.0, 0.0, 0.0)",
+     "pos": "(11.0, 0.0, 4.0)"
+    },
+    "snap_right": {
+     "out(+Z)": "(-1.0, 0.0, 0.0)",
+     "pos": "(-11.0, 0.0, 4.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "materials": {
+    "": {
+     "albedo_tex": false,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Asphalt": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Concrete": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Pavers": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_RoadMark": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 0.550000011920929,
+     "transparency": 2
+    }
+   },
+   "nodes": {
+    "city_road_art_crosswalk_8m": {
+     "aabb_pos": "(-11.0, -0.2, 0.0)",
+     "aabb_size": "(22.0, 0.35, 8.0)",
+     "surfaces": [
+      ""
+     ],
+     "tris": 48,
+     "visible": false
+    },
+    "city_road_art_crosswalk_8m_LOD0": {
+     "aabb_pos": "(-11.0, -0.14, 0.0)",
+     "aabb_size": "(22.0, 0.29, 8.0)",
+     "surfaces": [
+      "CT_Asphalt",
+      "CT_Concrete",
+      "CT_Pavers",
+      "CT_RoadMark"
+     ],
+     "tris": 1336,
+     "visible": true
+    },
+    "city_road_art_crosswalk_8m_LOD1": {
+     "aabb_pos": "(-11.0, 0.0, 0.0)",
+     "aabb_size": "(22.0, 0.15, 8.0)",
+     "surfaces": [
+      "CT_Asphalt",
+      "CT_Concrete",
+      "CT_Pavers",
+      "CT_RoadMark"
+     ],
+     "tris": 90,
+     "visible": true
+    }
+   }
+  },
+  "city_road_res_8m": {
+   "col": {
+    "col_mesh_tris": 36,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=36)"
+    ],
+    "static_bodies": 1
+   },
+   "markers": {
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 8.0)"
+    },
+    "snap_left": {
+     "out(+Z)": "(1.0, 0.0, 0.0)",
+     "pos": "(5.25, 0.0, 4.0)"
+    },
+    "snap_right": {
+     "out(+Z)": "(-1.0, 0.0, 0.0)",
+     "pos": "(-5.25, 0.0, 4.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "materials": {
+    "": {
+     "albedo_tex": false,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Asphalt": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Concrete": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Pavers": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_RoadMark": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 0.550000011920929,
+     "transparency": 2
+    }
+   },
+   "nodes": {
+    "city_road_res_8m": {
+     "aabb_pos": "(-5.25, -0.2, 0.0)",
+     "aabb_size": "(10.5, 0.35, 8.0)",
+     "surfaces": [
+      ""
+     ],
+     "tris": 36,
+     "visible": false
+    },
+    "city_road_res_8m_LOD0": {
+     "aabb_pos": "(-5.25, -0.14, 0.0)",
+     "aabb_size": "(10.5, 0.29, 8.0)",
+     "surfaces": [
+      "CT_Asphalt",
+      "CT_Concrete",
+      "CT_Pavers",
+      "CT_RoadMark"
+     ],
+     "tris": 880,
+     "visible": true
+    },
+    "city_road_res_8m_LOD1": {
+     "aabb_pos": "(-5.25, 0.0, 0.0)",
+     "aabb_size": "(10.5, 0.15, 8.0)",
+     "surfaces": [
+      "CT_Asphalt",
+      "CT_Concrete",
+      "CT_Pavers",
+      "CT_RoadMark"
+     ],
+     "tris": 44,
+     "visible": true
+    }
+   }
+  },
+  "city_road_res_8m_b": {
+   "col": {
+    "col_mesh_tris": 36,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=36)"
+    ],
+    "static_bodies": 1
+   },
+   "markers": {
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 8.0)"
+    },
+    "snap_left": {
+     "out(+Z)": "(1.0, 0.0, 0.0)",
+     "pos": "(5.25, 0.0, 4.0)"
+    },
+    "snap_right": {
+     "out(+Z)": "(-1.0, 0.0, 0.0)",
+     "pos": "(-5.25, 0.0, 4.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "materials": {
+    "": {
+     "albedo_tex": false,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Asphalt": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Concrete": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Pavers": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_RoadMark": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 0.550000011920929,
+     "transparency": 2
+    }
+   },
+   "nodes": {
+    "city_road_res_8m_b": {
+     "aabb_pos": "(-5.25, -0.2, 0.0)",
+     "aabb_size": "(10.5, 0.35, 8.0)",
+     "surfaces": [
+      ""
+     ],
+     "tris": 36,
+     "visible": false
+    },
+    "city_road_res_8m_b_LOD0": {
+     "aabb_pos": "(-5.25, -0.14, 0.0)",
+     "aabb_size": "(10.5, 0.29, 8.0)",
+     "surfaces": [
+      "CT_Asphalt",
+      "CT_Concrete",
+      "CT_Pavers",
+      "CT_RoadMark"
+     ],
+     "tris": 932,
+     "visible": true
+    },
+    "city_road_res_8m_b_LOD1": {
+     "aabb_pos": "(-5.25, 0.0, 0.0)",
+     "aabb_size": "(10.5, 0.15, 8.0)",
+     "surfaces": [
+      "CT_Asphalt",
+      "CT_Concrete",
+      "CT_Pavers",
+      "CT_RoadMark"
+     ],
+     "tris": 44,
+     "visible": true
+    }
+   }
+  },
+  "city_road_res_crosswalk_8m": {
+   "col": {
+    "col_mesh_tris": 36,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=36)"
+    ],
+    "static_bodies": 1
+   },
+   "markers": {
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 8.0)"
+    },
+    "snap_left": {
+     "out(+Z)": "(1.0, 0.0, 0.0)",
+     "pos": "(5.25, 0.0, 4.0)"
+    },
+    "snap_right": {
+     "out(+Z)": "(-1.0, 0.0, 0.0)",
+     "pos": "(-5.25, 0.0, 4.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "materials": {
+    "": {
+     "albedo_tex": false,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Asphalt": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Concrete": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Pavers": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_RoadMark": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 0.550000011920929,
+     "transparency": 2
+    }
+   },
+   "nodes": {
+    "city_road_res_crosswalk_8m": {
+     "aabb_pos": "(-5.25, -0.2, 0.0)",
+     "aabb_size": "(10.5, 0.35, 8.0)",
+     "surfaces": [
+      ""
+     ],
+     "tris": 36,
+     "visible": false
+    },
+    "city_road_res_crosswalk_8m_LOD0": {
+     "aabb_pos": "(-5.25, -0.14, 0.0)",
+     "aabb_size": "(10.5, 0.29, 8.0)",
+     "surfaces": [
+      "CT_Asphalt",
+      "CT_Concrete",
+      "CT_Pavers",
+      "CT_RoadMark"
+     ],
+     "tris": 884,
+     "visible": true
+    },
+    "city_road_res_crosswalk_8m_LOD1": {
+     "aabb_pos": "(-5.25, 0.0, 0.0)",
+     "aabb_size": "(10.5, 0.15, 8.0)",
+     "surfaces": [
+      "CT_Asphalt",
+      "CT_Concrete",
+      "CT_Pavers",
+      "CT_RoadMark"
+     ],
+     "tris": 48,
+     "visible": true
+    }
+   }
+  },
+  "city_sidewalk_2m_8m": {
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "markers": {
+    "snap_back": {
+     "out(+Z)": "(1.0, 0.0, 0.0)",
+     "pos": "(2.0, 0.0, 4.0)"
+    },
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 8.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "materials": {
+    "": {
+     "albedo_tex": false,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Concrete": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Pavers": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    }
+   },
+   "nodes": {
+    "city_sidewalk_2m_8m": {
+     "aabb_pos": "(0.0, 0.0, 0.0)",
+     "aabb_size": "(2.0, 0.15, 8.0)",
+     "surfaces": [
+      ""
+     ],
+     "tris": 12,
+     "visible": false
+    },
+    "city_sidewalk_2m_8m_LOD0": {
+     "aabb_pos": "(-0.3, 0.0, 0.0)",
+     "aabb_size": "(2.3, 0.15, 8.0)",
+     "surfaces": [
+      "CT_Concrete",
+      "CT_Pavers"
+     ],
+     "tris": 340,
+     "visible": true
+    },
+    "city_sidewalk_2m_8m_LOD1": {
+     "aabb_pos": "(-0.3, 0.0, 0.0)",
+     "aabb_size": "(2.3, 0.15, 8.0)",
+     "surfaces": [
+      "CT_Concrete",
+      "CT_Pavers"
+     ],
+     "tris": 16,
+     "visible": true
+    }
+   }
+  },
+  "city_sidewalk_3m_8m": {
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "markers": {
+    "snap_back": {
+     "out(+Z)": "(1.0, 0.0, 0.0)",
+     "pos": "(3.0, 0.0, 4.0)"
+    },
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 8.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "materials": {
+    "": {
+     "albedo_tex": false,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Concrete": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Pavers": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    }
+   },
+   "nodes": {
+    "city_sidewalk_3m_8m": {
+     "aabb_pos": "(0.0, 0.0, 0.0)",
+     "aabb_size": "(3.0, 0.15, 8.0)",
+     "surfaces": [
+      ""
+     ],
+     "tris": 12,
+     "visible": false
+    },
+    "city_sidewalk_3m_8m_LOD0": {
+     "aabb_pos": "(-0.3, 0.0, 0.0)",
+     "aabb_size": "(3.3, 0.15, 8.0)",
+     "surfaces": [
+      "CT_Concrete",
+      "CT_Pavers"
+     ],
+     "tris": 420,
+     "visible": true
+    },
+    "city_sidewalk_3m_8m_LOD1": {
+     "aabb_pos": "(-0.3, 0.0, 0.0)",
+     "aabb_size": "(3.3, 0.15, 8.0)",
+     "surfaces": [
+      "CT_Concrete",
+      "CT_Pavers"
+     ],
+     "tris": 16,
+     "visible": true
+    }
+   }
+  },
+  "city_sidewalk_3m_treepit_8m": {
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "markers": {
+    "mk_tree_base": {
+     "out(+Z)": "(0.0, 1.0, 0.0)",
+     "pos": "(1.5, 0.03, 3.5)"
+    },
+    "snap_back": {
+     "out(+Z)": "(1.0, 0.0, 0.0)",
+     "pos": "(3.0, 0.0, 4.0)"
+    },
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 8.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "materials": {
+    "": {
+     "albedo_tex": false,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 0.0,
+     "normal_tex": false,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Asphalt": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Concrete": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    },
+    "CT_Pavers": {
+     "albedo_tex": true,
+     "alpha_scissor_threshold": 0.5,
+     "cull": 0,
+     "emission": false,
+     "emission_tex": false,
+     "metallic": 1.0,
+     "normal_tex": true,
+     "orm": false,
+     "roughness": 1.0,
+     "transparency": 0
+    }
+   },
+   "nodes": {
+    "city_sidewalk_3m_treepit_8m": {
+     "aabb_pos": "(0.0, 0.0, 0.0)",
+     "aabb_size": "(3.0, 0.15, 8.0)",
+     "surfaces": [
+      ""
+     ],
+     "tris": 12,
+     "visible": false
+    },
+    "city_sidewalk_3m_treepit_8m_LOD0": {
+     "aabb_pos": "(-0.3, 0.0, 0.0)",
+     "aabb_size": "(3.3, 0.15, 8.0)",
+     "surfaces": [
+      "CT_Asphalt",
+      "CT_Concrete",
+      "CT_Pavers"
+     ],
+     "tris": 420,
+     "visible": true
+    },
+    "city_sidewalk_3m_treepit_8m_LOD1": {
+     "aabb_pos": "(-0.3, 0.0, 0.0)",
+     "aabb_size": "(3.3, 0.15201, 8.0)",
+     "surfaces": [
+      "CT_Asphalt",
+      "CT_Concrete",
+      "CT_Pavers"
+     ],
+     "tris": 18,
+     "visible": true
+    }
+   }
+  }
+ },
+ "winding": {
+  "city_junction_art_3way.gltf": {
+   "pass": true,
+   "bad_normals": [],
+   "inside_out_closed": [],
+   "meshes": {
+    "city_junction_art_3way_LOD1": {
+     "kind": "LOD1",
+     "tris": 277,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 0,
+     "open_components": 13
+    },
+    "city_junction_art_3way_LOD0": {
+     "kind": "LOD0",
+     "tris": 2611,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 0,
+     "open_components": 60
+    },
+    "city_junction_art_3way_col": {
+     "kind": "col",
+     "tris": 92,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 4,
+     "open_components": 0
+    }
+   },
+   "open_components": [
+    [
+     "city_junction_art_3way_LOD0",
+     382,
+     409.55101,
+     [
+      0.0,
+      0.1,
+      -8.862
+     ],
+     0.33150234
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     22,
+     0.60753,
+     [
+      10.5,
+      0.109,
+      8.106
+     ],
+     0.03706595
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     22,
+     0.60753,
+     [
+      9.5,
+      0.109,
+      8.106
+     ],
+     0.03706595
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     22,
+     0.60753,
+     [
+      8.5,
+      0.109,
+      8.106
+     ],
+     0.03706595
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     22,
+     0.60753,
+     [
+      7.5,
+      0.109,
+      8.106
+     ],
+     0.0370659
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     22,
+     0.60753,
+     [
+      6.5,
+      0.109,
+      8.106
+     ],
+     0.03706595
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     22,
+     0.60753,
+     [
+      5.5,
+      0.109,
+      8.106
+     ],
+     0.03706595
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     22,
+     0.60753,
+     [
+      4.5,
+      0.109,
+      8.106
+     ],
+     0.03706588
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     22,
+     0.60753,
+     [
+      3.5,
+      0.109,
+      8.106
+     ],
+     0.03706592
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     22,
+     0.60753,
+     [
+      2.5,
+      0.109,
+      8.106
+     ],
+     0.03706595
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     22,
+     0.60753,
+     [
+      1.5,
+      0.109,
+      8.106
+     ],
+     0.03706595
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     22,
+     0.60753,
+     [
+      0.5,
+      0.109,
+      8.106
+     ],
+     0.03706592
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     22,
+     0.60753,
+     [
+      -0.5,
+      0.109,
+      8.106
+     ],
+     0.03706592
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     22,
+     0.60753,
+     [
+      -1.5,
+      0.109,
+      8.106
+     ],
+     0.03706595
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     22,
+     0.60753,
+     [
+      -2.5,
+      0.109,
+      8.106
+     ],
+     0.03706595
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     22,
+     0.60753,
+     [
+      -3.5,
+      0.109,
+      8.106
+     ],
+     0.03706592
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     22,
+     0.60753,
+     [
+      -4.5,
+      0.109,
+      8.106
+     ],
+     0.03706592
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     22,
+     0.60753,
+     [
+      -5.5,
+      0.109,
+      8.106
+     ],
+     0.03706595
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     22,
+     0.60753,
+     [
+      -6.5,
+      0.109,
+      8.106
+     ],
+     0.03706595
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     22,
+     0.60753,
+     [
+      -7.5,
+      0.109,
+      8.106
+     ],
+     0.03706593
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     22,
+     0.60753,
+     [
+      -8.5,
+      0.109,
+      8.106
+     ],
+     0.03706595
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     22,
+     0.60753,
+     [
+      -9.5,
+      0.109,
+      8.106
+     ],
+     0.03706595
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     22,
+     0.60753,
+     [
+      -10.5,
+      0.109,
+      8.106
+     ],
+     0.03706595
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     22,
+     0.61771,
+     [
+      10.491,
+      0.109,
+      0.894
+     ],
+     0.03777389
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     34,
+     0.61537,
+     [
+      9.306,
+      0.113,
+      0.892
+     ],
+     0.0376075
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     70,
+     0.5473,
+     [
+      8.515,
+      0.116,
+      0.674
+     ],
+     0.02212189
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     58,
+     0.54729,
+     [
+      8.163,
+      0.116,
+      0.0
+     ],
+     0.0327714
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     70,
+     0.5473,
+     [
+      8.515,
+      0.116,
+      -0.674
+     ],
+     0.02212189
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     34,
+     0.61537,
+     [
+      9.306,
+      0.113,
+      -0.892
+     ],
+     0.03760754
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     22,
+     0.61771,
+     [
+      10.491,
+      0.109,
+      -0.894
+     ],
+     0.03777389
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     28,
+     2.27151,
+     [
+      8.518,
+      0.002,
+      0.0
+     ],
+     0.00151434
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     15,
+     3.87351,
+     [
+      9.058,
+      0.15,
+      0.0
+     ],
+     0.19367572
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     22,
+     0.61771,
+     [
+      -10.491,
+      0.109,
+      -0.894
+     ],
+     0.03777389
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     34,
+     0.61537,
+     [
+      -9.306,
+      0.113,
+      -0.892
+     ],
+     0.0376075
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     70,
+     0.5473,
+     [
+      -8.515,
+      0.116,
+      -0.674
+     ],
+     0.02212189
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     58,
+     0.54729,
+     [
+      -8.163,
+      0.116,
+      0.0
+     ],
+     0.0327714
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     70,
+     0.5473,
+     [
+      -8.515,
+      0.116,
+      0.674
+     ],
+     0.02212189
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     34,
+     0.61537,
+     [
+      -9.306,
+      0.113,
+      0.892
+     ],
+     0.03760754
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     22,
+     0.61771,
+     [
+      -10.491,
+      0.109,
+      0.894
+     ],
+     0.03777389
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     28,
+     2.27151,
+     [
+      -8.518,
+      0.002,
+      0.0
+     ],
+     0.00151434
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     15,
+     3.87351,
+     [
+      -9.058,
+      0.15,
+      0.0
+     ],
+     0.19367572
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     22,
+     0.61771,
+     [
+      0.894,
+      0.109,
+      -10.491
+     ],
+     0.03777389
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     34,
+     0.61537,
+     [
+      0.892,
+      0.113,
+      -9.306
+     ],
+     0.0376075
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     70,
+     0.5473,
+     [
+      0.674,
+      0.116,
+      -8.515
+     ],
+     0.02212189
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     58,
+     0.54729,
+     [
+      0.0,
+      0.116,
+      -8.163
+     ],
+     0.0327714
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     70,
+     0.5473,
+     [
+      -0.674,
+      0.116,
+      -8.515
+     ],
+     0.02212189
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     34,
+     0.61537,
+     [
+      -0.892,
+      0.113,
+      -9.306
+     ],
+     0.03760754
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     22,
+     0.61771,
+     [
+      -0.894,
+      0.109,
+      -10.491
+     ],
+     0.03777389
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     28,
+     2.27151,
+     [
+      0.0,
+      0.002,
+      -8.518
+     ],
+     0.00151434
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     15,
+     3.87351,
+     [
+      0.0,
+      0.15,
+      -9.058
+     ],
+     0.19367572
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     6,
+     5.87196,
+     [
+      -9.84,
+      0.15,
+      -9.84
+     ],
+     0.29359785
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     6,
+     5.87196,
+     [
+      9.84,
+      0.15,
+      -9.84
+     ],
+     0.29359785
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     660,
+     60.91745,
+     [
+      0.0,
+      0.148,
+      9.542
+     ],
+     3.18431549
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     2,
+     3.3,
+     [
+      0.0,
+      0.075,
+      11.0
+     ],
+     12.10000048
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     2,
+     14.4,
+     [
+      9.4,
+      0.006,
+      4.5
+     ],
+     0.02880001
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     2,
+     14.4,
+     [
+      9.4,
+      0.006,
+      -4.5
+     ],
+     0.02880001
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     2,
+     14.4,
+     [
+      -9.4,
+      0.006,
+      -4.5
+     ],
+     0.02880001
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     2,
+     14.4,
+     [
+      -9.4,
+      0.006,
+      4.5
+     ],
+     0.02880001
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     2,
+     14.4,
+     [
+      4.5,
+      0.006,
+      -9.4
+     ],
+     0.02880001
+    ],
+    [
+     "city_junction_art_3way_LOD0",
+     2,
+     14.4,
+     [
+      -4.5,
+      0.006,
+      -9.4
+     ],
+     0.02880001
+    ]
+   ]
+  },
+  "city_junction_art_4way.gltf": {
+   "pass": true,
+   "bad_normals": [],
+   "inside_out_closed": [],
+   "meshes": {
+    "city_junction_art_4way_LOD1": {
+     "kind": "LOD1",
+     "tris": 392,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 0,
+     "open_components": 17
+    },
+    "city_junction_art_4way_LOD0": {
+     "kind": "LOD0",
+     "tris": 2208,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 0,
+     "open_components": 49
+    },
+    "city_junction_art_4way_col": {
+     "kind": "col",
+     "tris": 124,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 5,
+     "open_components": 0
+    }
+   },
+   "open_components": [
+    [
+     "city_junction_art_4way_LOD0",
+     756,
+     467.10203,
+     [
+      0.0,
+      0.102,
+      0.0
+     ],
+     0.66300467
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     22,
+     0.61771,
+     [
+      10.491,
+      0.109,
+      0.894
+     ],
+     0.03777389
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     34,
+     0.61537,
+     [
+      9.306,
+      0.113,
+      0.892
+     ],
+     0.0376075
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     70,
+     0.5473,
+     [
+      8.515,
+      0.116,
+      0.674
+     ],
+     0.02212189
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     58,
+     0.54729,
+     [
+      8.163,
+      0.116,
+      0.0
+     ],
+     0.0327714
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     70,
+     0.5473,
+     [
+      8.515,
+      0.116,
+      -0.674
+     ],
+     0.02212189
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     34,
+     0.61537,
+     [
+      9.306,
+      0.113,
+      -0.892
+     ],
+     0.03760754
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     22,
+     0.61771,
+     [
+      10.491,
+      0.109,
+      -0.894
+     ],
+     0.03777389
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     28,
+     2.27151,
+     [
+      8.518,
+      0.002,
+      0.0
+     ],
+     0.00151434
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     15,
+     3.87351,
+     [
+      9.058,
+      0.15,
+      0.0
+     ],
+     0.19367572
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     22,
+     0.61771,
+     [
+      -0.894,
+      0.109,
+      10.491
+     ],
+     0.03777389
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     34,
+     0.61537,
+     [
+      -0.892,
+      0.113,
+      9.306
+     ],
+     0.0376075
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     70,
+     0.5473,
+     [
+      -0.674,
+      0.116,
+      8.515
+     ],
+     0.02212189
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     58,
+     0.54729,
+     [
+      0.0,
+      0.116,
+      8.163
+     ],
+     0.0327714
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     70,
+     0.5473,
+     [
+      0.674,
+      0.116,
+      8.515
+     ],
+     0.02212189
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     34,
+     0.61537,
+     [
+      0.892,
+      0.113,
+      9.306
+     ],
+     0.03760754
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     22,
+     0.61771,
+     [
+      0.894,
+      0.109,
+      10.491
+     ],
+     0.03777389
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     28,
+     2.27151,
+     [
+      0.0,
+      0.002,
+      8.518
+     ],
+     0.00151434
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     15,
+     3.87351,
+     [
+      0.0,
+      0.15,
+      9.058
+     ],
+     0.19367572
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     22,
+     0.61771,
+     [
+      -10.491,
+      0.109,
+      -0.894
+     ],
+     0.03777389
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     34,
+     0.61537,
+     [
+      -9.306,
+      0.113,
+      -0.892
+     ],
+     0.0376075
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     70,
+     0.5473,
+     [
+      -8.515,
+      0.116,
+      -0.674
+     ],
+     0.02212189
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     58,
+     0.54729,
+     [
+      -8.163,
+      0.116,
+      0.0
+     ],
+     0.0327714
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     70,
+     0.5473,
+     [
+      -8.515,
+      0.116,
+      0.674
+     ],
+     0.02212189
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     34,
+     0.61537,
+     [
+      -9.306,
+      0.113,
+      0.892
+     ],
+     0.03760754
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     22,
+     0.61771,
+     [
+      -10.491,
+      0.109,
+      0.894
+     ],
+     0.03777389
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     28,
+     2.27151,
+     [
+      -8.518,
+      0.002,
+      0.0
+     ],
+     0.00151434
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     15,
+     3.87351,
+     [
+      -9.058,
+      0.15,
+      0.0
+     ],
+     0.19367572
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     22,
+     0.61771,
+     [
+      0.894,
+      0.109,
+      -10.491
+     ],
+     0.03777389
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     34,
+     0.61537,
+     [
+      0.892,
+      0.113,
+      -9.306
+     ],
+     0.0376075
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     70,
+     0.5473,
+     [
+      0.674,
+      0.116,
+      -8.515
+     ],
+     0.02212189
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     58,
+     0.54729,
+     [
+      0.0,
+      0.116,
+      -8.163
+     ],
+     0.0327714
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     70,
+     0.5473,
+     [
+      -0.674,
+      0.116,
+      -8.515
+     ],
+     0.02212189
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     34,
+     0.61537,
+     [
+      -0.892,
+      0.113,
+      -9.306
+     ],
+     0.03760754
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     22,
+     0.61771,
+     [
+      -0.894,
+      0.109,
+      -10.491
+     ],
+     0.03777389
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     28,
+     2.27151,
+     [
+      0.0,
+      0.002,
+      -8.518
+     ],
+     0.00151434
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     15,
+     3.87351,
+     [
+      0.0,
+      0.15,
+      -9.058
+     ],
+     0.19367572
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     6,
+     5.87196,
+     [
+      9.84,
+      0.15,
+      9.84
+     ],
+     0.29359785
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     6,
+     5.87196,
+     [
+      -9.84,
+      0.15,
+      9.84
+     ],
+     0.29359785
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     6,
+     5.87196,
+     [
+      -9.84,
+      0.15,
+      -9.84
+     ],
+     0.29359785
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     6,
+     5.87196,
+     [
+      9.84,
+      0.15,
+      -9.84
+     ],
+     0.29359785
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     2,
+     14.4,
+     [
+      9.4,
+      0.006,
+      4.5
+     ],
+     0.02880001
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     2,
+     14.4,
+     [
+      9.4,
+      0.006,
+      -4.5
+     ],
+     0.02880001
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     2,
+     14.4,
+     [
+      -4.5,
+      0.006,
+      9.4
+     ],
+     0.02880001
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     2,
+     14.4,
+     [
+      4.5,
+      0.006,
+      9.4
+     ],
+     0.02880001
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     2,
+     14.4,
+     [
+      -9.4,
+      0.006,
+      -4.5
+     ],
+     0.02880001
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     2,
+     14.4,
+     [
+      -9.4,
+      0.006,
+      4.5
+     ],
+     0.02880001
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     2,
+     14.4,
+     [
+      4.5,
+      0.006,
+      -9.4
+     ],
+     0.02880001
+    ],
+    [
+     "city_junction_art_4way_LOD0",
+     2,
+     14.4,
+     [
+      -4.5,
+      0.006,
+      -9.4
+     ],
+     0.02880001
+    ]
+   ]
+  },
+  "city_junction_res_3way.gltf": {
+   "pass": true,
+   "bad_normals": [],
+   "inside_out_closed": [],
+   "meshes": {
+    "city_junction_res_3way_LOD1": {
+     "kind": "LOD1",
+     "tris": 94,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 0,
+     "open_components": 4
+    },
+    "city_junction_res_3way_LOD0": {
+     "kind": "LOD0",
+     "tris": 846,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 0,
+     "open_components": 18
+    },
+    "city_junction_res_3way_col": {
+     "kind": "col",
+     "tris": 56,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 1,
+     "open_components": 0
+    }
+   },
+   "open_components": [
+    [
+     "city_junction_res_3way_LOD0",
+     246,
+     86.60293,
+     [
+      0.0,
+      0.094,
+      -3.849
+     ],
+     0.21591431
+    ],
+    [
+     "city_junction_res_3way_LOD0",
+     22,
+     0.63439,
+     [
+      4.725,
+      0.109,
+      3.356
+     ],
+     0.03893416
+    ],
+    [
+     "city_junction_res_3way_LOD0",
+     22,
+     0.63439,
+     [
+      3.675,
+      0.109,
+      3.356
+     ],
+     0.03893417
+    ],
+    [
+     "city_junction_res_3way_LOD0",
+     22,
+     0.63439,
+     [
+      2.625,
+      0.109,
+      3.356
+     ],
+     0.03893419
+    ],
+    [
+     "city_junction_res_3way_LOD0",
+     22,
+     0.63439,
+     [
+      1.575,
+      0.109,
+      3.356
+     ],
+     0.03893418
+    ],
+    [
+     "city_junction_res_3way_LOD0",
+     22,
+     0.63439,
+     [
+      0.525,
+      0.109,
+      3.356
+     ],
+     0.03893414
+    ],
+    [
+     "city_junction_res_3way_LOD0",
+     22,
+     0.63439,
+     [
+      -0.525,
+      0.109,
+      3.356
+     ],
+     0.03893418
+    ],
+    [
+     "city_junction_res_3way_LOD0",
+     22,
+     0.63439,
+     [
+      -1.575,
+      0.109,
+      3.356
+     ],
+     0.03893418
+    ],
+    [
+     "city_junction_res_3way_LOD0",
+     22,
+     0.63439,
+     [
+      -2.625,
+      0.109,
+      3.356
+     ],
+     0.03893416
+    ],
+    [
+     "city_junction_res_3way_LOD0",
+     22,
+     0.63439,
+     [
+      -3.675,
+      0.109,
+      3.356
+     ],
+     0.03893417
+    ],
+    [
+     "city_junction_res_3way_LOD0",
+     22,
+     0.63439,
+     [
+      -4.725,
+      0.109,
+      3.356
+     ],
+     0.03893416
+    ],
+    [
+     "city_junction_res_3way_LOD0",
+     6,
+     2.3779,
+     [
+      -4.512,
+      0.15,
+      -4.512
+     ],
+     0.11889499
+    ],
+    [
+     "city_junction_res_3way_LOD0",
+     6,
+     2.3779,
+     [
+      4.512,
+      0.15,
+      -4.512
+     ],
+     0.11889499
+    ],
+    [
+     "city_junction_res_3way_LOD0",
+     360,
+     18.54801,
+     [
+      0.0,
+      0.148,
+      4.458
+     ],
+     0.96691319
+    ],
+    [
+     "city_junction_res_3way_LOD0",
+     2,
+     1.575,
+     [
+      0.0,
+      0.075,
+      5.25
+     ],
+     2.75625011
+    ],
+    [
+     "city_junction_res_3way_LOD0",
+     2,
+     8.8,
+     [
+      4.25,
+      0.006,
+      0.0
+     ],
+     0.0176
+    ],
+    [
+     "city_junction_res_3way_LOD0",
+     2,
+     8.8,
+     [
+      -4.25,
+      0.006,
+      0.0
+     ],
+     0.0176
+    ],
+    [
+     "city_junction_res_3way_LOD0",
+     2,
+     8.8,
+     [
+      0.0,
+      0.006,
+      -4.25
+     ],
+     0.0176
+    ]
+   ]
+  },
+  "city_junction_res_4way.gltf": {
+   "pass": true,
+   "bad_normals": [],
+   "inside_out_closed": [],
+   "meshes": {
+    "city_junction_res_4way_LOD1": {
+     "kind": "LOD1",
+     "tris": 148,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 0,
+     "open_components": 5
+    },
+    "city_junction_res_4way_LOD0": {
+     "kind": "LOD0",
+     "tris": 516,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 0,
+     "open_components": 9
+    },
+    "city_junction_res_4way_col": {
+     "kind": "col",
+     "tris": 76,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 1,
+     "open_components": 0
+    }
+   },
+   "open_components": [
+    [
+     "city_junction_res_4way_LOD0",
+     484,
+     104.95587,
+     [
+      0.0,
+      0.095,
+      0.0
+     ],
+     0.43182862
+    ],
+    [
+     "city_junction_res_4way_LOD0",
+     6,
+     2.3779,
+     [
+      4.512,
+      0.15,
+      4.512
+     ],
+     0.11889499
+    ],
+    [
+     "city_junction_res_4way_LOD0",
+     6,
+     2.3779,
+     [
+      -4.512,
+      0.15,
+      4.512
+     ],
+     0.11889499
+    ],
+    [
+     "city_junction_res_4way_LOD0",
+     6,
+     2.3779,
+     [
+      -4.512,
+      0.15,
+      -4.512
+     ],
+     0.11889499
+    ],
+    [
+     "city_junction_res_4way_LOD0",
+     6,
+     2.3779,
+     [
+      4.512,
+      0.15,
+      -4.512
+     ],
+     0.11889499
+    ],
+    [
+     "city_junction_res_4way_LOD0",
+     2,
+     8.8,
+     [
+      4.25,
+      0.006,
+      0.0
+     ],
+     0.0176
+    ],
+    [
+     "city_junction_res_4way_LOD0",
+     2,
+     8.8,
+     [
+      0.0,
+      0.006,
+      4.25
+     ],
+     0.0176
+    ],
+    [
+     "city_junction_res_4way_LOD0",
+     2,
+     8.8,
+     [
+      -4.25,
+      0.006,
+      0.0
+     ],
+     0.0176
+    ],
+    [
+     "city_junction_res_4way_LOD0",
+     2,
+     8.8,
+     [
+      0.0,
+      0.006,
+      -4.25
+     ],
+     0.0176
+    ]
+   ]
+  },
+  "city_kerb_8m.gltf": {
+   "pass": true,
+   "bad_normals": [],
+   "inside_out_closed": [],
+   "meshes": {
+    "city_kerb_8m_LOD1": {
+     "kind": "LOD1",
+     "tris": 12,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 0,
+     "open_components": 1
+    },
+    "city_kerb_8m_LOD0": {
+     "kind": "LOD0",
+     "tris": 178,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 0,
+     "open_components": 9
+    },
+    "city_kerb_8m_col": {
+     "kind": "col",
+     "tris": 12,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 1,
+     "open_components": 0
+    }
+   },
+   "open_components": [
+    [
+     "city_kerb_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.106,
+      0.109,
+      0.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_kerb_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.106,
+      0.109,
+      1.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_kerb_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.106,
+      0.109,
+      2.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_kerb_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.106,
+      0.109,
+      3.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_kerb_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.106,
+      0.109,
+      4.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_kerb_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.106,
+      0.109,
+      5.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_kerb_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.106,
+      0.109,
+      6.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_kerb_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.106,
+      0.109,
+      7.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_kerb_8m_LOD0",
+     2,
+     2.4,
+     [
+      -0.15,
+      0.0,
+      4.0
+     ],
+     0.0
+    ]
+   ]
+  },
+  "city_road_alley_8m.gltf": {
+   "pass": true,
+   "bad_normals": [],
+   "inside_out_closed": [],
+   "meshes": {
+    "city_road_alley_8m_LOD1": {
+     "kind": "LOD1",
+     "tris": 20,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 0,
+     "open_components": 1
+    },
+    "city_road_alley_8m_LOD0": {
+     "kind": "LOD0",
+     "tris": 162,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 0,
+     "open_components": 6
+    },
+    "city_road_alley_8m_col": {
+     "kind": "col",
+     "tris": 12,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 1,
+     "open_components": 0
+    }
+   },
+   "open_components": [
+    [
+     "city_road_alley_8m_LOD0",
+     10,
+     1.4462,
+     [
+      1.0,
+      0.003,
+      6.4
+     ],
+     0.00477754
+    ],
+    [
+     "city_road_alley_8m_LOD0",
+     28,
+     28.34459,
+     [
+      0.0,
+      -0.051,
+      4.0
+     ],
+     -0.04469333
+    ],
+    [
+     "city_road_alley_8m_LOD0",
+     40,
+     2.02972,
+     [
+      1.875,
+      -0.002,
+      4.0
+     ],
+     0.00518968
+    ],
+    [
+     "city_road_alley_8m_LOD0",
+     40,
+     2.02972,
+     [
+      -1.875,
+      -0.002,
+      4.0
+     ],
+     0.00518968
+    ],
+    [
+     "city_road_alley_8m_LOD0",
+     2,
+     0.18,
+     [
+      0.0,
+      -0.03,
+      4.0
+     ],
+     -0.0018
+    ],
+    [
+     "city_road_alley_8m_LOD0",
+     42,
+     0.4814,
+     [
+      -1.05,
+      0.005,
+      2.2
+     ],
+     0.00369565
+    ]
+   ]
+  },
+  "city_road_art_8m.gltf": {
+   "pass": true,
+   "bad_normals": [],
+   "inside_out_closed": [],
+   "meshes": {
+    "city_road_art_8m_LOD1": {
+     "kind": "LOD1",
+     "tris": 82,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 0,
+     "open_components": 7
+    },
+    "city_road_art_8m_LOD0": {
+     "kind": "LOD0",
+     "tris": 1328,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 0,
+     "open_components": 47
+    },
+    "city_road_art_8m_col": {
+     "kind": "col",
+     "tris": 48,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 2,
+     "open_components": 0
+    }
+   },
+   "open_components": [
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     0.60753,
+     [
+      8.106,
+      0.109,
+      0.5
+     ],
+     0.03706592
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     0.60753,
+     [
+      8.106,
+      0.109,
+      1.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     0.60753,
+     [
+      8.106,
+      0.109,
+      2.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     0.60753,
+     [
+      8.106,
+      0.109,
+      3.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     0.60753,
+     [
+      8.106,
+      0.109,
+      4.5
+     ],
+     0.03706592
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     0.60753,
+     [
+      8.106,
+      0.109,
+      5.5
+     ],
+     0.03706592
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     0.60753,
+     [
+      8.106,
+      0.109,
+      6.5
+     ],
+     0.03706592
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     0.60753,
+     [
+      8.106,
+      0.109,
+      7.5
+     ],
+     0.03706592
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -8.106,
+      0.109,
+      0.5
+     ],
+     0.03706592
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -8.106,
+      0.109,
+      1.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -8.106,
+      0.109,
+      2.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -8.106,
+      0.109,
+      3.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -8.106,
+      0.109,
+      4.5
+     ],
+     0.03706592
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -8.106,
+      0.109,
+      5.5
+     ],
+     0.03706592
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -8.106,
+      0.109,
+      6.5
+     ],
+     0.03706592
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -8.106,
+      0.109,
+      7.5
+     ],
+     0.03706592
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.894,
+      0.109,
+      0.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.894,
+      0.109,
+      1.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.894,
+      0.109,
+      2.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.894,
+      0.109,
+      3.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.894,
+      0.109,
+      4.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.894,
+      0.109,
+      5.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.894,
+      0.109,
+      6.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.894,
+      0.109,
+      7.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     56.3192,
+     [
+      6.936,
+      -0.038,
+      3.018
+     ],
+     0.01007999
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -0.894,
+      0.109,
+      0.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -0.894,
+      0.109,
+      1.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -0.894,
+      0.109,
+      2.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -0.894,
+      0.109,
+      3.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -0.894,
+      0.109,
+      4.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -0.894,
+      0.109,
+      5.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -0.894,
+      0.109,
+      6.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -0.894,
+      0.109,
+      7.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     22,
+     56.3192,
+     [
+      -6.936,
+      -0.038,
+      5.055
+     ],
+     0.01007999
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     80,
+     12.07269,
+     [
+      0.0,
+      0.148,
+      4.0
+     ],
+     0.63164877
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     240,
+     22.1518,
+     [
+      9.542,
+      0.148,
+      4.0
+     ],
+     1.1579329
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     2,
+     1.2,
+     [
+      11.0,
+      0.075,
+      4.0
+     ],
+     4.40000017
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     240,
+     22.1518,
+     [
+      -9.542,
+      0.148,
+      4.0
+     ],
+     1.1579329
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     2,
+     1.2,
+     [
+      -11.0,
+      0.075,
+      4.0
+     ],
+     4.40000017
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     2,
+     0.216,
+     [
+      7.85,
+      -0.012,
+      2.65
+     ],
+     -0.000864
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     2,
+     0.216,
+     [
+      -7.85,
+      -0.012,
+      5.45
+     ],
+     -0.000864
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     2,
+     1.0,
+     [
+      4.5,
+      0.006,
+      4.0
+     ],
+     0.002
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     2,
+     1.0,
+     [
+      -4.5,
+      0.006,
+      4.0
+     ],
+     0.002
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     2,
+     1.0,
+     [
+      7.6,
+      0.006,
+      4.0
+     ],
+     0.002
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     2,
+     1.0,
+     [
+      1.4,
+      0.006,
+      4.0
+     ],
+     0.002
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     2,
+     1.0,
+     [
+      -1.4,
+      0.006,
+      4.0
+     ],
+     0.002
+    ],
+    [
+     "city_road_art_8m_LOD0",
+     2,
+     1.0,
+     [
+      -7.6,
+      0.006,
+      4.0
+     ],
+     0.002
+    ]
+   ]
+  },
+  "city_road_art_8m_b.gltf": {
+   "pass": true,
+   "bad_normals": [],
+   "inside_out_closed": [],
+   "meshes": {
+    "city_road_art_8m_b_LOD1": {
+     "kind": "LOD1",
+     "tris": 82,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 0,
+     "open_components": 7
+    },
+    "city_road_art_8m_b_LOD0": {
+     "kind": "LOD0",
+     "tris": 1380,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 0,
+     "open_components": 49
+    },
+    "city_road_art_8m_b_col": {
+     "kind": "col",
+     "tris": 48,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 2,
+     "open_components": 0
+    }
+   },
+   "open_components": [
+    [
+     "city_road_art_8m_b_LOD0",
+     10,
+     3.22918,
+     [
+      2.7,
+      0.003,
+      2.15
+     ],
+     0.01070007
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      8.106,
+      0.109,
+      0.5
+     ],
+     0.03706592
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      8.106,
+      0.109,
+      1.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      8.106,
+      0.109,
+      2.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      8.106,
+      0.109,
+      3.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      8.106,
+      0.109,
+      4.5
+     ],
+     0.03706592
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      8.106,
+      0.109,
+      5.5
+     ],
+     0.03706592
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      8.106,
+      0.109,
+      6.5
+     ],
+     0.03706592
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      8.106,
+      0.109,
+      7.5
+     ],
+     0.03706592
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      -8.106,
+      0.109,
+      0.5
+     ],
+     0.03706592
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      -8.106,
+      0.109,
+      1.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      -8.106,
+      0.109,
+      2.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      -8.106,
+      0.109,
+      3.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      -8.106,
+      0.109,
+      4.5
+     ],
+     0.03706592
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      -8.106,
+      0.109,
+      5.5
+     ],
+     0.03706592
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      -8.106,
+      0.109,
+      6.5
+     ],
+     0.03706592
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      -8.106,
+      0.109,
+      7.5
+     ],
+     0.03706592
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      0.894,
+      0.109,
+      0.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      0.894,
+      0.109,
+      1.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      0.894,
+      0.109,
+      2.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      0.894,
+      0.109,
+      3.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      0.894,
+      0.109,
+      4.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      0.894,
+      0.109,
+      5.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      0.894,
+      0.109,
+      6.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      0.894,
+      0.109,
+      7.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     56.3192,
+     [
+      6.936,
+      -0.038,
+      5.055
+     ],
+     0.01007999
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      -0.894,
+      0.109,
+      0.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      -0.894,
+      0.109,
+      1.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      -0.894,
+      0.109,
+      2.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      -0.894,
+      0.109,
+      3.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      -0.894,
+      0.109,
+      4.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      -0.894,
+      0.109,
+      5.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      -0.894,
+      0.109,
+      6.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      -0.894,
+      0.109,
+      7.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     22,
+     56.3192,
+     [
+      -6.936,
+      -0.038,
+      3.018
+     ],
+     0.01007999
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     80,
+     12.07269,
+     [
+      0.0,
+      0.148,
+      4.0
+     ],
+     0.63164877
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     240,
+     22.1518,
+     [
+      9.542,
+      0.148,
+      4.0
+     ],
+     1.1579329
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     2,
+     1.2,
+     [
+      11.0,
+      0.075,
+      4.0
+     ],
+     4.40000017
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     240,
+     22.1518,
+     [
+      -9.542,
+      0.148,
+      4.0
+     ],
+     1.1579329
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     2,
+     1.2,
+     [
+      -11.0,
+      0.075,
+      4.0
+     ],
+     4.40000017
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     2,
+     0.216,
+     [
+      7.85,
+      -0.012,
+      5.45
+     ],
+     -0.000864
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     2,
+     0.216,
+     [
+      -7.85,
+      -0.012,
+      2.65
+     ],
+     -0.000864
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     42,
+     0.4814,
+     [
+      6.2,
+      0.005,
+      6.4
+     ],
+     0.00369565
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     2,
+     1.0,
+     [
+      4.5,
+      0.006,
+      4.0
+     ],
+     0.002
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     2,
+     1.0,
+     [
+      -4.5,
+      0.006,
+      4.0
+     ],
+     0.002
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     2,
+     1.0,
+     [
+      7.6,
+      0.006,
+      4.0
+     ],
+     0.002
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     2,
+     1.0,
+     [
+      1.4,
+      0.006,
+      4.0
+     ],
+     0.002
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     2,
+     1.0,
+     [
+      -1.4,
+      0.006,
+      4.0
+     ],
+     0.002
+    ],
+    [
+     "city_road_art_8m_b_LOD0",
+     2,
+     1.0,
+     [
+      -7.6,
+      0.006,
+      4.0
+     ],
+     0.002
+    ]
+   ]
+  },
+  "city_road_art_crosswalk_8m.gltf": {
+   "pass": true,
+   "bad_normals": [],
+   "inside_out_closed": [],
+   "meshes": {
+    "city_road_art_crosswalk_8m_LOD1": {
+     "kind": "LOD1",
+     "tris": 90,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 0,
+     "open_components": 11
+    },
+    "city_road_art_crosswalk_8m_LOD0": {
+     "kind": "LOD0",
+     "tris": 1336,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 0,
+     "open_components": 51
+    },
+    "city_road_art_crosswalk_8m_col": {
+     "kind": "col",
+     "tris": 48,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 2,
+     "open_components": 0
+    }
+   },
+   "open_components": [
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      8.106,
+      0.109,
+      0.5
+     ],
+     0.03706592
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      8.106,
+      0.109,
+      1.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      8.106,
+      0.109,
+      2.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      8.106,
+      0.109,
+      3.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      8.106,
+      0.109,
+      4.5
+     ],
+     0.03706592
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      8.106,
+      0.109,
+      5.5
+     ],
+     0.03706592
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      8.106,
+      0.109,
+      6.5
+     ],
+     0.03706592
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      8.106,
+      0.109,
+      7.5
+     ],
+     0.03706592
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -8.106,
+      0.109,
+      0.5
+     ],
+     0.03706592
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -8.106,
+      0.109,
+      1.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -8.106,
+      0.109,
+      2.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -8.106,
+      0.109,
+      3.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -8.106,
+      0.109,
+      4.5
+     ],
+     0.03706592
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -8.106,
+      0.109,
+      5.5
+     ],
+     0.03706592
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -8.106,
+      0.109,
+      6.5
+     ],
+     0.03706592
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -8.106,
+      0.109,
+      7.5
+     ],
+     0.03706592
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.894,
+      0.109,
+      0.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.894,
+      0.109,
+      1.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.894,
+      0.109,
+      2.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.894,
+      0.109,
+      3.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.894,
+      0.109,
+      4.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.894,
+      0.109,
+      5.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.894,
+      0.109,
+      6.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.894,
+      0.109,
+      7.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     56.3192,
+     [
+      6.936,
+      -0.038,
+      3.018
+     ],
+     0.01007999
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -0.894,
+      0.109,
+      0.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -0.894,
+      0.109,
+      1.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -0.894,
+      0.109,
+      2.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -0.894,
+      0.109,
+      3.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -0.894,
+      0.109,
+      4.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -0.894,
+      0.109,
+      5.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -0.894,
+      0.109,
+      6.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -0.894,
+      0.109,
+      7.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     22,
+     56.3192,
+     [
+      -6.936,
+      -0.038,
+      5.055
+     ],
+     0.01007999
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     80,
+     12.07269,
+     [
+      0.0,
+      0.148,
+      4.0
+     ],
+     0.63164877
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     240,
+     22.1518,
+     [
+      9.542,
+      0.148,
+      4.0
+     ],
+     1.1579329
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     2,
+     1.2,
+     [
+      11.0,
+      0.075,
+      4.0
+     ],
+     4.40000017
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     240,
+     22.1518,
+     [
+      -9.542,
+      0.148,
+      4.0
+     ],
+     1.1579329
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     2,
+     1.2,
+     [
+      -11.0,
+      0.075,
+      4.0
+     ],
+     4.40000017
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     2,
+     0.216,
+     [
+      7.85,
+      -0.012,
+      2.65
+     ],
+     -0.000864
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     2,
+     0.216,
+     [
+      -7.85,
+      -0.012,
+      5.45
+     ],
+     -0.000864
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     2,
+     0.35,
+     [
+      4.5,
+      0.006,
+      1.4
+     ],
+     0.0007
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     2,
+     0.35,
+     [
+      4.5,
+      0.006,
+      6.6
+     ],
+     0.0007
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     2,
+     0.35,
+     [
+      -4.5,
+      0.006,
+      1.4
+     ],
+     0.0007
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     2,
+     0.35,
+     [
+      -4.5,
+      0.006,
+      6.6
+     ],
+     0.0007
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     2,
+     1.0,
+     [
+      7.6,
+      0.006,
+      4.0
+     ],
+     0.002
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     2,
+     1.0,
+     [
+      1.4,
+      0.006,
+      4.0
+     ],
+     0.002
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     2,
+     1.0,
+     [
+      -1.4,
+      0.006,
+      4.0
+     ],
+     0.002
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     2,
+     1.0,
+     [
+      -7.6,
+      0.006,
+      4.0
+     ],
+     0.002
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     2,
+     14.4,
+     [
+      4.5,
+      0.006,
+      4.0
+     ],
+     0.0288
+    ],
+    [
+     "city_road_art_crosswalk_8m_LOD0",
+     2,
+     14.4,
+     [
+      -4.5,
+      0.006,
+      4.0
+     ],
+     0.0288
+    ]
+   ]
+  },
+  "city_road_res_8m.gltf": {
+   "pass": true,
+   "bad_normals": [],
+   "inside_out_closed": [],
+   "meshes": {
+    "city_road_res_8m_LOD1": {
+     "kind": "LOD1",
+     "tris": 44,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 0,
+     "open_components": 2
+    },
+    "city_road_res_8m_LOD0": {
+     "kind": "LOD0",
+     "tris": 880,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 0,
+     "open_components": 24
+    },
+    "city_road_res_8m_col": {
+     "kind": "col",
+     "tris": 36,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 1,
+     "open_components": 0
+    }
+   },
+   "open_components": [
+    [
+     "city_road_res_8m_LOD0",
+     22,
+     0.60753,
+     [
+      3.356,
+      0.109,
+      0.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_res_8m_LOD0",
+     22,
+     0.60753,
+     [
+      3.356,
+      0.109,
+      1.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_res_8m_LOD0",
+     22,
+     0.60753,
+     [
+      3.356,
+      0.109,
+      2.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_res_8m_LOD0",
+     22,
+     0.60753,
+     [
+      3.356,
+      0.109,
+      3.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_res_8m_LOD0",
+     22,
+     0.60753,
+     [
+      3.356,
+      0.109,
+      4.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_res_8m_LOD0",
+     22,
+     0.60753,
+     [
+      3.356,
+      0.109,
+      5.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_res_8m_LOD0",
+     22,
+     0.60753,
+     [
+      3.356,
+      0.109,
+      6.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_res_8m_LOD0",
+     22,
+     0.60753,
+     [
+      3.356,
+      0.109,
+      7.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_res_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -3.356,
+      0.109,
+      0.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_res_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -3.356,
+      0.109,
+      1.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_res_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -3.356,
+      0.109,
+      2.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_res_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -3.356,
+      0.109,
+      3.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_res_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -3.356,
+      0.109,
+      4.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_res_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -3.356,
+      0.109,
+      5.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_res_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -3.356,
+      0.109,
+      6.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_res_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -3.356,
+      0.109,
+      7.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_res_8m_LOD0",
+     38,
+     52.6384,
+     [
+      0.0,
+      -0.044,
+      4.042
+     ],
+     0.02016
+    ],
+    [
+     "city_road_res_8m_LOD0",
+     240,
+     14.12528,
+     [
+      4.458,
+      0.148,
+      4.0
+     ],
+     0.73672747
+    ],
+    [
+     "city_road_res_8m_LOD0",
+     2,
+     1.2,
+     [
+      5.25,
+      0.075,
+      4.0
+     ],
+     2.10000008
+    ],
+    [
+     "city_road_res_8m_LOD0",
+     240,
+     14.12528,
+     [
+      -4.458,
+      0.148,
+      4.0
+     ],
+     0.73672747
+    ],
+    [
+     "city_road_res_8m_LOD0",
+     2,
+     1.2,
+     [
+      -5.25,
+      0.075,
+      4.0
+     ],
+     2.10000008
+    ],
+    [
+     "city_road_res_8m_LOD0",
+     2,
+     0.216,
+     [
+      3.1,
+      -0.012,
+      2.65
+     ],
+     -0.000864
+    ],
+    [
+     "city_road_res_8m_LOD0",
+     2,
+     0.216,
+     [
+      -3.1,
+      -0.012,
+      5.45
+     ],
+     -0.000864
+    ],
+    [
+     "city_road_res_8m_LOD0",
+     2,
+     1.0,
+     [
+      0.0,
+      0.006,
+      4.0
+     ],
+     0.002
+    ]
+   ]
+  },
+  "city_road_res_8m_b.gltf": {
+   "pass": true,
+   "bad_normals": [],
+   "inside_out_closed": [],
+   "meshes": {
+    "city_road_res_8m_b_LOD1": {
+     "kind": "LOD1",
+     "tris": 44,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 0,
+     "open_components": 2
+    },
+    "city_road_res_8m_b_LOD0": {
+     "kind": "LOD0",
+     "tris": 932,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 0,
+     "open_components": 26
+    },
+    "city_road_res_8m_b_col": {
+     "kind": "col",
+     "tris": 36,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 1,
+     "open_components": 0
+    }
+   },
+   "open_components": [
+    [
+     "city_road_res_8m_b_LOD0",
+     10,
+     3.22918,
+     [
+      1.2,
+      0.003,
+      2.15
+     ],
+     0.01070007
+    ],
+    [
+     "city_road_res_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      3.356,
+      0.109,
+      0.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_res_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      3.356,
+      0.109,
+      1.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_res_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      3.356,
+      0.109,
+      2.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_res_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      3.356,
+      0.109,
+      3.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_res_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      3.356,
+      0.109,
+      4.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_res_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      3.356,
+      0.109,
+      5.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_res_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      3.356,
+      0.109,
+      6.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_res_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      3.356,
+      0.109,
+      7.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_res_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      -3.356,
+      0.109,
+      0.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_res_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      -3.356,
+      0.109,
+      1.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_res_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      -3.356,
+      0.109,
+      2.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_res_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      -3.356,
+      0.109,
+      3.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_res_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      -3.356,
+      0.109,
+      4.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_res_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      -3.356,
+      0.109,
+      5.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_res_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      -3.356,
+      0.109,
+      6.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_res_8m_b_LOD0",
+     22,
+     0.60753,
+     [
+      -3.356,
+      0.109,
+      7.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_res_8m_b_LOD0",
+     38,
+     52.6384,
+     [
+      0.0,
+      -0.044,
+      4.042
+     ],
+     0.02016
+    ],
+    [
+     "city_road_res_8m_b_LOD0",
+     240,
+     14.12528,
+     [
+      4.458,
+      0.148,
+      4.0
+     ],
+     0.73672747
+    ],
+    [
+     "city_road_res_8m_b_LOD0",
+     2,
+     1.2,
+     [
+      5.25,
+      0.075,
+      4.0
+     ],
+     2.10000008
+    ],
+    [
+     "city_road_res_8m_b_LOD0",
+     240,
+     14.12528,
+     [
+      -4.458,
+      0.148,
+      4.0
+     ],
+     0.73672747
+    ],
+    [
+     "city_road_res_8m_b_LOD0",
+     2,
+     1.2,
+     [
+      -5.25,
+      0.075,
+      4.0
+     ],
+     2.10000008
+    ],
+    [
+     "city_road_res_8m_b_LOD0",
+     2,
+     0.216,
+     [
+      3.1,
+      -0.012,
+      5.45
+     ],
+     -0.000864
+    ],
+    [
+     "city_road_res_8m_b_LOD0",
+     2,
+     0.216,
+     [
+      -3.1,
+      -0.012,
+      2.65
+     ],
+     -0.000864
+    ],
+    [
+     "city_road_res_8m_b_LOD0",
+     42,
+     0.4814,
+     [
+      -1.6,
+      0.005,
+      6.4
+     ],
+     0.00369565
+    ],
+    [
+     "city_road_res_8m_b_LOD0",
+     2,
+     1.0,
+     [
+      0.0,
+      0.006,
+      4.0
+     ],
+     0.002
+    ]
+   ]
+  },
+  "city_road_res_crosswalk_8m.gltf": {
+   "pass": true,
+   "bad_normals": [],
+   "inside_out_closed": [],
+   "meshes": {
+    "city_road_res_crosswalk_8m_LOD1": {
+     "kind": "LOD1",
+     "tris": 48,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 0,
+     "open_components": 4
+    },
+    "city_road_res_crosswalk_8m_LOD0": {
+     "kind": "LOD0",
+     "tris": 884,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 0,
+     "open_components": 26
+    },
+    "city_road_res_crosswalk_8m_col": {
+     "kind": "col",
+     "tris": 36,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 1,
+     "open_components": 0
+    }
+   },
+   "open_components": [
+    [
+     "city_road_res_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      3.356,
+      0.109,
+      0.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_res_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      3.356,
+      0.109,
+      1.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_res_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      3.356,
+      0.109,
+      2.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_res_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      3.356,
+      0.109,
+      3.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_res_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      3.356,
+      0.109,
+      4.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_res_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      3.356,
+      0.109,
+      5.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_res_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      3.356,
+      0.109,
+      6.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_res_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      3.356,
+      0.109,
+      7.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_res_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -3.356,
+      0.109,
+      0.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_res_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -3.356,
+      0.109,
+      1.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_res_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -3.356,
+      0.109,
+      2.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_res_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -3.356,
+      0.109,
+      3.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_road_res_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -3.356,
+      0.109,
+      4.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_res_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -3.356,
+      0.109,
+      5.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_res_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -3.356,
+      0.109,
+      6.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_res_crosswalk_8m_LOD0",
+     22,
+     0.60753,
+     [
+      -3.356,
+      0.109,
+      7.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_road_res_crosswalk_8m_LOD0",
+     38,
+     52.6384,
+     [
+      0.0,
+      -0.044,
+      4.042
+     ],
+     0.02016
+    ],
+    [
+     "city_road_res_crosswalk_8m_LOD0",
+     240,
+     14.12528,
+     [
+      4.458,
+      0.148,
+      4.0
+     ],
+     0.73672747
+    ],
+    [
+     "city_road_res_crosswalk_8m_LOD0",
+     2,
+     1.2,
+     [
+      5.25,
+      0.075,
+      4.0
+     ],
+     2.10000008
+    ],
+    [
+     "city_road_res_crosswalk_8m_LOD0",
+     240,
+     14.12528,
+     [
+      -4.458,
+      0.148,
+      4.0
+     ],
+     0.73672747
+    ],
+    [
+     "city_road_res_crosswalk_8m_LOD0",
+     2,
+     1.2,
+     [
+      -5.25,
+      0.075,
+      4.0
+     ],
+     2.10000008
+    ],
+    [
+     "city_road_res_crosswalk_8m_LOD0",
+     2,
+     0.216,
+     [
+      3.1,
+      -0.012,
+      2.65
+     ],
+     -0.000864
+    ],
+    [
+     "city_road_res_crosswalk_8m_LOD0",
+     2,
+     0.216,
+     [
+      -3.1,
+      -0.012,
+      5.45
+     ],
+     -0.000864
+    ],
+    [
+     "city_road_res_crosswalk_8m_LOD0",
+     2,
+     0.35,
+     [
+      0.0,
+      0.006,
+      1.4
+     ],
+     0.0007
+    ],
+    [
+     "city_road_res_crosswalk_8m_LOD0",
+     2,
+     0.35,
+     [
+      0.0,
+      0.006,
+      6.6
+     ],
+     0.0007
+    ],
+    [
+     "city_road_res_crosswalk_8m_LOD0",
+     2,
+     13.2,
+     [
+      0.0,
+      0.006,
+      4.0
+     ],
+     0.0264
+    ]
+   ]
+  },
+  "city_sidewalk_2m_8m.gltf": {
+   "pass": true,
+   "bad_normals": [],
+   "inside_out_closed": [],
+   "meshes": {
+    "city_sidewalk_2m_8m_LOD1": {
+     "kind": "LOD1",
+     "tris": 16,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 0,
+     "open_components": 1
+    },
+    "city_sidewalk_2m_8m_LOD0": {
+     "kind": "LOD0",
+     "tris": 340,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 0,
+     "open_components": 11
+    },
+    "city_sidewalk_2m_8m_col": {
+     "kind": "col",
+     "tris": 12,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 1,
+     "open_components": 0
+    }
+   },
+   "open_components": [
+    [
+     "city_sidewalk_2m_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.106,
+      0.109,
+      0.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_sidewalk_2m_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.106,
+      0.109,
+      1.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_sidewalk_2m_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.106,
+      0.109,
+      2.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_sidewalk_2m_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.106,
+      0.109,
+      3.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_sidewalk_2m_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.106,
+      0.109,
+      4.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_sidewalk_2m_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.106,
+      0.109,
+      5.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_sidewalk_2m_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.106,
+      0.109,
+      6.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_sidewalk_2m_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.106,
+      0.109,
+      7.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_sidewalk_2m_8m_LOD0",
+     2,
+     2.4,
+     [
+      -0.15,
+      0.0,
+      4.0
+     ],
+     0.0
+    ],
+    [
+     "city_sidewalk_2m_8m_LOD0",
+     160,
+     14.09899,
+     [
+      1.062,
+      0.148,
+      4.0
+     ],
+     0.7368548
+    ],
+    [
+     "city_sidewalk_2m_8m_LOD0",
+     2,
+     1.2,
+     [
+      2.0,
+      0.075,
+      4.0
+     ],
+     0.80000003
+    ]
+   ]
+  },
+  "city_sidewalk_3m_8m.gltf": {
+   "pass": true,
+   "bad_normals": [],
+   "inside_out_closed": [],
+   "meshes": {
+    "city_sidewalk_3m_8m_LOD1": {
+     "kind": "LOD1",
+     "tris": 16,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 0,
+     "open_components": 1
+    },
+    "city_sidewalk_3m_8m_LOD0": {
+     "kind": "LOD0",
+     "tris": 420,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 0,
+     "open_components": 11
+    },
+    "city_sidewalk_3m_8m_col": {
+     "kind": "col",
+     "tris": 12,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 1,
+     "open_components": 0
+    }
+   },
+   "open_components": [
+    [
+     "city_sidewalk_3m_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.106,
+      0.109,
+      0.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_sidewalk_3m_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.106,
+      0.109,
+      1.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_sidewalk_3m_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.106,
+      0.109,
+      2.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_sidewalk_3m_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.106,
+      0.109,
+      3.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_sidewalk_3m_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.106,
+      0.109,
+      4.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_sidewalk_3m_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.106,
+      0.109,
+      5.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_sidewalk_3m_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.106,
+      0.109,
+      6.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_sidewalk_3m_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.106,
+      0.109,
+      7.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_sidewalk_3m_8m_LOD0",
+     2,
+     2.4,
+     [
+      -0.15,
+      0.0,
+      4.0
+     ],
+     0.0
+    ],
+    [
+     "city_sidewalk_3m_8m_LOD0",
+     240,
+     22.15179,
+     [
+      1.542,
+      0.148,
+      4.0
+     ],
+     1.15793287
+    ],
+    [
+     "city_sidewalk_3m_8m_LOD0",
+     2,
+     1.2,
+     [
+      3.0,
+      0.075,
+      4.0
+     ],
+     1.20000005
+    ]
+   ]
+  },
+  "city_sidewalk_3m_treepit_8m.gltf": {
+   "pass": true,
+   "bad_normals": [],
+   "inside_out_closed": [],
+   "meshes": {
+    "city_sidewalk_3m_treepit_8m_LOD1": {
+     "kind": "LOD1",
+     "tris": 18,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 0,
+     "open_components": 2
+    },
+    "city_sidewalk_3m_treepit_8m_LOD0": {
+     "kind": "LOD0",
+     "tris": 420,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 0,
+     "open_components": 12
+    },
+    "city_sidewalk_3m_treepit_8m_col": {
+     "kind": "col",
+     "tris": 12,
+     "normal_winding_agree_pct": 100.0,
+     "closed_components": 1,
+     "open_components": 0
+    }
+   },
+   "open_components": [
+    [
+     "city_sidewalk_3m_treepit_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.106,
+      0.109,
+      0.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_sidewalk_3m_treepit_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.106,
+      0.109,
+      1.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_sidewalk_3m_treepit_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.106,
+      0.109,
+      2.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_sidewalk_3m_treepit_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.106,
+      0.109,
+      3.5
+     ],
+     0.03706595
+    ],
+    [
+     "city_sidewalk_3m_treepit_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.106,
+      0.109,
+      4.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_sidewalk_3m_treepit_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.106,
+      0.109,
+      5.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_sidewalk_3m_treepit_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.106,
+      0.109,
+      6.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_sidewalk_3m_treepit_8m_LOD0",
+     22,
+     0.60753,
+     [
+      0.106,
+      0.109,
+      7.5
+     ],
+     0.03706591
+    ],
+    [
+     "city_sidewalk_3m_treepit_8m_LOD0",
+     2,
+     2.4,
+     [
+      -0.15,
+      0.0,
+      4.0
+     ],
+     0.0
+    ],
+    [
+     "city_sidewalk_3m_treepit_8m_LOD0",
+     10,
+     1.48,
+     [
+      1.5,
+      0.078,
+      3.5
+     ],
+     0.09
+    ],
+    [
+     "city_sidewalk_3m_treepit_8m_LOD0",
+     230,
+     21.14519,
+     [
+      1.543,
+      0.148,
+      4.022
+     ],
+     1.10529811
+    ],
+    [
+     "city_sidewalk_3m_treepit_8m_LOD0",
+     2,
+     1.2,
+     [
+      3.0,
+      0.075,
+      4.0
+     ],
+     1.20000005
+    ]
+   ]
+  }
+ },
+ "rebuild": {
+  "method": "two clean Blender 4.2.9 builds (build_city_road_kit.py, textures from the folder) and one build from a copy of the shipped tools/ compared file by file (sha256 over .gltf, .bin and textures/); textures also regenerated by make_textures_road.py into a scratch dir and compared",
+  "files_compared": 40,
+  "byte_identical": true,
+  "differing": [],
+  "builds": {
+   "fresh_build_1": {
+    "files": 40,
+    "identical_to_handoff": true,
+    "mismatches": []
+   },
+   "fresh_build_2": {
+    "files": 40,
+    "identical_to_handoff": true,
+    "mismatches": []
+   },
+   "build_from_shipped_tools": {
+    "files": 40,
+    "identical_to_handoff": true,
+    "mismatches": []
+   }
+  },
+  "textures_regenerated_by_make_textures_road.py_identical": true,
+  "update_note": "Nov 19 2026 (Gamer: full day-night cycle, VRAM trim): ct_concrete (3 maps) stored at 1024 instead of 2048, ct_asphalt orm + normal and ct_pavers orm at 1024; the 15 glTF/bin files did not change (sha256 identical to before), only these 6 texture files and their hashes."
+ }
+}

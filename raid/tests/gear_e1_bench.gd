@@ -19,6 +19,10 @@ func kit_ids(kit: String) -> Array:
 	var t := int(kit.substr(1, 1))
 	var ids := ["gear_helmet_t%d" % t, "gear_body_armor_t%d" % t]
 	if kit.ends_with("v"): ids.append("gear_visor_t%d" % t)
+	# E2: "tNve" = helmet + visor + vest + headset, face cover, rig, backpack of tier N.
+	if kit.ends_with("ve"):
+		ids.append("gear_visor_t%d" % t)
+		for slot in ["headset", "face_cover", "tactical_rig", "backpack"]: ids.append("gear_%s_t%d" % [slot, t])
 	return ids
 
 func run():
