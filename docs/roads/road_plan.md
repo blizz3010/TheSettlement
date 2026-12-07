@@ -403,7 +403,7 @@ What changed: (1) gloves, visor, headset, face cover and the tactical rig cast n
 
 Dead ends, measured, not shipped: merging the gear's **colour** meshes into one surface per material (T1 full kit 34 → 9 surfaces, 1528 → 329 draws) was **slower** on llvmpipe than per-piece colour (423 vs 352 ms with shadows off), and one merged mesh that also casts doubled the shadow work (4.09 M prims vs 3.04 M) because per-piece culling per cascade is lost. Draw count alone is not the llvmpipe cost; the box can't judge a real GPU, where fewer draws should help more. Re-run the same script on the min-spec machine.
 
-Worth knowing for R2: the same lesson holds for roads. Chunk merging cut draws 4–6.5× but frame time only 9–18% on llvmpipe, and merging made no difference to the lamp spike. Treat draw counts as the CPU-side budget and the frame times above as relative.
+Worth knowing for R2: the same lesson holds for roads. Chunk merging cut draws 4–6.5× but frame time only 9–18% on llvmpipe, and the merged dusk bridge is not faster than raw on llvmpipe (154 vs 145 ms without lamp lights). Treat draw counts as the CPU-side budget and the frame times above as relative.
 
 ## 8. Phases
 
