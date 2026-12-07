@@ -4,6 +4,8 @@ extends RefCounted
 ## "Shell Cap" + gear_body_armor_t1 "Padded Vest"; E1-1 = gear_helmet_t2 "Riveted Helm" + gear_body_armor_t2
 ## "Scrapplate Vest", plus the T1 / T3 winding + fit fixes; E1-2 = gear_helmet_t4 "Crestline Helm" +
 ## gear_body_armor_t4 "Ridgeline Composite" and the four visors gear_visor_t1..t4).
+## E2 = headset, face cover, tactical rig and backpack for T1-T4 (16 pieces, Artie's gear_e2 handoff), with the
+## e2_shown default show rule (rig / pack over the same-tier vest; head pieces not under another tier's helmet).
 ## Each entry points at a skinned .gltf built by tools/blender_midstyle/build_gear_e0.py / _e1*.py on the
 ## Appearance-Proof rig (same bone names/rest pose as models/Appearance-Proof.glb), with an
 ## explicit LOD1 mesh (~40%) for the Psy mannequin, and an optional rendered icon.
@@ -44,6 +46,40 @@ const ART := {
 		"icon": "res://raid/assets/trader_icons/gear_visor_t3.png", "covers": [], "tri_budget": 4000},
 	"gear_visor_t4": {"scene": "res://raid/assets/gear/t4/gear_visor_t4.gltf", "mesh": "PrismFaceguard",
 		"icon": "res://raid/assets/trader_icons/gear_visor_t4.png", "covers": [], "tri_budget": 4000},
+	# E2 (Artie's gear_e2 handoff): headset, face cover, rig, backpack x T1-T4. Head pieces are rigid on the head;
+	# rig and pack copy the same-tier vest's weights and are fitted over that vest (see e2_shown for the show rule).
+	"gear_headset_t1": {"scene": "res://raid/assets/gear/t1/gear_headset_t1.gltf", "mesh": "EarmuffSet",
+		"icon": "res://raid/assets/trader_icons/gear_headset_t1.png", "covers": [], "tri_budget": 6000},
+	"gear_face_cover_t1": {"scene": "res://raid/assets/gear/t1/gear_face_cover_t1.gltf", "mesh": "ClothWrap",
+		"icon": "res://raid/assets/trader_icons/gear_face_cover_t1.png", "covers": [], "tri_budget": 4000},
+	"gear_tactical_rig_t1": {"scene": "res://raid/assets/gear/t1/gear_tactical_rig_t1.gltf", "mesh": "StrapRig",
+		"icon": "res://raid/assets/trader_icons/gear_tactical_rig_t1.png", "covers": [], "tri_budget": 14000},
+	"gear_backpack_t1": {"scene": "res://raid/assets/gear/t1/gear_backpack_t1.gltf", "mesh": "Satchel",
+		"icon": "res://raid/assets/trader_icons/gear_backpack_t1.png", "covers": [], "tri_budget": 16000},
+	"gear_headset_t2": {"scene": "res://raid/assets/gear/t2/gear_headset_t2.gltf", "mesh": "RelayCans",
+		"icon": "res://raid/assets/trader_icons/gear_headset_t2.png", "covers": [], "tri_budget": 6000},
+	"gear_face_cover_t2": {"scene": "res://raid/assets/gear/t2/gear_face_cover_t2.gltf", "mesh": "FilterMask",
+		"icon": "res://raid/assets/trader_icons/gear_face_cover_t2.png", "covers": [], "tri_budget": 4000},
+	"gear_tactical_rig_t2": {"scene": "res://raid/assets/gear/t2/gear_tactical_rig_t2.gltf", "mesh": "PouchRig",
+		"icon": "res://raid/assets/trader_icons/gear_tactical_rig_t2.png", "covers": [], "tri_budget": 14000},
+	"gear_backpack_t2": {"scene": "res://raid/assets/gear/t2/gear_backpack_t2.gltf", "mesh": "FieldPack",
+		"icon": "res://raid/assets/trader_icons/gear_backpack_t2.png", "covers": [], "tri_budget": 16000},
+	"gear_headset_t3": {"scene": "res://raid/assets/gear/t3/gear_headset_t3.gltf", "mesh": "SignalHearingSet",
+		"icon": "res://raid/assets/trader_icons/gear_headset_t3.png", "covers": [], "tri_budget": 6000},
+	"gear_face_cover_t3": {"scene": "res://raid/assets/gear/t3/gear_face_cover_t3.gltf", "mesh": "RespiratorHalfMask",
+		"icon": "res://raid/assets/trader_icons/gear_face_cover_t3.png", "covers": [], "tri_budget": 4000},
+	"gear_tactical_rig_t3": {"scene": "res://raid/assets/gear/t3/gear_tactical_rig_t3.gltf", "mesh": "AssaultRig",
+		"icon": "res://raid/assets/trader_icons/gear_tactical_rig_t3.png", "covers": [], "tri_budget": 14000},
+	"gear_backpack_t3": {"scene": "res://raid/assets/gear/t3/gear_backpack_t3.gltf", "mesh": "HaulerPack",
+		"icon": "res://raid/assets/trader_icons/gear_backpack_t3.png", "covers": [], "tri_budget": 16000},
+	"gear_headset_t4": {"scene": "res://raid/assets/gear/t4/gear_headset_t4.gltf", "mesh": "EcholineSet",
+		"icon": "res://raid/assets/trader_icons/gear_headset_t4.png", "covers": [], "tri_budget": 6000},
+	"gear_face_cover_t4": {"scene": "res://raid/assets/gear/t4/gear_face_cover_t4.gltf", "mesh": "SealedRespirator",
+		"icon": "res://raid/assets/trader_icons/gear_face_cover_t4.png", "covers": [], "tri_budget": 4000},
+	"gear_tactical_rig_t4": {"scene": "res://raid/assets/gear/t4/gear_tactical_rig_t4.gltf", "mesh": "ModularRig",
+		"icon": "res://raid/assets/trader_icons/gear_tactical_rig_t4.png", "covers": [], "tri_budget": 14000},
+	"gear_backpack_t4": {"scene": "res://raid/assets/gear/t4/gear_backpack_t4.gltf", "mesh": "ExpeditionFrame",
+		"icon": "res://raid/assets/trader_icons/gear_backpack_t4.png", "covers": [], "tri_budget": 16000},
 }
 const LOD1_SUFFIX := "_LOD1"
 static var _icons := {}
@@ -141,13 +177,47 @@ static func visor_shown(def_id: String, worn_ids: Array) -> bool:
 		if str(id) == helm: return has_art(helm)
 	return false
 
+## E2 show rule (default, visual only; stats always apply), same idea as the visor rule. Each E2 piece is fitted
+## to its own tier's kit, so:
+## - rig / backpack tN: drawn only over the SAME-tier vest (with art). They copy that vest's weights and float
+##   1-2 cm off the shirt without it, and other tiers' vests have other shapes.
+## - face cover tN: hidden under a helmet of ANOTHER tier (no helmet, or the same tier, shows it).
+## - headset tN: hidden under another tier's helmet, or next to a shown face cover of another tier (the cups
+##   are placed around their own tier's helmet rim, visor flange and face cover).
+## Non-E2 ids always pass.
+const E2_SLOTS := ["headset", "face_cover", "tactical_rig", "backpack"]
+
+static func e2_slot(def_id: String) -> String:
+	for s in E2_SLOTS:
+		if def_id.begins_with("gear_" + s + "_t"): return s
+	return ""
+
+static func _worn_tier(worn_ids: Array, slot: String) -> int:
+	for id in worn_ids:
+		var s := str(id)
+		if s.begins_with("gear_" + slot + "_t") and has_art(s): return int(s.right(1))
+	return 0
+
+static func e2_shown(def_id: String, worn_ids: Array) -> bool:
+	var slot := e2_slot(def_id)
+	if slot == "": return true
+	var tier := int(def_id.right(1))
+	if slot == "tactical_rig" or slot == "backpack":
+		return _worn_tier(worn_ids, "body_armor") == tier
+	var helm := _worn_tier(worn_ids, "helmet")
+	if helm != 0 and helm != tier: return false
+	if slot == "headset":
+		var fc := _worn_tier(worn_ids, "face_cover")
+		if fc != 0 and fc != tier and e2_shown("gear_face_cover_t%d" % fc, worn_ids): return false
+	return true
+
 ## Shows exactly the worn pieces that have art (LOD as given; visors per visor_shown). Returns the
 ## attached ids.
 static func show_worn(skeleton: Skeleton3D, worn_ids: Array, lod: int = 0) -> Array:
 	detach_all(skeleton)
 	var shown := []
 	for id in worn_ids:
-		if not visor_shown(str(id), worn_ids): continue
+		if not visor_shown(str(id), worn_ids) or not e2_shown(str(id), worn_ids): continue
 		if attach(skeleton, str(id), lod) != null: shown.append(str(id))
 	return shown
 

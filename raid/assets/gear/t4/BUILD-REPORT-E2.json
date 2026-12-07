@@ -1,0 +1,1056 @@
+{
+ "job": "E2 T4: headset, face cover, tactical rig, backpack (gear_tiers_plan.md 7b), graphite + copper, carbon-weave composite",
+ "tool": "tools/blender_midstyle/build_gear_e2_t4.py; imports build_gear_e2.py (T1 E2 script, unchanged, library) -> build_gear_e1.py -> build_outfit.py -> build_gear_e0.py; right-handed orient installed in the T4 script (see README)",
+ "blender": "4.2.9",
+ "godot": "4.6.3-stable",
+ "budgets_used": {
+  "headset": "3-6k",
+  "face_cover": "2-4k",
+  "tactical_rig": "8-14k",
+  "backpack": "8-16k",
+  "source": "gear_tiers_plan.md 7b; tri_budget in the proposed rows = upper bound",
+  "lod1": "~0.40 (E.LOD1_RATIO)"
+ },
+ "cells": {
+  "tactical_rig_t4_pouches": 6,
+  "backpack_t4_pockets": 12
+ },
+ "assets": {
+  "gear_headset_t4": {
+   "name": "Echoline Set",
+   "mesh": "EcholineSet",
+   "mesh_lod1": "EcholineSet_LOD1",
+   "lod0_tris": 4438,
+   "lod1_tris": 1774,
+   "lod1_ratio": 0.4,
+   "budget_lod0": "3000-6000",
+   "within_budget": true,
+   "materials": [
+    "T4_Fabric",
+    "T4_Polymer",
+    "T4_Copper",
+    "T4_StatusLED",
+    "T4_Weave"
+   ],
+   "surfaces": 5,
+   "bones": [
+    "head"
+   ],
+   "files": {
+    "raid/assets/gear/t4/gear_headset_t4.gltf": {
+     "bytes": 37484,
+     "sha256": "934bd3e1c0b4367415a60ad8cb4b5635c9ec06b2a18a51fb15feaa7b5d7390af"
+    },
+    "raid/assets/gear/t4/gear_headset_t4.bin": {
+     "bytes": 356096,
+     "sha256": "333636976c7e0b3ab16710bd7426c59d3b2a2771f0fe24379dc68e6ded290d73"
+    }
+   },
+   "MB_mesh": 0.394,
+   "textures": {
+    "raid/assets/gear/t4/textures/t4_fabric_base.jpg": {
+     "size": "1024x1024",
+     "bytes": 239910,
+     "sha256": "b0dd124de89a9a6fca3e09b0c981e2d571f75b755947cf4711fecdbb709b5c26",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_fabric_normal.jpg": {
+     "size": "1024x1024",
+     "bytes": 850148,
+     "sha256": "8728bb08a9d1b2d9bcae7dc58e9056671b492f89a7b977c09b643cff6cc46223",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_fabric_orm.jpg": {
+     "size": "1024x1024",
+     "bytes": 113593,
+     "sha256": "3a1c39985e2ff049b4f233cefb8cb2e78074e8f3837006d6b5c6f450a2b5101e",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_polymer_base.jpg": {
+     "size": "512x512",
+     "bytes": 13617,
+     "sha256": "56b73e9292dce05855826339f2fa1a813db0fe1c3e1dc1f1f361e19e92791723",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_polymer_normal.jpg": {
+     "size": "512x512",
+     "bytes": 83511,
+     "sha256": "734841efd7da447d1df407067192567e7b78ee669d63cb20dabaf7adee96abc1",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_polymer_orm.jpg": {
+     "size": "512x512",
+     "bytes": 21028,
+     "sha256": "4166549a1f3f3d5404dddad689008c1b4cf226129522ec1cdfd8c68359d6a619",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_copper_base.jpg": {
+     "size": "512x512",
+     "bytes": 40642,
+     "sha256": "475b6b0fe3f6bd5d2e35b9e793ff764326e62ac2dca9206caed5b8fadb616940",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_copper_normal.jpg": {
+     "size": "512x512",
+     "bytes": 68030,
+     "sha256": "f58a440b7619472c9274ea1c5fb7c1a364790b4827886c252b5794846a8c8b70",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_copper_orm.jpg": {
+     "size": "512x512",
+     "bytes": 39825,
+     "sha256": "2e9cc29dc9b0edb8265c4a02a809d7d6ed15d01ef25559ed200c3284baeced3c",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_led_base.jpg": {
+     "size": "64x64",
+     "bytes": 1173,
+     "sha256": "e3584818a08cc45419b86249bb0644507e653c263255e26413f31df7a3b2c2b7",
+     "status": "NEW tiny emissive-LED set, shipped here (see new_textures)"
+    },
+    "raid/assets/gear/t4/textures/t4_led_normal.jpg": {
+     "size": "64x64",
+     "bytes": 693,
+     "sha256": "e09f00232e4b5c4df1f661c34a6f0c9d8c76972a08749d414076fec2d93d1b79",
+     "status": "NEW tiny emissive-LED set, shipped here (see new_textures)"
+    },
+    "raid/assets/gear/t4/textures/t4_led_orm.jpg": {
+     "size": "64x64",
+     "bytes": 695,
+     "sha256": "c6b197932878c46e6460503e8a4ca18cd02aa352ed40e3c030ea53bebbd1e9fd",
+     "status": "NEW tiny emissive-LED set, shipped here (see new_textures)"
+    },
+    "raid/assets/gear/t4/textures/t4_weave_base.jpg": {
+     "size": "1024x1024",
+     "bytes": 137456,
+     "sha256": "4a125cbdcd1c58c66c2715f1801620e544e455b15bac488ba4f9ed7affaf8c77",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_weave_normal.jpg": {
+     "size": "1024x1024",
+     "bytes": 394110,
+     "sha256": "3a657effa03b58587ef409fe03482afa9dc3653f97ad37ef074595dc492d69ef",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_weave_orm.jpg": {
+     "size": "1024x1024",
+     "bytes": 147129,
+     "sha256": "20434d508f002b1b003ce741c0e6a4eaf9ab4bbbb58686db4208e0ed87450599",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    }
+   },
+   "new_textures": [
+    "raid/assets/gear/t4/textures/t4_led_base.jpg",
+    "raid/assets/gear/t4/textures/t4_led_normal.jpg",
+    "raid/assets/gear/t4/textures/t4_led_orm.jpg"
+   ],
+   "rest_fit_build": {
+    "skin": {
+     "min_m": 0.0071,
+     "verts_inside": 0
+    },
+    "eyes_brows": {
+     "min_m": 0.0563,
+     "verts_inside": 0
+    },
+    "hair": {
+     "min_m": 0.0053,
+     "verts_inside": 0
+    },
+    "helmet": {
+     "min_m": 0.0042,
+     "verts_inside": 0
+    },
+    "visor": {
+     "min_m": 0.006,
+     "verts_inside": 0
+    },
+    "face_cover": {
+     "min_m": 0.0065,
+     "verts_inside": 0
+    },
+    "vest": {
+     "min_m": 0.0522,
+     "verts_inside": 0
+    }
+   },
+   "fit_blender_posed": {
+    "LOD0": {
+     "skin_min_m_by_region": {
+      "ear": 0.0071,
+      "face": 0.0181,
+      "torso": 0.1008
+     },
+     "in_skin_confirmed_max": 0,
+     "in_skin_sign_only_total": 644,
+     "in_hair_total": 0,
+     "eyes_brows_min_m": 0.0563,
+     "gear_min_m": {
+      "CrestlineHelm": 0.0042,
+      "RidgelineComposite": 0.0522,
+      "PrismFaceguard": 0.006,
+      "SealedRespirator": 0.0065,
+      "ModularRig": 0.04,
+      "ExpeditionFrame": 0.0324
+     },
+     "gear_inside_closed_total": 0
+    },
+    "LOD1": {
+     "skin_min_m_by_region": {
+      "ear": 0.0078,
+      "face": 0.0177,
+      "torso": 0.1008
+     },
+     "in_skin_confirmed_max": 0,
+     "in_skin_sign_only_total": 415,
+     "in_hair_total": 0,
+     "eyes_brows_min_m": 0.0563,
+     "gear_min_m": {
+      "CrestlineHelm": 0.0051,
+      "RidgelineComposite": 0.0523,
+      "PrismFaceguard": 0.0067,
+      "SealedRespirator": 0.0065,
+      "ModularRig": 0.0396,
+      "ExpeditionFrame": 0.0319
+     },
+     "gear_inside_closed_total": 0
+    }
+   },
+   "fit_godot_4_6_3_lod0": {
+    "skin_min_m": 0.0071,
+    "in_skin_confirmed_total": 0,
+    "in_skin_sign_only_total": 596,
+    "in_hair_total": 0,
+    "eyes_brows_min_m": 0.0595,
+    "gear_on_gear": {
+     "gear_backpack_t4": {
+      "min_m": 0.0324,
+      "inside_closed_total": 0
+     },
+     "gear_body_armor_t4": {
+      "min_m": 0.0522,
+      "inside_closed_total": 0
+     },
+     "gear_face_cover_t4": {
+      "min_m": 0.0065,
+      "inside_closed_total": 0
+     },
+     "gear_helmet_t4": {
+      "min_m": 0.0042,
+      "inside_closed_total": 0
+     },
+     "gear_tactical_rig_t4": {
+      "min_m": 0.04,
+      "inside_closed_total": 0
+     },
+     "gear_visor_t4": {
+      "min_m": 0.006,
+      "inside_closed_total": 0
+     }
+    }
+   },
+   "cups": {
+    "search": {
+     "tried": 117,
+     "clear": 117,
+     "ear_coverage": 0.964,
+     "yc": -0.034,
+     "ry": 0.03,
+     "rz": 0.031,
+     "shell_depth": 0.018,
+     "clear_shield_m": 0.0141,
+     "clear_helmet_m": 0.0102,
+     "zc": 1.428,
+     "cushion": 0.01,
+     "full_cup_candidates_checked": 1
+    },
+    "cup_l": {
+     "zc": 1.428,
+     "yc": -0.034,
+     "x_inner": 0.0841,
+     "clear_shield_m": 0.008,
+     "clear_helmet_m": 0.0102,
+     "clear_face_cover_m": 0.0065
+    },
+    "cup_r": {
+     "zc": 1.428,
+     "yc": -0.034,
+     "x_inner": -0.0862,
+     "clear_shield_m": 0.006,
+     "clear_helmet_m": 0.0092,
+     "clear_face_cover_m": 0.0079
+    },
+    "relay_box": {
+     "phi_off_rad": 0.55,
+     "antenna_down_deg": 35,
+     "clear_m": 0.0088
+    }
+   },
+   "band_back_z": 1.405
+  },
+  "gear_face_cover_t4": {
+   "name": "Sealed Respirator",
+   "mesh": "SealedRespirator",
+   "mesh_lod1": "SealedRespirator_LOD1",
+   "lod0_tris": 3920,
+   "lod1_tris": 1568,
+   "lod1_ratio": 0.4,
+   "budget_lod0": "2000-4000",
+   "within_budget": true,
+   "materials": [
+    "T4_Polymer",
+    "T4_Copper",
+    "T4_Fabric"
+   ],
+   "surfaces": 3,
+   "bones": [
+    "head"
+   ],
+   "files": {
+    "raid/assets/gear/t4/gear_face_cover_t4.gltf": {
+     "bytes": 30261,
+     "sha256": "79b2bc22f6d1a501ae50800e107ef9e62ac3b9febe282755b3a0fc10b13f0ca3"
+    },
+    "raid/assets/gear/t4/gear_face_cover_t4.bin": {
+     "bytes": 308956,
+     "sha256": "aa9cae685de52fb036555ce4e832c6e50567f5d29a87034d0209df61bdf9f23e"
+    }
+   },
+   "MB_mesh": 0.339,
+   "textures": {
+    "raid/assets/gear/t4/textures/t4_polymer_base.jpg": {
+     "size": "512x512",
+     "bytes": 13617,
+     "sha256": "56b73e9292dce05855826339f2fa1a813db0fe1c3e1dc1f1f361e19e92791723",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_polymer_normal.jpg": {
+     "size": "512x512",
+     "bytes": 83511,
+     "sha256": "734841efd7da447d1df407067192567e7b78ee669d63cb20dabaf7adee96abc1",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_polymer_orm.jpg": {
+     "size": "512x512",
+     "bytes": 21028,
+     "sha256": "4166549a1f3f3d5404dddad689008c1b4cf226129522ec1cdfd8c68359d6a619",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_copper_base.jpg": {
+     "size": "512x512",
+     "bytes": 40642,
+     "sha256": "475b6b0fe3f6bd5d2e35b9e793ff764326e62ac2dca9206caed5b8fadb616940",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_copper_normal.jpg": {
+     "size": "512x512",
+     "bytes": 68030,
+     "sha256": "f58a440b7619472c9274ea1c5fb7c1a364790b4827886c252b5794846a8c8b70",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_copper_orm.jpg": {
+     "size": "512x512",
+     "bytes": 39825,
+     "sha256": "2e9cc29dc9b0edb8265c4a02a809d7d6ed15d01ef25559ed200c3284baeced3c",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_fabric_base.jpg": {
+     "size": "1024x1024",
+     "bytes": 239910,
+     "sha256": "b0dd124de89a9a6fca3e09b0c981e2d571f75b755947cf4711fecdbb709b5c26",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_fabric_normal.jpg": {
+     "size": "1024x1024",
+     "bytes": 850148,
+     "sha256": "8728bb08a9d1b2d9bcae7dc58e9056671b492f89a7b977c09b643cff6cc46223",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_fabric_orm.jpg": {
+     "size": "1024x1024",
+     "bytes": 113593,
+     "sha256": "3a1c39985e2ff049b4f233cefb8cb2e78074e8f3837006d6b5c6f450a2b5101e",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    }
+   },
+   "new_textures": [],
+   "rest_fit_build": {
+    "skin": {
+     "min_m": 0.0058,
+     "verts_inside": 0
+    },
+    "eyes_brows": {
+     "min_m": 0.0154,
+     "verts_inside": 0
+    },
+    "hair": {
+     "min_m": 0.0092,
+     "verts_inside": 0
+    },
+    "helmet": {
+     "min_m": 0.0034,
+     "verts_inside": 0
+    },
+    "visor": {
+     "min_m": 0.0151,
+     "verts_inside": 0
+    },
+    "shirt": {
+     "min_m": 0.0426,
+     "verts_inside": 0
+    },
+    "vest": {
+     "min_m": 0.0209,
+     "verts_inside": 0
+    }
+   },
+   "fit_blender_posed": {
+    "LOD0": {
+     "skin_min_m_by_region": {
+      "face": 0.0058,
+      "ear": 0.0067
+     },
+     "in_skin_confirmed_max": 0,
+     "in_skin_sign_only_total": 0,
+     "in_hair_total": 0,
+     "eyes_brows_min_m": 0.0154,
+     "gear_min_m": {
+      "CrestlineHelm": 0.0034,
+      "RidgelineComposite": 0.0209,
+      "PrismFaceguard": 0.0151,
+      "EcholineSet": 0.0065,
+      "ModularRig": 0.0081,
+      "ExpeditionFrame": 0.0156
+     },
+     "gear_inside_closed_total": 0
+    },
+    "LOD1": {
+     "skin_min_m_by_region": {
+      "face": 0.0058,
+      "ear": 0.0067
+     },
+     "in_skin_confirmed_max": 0,
+     "in_skin_sign_only_total": 0,
+     "in_hair_total": 0,
+     "eyes_brows_min_m": 0.0166,
+     "gear_min_m": {
+      "CrestlineHelm": 0.0041,
+      "RidgelineComposite": 0.0205,
+      "PrismFaceguard": 0.015,
+      "EcholineSet": 0.0065,
+      "ModularRig": 0.0081,
+      "ExpeditionFrame": 0.0162
+     },
+     "gear_inside_closed_total": 0
+    }
+   },
+   "fit_godot_4_6_3_lod0": {
+    "skin_min_m": 0.0058,
+    "in_skin_confirmed_total": 0,
+    "in_skin_sign_only_total": 0,
+    "in_hair_total": 0,
+    "eyes_brows_min_m": 0.0154,
+    "gear_on_gear": {
+     "gear_backpack_t4": {
+      "min_m": 0.0156,
+      "inside_closed_total": 0
+     },
+     "gear_body_armor_t4": {
+      "min_m": 0.0209,
+      "inside_closed_total": 0
+     },
+     "gear_headset_t4": {
+      "min_m": 0.0065,
+      "inside_closed_total": 0
+     },
+     "gear_helmet_t4": {
+      "min_m": 0.0034,
+      "inside_closed_total": 0
+     },
+     "gear_tactical_rig_t4": {
+      "min_m": 0.0081,
+      "inside_closed_total": 0
+     },
+     "gear_visor_t4": {
+      "min_m": 0.0151,
+      "inside_closed_total": 0
+     }
+    }
+   },
+   "cartridges": 2,
+   "cartridge_placement": {
+    "angle_deg": 28,
+    "z": 1.352,
+    "tilt_down_deg": 35,
+    "clear_obstacles_m": 0.0058,
+    "clear_skin_m": 0.0185,
+    "candidates": 90
+   },
+   "shield_clamp": {
+    "shield_limited_cells": 0,
+    "max_pull_in_m": 0.0,
+    "req_over_limit_cells": 0
+   }
+  },
+  "gear_tactical_rig_t4": {
+   "name": "Modular Rig",
+   "mesh": "ModularRig",
+   "mesh_lod1": "ModularRig_LOD1",
+   "lod0_tris": 13096,
+   "lod1_tris": 5238,
+   "lod1_ratio": 0.4,
+   "budget_lod0": "8000-14000",
+   "within_budget": true,
+   "materials": [
+    "T4_Fabric",
+    "T4_Copper",
+    "T4_Polymer",
+    "T4_Weave"
+   ],
+   "surfaces": 4,
+   "bones": [
+    "clavicle_l",
+    "clavicle_r",
+    "pelvis",
+    "spine_01",
+    "spine_02",
+    "spine_03"
+   ],
+   "files": {
+    "raid/assets/gear/t4/gear_tactical_rig_t4.gltf": {
+     "bytes": 33816,
+     "sha256": "e14e29e98d07ea67eb2a36b43ffc093b04a47937b83b5ace7b1ee01516d49143"
+    },
+    "raid/assets/gear/t4/gear_tactical_rig_t4.bin": {
+     "bytes": 1083404,
+     "sha256": "2ef042b00a80ed116b0ba4deb4de57e3f339dfb4bd076cfe39e3e34e8a3cd975"
+    }
+   },
+   "MB_mesh": 1.117,
+   "textures": {
+    "raid/assets/gear/t4/textures/t4_fabric_base.jpg": {
+     "size": "1024x1024",
+     "bytes": 239910,
+     "sha256": "b0dd124de89a9a6fca3e09b0c981e2d571f75b755947cf4711fecdbb709b5c26",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_fabric_normal.jpg": {
+     "size": "1024x1024",
+     "bytes": 850148,
+     "sha256": "8728bb08a9d1b2d9bcae7dc58e9056671b492f89a7b977c09b643cff6cc46223",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_fabric_orm.jpg": {
+     "size": "1024x1024",
+     "bytes": 113593,
+     "sha256": "3a1c39985e2ff049b4f233cefb8cb2e78074e8f3837006d6b5c6f450a2b5101e",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_copper_base.jpg": {
+     "size": "512x512",
+     "bytes": 40642,
+     "sha256": "475b6b0fe3f6bd5d2e35b9e793ff764326e62ac2dca9206caed5b8fadb616940",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_copper_normal.jpg": {
+     "size": "512x512",
+     "bytes": 68030,
+     "sha256": "f58a440b7619472c9274ea1c5fb7c1a364790b4827886c252b5794846a8c8b70",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_copper_orm.jpg": {
+     "size": "512x512",
+     "bytes": 39825,
+     "sha256": "2e9cc29dc9b0edb8265c4a02a809d7d6ed15d01ef25559ed200c3284baeced3c",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_polymer_base.jpg": {
+     "size": "512x512",
+     "bytes": 13617,
+     "sha256": "56b73e9292dce05855826339f2fa1a813db0fe1c3e1dc1f1f361e19e92791723",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_polymer_normal.jpg": {
+     "size": "512x512",
+     "bytes": 83511,
+     "sha256": "734841efd7da447d1df407067192567e7b78ee669d63cb20dabaf7adee96abc1",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_polymer_orm.jpg": {
+     "size": "512x512",
+     "bytes": 21028,
+     "sha256": "4166549a1f3f3d5404dddad689008c1b4cf226129522ec1cdfd8c68359d6a619",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_weave_base.jpg": {
+     "size": "1024x1024",
+     "bytes": 137456,
+     "sha256": "4a125cbdcd1c58c66c2715f1801620e544e455b15bac488ba4f9ed7affaf8c77",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_weave_normal.jpg": {
+     "size": "1024x1024",
+     "bytes": 394110,
+     "sha256": "3a657effa03b58587ef409fe03482afa9dc3653f97ad37ef074595dc492d69ef",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_weave_orm.jpg": {
+     "size": "1024x1024",
+     "bytes": 147129,
+     "sha256": "20434d508f002b1b003ce741c0e6a4eaf9ab4bbbb58686db4208e0ed87450599",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    }
+   },
+   "new_textures": [],
+   "rest_fit_build": {
+    "skin": {
+     "min_m": 0.0134,
+     "verts_inside": 0
+    },
+    "shirt": {
+     "min_m": 0.0206,
+     "verts_inside": 0
+    },
+    "vest": {
+     "min_m": 0.0012,
+     "verts_inside": 0
+    }
+   },
+   "fit_blender_posed": {
+    "LOD0": {
+     "skin_min_m_by_region": {
+      "torso": 0.0317,
+      "face": 0.0131,
+      "arm": 0.0006
+     },
+     "in_skin_confirmed_max": 0,
+     "in_skin_sign_only_total": 0,
+     "in_hair_total": 0,
+     "eyes_brows_min_m": 0.109,
+     "gear_min_m": {
+      "CrestlineHelm": 0.031,
+      "RidgelineComposite": 0.0004,
+      "PrismFaceguard": 0.068,
+      "EcholineSet": 0.04,
+      "SealedRespirator": 0.0084,
+      "ExpeditionFrame": 0.0014
+     },
+     "gear_inside_closed_total": 0,
+     "under_vest_total": 0
+    },
+    "LOD1": {
+     "skin_min_m_by_region": {
+      "torso": 0.0319,
+      "face": 0.0131,
+      "arm": 0.001
+     },
+     "in_skin_confirmed_max": 0,
+     "in_skin_sign_only_total": 0,
+     "in_hair_total": 0,
+     "eyes_brows_min_m": 0.1089,
+     "gear_min_m": {
+      "CrestlineHelm": 0.0314,
+      "RidgelineComposite": 0.0004,
+      "PrismFaceguard": 0.068,
+      "EcholineSet": 0.0399,
+      "SealedRespirator": 0.0085,
+      "ExpeditionFrame": 0.0014
+     },
+     "gear_inside_closed_total": 0,
+     "under_vest_total": 0
+    }
+   },
+   "fit_godot_4_6_3_lod0": {
+    "skin_min_m": 0.0006,
+    "in_skin_confirmed_total": 0,
+    "in_skin_sign_only_total": 0,
+    "in_hair_total": 0,
+    "eyes_brows_min_m": 0.109,
+    "gear_on_gear": {
+     "gear_backpack_t4": {
+      "min_m": 0.0014,
+      "inside_closed_total": 0
+     },
+     "gear_body_armor_t4": {
+      "min_m": 0.0004,
+      "inside_closed_total": 0
+     },
+     "gear_face_cover_t4": {
+      "min_m": 0.0084,
+      "inside_closed_total": 0
+     },
+     "gear_headset_t4": {
+      "min_m": 0.04,
+      "inside_closed_total": 0
+     },
+     "gear_helmet_t4": {
+      "min_m": 0.031,
+      "inside_closed_total": 0
+     },
+     "gear_visor_t4": {
+      "min_m": 0.068,
+      "inside_closed_total": 0
+     }
+    }
+   },
+   "pouches": 6,
+   "pouch_info": [
+    {
+     "row": "band",
+     "x": -0.06,
+     "lift_m": 0.0038
+    },
+    {
+     "row": "band",
+     "x": 0.0,
+     "lift_m": 0.0002
+    },
+    {
+     "row": "band",
+     "x": 0.06,
+     "lift_m": 0.0038
+    },
+    {
+     "row": "chest_rail",
+     "x": -0.06,
+     "lift_m": 0.0055
+    },
+    {
+     "row": "chest_rail",
+     "x": 0.0,
+     "lift_m": 0.0011
+    },
+    {
+     "row": "chest_rail",
+     "x": 0.06,
+     "lift_m": 0.0055
+    }
+   ],
+   "band_buckle": "left side (52 deg)",
+   "chest_rail_z": 1.077,
+   "verts_under_vest_ray": 0
+  },
+  "gear_backpack_t4": {
+   "name": "Expedition Frame",
+   "mesh": "ExpeditionFrame",
+   "mesh_lod1": "ExpeditionFrame_LOD1",
+   "lod0_tris": 14426,
+   "lod1_tris": 5769,
+   "lod1_ratio": 0.4,
+   "budget_lod0": "8000-16000",
+   "within_budget": true,
+   "materials": [
+    "T4_Fabric",
+    "T4_Weave",
+    "T4_Copper",
+    "T4_Decals",
+    "T4_Polymer"
+   ],
+   "surfaces": 5,
+   "bones": [
+    "clavicle_l",
+    "clavicle_r",
+    "pelvis",
+    "spine_01",
+    "spine_02",
+    "spine_03"
+   ],
+   "files": {
+    "raid/assets/gear/t4/gear_backpack_t4.gltf": {
+     "bytes": 37380,
+     "sha256": "81847e43886184e3cb2e102967074385ec3b341b1636f174a392d6b12c4fdda8"
+    },
+    "raid/assets/gear/t4/gear_backpack_t4.bin": {
+     "bytes": 1129464,
+     "sha256": "b154ce2928deca02d615cdea6e213722f9e9f8aad456ea5e513c4a5d3b786842"
+    }
+   },
+   "MB_mesh": 1.167,
+   "textures": {
+    "raid/assets/gear/t4/textures/t4_fabric_base.jpg": {
+     "size": "1024x1024",
+     "bytes": 239910,
+     "sha256": "b0dd124de89a9a6fca3e09b0c981e2d571f75b755947cf4711fecdbb709b5c26",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_fabric_normal.jpg": {
+     "size": "1024x1024",
+     "bytes": 850148,
+     "sha256": "8728bb08a9d1b2d9bcae7dc58e9056671b492f89a7b977c09b643cff6cc46223",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_fabric_orm.jpg": {
+     "size": "1024x1024",
+     "bytes": 113593,
+     "sha256": "3a1c39985e2ff049b4f233cefb8cb2e78074e8f3837006d6b5c6f450a2b5101e",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_weave_base.jpg": {
+     "size": "1024x1024",
+     "bytes": 137456,
+     "sha256": "4a125cbdcd1c58c66c2715f1801620e544e455b15bac488ba4f9ed7affaf8c77",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_weave_normal.jpg": {
+     "size": "1024x1024",
+     "bytes": 394110,
+     "sha256": "3a657effa03b58587ef409fe03482afa9dc3653f97ad37ef074595dc492d69ef",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_weave_orm.jpg": {
+     "size": "1024x1024",
+     "bytes": 147129,
+     "sha256": "20434d508f002b1b003ce741c0e6a4eaf9ab4bbbb58686db4208e0ed87450599",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_copper_base.jpg": {
+     "size": "512x512",
+     "bytes": 40642,
+     "sha256": "475b6b0fe3f6bd5d2e35b9e793ff764326e62ac2dca9206caed5b8fadb616940",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_copper_normal.jpg": {
+     "size": "512x512",
+     "bytes": 68030,
+     "sha256": "f58a440b7619472c9274ea1c5fb7c1a364790b4827886c252b5794846a8c8b70",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_copper_orm.jpg": {
+     "size": "512x512",
+     "bytes": 39825,
+     "sha256": "2e9cc29dc9b0edb8265c4a02a809d7d6ed15d01ef25559ed200c3284baeced3c",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_decals_base.jpg": {
+     "size": "1024x512",
+     "bytes": 77499,
+     "sha256": "2380badce0bf88ad0fbf26b6a72bda922c0b65a9f75993e7480fc79ddf638e3f",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_decals_normal.jpg": {
+     "size": "512x256",
+     "bytes": 7938,
+     "sha256": "d1d20d06ff86d3c26ba766dfd311c0311ac65735bb72bb36f1bbf7fb58b90f84",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_decals_orm.jpg": {
+     "size": "512x256",
+     "bytes": 8097,
+     "sha256": "48b5c86ec14f628599ca3414f83339e001e0aac82c8f265fffba109cad71c9b3",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_polymer_base.jpg": {
+     "size": "512x512",
+     "bytes": 13617,
+     "sha256": "56b73e9292dce05855826339f2fa1a813db0fe1c3e1dc1f1f361e19e92791723",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_polymer_normal.jpg": {
+     "size": "512x512",
+     "bytes": 83511,
+     "sha256": "734841efd7da447d1df407067192567e7b78ee669d63cb20dabaf7adee96abc1",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    },
+    "raid/assets/gear/t4/textures/t4_polymer_orm.jpg": {
+     "size": "512x512",
+     "bytes": 21028,
+     "sha256": "4166549a1f3f3d5404dddad689008c1b4cf226129522ec1cdfd8c68359d6a619",
+     "status": "T4 handoff texture (/workspace/artie_handoff/gear_t4), byte-identical to the gear_e2 working copy, not shipped here"
+    }
+   },
+   "new_textures": [],
+   "rest_fit_build": {
+    "skin": {
+     "min_m": 0.0361,
+     "verts_inside": 0
+    },
+    "shirt": {
+     "min_m": 0.0387,
+     "verts_inside": 0
+    },
+    "vest": {
+     "min_m": 0.0083,
+     "verts_inside": 0
+    },
+    "rig": {
+     "min_m": 0.0031,
+     "verts_inside": 0
+    }
+   },
+   "fit_blender_posed": {
+    "LOD0": {
+     "skin_min_m_by_region": {
+      "face": 0.0361,
+      "ear": 0.0539,
+      "torso": 0.0521,
+      "arm": 0.0286
+     },
+     "in_skin_confirmed_max": 0,
+     "in_skin_sign_only_total": 0,
+     "in_hair_total": 0,
+     "eyes_brows_min_m": 0.1073,
+     "gear_min_m": {
+      "CrestlineHelm": 0.0342,
+      "RidgelineComposite": 0.0083,
+      "PrismFaceguard": 0.0561,
+      "EcholineSet": 0.0334,
+      "SealedRespirator": 0.0156,
+      "ModularRig": 0.0031
+     },
+     "gear_inside_closed_total": 0,
+     "under_vest_total": 0,
+     "under_rig_total": 0
+    },
+    "LOD1": {
+     "skin_min_m_by_region": {
+      "face": 0.0361,
+      "ear": 0.0546,
+      "torso": 0.052,
+      "arm": 0.0287
+     },
+     "in_skin_confirmed_max": 0,
+     "in_skin_sign_only_total": 0,
+     "in_hair_total": 0,
+     "eyes_brows_min_m": 0.1072,
+     "gear_min_m": {
+      "CrestlineHelm": 0.0344,
+      "RidgelineComposite": 0.0083,
+      "PrismFaceguard": 0.0562,
+      "EcholineSet": 0.0329,
+      "SealedRespirator": 0.0157,
+      "ModularRig": 0.0033
+     },
+     "gear_inside_closed_total": 0,
+     "under_vest_total": 0,
+     "under_rig_total": 0
+    }
+   },
+   "fit_godot_4_6_3_lod0": {
+    "skin_min_m": 0.0286,
+    "in_skin_confirmed_total": 0,
+    "in_skin_sign_only_total": 0,
+    "in_hair_total": 0,
+    "eyes_brows_min_m": 0.1073,
+    "gear_on_gear": {
+     "gear_body_armor_t4": {
+      "min_m": 0.0083,
+      "inside_closed_total": 0
+     },
+     "gear_face_cover_t4": {
+      "min_m": 0.0156,
+      "inside_closed_total": 0
+     },
+     "gear_headset_t4": {
+      "min_m": 0.0334,
+      "inside_closed_total": 0
+     },
+     "gear_helmet_t4": {
+      "min_m": 0.0342,
+      "inside_closed_total": 0
+     },
+     "gear_tactical_rig_t4": {
+      "min_m": 0.0031,
+      "inside_closed_total": 0
+     },
+     "gear_visor_t4": {
+      "min_m": 0.0561,
+      "inside_closed_total": 0
+     }
+    }
+   },
+   "pockets": 12,
+   "cells": [
+    {
+     "pocket": "lid",
+     "x": -0.036,
+     "z_top": 1.252
+    },
+    {
+     "pocket": "lid",
+     "x": 0.036,
+     "z_top": 1.252
+    },
+    {
+     "pocket": "front",
+     "row": 0,
+     "x": -0.074,
+     "z_top": 1.152
+    },
+    {
+     "pocket": "front",
+     "row": 0,
+     "x": 0.0,
+     "z_top": 1.152
+    },
+    {
+     "pocket": "front",
+     "row": 0,
+     "x": 0.074,
+     "z_top": 1.152
+    },
+    {
+     "pocket": "front",
+     "row": 1,
+     "x": -0.074,
+     "z_top": 1.088
+    },
+    {
+     "pocket": "front",
+     "row": 1,
+     "x": 0.0,
+     "z_top": 1.088
+    },
+    {
+     "pocket": "front",
+     "row": 1,
+     "x": 0.074,
+     "z_top": 1.088
+    },
+    {
+     "pocket": "side",
+     "side": -1,
+     "row": 0,
+     "x": -1,
+     "z_top": 1.238
+    },
+    {
+     "pocket": "side",
+     "side": -1,
+     "row": 1,
+     "x": -1,
+     "z_top": 1.158
+    },
+    {
+     "pocket": "side",
+     "side": 1,
+     "row": 0,
+     "x": 1,
+     "z_top": 1.238
+    },
+    {
+     "pocket": "side",
+     "side": 1,
+     "row": 1,
+     "x": 1,
+     "z_top": 1.158
+    }
+   ],
+   "verts_under_vest_ray": 0,
+   "verts_under_rig_ray": 0
+  }
+ },
+ "totals": {
+  "lod0_tris": 35880,
+  "lod1_tris": 14349,
+  "MB_mesh": 3.02,
+  "surfaces": 17,
+  "new_texture_MB": 0.0026
+ },
+ "winding_check": "fit/winding_t4.txt (winding_check.py) and fit/winding2_t4.txt (winding2_check.py): closed parts all positive signed volume (0 inverted, 4 pieces); winding_check 0 inward open sheets; winding2 reports 2 inward-flagged open sheets (88 tris) on the pack = ambiguous strips at outward fraction 0.50 (strict-culling Godot render is clean)",
+ "godot_strict_culling": "previews/godot_strict/*.jpg: Godot 4.6.3 render with CULL_BACK forced on every gear material (STRICT=1), full T4 kit",
+ "reproducibility": "two clean full builds -> byte-identical gltf/bin (md5 compared, 4 pieces)",
+ "fit_method": {
+  "blender": "tools/fit_check/fit_all.py t4: full T4 kit (CrestlineHelm+RidgelineComposite+PrismFaceguard+4 E2) on Appearance-Proof, default outfit, hair_short02_v1, poses idle/walk+-pi/2/sprint+-pi/2/crouch (torso_gear arms), LOD0 and LOD1; skin sign + 3-ray parity, eyes/brows, hair, gear-on-gear inside closed parts, under_vest/under_rig layer test",
+  "godot": "tools/fit_check/check.gd: gear_avatar.gd (unchanged copy) + gear_art.with_e2_t4_rows.gd, full T4 kit worn, CPU-skinned dumps per pose, analysed by godot_fit_all.py (E2_TIER=t4)"
+ }
+}

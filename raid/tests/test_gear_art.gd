@@ -28,7 +28,7 @@ const HELM4 := "gear_helmet_t4"
 const VEST4 := "gear_body_armor_t4"
 const VISORS := ["gear_visor_t1", "gear_visor_t2", "gear_visor_t3", "gear_visor_t4"]
 ## An id that still has no art after the E1 waves (headsets are E2): the placeholder / tier-chip path.
-const NOART := "gear_headset_t2"
+const NOART := "gear_jacket_t2"   # E2 gave headsets art; jackets are E3
 ## Art sets: helmet + vest per tier, the helmet's strap / shell material names (strap-over-hair
 ## check), and the PBR surface count per piece.
 const SETS := [
@@ -39,6 +39,16 @@ const SETS := [
 const MATS := {HELM: 6, VEST: 6, HELM1: 5, VEST1: 4, HELM2: 6, VEST2: 5, HELM4: 5, VEST4: 5,
 	"gear_visor_t1": 3, "gear_visor_t2": 3, "gear_visor_t3": 3, "gear_visor_t4": 4}
 const ART_IDS := [HELM, VEST, HELM1, VEST1, HELM2, VEST2, HELM4, VEST4, "gear_visor_t1", "gear_visor_t2", "gear_visor_t3", "gear_visor_t4"]
+## E2: headset, face cover, rig, backpack x T1-T4 (same scene / skin / PBR / winding checks; show rule + gear-on-gear fit
+## + rendered checks in test_gear_e2_art.gd). PBR surface count per piece from Artie's BUILD-REPORT-E2.json.
+const E2_IDS := ["gear_headset_t1", "gear_face_cover_t1", "gear_tactical_rig_t1", "gear_backpack_t1",
+	"gear_headset_t2", "gear_face_cover_t2", "gear_tactical_rig_t2", "gear_backpack_t2",
+	"gear_headset_t3", "gear_face_cover_t3", "gear_tactical_rig_t3", "gear_backpack_t3",
+	"gear_headset_t4", "gear_face_cover_t4", "gear_tactical_rig_t4", "gear_backpack_t4"]
+const MATS_E2 := {"gear_headset_t1": 3, "gear_face_cover_t1": 3, "gear_tactical_rig_t1": 3, "gear_backpack_t1": 4,
+	"gear_headset_t2": 3, "gear_face_cover_t2": 4, "gear_tactical_rig_t2": 4, "gear_backpack_t2": 5,
+	"gear_headset_t3": 5, "gear_face_cover_t3": 3, "gear_tactical_rig_t3": 5, "gear_backpack_t3": 6,
+	"gear_headset_t4": 5, "gear_face_cover_t4": 3, "gear_tactical_rig_t4": 4, "gear_backpack_t4": 5}
 const TORSO_BONES := ["pelvis", "spine_01", "spine_02", "spine_03", "clavicle_l", "clavicle_r"]
 var failures: Array = []
 var checks := 0
@@ -92,8 +102,8 @@ func run():
 	root.add_child(rig)
 	var sk := rig.find_child("Skeleton3D", true, false) as Skeleton3D
 	check(sk != null and sk.get_bone_count() == 53, "Appearance-Proof rig has its 53-bone skeleton")
-	for id in ART_IDS: check_scene(id, sk)
-	for id in ART_IDS: check_winding(id)
+	for id in ART_IDS + E2_IDS: check_scene(id, sk)
+	for id in ART_IDS + E2_IDS: check_winding(id)
 	await check_visors(sk)
 	for st in SETS:
 		await check_deformation(sk, st.helm, st.vest, st.tier)
@@ -109,11 +119,11 @@ func run():
 
 # ------------------------------------------------------------------ lookup / fallback
 func check_lookup():
-	var want := ART_IDS
-	check(GearArt.ids().size() == want.size() and want.all(func(i): return i in GearArt.ids()), "E0 + E1 art covers exactly the T1-T4 helmet + vest and the four visors")
+	var want := ART_IDS + E2_IDS
+	check(GearArt.ids().size() == want.size() and want.all(func(i): return i in GearArt.ids()), "E0 + E1 + E2 art covers exactly the T1-T4 helmet, vest, visor, headset, face cover, rig and backpack")
 	check(want.all(func(i): return GearArt.has_art(i)), "All %d pieces resolve to an art scene" % want.size())
 	check(int(GearArt.ART[VEST].tri_budget) == 18000, "T3 vest tri_budget tightened to 18000 (gear_t3_fix)")
-	check(not GearArt.has_art(NOART) and not GearArt.has_art("gear_backpack_t3") and not GearArt.has_art("nope"), "Other ids have no art yet")
+	check(not GearArt.has_art(NOART) and not GearArt.has_art("gear_boots_t3") and not GearArt.has_art("nope"), "Other ids (E3 clothing) have no art yet")
 	for id in want: check(Defs.item(id).size() > 0, id + " is a real gear def")
 	var art := GearArt.build(HELM, 0)
 	check(art != null and art.get_meta("gear_art", false), "build() returns the art scene for an id with art")
@@ -151,7 +161,8 @@ func check_scene(id: String, sk: Skeleton3D):
 	var spec: Dictionary = GearArt.ART[id]
 	var tier := id.right(2)
 	var is_visor := id.begins_with("gear_visor")
-	var is_helm := id.begins_with("gear_helmet") or is_visor   # rigid on the head
+	var is_e2_head := id.begins_with("gear_headset") or id.begins_with("gear_face_cover")
+	var is_helm := id.begins_with("gear_helmet") or is_visor or is_e2_head   # rigid on the head
 	var packed := load(GearArt.scene_path(id)) as PackedScene
 	check(packed != null, id + " scene loads")
 	if packed == null: return
@@ -164,7 +175,7 @@ func check_scene(id: String, sk: Skeleton3D):
 	var t0 := tris(lod0.mesh)
 	var t1 := tris(lod1.mesh)
 	var ratio := float(t1) / float(maxi(t0, 1))
-	check(t0 >= (2000 if is_visor else 8000) and t0 <= int(spec.tri_budget), "%s LOD0 is mid-high poly within budget (%d <= %d)" % [id, t0, spec.tri_budget])
+	check(t0 >= (2000 if is_visor or is_e2_head else 8000) and t0 <= int(spec.tri_budget), "%s LOD0 is mid-high poly within budget (%d <= %d)" % [id, t0, spec.tri_budget])
 	check(ratio >= 0.3 and ratio <= 0.5, "%s LOD1 is ~40%% (%.2f)" % [id, ratio])
 	# Same rig: the art's skeleton matches the Appearance-Proof rest pose bone for bone.
 	var ask := inst.find_child("Skeleton3D", true, false) as Skeleton3D
@@ -220,7 +231,7 @@ func check_scene(id: String, sk: Skeleton3D):
 			var cfg := import_cfg(p)
 			if int(cfg.get_value("params", "compress/mode", -1)) != 2 or not bool(cfg.get_value("params", "mipmaps/generate", false)): vram_ok = false
 			if i == 1 and int(cfg.get_value("params", "compress/normal_map", -1)) != 1: vram_ok = false
-	check(mats == int(MATS[id]), "%s has %d PBR material surfaces (%d)" % [id, MATS[id], mats])
+	check(mats == int(MATS.get(id, MATS_E2.get(id, -1))), "%s has %d PBR material surfaces (%d)" % [id, MATS.get(id, MATS_E2.get(id, -1)), mats])
 	check(ext_ok, id + " albedo/normal/ORM/AO are external JPGs under raid/assets/gear/%s/textures" % tier)
 	check(vram_ok, id + " textures import VRAM-compressed with mipmaps (normals as normal maps)")
 	check(max_px > 0 and max_px <= 2048, "%s textures are at most 2048 px (%d)" % [id, max_px])
@@ -403,7 +414,7 @@ func check_deformation(sk: Skeleton3D, hid: String, vid: String, tier: String):
 	check(top_move > 0.03 and low_move < top_move * 0.5, tier + ": " + "Vest deforms with the spine: chest moves %.3f m, hem %.3f m" % [top_move, low_move])
 	facts["deform_" + tier] = {"helmet_rigid_err_m": snappedf(rigid_err, 0.00001), "vest_top_move_m": snappedf(top_move, 0.001), "vest_hem_move_m": snappedf(low_move, 0.001)}
 	sk.reset_bone_poses()
-	check(GearArt.show_worn(sk, [hid, "gear_backpack_t3", vid], 1) == [hid, vid], "show_worn attaches only pieces with art")
+	check(GearArt.show_worn(sk, [hid, "gear_boots_t3", vid], 1) == [hid, vid], "show_worn attaches only pieces with art")
 	var lods := []
 	for c in sk.get_children():
 		if c.has_meta("gear_art_id"): lods.append(int(c.get_meta("lod")))
@@ -657,7 +668,7 @@ func check_avatar():
 	var bare = GearAvatar.install(p, [NOART])
 	await process_frame
 	check(bare != null and bare.attached_ids().is_empty() and bare.outfit_pieces() == ["shirt", "pants", "boots"] and p.avatar.mesh == capsule and p.avatar.layers == 0, "No worn art -> avatar in the default outfit, no gear (capsule mesh kept, hidden)")
-	var a = GearAvatar.install(p, [HELM, VEST, "gear_backpack_t3"])
+	var a = GearAvatar.install(p, [HELM, VEST, "gear_boots_t3"])
 	await process_frame
 	check(a != null and p.avatar.mesh == capsule and p.avatar.layers == 0 and a.get_parent() == p.avatar, "Worn art -> capsule hidden (mesh kept for player.gd resizes), gear avatar under player.avatar")
 	if a != null:
