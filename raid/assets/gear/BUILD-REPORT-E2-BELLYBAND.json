@@ -1,0 +1,77 @@
+{
+ "job": "E2 belly-band fix (Artie, gear_e3/e2_bellyband_fix, Dec 6 2026): patched copies of the T1 StrapRig and T4 ModularRig replace the E2 files; belly band pulled outside the vest at crouch. Same meshes, LOD1, 53-bone skins and material URIs. Artie's copies were exported in Blender Z-up; vertices and normals were converted to Godot Y-up ((x,y,z)->(x,z,-y)) on import so they match the E2 files. 104 T1 / 310 T4 verts moved, all at height 1.00-1.055 m, by at most 8.7 / 8.0 mm.",
+ "source": "/workspace/artie_handoff/gear_e3/e2_bellyband_fix/{t1,t4}",
+ "crouch_signed_distance": {
+  "1": {
+   "before": {
+    "StrapRig": {
+     "pokes": 37,
+     "worst_mm": -5.8
+    },
+    "StrapRig_LOD1": {
+     "pokes": 35,
+     "worst_mm": -5.8
+    }
+   },
+   "after": {
+    "StrapRig": {
+     "pokes": 0,
+     "worst_mm": 0
+    },
+    "StrapRig_LOD1": {
+     "pokes": 0,
+     "worst_mm": 0
+    }
+   },
+   "nverts": {
+    "StrapRig": 9984,
+    "StrapRig_LOD1": 4648
+   }
+  },
+  "4": {
+   "before": {
+    "ModularRig": {
+     "pokes": 63,
+     "worst_mm": -6.28
+    },
+    "ModularRig_LOD1": {
+     "pokes": 23,
+     "worst_mm": -4.68
+    }
+   },
+   "after": {
+    "ModularRig": {
+     "pokes": 7,
+     "worst_mm": -0.14
+    },
+    "ModularRig_LOD1": {
+     "pokes": 0,
+     "worst_mm": 0
+    }
+   },
+   "nverts": {
+    "ModularRig": 12642,
+    "ModularRig_LOD1": 6012
+   }
+  }
+ },
+ "files": {
+  "raid/assets/gear/t1/gear_tactical_rig_t1.gltf": {
+   "bytes": 30907,
+   "sha256": "5e13e7e3985d33216f793b3a47009663d8060aa81a52c341da00385067127aec"
+  },
+  "raid/assets/gear/t1/gear_tactical_rig_t1.bin": {
+   "bytes": 858732,
+   "sha256": "4b14a390ac1b5f07393b6a119dddd0be2099a381d91a55f64e96aba021579175"
+  },
+  "raid/assets/gear/t4/gear_tactical_rig_t4.gltf": {
+   "bytes": 34676,
+   "sha256": "c09533f3473c3f7d8799a22665ac469672c9deeb10cecfe2554a3e609716b240"
+  },
+  "raid/assets/gear/t4/gear_tactical_rig_t4.bin": {
+   "bytes": 1083404,
+   "sha256": "f7451423e00bb95502b3cf598029cba36308dd773eaea875ff84341c6df198cd"
+  }
+ },
+ "orient": "blender_zup_to_godot: (x,y,z)->(x,z,-y)"
+}

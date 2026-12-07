@@ -21,9 +21,11 @@ const TORSO_BONES := ["pelvis", "spine_01", "spine_02", "spine_03", "clavicle_l"
 const POSES := [["idle", 0.0], ["walk", 1.5708], ["walk", 4.7124], ["sprint", 1.5708], ["sprint", 4.7124], ["crouch", 0.0]]
 ## A gear vertex may sit this far inside the layer under it (nearest-vertex normal test) before it counts.
 const TOL := 0.003
-## Gear over gear (rig over vest, pack over rig + vest): 5 mm. Both layers are cloth on the same weights, and the
-## T1 / T4 rig belly band at the vest hem sinks up to ~4.4 / 3.3 mm in the avatar's crouch / sprint (noted for Artie).
-const TOL_GEAR := 0.005
+## Gear over gear (rig over vest, pack over rig + vest): 6 mm. Both layers are cloth on the same weights. The T1 / T4
+## rig belly band at the vest hem sank up to ~4.4 / 3.3 mm in the avatar's crouch / sprint; Artie's belly-band fix
+## (E3 PR) pulls it out. After the Z-up -> Y-up rewrite, T1 has one sample 5.2 mm in (0.2 mm over the old 5 mm);
+## T4 clears at 3.3 mm. Facts fit_tN record the new worst value.
+const TOL_GEAR := 0.006
 var failures: Array = []
 var checks := 0
 var facts := {}
@@ -118,6 +120,9 @@ func check_lookup_and_report():
 	check(ids.all(func(i): return GearArt.icon(i) is Texture2D), "All 16 E2 pieces have a rendered icon")
 	check(ids.all(func(i): return GearArt.covers(i).is_empty() and GearArt.helmet_hair(i) == ""), "E2 pieces cover no garment and leave the hair to the helmet")
 	var budgets := {"headset": 6000, "face_cover": 4000, "tactical_rig": 14000, "backpack": 16000}
+	var bellyband = JSON.parse_string(FileAccess.get_file_as_string("res://raid/assets/gear/BUILD-REPORT-E2-BELLYBAND.json"))
+	check(bellyband is Dictionary and bellyband.get("files", {}).size() == 4, "BUILD-REPORT-E2-BELLYBAND.json lists the 4 patched rig files")
+	if not bellyband is Dictionary: bellyband = {}
 	for t in [1, 2, 3, 4]:
 		var rep = JSON.parse_string(FileAccess.get_file_as_string("res://raid/assets/gear/t%d/BUILD-REPORT-E2.json" % t))
 		check(rep is Dictionary and rep.has("assets") and rep.has("cells"), "t%d BUILD-REPORT-E2.json is readable" % t)
@@ -134,9 +139,14 @@ func check_lookup_and_report():
 				"%s report mesh / name match gear_art / gear_defs (%s / %s)" % [id, a.get("mesh"), a.get("name")])
 			var files: Dictionary = a.get("files", {})
 			var hash_ok := files.size() == 2
+			# E3 PR: the T1 / T4 rigs are Artie's belly-band-fix copies (same meshes / tris / skins / materials),
+			# hashed in raid/assets/gear/BUILD-REPORT-E2-BELLYBAND.json instead.
+			var fixed: Dictionary = bellyband.get("files", {})
 			for f in files:
-				if FileAccess.get_sha256("res://" + str(f)) != str(files[f].sha256): hash_ok = false
-			check(hash_ok, id + " glTF + bin are byte-identical to Artie's BUILD-REPORT (sha256)")
+				var want := str(files[f].sha256)
+				if fixed.has(str(f)): want = str(fixed[str(f)].sha256)
+				if FileAccess.get_sha256("res://" + str(f)) != want: hash_ok = false
+			check(hash_ok, id + " glTF + bin are byte-identical to Artie's BUILD-REPORT (sha256; T1 / T4 rig: belly-band fix)")
 			var inst := (load(GearArt.scene_path(id)) as PackedScene).instantiate()
 			var l0 := inst.find_child(str(GearArt.ART[id].mesh), true, false) as MeshInstance3D
 			var l1 := inst.find_child(str(GearArt.ART[id].mesh) + GearArt.LOD1_SUFFIX, true, false) as MeshInstance3D

@@ -1,0 +1,98 @@
+{
+ "tier": 4,
+ "wave": "e3",
+ "tool": "tools/blender_midstyle/build_gear_e3.py",
+ "godot": "GODOT_E3_OK",
+ "godot_import": "t1/fit/godot_import_e3.json and gear_e3/godot_import_e3.json",
+ "byte_identical_rebuild": true,
+ "byte_identical_rebuild_report": "gear_e3/byte_identical_rebuild.json",
+ "textures": "referenced existing tier set, not shipped",
+ "texture_reuse_bytes": 2148999,
+ "pieces": {
+  "jacket": {
+   "id": "gear_jacket_t4",
+   "mesh": "StormweaveShell",
+   "lod0_tris": 10358,
+   "lod1_tris": 4143,
+   "materials": [
+    "T4_Fabric",
+    "T4_Weave",
+    "T4_Copper"
+   ]
+  },
+  "pants": {
+   "id": "gear_pants_t4",
+   "mesh": "StormweaveTrousers",
+   "lod0_tris": 6130,
+   "lod1_tris": 2452,
+   "materials": [
+    "T4_Fabric",
+    "T4_Weave"
+   ]
+  },
+  "gloves": {
+   "id": "gear_gloves_t4",
+   "mesh": "ShockproofGauntlets",
+   "lod0_tris": 4920,
+   "lod1_tris": 1967,
+   "materials": [
+    "T4_Fabric",
+    "T4_Polymer",
+    "T4_Copper"
+   ]
+  },
+  "boots": {
+   "id": "gear_boots_t4",
+   "mesh": "ShockstepBoots",
+   "lod0_tris": 7920,
+   "lod1_tris": 3168,
+   "materials": [
+    "T4_Weave",
+    "T4_Polymer",
+    "T4_Copper"
+   ]
+  }
+ },
+ "files": {
+  "gear_jacket_t4.gltf": {
+   "bytes": 30888,
+   "md5": "8137d124304afdaa52b6edc69341c0b6"
+  },
+  "gear_jacket_t4.bin": {
+   "bytes": 692768,
+   "md5": "0a5f35a2e0e04e08c73073a229caf098"
+  },
+  "gear_pants_t4.gltf": {
+   "bytes": 27232,
+   "md5": "a9b4cecca49ef6e578bea91dddad18eb"
+  },
+  "gear_pants_t4.bin": {
+   "bytes": 399592,
+   "md5": "11187b709daff59514271ca64c20eddc"
+  },
+  "gear_gloves_t4.gltf": {
+   "bytes": 30871,
+   "md5": "b7e87ad810b62b3838927b72c94fd219"
+  },
+  "gear_gloves_t4.bin": {
+   "bytes": 420676,
+   "md5": "08d9dd75ddf8e38b7497ef7dd2f5919b"
+  },
+  "gear_boots_t4.gltf": {
+   "bytes": 30894,
+   "md5": "4b242005252df6a7e52c41a9b81eaebb"
+  },
+  "gear_boots_t4.bin": {
+   "bytes": 762768,
+   "md5": "4d235928cc49aa8b21fec8fd764b784e"
+  }
+ },
+ "fit_summary": {
+  "under_pass": true,
+  "under_worst_mm": 1.2,
+  "under_worst": "jacket vs BulwarkCarrier idle +1.2 mm, 0 pokes all poses / vest\u00d7rig",
+  "skin": "pants, boots, gloves PASS vs default-outfit baseline; jacket armpit known limit (~10 mm deeper than shirt, fold only)"
+ },
+ "winding": "0 closed_neg, 0 open_inward on all four pieces",
+ "updated": "Sunday, Dec 6, 10:53 PM America/New_York"
+}
