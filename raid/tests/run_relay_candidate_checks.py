@@ -121,6 +121,17 @@ def main():
         raise SystemExit("Godot 4.6.3 required. See engine-version.log.")
     tests = list(TESTS)
     tests += [(f"{biome}-matrix-case-{i}", f"{biome.upper()}_SEED_MATRIX_TESTS ") for biome in ("relay", "cinder") for i in range(6)]
+    # Optional batching (default: every test, unchanged). RELAY_CHECKS_ONLY=name,name,... runs only those entries
+    # (matrix cases are named e.g. relay-matrix-case-3); unknown names abort so a typo cannot silently skip a test.
+    only = [n.strip() for n in os.environ.get("RELAY_CHECKS_ONLY", "").split(",") if n.strip()]
+    if only:
+        known = {e[0] for e in tests}
+        unknown = [n for n in only if n not in known]
+        if unknown:
+            raise SystemExit(f"RELAY_CHECKS_ONLY names unknown tests: {unknown}")
+        tests = [e for e in tests if e[0] in only]
+    # Optional audio driver (default: engine default, unchanged), e.g. RELAY_CHECKS_AUDIO_DRIVER=Dummy on boxes without ALSA.
+    audio_driver = os.environ.get("RELAY_CHECKS_AUDIO_DRIVER", "").strip()
     for entry in tests:
         name, marker = entry[0], entry[1]
         rendered = len(entry) > 2 and entry[2] == "rendered"
@@ -132,6 +143,8 @@ def main():
             args = ["--rendering-driver", "opengl3", "--path", str(PROJECT), "--script", f"res://raid/tests/{script}.gd"]
         else:
             args = ["--headless", "--fixed-fps", "60", "--path", str(PROJECT), "--script", f"res://raid/tests/{script}.gd"]
+        if audio_driver:
+            args = ["--audio-driver", audio_driver] + args
         if matrix:
             args += ["--", f"--matrix-index={name.rsplit('-', 1)[1]}"]
         code, log = invoke(name, args, rendered)
