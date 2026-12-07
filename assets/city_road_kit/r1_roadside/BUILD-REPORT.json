@@ -1,0 +1,2711 @@
+{
+ "asset_group": "r1_roadside (Priority 1: dirt roads)",
+ "units": "meters",
+ "up": "+Y (glTF), checked: every LOD is < 1 m tall and spans its footprint in X/Z; Godot AABBs match",
+ "front": "+Z (glTF) = run direction",
+ "tools": "Blender 4.2.9 headless (tools/build_r1_roadside.py), textures numpy + PIL (tools/make_textures_r1.py), Godot 4.6.3 Compatibility import (tools/godot_check)",
+ "vram_model": "RGBA8 + full mips = w*h*4*4/3; compressed (BC/ETC) estimated at 1/4",
+ "material_tiles": {
+  "CT_Dirt_Relay": "4 m (base 512 px/m, ORM + normal 256 px/m)",
+  "CT_Gravel": "2 m (base 1024 px/m, ORM + normal 512 px/m)",
+  "CT_VergeGrass": "2 m (512 px/m)",
+  "CT_Asphalt": "8 m (kit)",
+  "CT_Concrete": "2 m (kit)",
+  "CT_RoadMark": "atlas 2048 x 1024, 256 px/m (kit), alpha MASK 0.5"
+ },
+ "vertex_colour": "COLOR_0 on every surface: RGB multiplies albedo (verge / shoulder edges tint gravel -> dirt -> grass, ring and rut floors slightly darker), A = edge blend weight 0..1 (free for a custom shader). Godot sets vertex_color_use_as_albedo on these materials; asphalt and road-mark vertices are white.",
+ "textures": {
+  "ct_asphalt_base.jpg": {
+   "px": [
+    2048,
+    2048
+   ],
+   "set": "ct_asphalt",
+   "origin": "reused (city_road_kit v1, byte-identical copy)",
+   "bytes": 1216291,
+   "vram_MB_uncompressed_mips": 21.33,
+   "vram_MB_compressed_est": 5.33
+  },
+  "ct_asphalt_normal.jpg": {
+   "px": [
+    1024,
+    1024
+   ],
+   "set": "ct_asphalt",
+   "origin": "reused (city_road_kit v1, byte-identical copy)",
+   "bytes": 812002,
+   "vram_MB_uncompressed_mips": 5.33,
+   "vram_MB_compressed_est": 1.33
+  },
+  "ct_asphalt_orm.jpg": {
+   "px": [
+    1024,
+    1024
+   ],
+   "set": "ct_asphalt",
+   "origin": "reused (city_road_kit v1, byte-identical copy)",
+   "bytes": 314984,
+   "vram_MB_uncompressed_mips": 5.33,
+   "vram_MB_compressed_est": 1.33
+  },
+  "ct_concrete_base.jpg": {
+   "px": [
+    1024,
+    1024
+   ],
+   "set": "ct_concrete",
+   "origin": "reused (city_road_kit v1, byte-identical copy)",
+   "bytes": 226706,
+   "vram_MB_uncompressed_mips": 5.33,
+   "vram_MB_compressed_est": 1.33
+  },
+  "ct_concrete_normal.jpg": {
+   "px": [
+    1024,
+    1024
+   ],
+   "set": "ct_concrete",
+   "origin": "reused (city_road_kit v1, byte-identical copy)",
+   "bytes": 642066,
+   "vram_MB_uncompressed_mips": 5.33,
+   "vram_MB_compressed_est": 1.33
+  },
+  "ct_concrete_orm.jpg": {
+   "px": [
+    1024,
+    1024
+   ],
+   "set": "ct_concrete",
+   "origin": "reused (city_road_kit v1, byte-identical copy)",
+   "bytes": 272240,
+   "vram_MB_uncompressed_mips": 5.33,
+   "vram_MB_compressed_est": 1.33
+  },
+  "ct_dirt_cinder_base.jpg": {
+   "px": [
+    2048,
+    2048
+   ],
+   "set": "ct_dirt_cinder",
+   "origin": "new (R1)",
+   "bytes": 1237613,
+   "vram_MB_uncompressed_mips": 21.33,
+   "vram_MB_compressed_est": 5.33
+  },
+  "ct_dirt_relay_base.jpg": {
+   "px": [
+    2048,
+    2048
+   ],
+   "set": "ct_dirt_relay",
+   "origin": "new (R1)",
+   "bytes": 1128940,
+   "vram_MB_uncompressed_mips": 21.33,
+   "vram_MB_compressed_est": 5.33
+  },
+  "ct_dirt_relay_normal.jpg": {
+   "px": [
+    1024,
+    1024
+   ],
+   "set": "ct_dirt_relay",
+   "origin": "new (R1)",
+   "bytes": 557959,
+   "vram_MB_uncompressed_mips": 5.33,
+   "vram_MB_compressed_est": 1.33
+  },
+  "ct_dirt_relay_orm.jpg": {
+   "px": [
+    1024,
+    1024
+   ],
+   "set": "ct_dirt_relay",
+   "origin": "new (R1)",
+   "bytes": 121824,
+   "vram_MB_uncompressed_mips": 5.33,
+   "vram_MB_compressed_est": 1.33
+  },
+  "ct_gravel_base.jpg": {
+   "px": [
+    2048,
+    2048
+   ],
+   "set": "ct_gravel",
+   "origin": "new (R1)",
+   "bytes": 1261696,
+   "vram_MB_uncompressed_mips": 21.33,
+   "vram_MB_compressed_est": 5.33
+  },
+  "ct_gravel_normal.jpg": {
+   "px": [
+    1024,
+    1024
+   ],
+   "set": "ct_gravel",
+   "origin": "new (R1)",
+   "bytes": 619834,
+   "vram_MB_uncompressed_mips": 5.33,
+   "vram_MB_compressed_est": 1.33
+  },
+  "ct_gravel_orm.jpg": {
+   "px": [
+    1024,
+    1024
+   ],
+   "set": "ct_gravel",
+   "origin": "new (R1)",
+   "bytes": 254177,
+   "vram_MB_uncompressed_mips": 5.33,
+   "vram_MB_compressed_est": 1.33
+  },
+  "ct_roadmark_base.png": {
+   "px": [
+    2048,
+    1024
+   ],
+   "set": "ct_roadmark",
+   "origin": "reused (city_road_kit v1, byte-identical copy)",
+   "bytes": 320991,
+   "vram_MB_uncompressed_mips": 10.67,
+   "vram_MB_compressed_est": 2.67
+  },
+  "ct_verge_grass_base.jpg": {
+   "px": [
+    1024,
+    1024
+   ],
+   "set": "ct_verge_grass",
+   "origin": "new (R1)",
+   "bytes": 340479,
+   "vram_MB_uncompressed_mips": 5.33,
+   "vram_MB_compressed_est": 1.33
+  },
+  "ct_verge_grass_normal.jpg": {
+   "px": [
+    1024,
+    1024
+   ],
+   "set": "ct_verge_grass",
+   "origin": "new (R1)",
+   "bytes": 672004,
+   "vram_MB_uncompressed_mips": 5.33,
+   "vram_MB_compressed_est": 1.33
+  },
+  "ct_verge_grass_orm.jpg": {
+   "px": [
+    1024,
+    1024
+   ],
+   "set": "ct_verge_grass",
+   "origin": "new (R1)",
+   "bytes": 191245,
+   "vram_MB_uncompressed_mips": 5.33,
+   "vram_MB_compressed_est": 1.33
+  }
+ },
+ "vram_new_sets_MB": {
+  "uncompressed_mips": 101.3,
+  "compressed_est": 25.3,
+  "note": "plan section 7 budget for new road sets: <= 40 MB compressed. ct_dirt_cinder_base is shipped for the Cinder swap but referenced by no piece yet."
+ },
+ "assets": {
+  "r1_dirt_d1_4m": {
+   "description": "D1 dirt track run 4 m: 3 m surface, one rut pair (9 cm, track 1.75 m), grass centre hump, 0.5 m verges",
+   "nodes": {
+    "r1_dirt_d1_4m_LOD1": {
+     "tris": 96,
+     "size_xyz_m": [
+      4.0,
+      0.245,
+      4.0
+     ],
+     "min": [
+      -2.0,
+      -0.18,
+      0.0
+     ],
+     "max": [
+      2.0,
+      0.065,
+      4.0
+     ]
+    },
+    "r1_dirt_d1_4m_LOD0": {
+     "tris": 1768,
+     "size_xyz_m": [
+      4.0,
+      0.248,
+      4.0
+     ],
+     "min": [
+      -2.0,
+      -0.18,
+      0.0
+     ],
+     "max": [
+      2.0,
+      0.0681,
+      4.0
+     ]
+    }
+   },
+   "LOD0_tris": 1768,
+   "LOD1_tris": 96,
+   "lod1_ratio": 0.054,
+   "footprint_xz_m": [
+    4.0,
+    4.0
+   ],
+   "materials": [
+    "CT_Dirt_Relay",
+    "CT_Gravel",
+    "CT_VergeGrass",
+    "CT_Concrete"
+   ],
+   "material_count": 4,
+   "draw_calls_per_LOD": 4,
+   "textures": {
+    "ct_concrete_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_dirt_relay_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_dirt_relay_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_dirt_relay_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_gravel_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_gravel_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_gravel_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_verge_grass_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_verge_grass_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_verge_grass_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 96.0,
+    "compressed_est": 24.0
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 4.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 50,
+    "LOD1": 0
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 13426,
+   "bytes_bin": 66952,
+   "sha256": {
+    "r1_dirt_d1_4m.gltf": "3294209d69115bfd05d23ad2aa54abd75baf863a10eee839985426a38d139f62",
+    "r1_dirt_d1_4m.bin": "2744f90eae6030d3542eaedf76fb276dc851c0605e8185be7d504ccab533be71"
+   }
+  },
+  "r1_dirt_d1_4m_b": {
+   "description": "D1 variant b (pothole, other wander)",
+   "nodes": {
+    "r1_dirt_d1_4m_b_LOD1": {
+     "tris": 96,
+     "size_xyz_m": [
+      4.0,
+      0.245,
+      4.0
+     ],
+     "min": [
+      -2.0,
+      -0.18,
+      0.0
+     ],
+     "max": [
+      2.0,
+      0.065,
+      4.0
+     ]
+    },
+    "r1_dirt_d1_4m_b_LOD0": {
+     "tris": 1768,
+     "size_xyz_m": [
+      4.0,
+      0.247,
+      4.0
+     ],
+     "min": [
+      -2.0,
+      -0.18,
+      0.0
+     ],
+     "max": [
+      2.0,
+      0.0673,
+      4.0
+     ]
+    }
+   },
+   "LOD0_tris": 1768,
+   "LOD1_tris": 96,
+   "lod1_ratio": 0.054,
+   "footprint_xz_m": [
+    4.0,
+    4.0
+   ],
+   "materials": [
+    "CT_Dirt_Relay",
+    "CT_Gravel",
+    "CT_VergeGrass",
+    "CT_Concrete"
+   ],
+   "material_count": 4,
+   "draw_calls_per_LOD": 4,
+   "textures": {
+    "ct_concrete_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_dirt_relay_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_dirt_relay_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_dirt_relay_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_gravel_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_gravel_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_gravel_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_verge_grass_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_verge_grass_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_verge_grass_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 96.0,
+    "compressed_est": 24.0
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 4.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 55,
+    "LOD1": 0
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 13439,
+   "bytes_bin": 66952,
+   "sha256": {
+    "r1_dirt_d1_4m_b.gltf": "f4ea6bede48cb03eb79a2a2c6f5e6d8aa2902116256057f73a9f8c0a559bdaa9",
+    "r1_dirt_d1_4m_b.bin": "c1a49f089749040f370547d77e58d779c4ee398b57f24979607f54f552b16bb5"
+   }
+  },
+  "r1_dirt_d1_fade_4m": {
+   "description": "D1 ruts fading to flat (z = 4)",
+   "nodes": {
+    "r1_dirt_d1_fade_4m_LOD1": {
+     "tris": 192,
+     "size_xyz_m": [
+      4.0,
+      0.245,
+      4.0
+     ],
+     "min": [
+      -2.0,
+      -0.18,
+      0.0
+     ],
+     "max": [
+      2.0,
+      0.065,
+      4.0
+     ]
+    },
+    "r1_dirt_d1_fade_4m_LOD0": {
+     "tris": 1768,
+     "size_xyz_m": [
+      4.0,
+      0.248,
+      4.0
+     ],
+     "min": [
+      -2.0,
+      -0.18,
+      0.0
+     ],
+     "max": [
+      2.0,
+      0.0681,
+      4.0
+     ]
+    }
+   },
+   "LOD0_tris": 1768,
+   "LOD1_tris": 192,
+   "lod1_ratio": 0.109,
+   "footprint_xz_m": [
+    4.0,
+    4.0
+   ],
+   "materials": [
+    "CT_Dirt_Relay",
+    "CT_Gravel",
+    "CT_VergeGrass",
+    "CT_Concrete"
+   ],
+   "material_count": 4,
+   "draw_calls_per_LOD": 4,
+   "textures": {
+    "ct_concrete_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_dirt_relay_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_dirt_relay_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_dirt_relay_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_gravel_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_gravel_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_gravel_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_verge_grass_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_verge_grass_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_verge_grass_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 96.0,
+    "compressed_est": 24.0
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 4.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 40,
+    "LOD1": 0
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 13464,
+   "bytes_bin": 70168,
+   "sha256": {
+    "r1_dirt_d1_fade_4m.gltf": "d48563269d4a3e680585c964d0b18db69b6bba22505e1937ea37c113affe67dc",
+    "r1_dirt_d1_fade_4m.bin": "13e288543539352e99efa1341d228ceb8124ea4c3ebba9db74351ca0b9523a9f"
+   }
+  },
+  "r1_dirt_d2_4m": {
+   "description": "D2 dirt road run 4 m: 6 m packed earth, 2 rut pairs in geometry (10 +-2 cm, track 1.8 m, berms), 3 cm crown, 1 m gravel verges, edge lip",
+   "nodes": {
+    "r1_dirt_d2_4m_LOD1": {
+     "tris": 144,
+     "size_xyz_m": [
+      8.0,
+      0.235,
+      4.0
+     ],
+     "min": [
+      -4.0,
+      -0.2,
+      0.0
+     ],
+     "max": [
+      4.0,
+      0.0345,
+      4.0
+     ]
+    },
+    "r1_dirt_d2_4m_LOD0": {
+     "tris": 2880,
+     "size_xyz_m": [
+      8.0,
+      0.257,
+      4.0
+     ],
+     "min": [
+      -4.0,
+      -0.2,
+      0.0
+     ],
+     "max": [
+      4.0,
+      0.0565,
+      4.0
+     ]
+    }
+   },
+   "LOD0_tris": 2880,
+   "LOD1_tris": 144,
+   "lod1_ratio": 0.05,
+   "footprint_xz_m": [
+    8.0,
+    4.0
+   ],
+   "materials": [
+    "CT_Dirt_Relay",
+    "CT_Gravel",
+    "CT_Concrete"
+   ],
+   "material_count": 3,
+   "draw_calls_per_LOD": 3,
+   "textures": {
+    "ct_concrete_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_dirt_relay_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_dirt_relay_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_dirt_relay_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_gravel_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_gravel_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_gravel_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 80.0,
+    "compressed_est": 20.0
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 4.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 57,
+    "LOD1": 0
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 10153,
+   "bytes_bin": 100152,
+   "sha256": {
+    "r1_dirt_d2_4m.gltf": "76d6ee603d383a5baaa2ab965c062f3ad4383ff8a18556d757bd1d9bca4f47c9",
+    "r1_dirt_d2_4m.bin": "f43d36dcc8ebaa01e1e31395648b90e5f508f03ad23055d856b02469be1c48bd"
+   }
+  },
+  "r1_dirt_d2_4m_b": {
+   "description": "D2 variant b: different rut wander/depth, two potholes",
+   "nodes": {
+    "r1_dirt_d2_4m_b_LOD1": {
+     "tris": 144,
+     "size_xyz_m": [
+      8.0,
+      0.238,
+      4.0
+     ],
+     "min": [
+      -4.0,
+      -0.2,
+      0.0
+     ],
+     "max": [
+      4.0,
+      0.0375,
+      4.0
+     ]
+    },
+    "r1_dirt_d2_4m_b_LOD0": {
+     "tris": 2880,
+     "size_xyz_m": [
+      8.0,
+      0.256,
+      4.0
+     ],
+     "min": [
+      -4.0,
+      -0.2,
+      0.0
+     ],
+     "max": [
+      4.0,
+      0.0556,
+      4.0
+     ]
+    }
+   },
+   "LOD0_tris": 2880,
+   "LOD1_tris": 144,
+   "lod1_ratio": 0.05,
+   "footprint_xz_m": [
+    8.0,
+    4.0
+   ],
+   "materials": [
+    "CT_Dirt_Relay",
+    "CT_Gravel",
+    "CT_Concrete"
+   ],
+   "material_count": 3,
+   "draw_calls_per_LOD": 3,
+   "textures": {
+    "ct_concrete_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_dirt_relay_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_dirt_relay_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_dirt_relay_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_gravel_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_gravel_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_gravel_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 80.0,
+    "compressed_est": 20.0
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 4.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 66,
+    "LOD1": 0
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 10187,
+   "bytes_bin": 100232,
+   "sha256": {
+    "r1_dirt_d2_4m_b.gltf": "4d7bf07f4e7636fe13dd103e5a5054509588af1e5bec2533cd35f62bf0eb7f6c",
+    "r1_dirt_d2_4m_b.bin": "e1f3af14a001c0b4c3cf6d279a883507dc6f6354fa8caa44d6958301c3005566"
+   }
+  },
+  "r1_dirt_d2_4m_c": {
+   "description": "D2 variant c: three shallow potholes / puddle dips",
+   "nodes": {
+    "r1_dirt_d2_4m_c_LOD1": {
+     "tris": 144,
+     "size_xyz_m": [
+      8.0,
+      0.233,
+      4.0
+     ],
+     "min": [
+      -4.0,
+      -0.2,
+      0.0
+     ],
+     "max": [
+      4.0,
+      0.0331,
+      4.0
+     ]
+    },
+    "r1_dirt_d2_4m_c_LOD0": {
+     "tris": 2880,
+     "size_xyz_m": [
+      8.0,
+      0.256,
+      4.0
+     ],
+     "min": [
+      -4.0,
+      -0.2,
+      0.0
+     ],
+     "max": [
+      4.0,
+      0.0557,
+      4.0
+     ]
+    }
+   },
+   "LOD0_tris": 2880,
+   "LOD1_tris": 144,
+   "lod1_ratio": 0.05,
+   "footprint_xz_m": [
+    8.0,
+    4.0
+   ],
+   "materials": [
+    "CT_Dirt_Relay",
+    "CT_Gravel",
+    "CT_Concrete"
+   ],
+   "material_count": 3,
+   "draw_calls_per_LOD": 3,
+   "textures": {
+    "ct_concrete_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_dirt_relay_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_dirt_relay_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_dirt_relay_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_gravel_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_gravel_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_gravel_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 80.0,
+    "compressed_est": 20.0
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 4.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 82,
+    "LOD1": 0
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 10190,
+   "bytes_bin": 100392,
+   "sha256": {
+    "r1_dirt_d2_4m_c.gltf": "2c9e43b797fb2e143b92c6341f59b138025a051af6a20f089b095bbffdc344e2",
+    "r1_dirt_d2_4m_c.bin": "0c2adbe426b9c7b559664572d0494007f16b8036f950dede0ba5292964929c1a"
+   }
+  },
+  "r1_dirt_d2_fade_4m": {
+   "description": "D2 ruts (z = 0) fading to the flat D2 profile (z = 4): use before junctions and the turnaround",
+   "nodes": {
+    "r1_dirt_d2_fade_4m_LOD1": {
+     "tris": 288,
+     "size_xyz_m": [
+      8.0,
+      0.232,
+      4.0
+     ],
+     "min": [
+      -4.0,
+      -0.2,
+      0.0
+     ],
+     "max": [
+      4.0,
+      0.0322,
+      4.0
+     ]
+    },
+    "r1_dirt_d2_fade_4m_LOD0": {
+     "tris": 2880,
+     "size_xyz_m": [
+      8.0,
+      0.252,
+      4.0
+     ],
+     "min": [
+      -4.0,
+      -0.2,
+      0.0
+     ],
+     "max": [
+      4.0,
+      0.0518,
+      4.0
+     ]
+    }
+   },
+   "LOD0_tris": 2880,
+   "LOD1_tris": 288,
+   "lod1_ratio": 0.1,
+   "footprint_xz_m": [
+    8.0,
+    4.0
+   ],
+   "materials": [
+    "CT_Dirt_Relay",
+    "CT_Gravel",
+    "CT_Concrete"
+   ],
+   "material_count": 3,
+   "draw_calls_per_LOD": 3,
+   "textures": {
+    "ct_concrete_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_dirt_relay_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_dirt_relay_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_dirt_relay_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_gravel_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_gravel_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_gravel_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 80.0,
+    "compressed_est": 20.0
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 4.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 79,
+    "LOD1": 0
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 10204,
+   "bytes_bin": 104296,
+   "sha256": {
+    "r1_dirt_d2_fade_4m.gltf": "c8bcf87ee04454827226f063a3ca608b24828176e0d2bd9ab9f12fa9cf96f72f",
+    "r1_dirt_d2_fade_4m.bin": "13eafa6905ad98cd44b571958d9f85d5e52336ef05f66e323bddf56da8d96f1a"
+   }
+  },
+  "r1_dirt_to_paved_8m": {
+   "description": "kit asphalt 6.44 m (z = 0) frays and tapers into D2 (rutted at z = 8): broken edge walls, asphalt crumbs, gravel spill, edge lines and centre dash end",
+   "nodes": {
+    "r1_dirt_to_paved_8m_LOD1": {
+     "tris": 370,
+     "size_xyz_m": [
+      8.0,
+      0.231,
+      8.0
+     ],
+     "min": [
+      -4.0,
+      -0.2,
+      0.0
+     ],
+     "max": [
+      4.0,
+      0.031,
+      8.0
+     ]
+    },
+    "r1_dirt_to_paved_8m_LOD0": {
+     "tris": 6936,
+     "size_xyz_m": [
+      8.0,
+      0.265,
+      8.0
+     ],
+     "min": [
+      -4.0,
+      -0.2,
+      0.0
+     ],
+     "max": [
+      4.0,
+      0.0648,
+      8.0
+     ]
+    }
+   },
+   "LOD0_tris": 6936,
+   "LOD1_tris": 370,
+   "lod1_ratio": 0.053,
+   "footprint_xz_m": [
+    8.0,
+    8.0
+   ],
+   "materials": [
+    "CT_Asphalt",
+    "CT_RoadMark",
+    "CT_Dirt_Relay",
+    "CT_Gravel"
+   ],
+   "material_count": 4,
+   "draw_calls_per_LOD": 4,
+   "textures": {
+    "ct_asphalt_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_asphalt_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_asphalt_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_dirt_relay_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_dirt_relay_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_dirt_relay_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_gravel_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_gravel_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_gravel_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_roadmark_base.png": [
+     2048,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 106.6,
+    "compressed_est": 26.6
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 8.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 207,
+    "LOD1": 0
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 14330,
+   "bytes_bin": 358164,
+   "sha256": {
+    "r1_dirt_to_paved_8m.gltf": "8c59fb567a2d8539f48804a9b3b5a2e15291996ddf99f6c0c6d2afcc74c6d952",
+    "r1_dirt_to_paved_8m.bin": "2abe52d246502f415486589ca2b601a4a0f4aa1c1f07ad78d254826567749ba4"
+   }
+  },
+  "r1_edge_skirt_4m": {
+   "description": "edge skirt apron 0.5 m out / 0.3 m down (tucked 5 cm under the road edge); origin on the road edge, apron toward +X; paved or dirt edges",
+   "nodes": {
+    "r1_edge_skirt_4m_LOD1": {
+     "tris": 24,
+     "size_xyz_m": [
+      0.55,
+      0.3,
+      4.0
+     ],
+     "min": [
+      -0.05,
+      -0.3,
+      0.0
+     ],
+     "max": [
+      0.5,
+      -0.0,
+      4.0
+     ]
+    },
+    "r1_edge_skirt_4m_LOD0": {
+     "tris": 728,
+     "size_xyz_m": [
+      0.55,
+      0.305,
+      4.0
+     ],
+     "min": [
+      -0.05,
+      -0.3,
+      0.0
+     ],
+     "max": [
+      0.5,
+      0.0049,
+      4.0
+     ]
+    }
+   },
+   "LOD0_tris": 728,
+   "LOD1_tris": 24,
+   "lod1_ratio": 0.033,
+   "footprint_xz_m": [
+    0.55,
+    4.0
+   ],
+   "materials": [
+    "CT_Dirt_Relay",
+    "CT_Concrete"
+   ],
+   "material_count": 2,
+   "draw_calls_per_LOD": 2,
+   "textures": {
+    "ct_concrete_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_dirt_relay_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_dirt_relay_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_dirt_relay_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 48.0,
+    "compressed_est": 12.0
+   },
+   "col": {
+    "col_mesh_tris": 0,
+    "col_mesh_visible": true,
+    "shapes": [],
+    "static_bodies": 0
+   },
+   "snaps_markers": {
+    "snap_back": {
+     "out(+Z)": "(1.0, 0.0, 0.0)",
+     "pos": "(0.5, -0.3, 2.0)"
+    },
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 4.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 66,
+    "LOD1": 0
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 6272,
+   "bytes_bin": 34912,
+   "sha256": {
+    "r1_edge_skirt_4m.gltf": "b8b956db355d580618d03ddd20ba0b5584612f4944f4e05fd6be46c1be385a6d",
+    "r1_edge_skirt_4m.bin": "ba398e7f21c5496e32f6c35038403f56763d7a9e2c38a79080f10f1bbfd3d9ae"
+   }
+  },
+  "r1_gravel_shoulder_4m": {
+   "description": "gravel shoulder strip 1 m x 4 m, loose stones, vertex colour gravel -> dirt -> grass at the outer edge; origin on the road-side edge, body toward +X",
+   "nodes": {
+    "r1_gravel_shoulder_4m_LOD1": {
+     "tris": 24,
+     "size_xyz_m": [
+      1.04,
+      0.17,
+      4.0
+     ],
+     "min": [
+      0.0,
+      -0.17,
+      0.0
+     ],
+     "max": [
+      1.04,
+      0.0,
+      4.0
+     ]
+    },
+    "r1_gravel_shoulder_4m_LOD0": {
+     "tris": 1180,
+     "size_xyz_m": [
+      1.04,
+      0.173,
+      4.0
+     ],
+     "min": [
+      0.0,
+      -0.17,
+      0.0
+     ],
+     "max": [
+      1.04,
+      0.0031,
+      4.0
+     ]
+    }
+   },
+   "LOD0_tris": 1180,
+   "LOD1_tris": 24,
+   "lod1_ratio": 0.02,
+   "footprint_xz_m": [
+    1.04,
+    4.0
+   ],
+   "materials": [
+    "CT_Gravel"
+   ],
+   "material_count": 1,
+   "draw_calls_per_LOD": 1,
+   "textures": {
+    "ct_gravel_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_gravel_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_gravel_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 32.0,
+    "compressed_est": 8.0
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "snap_back": {
+     "out(+Z)": "(1.0, 0.0, 0.0)",
+     "pos": "(1.0, 0.0, 2.0)"
+    },
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 4.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 190,
+    "LOD1": 0
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 5210,
+   "bytes_bin": 67232,
+   "sha256": {
+    "r1_gravel_shoulder_4m.gltf": "76001864af246cff89f4ed5d25b20a913fa97e807a6016d47c89837419f56799",
+    "r1_gravel_shoulder_4m.bin": "503f6199a1e609aef28e604521ecad0d8d00a1ce3a43370afaec62fd4e71636a"
+   }
+  },
+  "r1_junction_dirt_y": {
+   "description": "dirt-to-dirt Y: D2 stem south (z = -6) and two D2 branches at +-32 deg (9 m from the fork), smooth inner fillets, flat D2 at all arm ends",
+   "nodes": {
+    "r1_junction_dirt_y_LOD1": {
+     "tris": 1282,
+     "size_xyz_m": [
+      16.343,
+      0.23,
+      15.844
+     ],
+     "min": [
+      -8.1716,
+      -0.2,
+      -6.0566
+     ],
+     "max": [
+      8.1716,
+      0.03,
+      9.7877
+     ]
+    },
+    "r1_junction_dirt_y_LOD0": {
+     "tris": 5966,
+     "size_xyz_m": [
+      16.343,
+      0.416,
+      15.788
+     ],
+     "min": [
+      -8.1716,
+      -0.35,
+      -6.0001
+     ],
+     "max": [
+      8.1716,
+      0.0664,
+      9.7877
+     ]
+    }
+   },
+   "LOD0_tris": 5966,
+   "LOD1_tris": 1282,
+   "lod1_ratio": 0.215,
+   "footprint_xz_m": [
+    16.34,
+    15.79
+   ],
+   "materials": [
+    "CT_Dirt_Relay",
+    "CT_Gravel",
+    "CT_Concrete"
+   ],
+   "material_count": 3,
+   "draw_calls_per_LOD": 3,
+   "textures": {
+    "ct_concrete_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_dirt_relay_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_dirt_relay_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_dirt_relay_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_gravel_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_gravel_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_gravel_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 80.0,
+    "compressed_est": 20.0
+   },
+   "col": {
+    "col_mesh_tris": 36,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=36)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "snap_ne": {
+     "out(+Z)": "(0.529919, 0.0, 0.848048)",
+     "pos": "(4.769273, 0.0, 7.632433)"
+    },
+    "snap_nw": {
+     "out(+Z)": "(-0.529919, 0.0, 0.848048)",
+     "pos": "(-4.769273, 0.0, 7.632433)"
+    },
+    "snap_south": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, -6.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 102,
+    "LOD1": 0
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 10873,
+   "bytes_bin": 233364,
+   "sha256": {
+    "r1_junction_dirt_y.gltf": "355f0431f6e6c8b2d9b56e0c162882068ba7adb2a02d965b598b35b34caa9b1c",
+    "r1_junction_dirt_y.bin": "971f921b72526fdccd5415d707ded407d56dbafd475b1c0ebee3d3cf58459625"
+   }
+  },
+  "r1_junction_paved_dirt_t": {
+   "description": "paved-to-dirt T, res 3-way footprint 10.5 x 10.5: kit asphalt E-W with frayed south edge, gravel apron + flare fillets, D2 arm south (flat profile)",
+   "nodes": {
+    "r1_junction_paved_dirt_t_LOD1": {
+     "tris": 266,
+     "size_xyz_m": [
+      10.6,
+      0.41,
+      8.47
+     ],
+     "min": [
+      -5.3,
+      -0.38,
+      -5.25
+     ],
+     "max": [
+      5.3,
+      0.03,
+      3.22
+     ]
+    },
+    "r1_junction_paved_dirt_t_LOD0": {
+     "tris": 4571,
+     "size_xyz_m": [
+      10.6,
+      0.429,
+      8.47
+     ],
+     "min": [
+      -5.3,
+      -0.38,
+      -5.25
+     ],
+     "max": [
+      5.3,
+      0.0494,
+      3.22
+     ]
+    }
+   },
+   "LOD0_tris": 4571,
+   "LOD1_tris": 266,
+   "lod1_ratio": 0.058,
+   "footprint_xz_m": [
+    10.6,
+    8.47
+   ],
+   "materials": [
+    "CT_Asphalt",
+    "CT_RoadMark",
+    "CT_Dirt_Relay",
+    "CT_Gravel"
+   ],
+   "material_count": 4,
+   "draw_calls_per_LOD": 4,
+   "textures": {
+    "ct_asphalt_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_asphalt_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_asphalt_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_dirt_relay_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_dirt_relay_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_dirt_relay_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_gravel_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_gravel_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_gravel_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_roadmark_base.png": [
+     2048,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 106.6,
+    "compressed_est": 26.6
+   },
+   "col": {
+    "col_mesh_tris": 24,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=24)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "snap_east": {
+     "out(+Z)": "(1.0, 0.0, 0.0)",
+     "pos": "(5.25, 0.0, 0.0)"
+    },
+    "snap_south": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, -5.25)"
+    },
+    "snap_west": {
+     "out(+Z)": "(-1.0, 0.0, 0.0)",
+     "pos": "(-5.25, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 177,
+    "LOD1": 0
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 14824,
+   "bytes_bin": 279480,
+   "sha256": {
+    "r1_junction_paved_dirt_t.gltf": "fe99d0b93dd2bf84331976eb16eda139f513aac0d15ff8a96b7a02e4a32b2839",
+    "r1_junction_paved_dirt_t.bin": "c162bcc0287c053120d9edcd63e648d1c5c23878caee2c0abdbbbed1394cb4c1"
+   }
+  },
+  "r1_pad_turnaround_24m": {
+   "description": "pad turnaround, 24 m circle, origin at the centre: compacted D2 ring with circular ruts, gravel apron, raised grass island (r 5 m) with border stones, D2 entry at z = -12",
+   "nodes": {
+    "r1_pad_turnaround_24m_LOD1": {
+     "tris": 1280,
+     "size_xyz_m": [
+      24.0,
+      0.659,
+      24.0
+     ],
+     "min": [
+      -12.0,
+      -0.2,
+      -12.0
+     ],
+     "max": [
+      12.0,
+      0.4586,
+      12.0
+     ]
+    },
+    "r1_pad_turnaround_24m_LOD0": {
+     "tris": 12068,
+     "size_xyz_m": [
+      24.0,
+      0.716,
+      24.0
+     ],
+     "min": [
+      -12.0,
+      -0.2,
+      -12.0
+     ],
+     "max": [
+      12.0,
+      0.516,
+      12.0
+     ]
+    }
+   },
+   "LOD0_tris": 12068,
+   "LOD1_tris": 1280,
+   "lod1_ratio": 0.106,
+   "footprint_xz_m": [
+    24.0,
+    24.0
+   ],
+   "materials": [
+    "CT_Dirt_Relay",
+    "CT_Gravel",
+    "CT_VergeGrass",
+    "CT_Concrete"
+   ],
+   "material_count": 4,
+   "draw_calls_per_LOD": 4,
+   "textures": {
+    "ct_concrete_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_dirt_relay_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_dirt_relay_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_dirt_relay_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_gravel_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_gravel_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_gravel_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_verge_grass_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_verge_grass_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_verge_grass_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 96.0,
+    "compressed_est": 24.0
+   },
+   "col": {
+    "col_mesh_tris": 92,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=92)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "mk_centre": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.12, 0.0)"
+    },
+    "snap_entry": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, -12.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 537,
+    "LOD1": 6
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 15020,
+   "bytes_bin": 434816,
+   "sha256": {
+    "r1_pad_turnaround_24m.gltf": "c4a2cd7a663e6e63c1c7e8b17fe118928767e24c21a13e5c48da49669ac33244",
+    "r1_pad_turnaround_24m.bin": "97284bcf3681778fe24c2b0c8ef4faeb8a26b55b9efa0a7f03c613eec07a6f27"
+   }
+  },
+  "r1_passing_bay_d1_12m": {
+   "description": "D1 passing bay 12 m x 6 m: 3 m gravel widening on +X, 3.5 m tapers, ruts continue on the track",
+   "nodes": {
+    "r1_passing_bay_d1_12m_LOD1": {
+     "tris": 414,
+     "size_xyz_m": [
+      7.0,
+      0.245,
+      12.0
+     ],
+     "min": [
+      -2.0,
+      -0.18,
+      -0.0
+     ],
+     "max": [
+      5.0,
+      0.065,
+      12.0
+     ]
+    },
+    "r1_passing_bay_d1_12m_LOD0": {
+     "tris": 5220,
+     "size_xyz_m": [
+      7.0,
+      0.247,
+      12.0
+     ],
+     "min": [
+      -2.0,
+      -0.18,
+      -0.0
+     ],
+     "max": [
+      5.0,
+      0.0669,
+      12.0
+     ]
+    }
+   },
+   "LOD0_tris": 5220,
+   "LOD1_tris": 414,
+   "lod1_ratio": 0.079,
+   "footprint_xz_m": [
+    7.0,
+    12.0
+   ],
+   "materials": [
+    "CT_Dirt_Relay",
+    "CT_Gravel",
+    "CT_VergeGrass",
+    "CT_Concrete"
+   ],
+   "material_count": 4,
+   "draw_calls_per_LOD": 4,
+   "textures": {
+    "ct_concrete_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_dirt_relay_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_dirt_relay_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_dirt_relay_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_gravel_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_gravel_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_gravel_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_verge_grass_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_verge_grass_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_verge_grass_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 96.0,
+    "compressed_est": 24.0
+   },
+   "col": {
+    "col_mesh_tris": 24,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=24)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "mk_bay_centre": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(3.0, 0.0, 6.0)"
+    },
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 12.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 66,
+    "LOD1": 0
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 13645,
+   "bytes_bin": 182260,
+   "sha256": {
+    "r1_passing_bay_d1_12m.gltf": "3952519ef3460198651b4f69a61cb1d998959d7d92b20385853f41bb22d60ab7",
+    "r1_passing_bay_d1_12m.bin": "1b50fce1ccc690bd39982490225be918ac61c59ac50f108a45a02f9b031ac744"
+   }
+  }
+ },
+ "seams": [
+  {
+   "a": "r1_dirt_d2_4m",
+   "a_edge": [
+    0,
+    4
+   ],
+   "b": "r1_dirt_d2_4m_b",
+   "b_edge": [
+    0,
+    0
+   ],
+   "lod": 0,
+   "max_height_mismatch_mm": 0.0,
+   "span_m": 8.0,
+   "verts": [
+    67,
+    67
+   ]
+  },
+  {
+   "a": "r1_dirt_d2_4m_b",
+   "a_edge": [
+    0,
+    4
+   ],
+   "b": "r1_dirt_d2_4m_c",
+   "b_edge": [
+    0,
+    0
+   ],
+   "lod": 0,
+   "max_height_mismatch_mm": 0.0,
+   "span_m": 8.0,
+   "verts": [
+    67,
+    67
+   ]
+  },
+  {
+   "a": "r1_dirt_d2_4m_c",
+   "a_edge": [
+    0,
+    4
+   ],
+   "b": "r1_dirt_d2_4m",
+   "b_edge": [
+    0,
+    0
+   ],
+   "lod": 0,
+   "max_height_mismatch_mm": 0.0,
+   "span_m": 8.0,
+   "verts": [
+    67,
+    67
+   ]
+  },
+  {
+   "a": "r1_dirt_d2_4m",
+   "a_edge": [
+    0,
+    4
+   ],
+   "b": "r1_dirt_d2_fade_4m",
+   "b_edge": [
+    0,
+    0
+   ],
+   "lod": 0,
+   "max_height_mismatch_mm": 0.0,
+   "span_m": 8.0,
+   "verts": [
+    67,
+    67
+   ]
+  },
+  {
+   "a": "r1_dirt_to_paved_8m",
+   "a_edge": [
+    0,
+    8
+   ],
+   "b": "r1_dirt_d2_4m",
+   "b_edge": [
+    0,
+    0
+   ],
+   "lod": 0,
+   "max_height_mismatch_mm": 0.0,
+   "span_m": 8.0,
+   "verts": [
+    69,
+    67
+   ]
+  },
+  {
+   "a": "r1_dirt_d2_fade_4m",
+   "a_edge": [
+    0,
+    4
+   ],
+   "b": "r1_pad_turnaround_24m",
+   "b_edge": [
+    0,
+    -12
+   ],
+   "lod": 0,
+   "max_height_mismatch_mm": 0.21,
+   "span_m": 8.0,
+   "verts": [
+    67,
+    19
+   ]
+  },
+  {
+   "a": "r1_dirt_d2_fade_4m",
+   "a_edge": [
+    0,
+    4
+   ],
+   "b": "r1_junction_paved_dirt_t",
+   "b_edge": [
+    0,
+    -5.25
+   ],
+   "lod": 0,
+   "max_height_mismatch_mm": 0.1,
+   "span_m": 8.0,
+   "verts": [
+    67,
+    37
+   ]
+  },
+  {
+   "a": "r1_dirt_d2_fade_4m",
+   "a_edge": [
+    0,
+    4
+   ],
+   "b": "r1_junction_dirt_y",
+   "b_edge": [
+    0,
+    -6
+   ],
+   "lod": 0,
+   "max_height_mismatch_mm": 0.07,
+   "span_m": 8.0,
+   "verts": [
+    67,
+    37
+   ]
+  },
+  {
+   "a": "r1_dirt_d2_fade_4m",
+   "a_edge": [
+    0,
+    4
+   ],
+   "b": "r1_junction_dirt_y",
+   "b_edge": [
+    4.769273378098844,
+    7.632432865407834
+   ],
+   "lod": 0,
+   "max_height_mismatch_mm": 1.35,
+   "span_m": 7.84,
+   "verts": [
+    67,
+    44
+   ]
+  },
+  {
+   "a": "r1_dirt_d2_fade_4m",
+   "a_edge": [
+    0,
+    4
+   ],
+   "b": "r1_junction_dirt_y",
+   "b_edge": [
+    -4.769273378098844,
+    7.632432865407834
+   ],
+   "lod": 0,
+   "max_height_mismatch_mm": 1.22,
+   "span_m": 7.84,
+   "verts": [
+    67,
+    44
+   ]
+  },
+  {
+   "a": "r1_dirt_d1_4m",
+   "a_edge": [
+    0,
+    4
+   ],
+   "b": "r1_dirt_d1_4m_b",
+   "b_edge": [
+    0,
+    0
+   ],
+   "lod": 0,
+   "max_height_mismatch_mm": 0.0,
+   "span_m": 4.0,
+   "verts": [
+    41,
+    41
+   ]
+  },
+  {
+   "a": "r1_dirt_d1_4m_b",
+   "a_edge": [
+    0,
+    4
+   ],
+   "b": "r1_passing_bay_d1_12m",
+   "b_edge": [
+    0,
+    0
+   ],
+   "lod": 0,
+   "max_height_mismatch_mm": 0.0,
+   "span_m": 4.0,
+   "verts": [
+    41,
+    41
+   ]
+  },
+  {
+   "a": "r1_passing_bay_d1_12m",
+   "a_edge": [
+    0,
+    12
+   ],
+   "b": "r1_dirt_d1_4m",
+   "b_edge": [
+    0,
+    0
+   ],
+   "lod": 0,
+   "max_height_mismatch_mm": 0.0,
+   "span_m": 4.0,
+   "verts": [
+    41,
+    41
+   ]
+  },
+  {
+   "a": "r1_dirt_d1_4m",
+   "a_edge": [
+    0,
+    4
+   ],
+   "b": "r1_dirt_d1_fade_4m",
+   "b_edge": [
+    0,
+    0
+   ],
+   "lod": 0,
+   "max_height_mismatch_mm": 0.0,
+   "span_m": 4.0,
+   "verts": [
+    41,
+    41
+   ]
+  },
+  {
+   "a": "r1_gravel_shoulder_4m",
+   "a_edge": [
+    0,
+    4
+   ],
+   "b": "r1_gravel_shoulder_4m",
+   "b_edge": [
+    0,
+    0
+   ],
+   "lod": 0,
+   "max_height_mismatch_mm": 0.0,
+   "span_m": 1.04,
+   "verts": [
+    14,
+    14
+   ]
+  },
+  {
+   "a": "r1_edge_skirt_4m",
+   "a_edge": [
+    0,
+    4
+   ],
+   "b": "r1_edge_skirt_4m",
+   "b_edge": [
+    0,
+    0
+   ],
+   "lod": 0,
+   "max_height_mismatch_mm": 0.0,
+   "span_m": 0.55,
+   "verts": [
+    12,
+    12
+   ]
+  },
+  {
+   "a": "r1_dirt_d2_4m",
+   "a_edge": [
+    0,
+    4
+   ],
+   "b": "r1_dirt_d2_4m_b",
+   "b_edge": [
+    0,
+    0
+   ],
+   "lod": 1,
+   "max_height_mismatch_mm": 0.0,
+   "span_m": 8.0,
+   "verts": [
+    19,
+    19
+   ]
+  },
+  {
+   "a": "r1_dirt_d2_4m_b",
+   "a_edge": [
+    0,
+    4
+   ],
+   "b": "r1_dirt_d2_4m_c",
+   "b_edge": [
+    0,
+    0
+   ],
+   "lod": 1,
+   "max_height_mismatch_mm": 0.0,
+   "span_m": 8.0,
+   "verts": [
+    19,
+    19
+   ]
+  },
+  {
+   "a": "r1_dirt_d2_4m_c",
+   "a_edge": [
+    0,
+    4
+   ],
+   "b": "r1_dirt_d2_4m",
+   "b_edge": [
+    0,
+    0
+   ],
+   "lod": 1,
+   "max_height_mismatch_mm": 0.0,
+   "span_m": 8.0,
+   "verts": [
+    19,
+    19
+   ]
+  },
+  {
+   "a": "r1_dirt_d2_4m",
+   "a_edge": [
+    0,
+    4
+   ],
+   "b": "r1_dirt_d2_fade_4m",
+   "b_edge": [
+    0,
+    0
+   ],
+   "lod": 1,
+   "max_height_mismatch_mm": 0.0,
+   "span_m": 8.0,
+   "verts": [
+    19,
+    19
+   ]
+  },
+  {
+   "a": "r1_dirt_to_paved_8m",
+   "a_edge": [
+    0,
+    8
+   ],
+   "b": "r1_dirt_d2_4m",
+   "b_edge": [
+    0,
+    0
+   ],
+   "lod": 1,
+   "max_height_mismatch_mm": 0.0,
+   "span_m": 8.0,
+   "verts": [
+    21,
+    19
+   ]
+  },
+  {
+   "a": "r1_dirt_d2_fade_4m",
+   "a_edge": [
+    0,
+    4
+   ],
+   "b": "r1_pad_turnaround_24m",
+   "b_edge": [
+    0,
+    -12
+   ],
+   "lod": 1,
+   "max_height_mismatch_mm": 1.85,
+   "span_m": 8.0,
+   "verts": [
+    19,
+    9
+   ]
+  },
+  {
+   "a": "r1_dirt_d2_fade_4m",
+   "a_edge": [
+    0,
+    4
+   ],
+   "b": "r1_junction_paved_dirt_t",
+   "b_edge": [
+    0,
+    -5.25
+   ],
+   "lod": 1,
+   "max_height_mismatch_mm": 1.85,
+   "span_m": 8.0,
+   "verts": [
+    19,
+    15
+   ]
+  },
+  {
+   "a": "r1_dirt_d2_fade_4m",
+   "a_edge": [
+    0,
+    4
+   ],
+   "b": "r1_junction_dirt_y",
+   "b_edge": [
+    0,
+    -6
+   ],
+   "lod": 1,
+   "max_height_mismatch_mm": 1.45,
+   "span_m": 7.84,
+   "verts": [
+    19,
+    17
+   ]
+  },
+  {
+   "a": "r1_dirt_d2_fade_4m",
+   "a_edge": [
+    0,
+    4
+   ],
+   "b": "r1_junction_dirt_y",
+   "b_edge": [
+    4.769273378098844,
+    7.632432865407834
+   ],
+   "lod": 1,
+   "max_height_mismatch_mm": 3.97,
+   "span_m": 7.84,
+   "verts": [
+    19,
+    21
+   ]
+  },
+  {
+   "a": "r1_dirt_d2_fade_4m",
+   "a_edge": [
+    0,
+    4
+   ],
+   "b": "r1_junction_dirt_y",
+   "b_edge": [
+    -4.769273378098844,
+    7.632432865407834
+   ],
+   "lod": 1,
+   "max_height_mismatch_mm": 3.97,
+   "span_m": 7.84,
+   "verts": [
+    19,
+    21
+   ]
+  },
+  {
+   "a": "r1_dirt_d1_4m",
+   "a_edge": [
+    0,
+    4
+   ],
+   "b": "r1_dirt_d1_4m_b",
+   "b_edge": [
+    0,
+    0
+   ],
+   "lod": 1,
+   "max_height_mismatch_mm": 0.0,
+   "span_m": 4.0,
+   "verts": [
+    13,
+    13
+   ]
+  },
+  {
+   "a": "r1_dirt_d1_4m_b",
+   "a_edge": [
+    0,
+    4
+   ],
+   "b": "r1_passing_bay_d1_12m",
+   "b_edge": [
+    0,
+    0
+   ],
+   "lod": 1,
+   "max_height_mismatch_mm": 0.0,
+   "span_m": 4.0,
+   "verts": [
+    13,
+    13
+   ]
+  },
+  {
+   "a": "r1_passing_bay_d1_12m",
+   "a_edge": [
+    0,
+    12
+   ],
+   "b": "r1_dirt_d1_4m",
+   "b_edge": [
+    0,
+    0
+   ],
+   "lod": 1,
+   "max_height_mismatch_mm": 0.0,
+   "span_m": 4.0,
+   "verts": [
+    13,
+    13
+   ]
+  },
+  {
+   "a": "r1_dirt_d1_4m",
+   "a_edge": [
+    0,
+    4
+   ],
+   "b": "r1_dirt_d1_fade_4m",
+   "b_edge": [
+    0,
+    0
+   ],
+   "lod": 1,
+   "max_height_mismatch_mm": 0.0,
+   "span_m": 4.0,
+   "verts": [
+    13,
+    13
+   ]
+  },
+  {
+   "a": "r1_gravel_shoulder_4m",
+   "a_edge": [
+    0,
+    4
+   ],
+   "b": "r1_gravel_shoulder_4m",
+   "b_edge": [
+    0,
+    0
+   ],
+   "lod": 1,
+   "max_height_mismatch_mm": 0.0,
+   "span_m": 1.04,
+   "verts": [
+    4,
+    4
+   ]
+  },
+  {
+   "a": "r1_edge_skirt_4m",
+   "a_edge": [
+    0,
+    4
+   ],
+   "b": "r1_edge_skirt_4m",
+   "b_edge": [
+    0,
+    0
+   ],
+   "lod": 1,
+   "max_height_mismatch_mm": 0.0,
+   "span_m": 0.55,
+   "verts": [
+    4,
+    4
+   ]
+  }
+ ],
+ "rebuild_check": {
+  "method": "two clean builds from scratch (blender -b --factory-startup -P tools/build_r1_roadside.py -- <dir>) into separate folders, sha256 of every output file compared; textures regenerated twice with tools/make_textures_r1.py and compared",
+  "files_compared": 46,
+  "byte_identical": true,
+  "textures_regenerated_identical": 10,
+  "blender": "4.2.9",
+  "date": "2026-12-07"
+ },
+ "godot_4_6_3": {
+  "import_errors": 0,
+  "all_assets_loaded": true,
+  "materials_cull_back": true,
+  "emission": false
+ }
+}

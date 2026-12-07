@@ -6,7 +6,18 @@ var forest := FastNoiseLite.new()
 var pois: Array
 var routes: Array
 var pads: Array
-var road_grade := {}  # road plan R1 grading: graded road profiles + lookup cells (road_wild.grade_plan); {} = no roads
+var road_grade := {}:  # road plan R1 grading: graded road profiles + lookup cells (road_wild.grade_plan); {} = no roads
+	set(v):
+		road_grade=v
+		if _hc.size()>0:_hc.fill(NAN)
+## Height lookup cache (road plan R1 perf backlog: map ready 5.3 -> 7.3 s from the graded height lookups). The pad
+## centre heights are constant, pads farther than r + 19 m weigh 0, and every whole-metre point (terrain vertices,
+## their normal taps, the road / validator triangle corners) is computed once. Values are bit-identical.
+static var height_cache:=true
+var _pad_h:=PackedFloat64Array()
+var _hc:=PackedFloat64Array()
+var _hc_half:=0
+var _hc_w:=0
 var road_clear := {}  # road plan R1: 1 m cell -> distance from the cell centre to the nearest road edge (road_wild.gd)
 func map_name()->String:return "Relay Ridge"
 func _init(settings: Resource = null):
@@ -22,24 +33,39 @@ func _init(settings: Resource = null):
 	pads=pois.duplicate(true)
 	pads.append({"id":"spawn","at":config.SPAWN,"radius":10.0})
 	for i in config.EXTRACTS.size(): pads.append({"id":"extract%d"%i,"at":config.EXTRACTS[i],"radius":10.0})
+	for pad in pads:_pad_h.append(base_height(pad.at))
 	var road_wild=preload("res://raid/scripts/road_wild.gd")
 	road_clear=road_wild.clearance_grid(map_name(),config)
 	road_grade=road_wild.grade_plan(self)
+	if height_cache:
+		_hc_half=int(config.HALF_SIZE);_hc_w=2*_hc_half+1
+		_hc.resize(_hc_w*_hc_w);_hc.fill(NAN)
 func base_height(p:Vector2)->float:
 	var ridge=9.0*exp(-pow((p.x-10.0)/69.0,2.0)-pow((p.y+18.0)/110.0,2.0))
 	var rim=pow(clampf((maxf(absf(p.x),absf(p.y))-139.0)/48.0,0.0,1.0),1.6)*27.0
 	return 4.0+ridge+noise.get_noise_2d(p.x,p.y)*config.terrain_amplitude+rim
 func height_at(p:Vector2)->float:
+	if _hc_w>0 and p.x==floorf(p.x) and p.y==floorf(p.y) and absf(p.x)<=_hc_half and absf(p.y)<=_hc_half:
+		var i:=int(p.y+_hc_half)*_hc_w+int(p.x+_hc_half)
+		var c:float=_hc[i]
+		if is_nan(c):
+			c=_height_uncached(p);_hc[i]=c
+		return c
+	return _height_uncached(p)
+func _height_uncached(p:Vector2)->float:
 	var h=pad_height_at(p)
 	if road_grade.is_empty():return h
 	return preload("res://raid/scripts/road_wild.gd").graded_height(road_grade,p,h)
 ## Terrain before road grading: base noise with the POI / spawn / extraction pads flattened.
 func pad_height_at(p:Vector2)->float:
 	var result=base_height(p)
-	for pad in pads:
+	var fast:=height_cache and _pad_h.size()==pads.size()
+	for i in pads.size():
+		var pad=pads[i]
 		var distance=p.distance_to(pad.at)
+		if fast and distance>=pad.radius+19.0:continue  # weight 0
 		var weight=1.0-smoothstep(pad.radius,pad.radius+19.0,distance)
-		result=lerpf(result,base_height(pad.at),weight)
+		result=lerpf(result,_pad_h[i] if fast else base_height(pad.at),weight)
 	return result
 func slope_at(p:Vector2)->float:
 	return Vector2(height_at(p+Vector2(1,0))-height_at(p-Vector2(1,0)),height_at(p+Vector2(0,1))-height_at(p-Vector2(0,1))).length()/2.0
