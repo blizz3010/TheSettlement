@@ -1,13 +1,17 @@
 extends SceneTree
-## Road plan R1 PR1: the paved spine on Relay Ridge (raid/scripts/road_wild.gd). Headless, no rendering:
+## Road plan R1: the paved spine on Relay Ridge (raid/scripts/road_wild.gd), PR 1 + the grading PR. Headless, no rendering:
 ## - spec: vehicle-width (kit 2 x 3.22 m) paved roads; the spine runs extraction 0 -> extraction 1 and the spawn link
-##   joins it; every leg lies on an existing trail segment (config.routes()), so foliage/terrain are unchanged;
+##   joins it; every leg lies on an existing trail segment (config.routes());
+## - grading (asserted): both roads <= 12% over 4 m on the exact terrain triangles, flat across, on the shipped seed and
+##   the matrix seeds; the terrain follows the graded profile on the centreline, pads are not regraded, terrain away
+##   from the corridors is unchanged, no cliffs (< 0.7, the trail limit) and modest earthworks;
+## - layout (asserted): no trail U-turns, every off-pad corner fits a fillet >= 12 m (plan RQ7);
 ## - centreline: fillets >= 15 m and unclamped, no U-turns, 1 m resampling, both ends trimmed off the pads;
 ## - clearance: road edges keep off the POI footprints and no tree trunk / rock stands on the carriageway;
 ## - ribbon: every LOD0 vertex sits LIFT.. above the exact terrain triangle (no sinking, no floating);
 ## - scene: relay_ridge builds "Roads" with merged chunks only (pieces freed), every road surface non-casting, one
 ##   surface per material per 32 m cell, two LOD ranges; Cinder Basin gets no roads; the build is deterministic;
-## - validator: report-only fields present and stable between runs.
+## - validators: fields present, `ok` flags, stable between runs.
 const Wild = preload("res://raid/scripts/road_wild.gd")
 const Gen = preload("res://raid/scripts/relay_generator.gd")
 var failures: Array = []
@@ -50,6 +54,9 @@ func run():
 		ok(r.class == "paved" and is_equal_approx(r.width, 6.44), "%s: paved, kit vehicle width 6.44 m" % r.id)
 		for i in r.points.size() - 1:
 			ok(on_route(r.points[i], r.points[i + 1], gen.routes), "%s leg %d lies on an existing trail segment" % [r.id, i])
+	# ---- road-mark atlas rows (kit tools/road_layout.json, 2048 x 1024): solid_white y 622-654, dashed_white y 660-692
+	ok(Wild.EDGE_V[0] >= 622.0 / 1024.0 and Wild.EDGE_V[1] <= 654.0 / 1024.0, "edge lines sample the solid_white rows, not the drain grates")
+	ok(Wild.DASH_V[0] >= 660.0 / 1024.0 - 0.001 and Wild.DASH_V[1] <= 692.0 / 1024.0 + 0.001, "centre dash samples the dashed_white rows")
 	# ---- centreline
 	var lines := {}
 	for r in roads:
@@ -114,20 +121,78 @@ func run():
 	var v1 := Wild.validate(gen, roads); var v2 := Wild.validate(Gen.new(), roads)
 	ok(JSON.stringify(v1) == JSON.stringify(v2), "validator deterministic")
 	for id in ["spine", "spawn_link"]:
-		for f in ["length_m", "corners", "uturns", "clamped_fillets", "max_long_grade", "max_cross_grade", "pct_over_12", "pct_over_6", "min_footprint_gap_m"]:
+		for f in ["length_m", "corners", "uturns", "clamped_fillets", "min_radius_m", "max_long_grade", "max_cross_grade", "pct_over_12", "pct_over_6", "min_footprint_gap_m", "ok", "failures"]:
 			ok(v1.has(id) and v1[id].has(f), "validator %s.%s present" % [id, f])
 	facts["validation"] = {"spine": {"max_long_grade": v1.spine.max_long_grade, "pct_over_12": v1.spine.pct_over_12}, "spawn_link": {"max_long_grade": v1.spawn_link.max_long_grade}}
-	# ---- report-only trail layout validator (plan §2.2: Relay 7 routes 1,725 m, 4 U-turns; Cinder 0)
+	# ---- trail layout validator (asserted since the grading PR: no U-turns, every off-pad corner fits >= 12 m)
 	var lay := Wild.validate_layout(gen)
-	ok(lay.routes.size() == 7 and absf(lay.total_length_m - 1725.0) < 3.0, "layout: 7 Relay routes, ~1,725 m (%.1f)" % lay.total_length_m)
-	ok(lay.uturns.size() == 4, "layout: lists the 4 Relay U-turns (%d)" % lay.uturns.size())
-	ok(lay.corners_ge_45 == 17, "layout: 17 Relay corners >= 45 deg (%d)" % lay.corners_ge_45)
+	ok(lay.ok, "layout validator passes: %s" % [lay.failures])
+	ok(lay.routes.size() == 11 and absf(lay.total_length_m - 1786.5) < 3.0, "layout: 11 Relay routes, ~1,786 m (%.1f)" % lay.total_length_m)
+	ok(lay.uturns.is_empty(), "layout: no Relay U-turns (%d)" % lay.uturns.size())
+	ok(lay.min_fit_radius_m >= Wild.MIN_TURN_RADIUS and Wild.MIN_TURN_RADIUS == 12.0, "layout: every off-pad corner fits R >= 12 m (%.1f)" % lay.min_fit_radius_m)
 	var cin = load("res://raid/scripts/cinder_generator.gd").new()
 	var lay_c := Wild.validate_layout(cin)
 	ok(lay_c.uturns.is_empty() and lay_c.routes.size() == 7, "layout: Cinder has 7 routes and no U-turns")
 	ok(not gen.road_clear.is_empty() and cin.road_clear.is_empty(), "prop clearance grid on Relay only")
+	ok(not gen.road_grade.is_empty() and cin.road_grade.is_empty(), "road grading on Relay only")
 	ok(JSON.stringify(lay) == JSON.stringify(Wild.validate_layout(Gen.new())), "layout report deterministic")
-	facts["layout"] = {"relay_uturns": lay.uturns.map(func(u): return u.turn_deg), "relay_max_corridor_grade": lay.max_corridor_grade, "relay_pct_corridor_over_12": lay.pct_corridor_over_12, "cinder_max_corridor_grade": lay_c.max_corridor_grade, "cinder_pct_corridor_over_12": lay_c.pct_corridor_over_12}
+	facts["layout"] = {"relay_uturns": lay.uturns.size(), "relay_min_fit_radius_m": lay.min_fit_radius_m, "relay_corners_ge_45": lay.corners_ge_45, "relay_trail_max_corridor_grade": lay.max_corridor_grade, "relay_trail_pct_corridor_over_12": lay.pct_corridor_over_12, "cinder_max_corridor_grade": lay_c.max_corridor_grade}
+	# ---- grading: roads <= 12%, corridor follows the profile, pads untouched, shoulders blend back, no cliffs
+	var val := Wild.validate(gen, roads)
+	ok(val.ok, "road validator passes on the shipped seed: %s %s" % [val.spine.failures, val.spawn_link.failures])
+	for id in ["spine", "spawn_link"]:
+		ok(val[id].max_long_grade <= Wild.GRADE_LIMIT and val[id].pct_over_12 == 0.0, "%s: max grade %.3f <= 0.12 over 4 m" % [id, val[id].max_long_grade])
+		ok(val[id].max_cross_grade <= 0.04, "%s: graded flat across (cross %.3f)" % [id, val[id].max_cross_grade])
+	ok(val.spine.min_radius_m >= 15.0 and val.spine.uturns == 0, "spine: fillets R >= 15 m, no U-turn")
+	var plan: Dictionary = gen.road_grade
+	var worst_off := 0.0; var worst_cut := 0.0
+	for rd in plan.roads:
+		var cl: Array = lines[rd.id]
+		for i in cl.size():
+			# junction blends (both profiles meet within a few cm of grade) and pad guards are excluded
+			var near_j := Wild.junctions_for("Relay Ridge").any(func(j): return (cl[i] as Vector2).distance_to(j) < 12.0)
+			var near_pad: bool = plan.guards.any(func(gd): return (cl[i] as Vector2).distance_to(gd.at) < gd.outer)
+			# the lookup keeps the profile every LOOKUP_STEP m, linearly between
+			var i0 := mini(i / Wild.LOOKUP_STEP, rd.f.size() - 2)
+			var span := mini(Wild.LOOKUP_STEP, cl.size() - 1 - i0 * Wild.LOOKUP_STEP)
+			var expect := lerpf(rd.f[i0], rd.f[i0 + 1], clampf(float(i - i0 * Wild.LOOKUP_STEP) / maxf(1, span), 0.0, 1.0))
+			if not near_j and not near_pad: worst_off = maxf(worst_off, absf(gen.height_at(cl[i]) - expect))
+			worst_cut = maxf(worst_cut, absf(rd.profile[i] - rd.h0[i]))
+		var slope := 0.0
+		for i in range(1, rd.profile.size()): slope = maxf(slope, absf(rd.profile[i] - rd.profile[i - 1]) / maxf(0.01, rd.s[i] - rd.s[i - 1]))
+		ok(slope <= Wild.GRADE_TARGET + 1e-4, "%s: graded profile slope %.4f <= %.2f" % [rd.id, slope, Wild.GRADE_TARGET])
+	ok(worst_off < 0.06, "terrain on the centreline follows the graded profile (worst %.3f m)" % worst_off)
+	ok(worst_cut <= 3.0, "earthworks stay modest: max cut / fill %.2f m" % worst_cut)
+	facts["grading"] = {"max_cut_fill_m": snappedf(worst_cut, 0.01), "centreline_vs_profile_m": snappedf(worst_off, 0.001), "spine_max_grade": val.spine.max_long_grade, "spawn_link_max_grade": val.spawn_link.max_long_grade}
+	var pads_kept := true; var far_kept := true; var tri_worst := 0.0; var nan := false
+	for gd in plan.guards:
+		for k in 16:
+			for rr in [0.0, 0.5, 0.98]:
+				var q: Vector2 = gd.at + Vector2.from_angle(TAU * k / 16.0) * gd.inner * rr
+				if gen.height_at(q) != gen.pad_height_at(q): pads_kept = false
+	ok(pads_kept, "POI pads (inside r - 2 m) and spawn / extraction cores (inside 6 m) are not regraded")
+	var touched := 0
+	for z in range(-146, 146, 2):
+		for x in range(-146, 146, 2):
+			var p := Vector2(x + 0.5, z + 0.5)
+			var hg: float = gen.height_at(p); var hp: float = gen.pad_height_at(p)
+			if not is_finite(hg): nan = true
+			if hg != hp: touched += 1
+			if plan.cells.has(Vector2i(floori(p.x / Wild.LOOKUP_CELL), floori(p.y / Wild.LOOKUP_CELL))):
+				tri_worst = maxf(tri_worst, gen.triangle_grade_at(p))
+			else:
+				if hg != hp: far_kept = false
+	ok(not nan, "graded terrain finite everywhere")
+	ok(far_kept, "terrain away from the road corridors is unchanged")
+	ok(tri_worst < 0.7, "no cliffs: steepest terrain triangle near the roads %.3f < 0.7 (trail limit)" % tri_worst)
+	facts["grading"]["touched_area_m2"] = touched * 4; facts["grading"]["steepest_triangle_near_roads"] = snappedf(tri_worst, 0.001)
+	# matrix seeds: grading holds on every safe fixture and the sparse high-amplitude one
+	for sd in [0, 1, 241108, 2147483647, 42]:
+		var mcfg = load("res://raid/scripts/relay_config.gd").new(); mcfg.map_seed = sd
+		if sd == 42: mcfg.terrain_amplitude = 12.0
+		var vm := Wild.validate(Gen.new(mcfg), roads)
+		ok(vm.ok, "seed %d: roads graded to <= 12%% (spine %.3f, link %.3f)" % [sd, vm.spine.max_long_grade, vm.spawn_link.max_long_grade])
+	ok(JSON.stringify(Gen.new().road_grade.roads.map(func(r): return r.f)) == JSON.stringify(plan.roads.map(func(r): return r.f)), "grading plan deterministic")
 	# ---- scene
 	var scene = load("res://raid/relay_ridge.tscn").instantiate(); root.add_child(scene)
 	var deadline := Time.get_ticks_msec() + 90000

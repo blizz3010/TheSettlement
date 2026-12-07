@@ -25,14 +25,23 @@ func pois() -> Array:
 	]
 func routes() -> Array:
 	# A perimeter loop provides two approaches to each extract, separate from the relay.
+	# Road plan R1 (grading PR): no route doubles back on itself (no corner >= 150 deg). The old out-and-back legs at the
+	# spawn junction (-90,100), the substation spur (-83,18), the weather junction (-66,-62) and the yard junction (76,78)
+	# are split into separate routes over the same segments, plus three short chords (spawn -> (-120,100),
+	# (-115,-40) -> (-100,-62), (117,78) -> extraction 1) so every through path turns gently. Every corner off a pad fits a
+	# fillet of >= 24 m (plan RQ7 asks >= 12 m).
 	return [
-		[SPAWN,Vector2(-90,100),Vector2(-120,100),Vector2(-120,18),Vector2(-83,18),Vector2(-110,18),Vector2(-115,-40),Vector2(-66,-62),Vector2(-100,-62),Vector2(-115,-100),EXTRACTS[0]],
-		[Vector2(-66,-62),Vector2(0,-60),Vector2(44,-52),Vector2(84,-55),Vector2(117,-44),Vector2(117,78),Vector2(76,78),EXTRACTS[1]],
-		[Vector2(76,78),Vector2(0,112),Vector2(-90,100)],
+		[SPAWN,Vector2(-120,100),Vector2(-120,18),Vector2(-83,18)],
+		[Vector2(-115,-40),Vector2(-66,-62),Vector2(0,-60),Vector2(44,-52),Vector2(84,-55),Vector2(117,-44),Vector2(117,78),EXTRACTS[1]],
+		[EXTRACTS[1],Vector2(76,78),Vector2(0,112),Vector2(-90,100),SPAWN],
 		[Vector2(-83,18),Vector2(-40,26),Vector2(0,16),Vector2(40,30),Vector2(40,78),Vector2(76,78)],
 		[Vector2(0,16),Vector2(32,16),Vector2(35,-52),Vector2(84,-55)],
 		[Vector2(84,-55),Vector2(128,-55),Vector2(135,-15),Vector2(132,45),EXTRACTS[1]],
 		[EXTRACTS[0],Vector2(-132,-58),Vector2(-120,18),Vector2(-83,18)],
+		[Vector2(-90,100),Vector2(-120,100)],
+		[Vector2(-83,18),Vector2(-110,18),Vector2(-115,-40),Vector2(-100,-62),Vector2(-115,-100),EXTRACTS[0]],
+		[Vector2(-100,-62),Vector2(-66,-62)],
+		[Vector2(117,78),Vector2(76,78)],
 	]
 func valid() -> bool:
 	return map_seed >= 0 and map_seed <= 2147483647 and is_finite(terrain_amplitude) and terrain_amplitude >= 0.0 and terrain_amplitude <= 12.0 and _density(tree_density) and _density(grass_density) and _density(shrub_density) and _density(rock_density)
