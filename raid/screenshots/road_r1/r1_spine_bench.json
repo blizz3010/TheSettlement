@@ -1,0 +1,200 @@
+{
+ "frames": 40,
+ "roads": {
+  "chunks": 34,
+  "layout": {
+   "corners_ge_45": 17,
+   "max_corridor_grade": 0.369,
+   "pct_corridor_over_12": 26.6,
+   "routes": [
+    {
+     "length_m": 421.4,
+     "max_corridor_grade": 0.318,
+     "turns_deg": [
+      150.6,
+      90.0,
+      90.0,
+      180.0,
+      85.1,
+      70.7,
+      155.8,
+      68.5,
+      2.7
+     ]
+    },
+    {
+     "length_m": 400.6,
+     "max_corridor_grade": 0.322,
+     "turns_deg": [
+      8.6,
+      14.6,
+      22.7,
+      71.6,
+      90.0,
+      164.4
+     ]
+    },
+    {
+     "length_m": 174.1,
+     "max_corridor_grade": 0.239,
+     "turns_deg": [
+      31.7
+     ]
+    },
+    {
+     "length_m": 211.3,
+     "max_corridor_grade": 0.369,
+     "turns_deg": [
+      24.6,
+      33.3,
+      70.7,
+      90.0
+     ]
+    },
+    {
+     "length_m": 149.2,
+     "max_corridor_grade": 0.326,
+     "turns_deg": [
+      87.5,
+      84.0
+     ]
+    },
+    {
+     "length_m": 192.1,
+     "max_corridor_grade": 0.286,
+     "turns_deg": [
+      80.1,
+      12.8,
+      4.4
+     ]
+    },
+    {
+     "length_m": 176.5,
+     "max_corridor_grade": 0.318,
+     "turns_deg": [
+      16.3,
+      81.0
+     ]
+    }
+   ],
+   "total_length_m": 1725.1,
+   "uturns": [
+    {
+     "at": "(-90.0, 100.0)",
+     "route": 0,
+     "turn_deg": 150.6
+    },
+    {
+     "at": "(-83.0, 18.0)",
+     "route": 0,
+     "turn_deg": 180.0
+    },
+    {
+     "at": "(-66.0, -62.0)",
+     "route": 0,
+     "turn_deg": 155.8
+    },
+    {
+     "at": "(76.0, 78.0)",
+     "route": 1,
+     "turn_deg": 164.4
+    }
+   ]
+  },
+  "length_m": 492.0,
+  "materials": [
+   "CT_Asphalt",
+   "CT_Concrete",
+   "CT_Pavers",
+   "CT_RoadMark"
+  ],
+  "no_shadow_surfaces": 34,
+  "pieces": 63,
+  "roads": 2,
+  "surfaces_after": 34,
+  "surfaces_before": 124,
+  "tris_lod0": 10704
+ },
+ "rows": {
+  "ground_corner__after": {
+   "draw_calls": 307,
+   "ms": [
+    224.38,
+    243.1,
+    248.28
+   ],
+   "ms_median": 243.1,
+   "primitives": 385035
+  },
+  "ground_corner__before": {
+   "draw_calls": 298,
+   "ms": [
+    205.12,
+    207.98,
+    222.29
+   ],
+   "ms_median": 207.98,
+   "primitives": 381725
+  },
+  "ground_east__after": {
+   "draw_calls": 661,
+   "ms": [
+    449.96,
+    468.8,
+    502.49
+   ],
+   "ms_median": 468.8,
+   "primitives": 919421
+  },
+  "ground_east__before": {
+   "draw_calls": 651,
+   "ms": [
+    438.48,
+    447.3,
+    450.19
+   ],
+   "ms_median": 447.3,
+   "primitives": 917125
+  },
+  "ground_spawn__after": {
+   "draw_calls": 1184,
+   "ms": [
+    564.87,
+    580.86,
+    604.05
+   ],
+   "ms_median": 580.86,
+   "primitives": 1256541
+  },
+  "ground_spawn__before": {
+   "draw_calls": 1171,
+   "ms": [
+    570.38,
+    573.22,
+    590.99
+   ],
+   "ms_median": 573.22,
+   "primitives": 1253623
+  },
+  "overhead_map__after": {
+   "draw_calls": 562,
+   "ms": [
+    167.93,
+    168.33,
+    171.71
+   ],
+   "ms_median": 168.33,
+   "primitives": 116946
+  },
+  "overhead_map__before": {
+   "draw_calls": 545,
+   "ms": [
+    166.4,
+    169.34,
+    169.62
+   ],
+   "ms_median": 169.34,
+   "primitives": 115958
+  }
+ }
+}

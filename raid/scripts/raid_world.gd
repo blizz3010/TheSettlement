@@ -77,6 +77,8 @@ func _ready():
 	if not build_result.travel_layout.ok:_fail_generation(build_result.travel_layout.reason);return
 	_setup_environment()
 	build_result["terrain"]=generator.build_terrain(self)
+	# Road plan R1: vehicle-width roads on the wild map (draped, visual only; see road_wild.gd).
+	build_result["roads"]=preload("res://raid/scripts/road_wild.gd").build(self,generator,_map_name())
 	var foliage=Node3D.new();foliage.name="SeededFoliage";add_child(foliage)
 	build_result["foliage"]=_build_foliage(foliage)
 	if not build_result.foliage.get("ok",false):_fail_generation(build_result.foliage.reason);return
