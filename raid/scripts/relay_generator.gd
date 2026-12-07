@@ -6,6 +6,8 @@ var forest := FastNoiseLite.new()
 var pois: Array
 var routes: Array
 var pads: Array
+var road_clear := {}  # road plan R1: 1 m cell -> distance from the cell centre to the nearest road edge (road_wild.gd)
+func map_name()->String:return "Relay Ridge"
 func _init(settings: Resource = null):
 	config = settings if settings != null else Config.new()
 	assert(config.valid(), "Invalid Relay Ridge settings")
@@ -19,6 +21,7 @@ func _init(settings: Resource = null):
 	pads=pois.duplicate(true)
 	pads.append({"id":"spawn","at":config.SPAWN,"radius":10.0})
 	for i in config.EXTRACTS.size(): pads.append({"id":"extract%d"%i,"at":config.EXTRACTS[i],"radius":10.0})
+	road_clear=preload("res://raid/scripts/road_wild.gd").clearance_grid(map_name(),config)
 func base_height(p:Vector2)->float:
 	var ridge=9.0*exp(-pow((p.x-10.0)/69.0,2.0)-pow((p.y+18.0)/110.0,2.0))
 	var rim=pow(clampf((maxf(absf(p.x),absf(p.y))-139.0)/48.0,0.0,1.0),1.6)*27.0
@@ -81,6 +84,8 @@ func route_distance(p:Vector2)->float:
 func reserved(p:Vector2,margin:float=0.0)->bool:
 	if maxf(absf(p.x),absf(p.y))>config.PLAY_HALF-margin:return true
 	if route_distance(p)<4.0+margin:return true
+	# Roads leave the trail line on corner fillets: keep props off the carriageway (+0.5 m, +0.71 for the 1 m cell).
+	if not road_clear.is_empty() and road_clear.get(Vector2i(floori(p.x),floori(p.y)),INF)<1.21+margin:return true
 	for pad in pads:
 		if p.distance_to(pad.at)<pad.radius+2.0+margin:return true
 	return false

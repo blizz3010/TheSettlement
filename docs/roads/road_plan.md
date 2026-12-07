@@ -2,7 +2,7 @@
 
 [Raid City index](../raid_city_design.md) · related: [2. World layout](../raid_city/02_world_layout.md) · [3. Vehicles](../raid_city/03_vehicles.md) §3.5 · [5. Tech](../raid_city/05_tech_and_budgets.md) · [7. Build plan](../raid_city/07_build_plan.md)
 
-Status: **R0 (c)(d) measurements added.** The class / route / phase plan is unchanged (Ori's 14 defaults stand). Frame-time figures in §7 now include a measured llvmpipe spike (relative only). Dec 7 2026.
+Status: **R1 started: PR 1, paved spine on Relay Ridge ([§2.2.1](#221-r1-pr-1-relay-ridge-paved-spine-measured)).** R0 (c)(d) measurements are in §7. The class / route / phase plan is unchanged (Ori's 14 defaults stand). Dec 7 2026.
 Q21 combat is decided ([§4.8](../raid_city/04_systems_integration.md#48-combat-q21-decided)) and is not reopened here.
 
 **Ask behind this doc.** Michael, Nov 16 via Ori: "roads on all the maps like going to the POI's etc" and "a variety, like some dirt roads to smaller POIs, guardrails, road signs, stop signs, traffic lights, etc."
@@ -118,6 +118,30 @@ The four Relay near-U-turns can't be filleted. They become **turnaround loops on
 Steps 2–3 move terrain and props, so Relay and Cinder seeds, matrices and screenshots must be re-baselined. That is its own review PR (RQ1).
 
 **Speed caveat.** The play area is 292 m wide. At sedan cruise (30 m/s) a vehicle crosses it in about 10 s, and all 1.7 km of trail takes about a minute. Default: **no vehicles in the existing wild raids for v1** (RQ1). The corridors are built vehicle-ready so we never have to re-lay them.
+
+#### 2.2.1 R1 PR 1: Relay Ridge paved spine (measured)
+
+Code: `raid/scripts/road_wild.gd` (built from `raid_world.gd` after the terrain), test `raid/tests/test_road_wild.gd` (in the suite), bench and shots `raid/tests/road_r1_bench.gd` (manual). Sheets and bench JSON: `raid/screenshots/road_r1/r1_spine_*`.
+
+- **Roads.** `spine` runs extraction 0 (-124,-120) → (-132,-58) → (-120,18) → (-120,100) → junction (-90,100) → (0,112) → (76,78) → extraction 1 (126,92), 459 m. `spawn_link` runs spawn (-122,118) → the junction, 33 m. Every leg is an existing `routes()` segment.
+- **Cross-section.** Kit residential carriageway, 2 × 3.22 m = 6.44 m (CT_Asphalt), centre dash and both edge lines (CT_RoadMark), no marks within 6 m of the junction. Ends trimmed 6 m (extracts) / 4 m (spawn) into the pads.
+- **Corners.** Centreline fillets R = 15 m, none clamped. Turns: 16°, 9°, 90°, 8°, 32°, 40°. No U-turns on the spine (the 4 trail U-turns are on spurs, see below).
+- **Draped, not graded (RQ1).** The ribbon follows the terrain triangles +6 cm (LOD1 +12 cm). The test checks every LOD0 vertex is 5–6 cm over the exact terrain triangle. The spine is far over the 12% limit in places (max 31% over 4 m, 27.9% of samples over 12%). The spawn link is fine (max 9%). Grading is the separate re-layout PR.
+- **Props.** Along the legs the trail reserve already clears the carriageway. On fillets the road leaves the trail line by up to ~4.4 m, so `reserved()` now also keeps props ≥ 0.5 m off the asphalt. Measured edge clearance: trees 2.9 m, rocks 2.0 m, shrubs 0.8 m, grass 0.9 m. Footprints: ≥ 8.5 m from every POI box.
+- **Batching (R0).** There are 63 pieces of 8 m with LOD0/LOD1, merged into 32 m cells. LOD0 surfaces go from 124 to 34, and none cast shadows. LOD0 is 10,704 triangles. LOD ranges are 0–70 m and 70 m+. The source pieces are freed.
+- **Visual only.** No collider: the player walks on the terrain collider 6 cm below.
+- **Report-only layout validator (`validate_layout`).** Relay has 7 routes, 1,725 m, 17 corners ≥ 45°, and U-turns of 150.6°, 180°, 155.8° and 164.4°. Max full-corridor (±4 m) grade is 0.369, with 26.6% of samples over 12%. Cinder has no U-turns, max 0.272, and 6.6% over 12%.
+
+**llvmpipe bench** (R0 method: 1280×720, the scene's own sun and shadows, median of 40 frames × 3 rounds, alternating). "Before" is the same build with `Roads` hidden. Relative numbers only:
+
+| View | ms before → after | draw calls | primitives |
+|---|---|---|---|
+| overhead_map (whole map) | 169.3 → 168.3 | 545 → 562 | 115,958 → 116,946 |
+| ground_spawn | 573.2 → 580.9 (+1.3%) | 1,171 → 1,184 | 1,253,623 → 1,256,541 |
+| ground_corner (road fills the right half) | 208.0 → 243.1 (+17%) | 298 → 307 | 381,725 → 385,035 |
+| ground_east | 447.3 → 468.8 (+4.8%) | 651 → 661 | 917,125 → 919,421 |
+
+The draw cost is +9 to +17 per frame. The ground_corner rise is mostly fill: textured PBR asphalt covers half the screen, and llvmpipe shades it on the CPU. Recheck on min-spec before reading it as a GPU cost.
 
 ### 2.3 Raid city street grid
 

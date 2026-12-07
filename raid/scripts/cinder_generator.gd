@@ -2,6 +2,7 @@ extends "res://raid/scripts/relay_generator.gd"
 ## Reuse exact mesh/collision, exclusion, deterministic streams and travel guard.
 ## Change the landform and ecology, not the tested terrain/collision contract.
 const CinderConfig=preload("res://raid/scripts/cinder_config.gd")
+func map_name()->String:return "Cinder Basin"
 func _init(settings:Resource=null):
 	super(settings if settings!=null else CinderConfig.new())
 	noise.frequency=0.009
