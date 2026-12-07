@@ -555,10 +555,20 @@ static func grade_plan(gen) -> Dictionary:
 			var nrm := _tangent(pts, i).orthogonal()
 			var p: Vector2 = pts[i]
 			dh[i] = maxf(absf(f[i] - h0[i]), maxf(absf(f[i] - gen.pad_height_at(p + nrm * core)), absf(f[i] - gen.pad_height_at(p - nrm * core))))
+		# a turnaround disc sits on one level but its rim can stand well off the natural ground: size its shoulder
+		# from the worst cut / fill around the whole rim (rings at the rim and half way in), not just the road end
+		var disc_m := 0.0
+		if road.has("disc"):
+			var dc: Vector2 = road.disc.at
+			for rr: float in [float(road.disc.r) + VERGE, (float(road.disc.r) + VERGE) * 0.5]:
+				for a in 24:
+					var q: Vector2 = dc + Vector2.from_angle(TAU * float(a) / 24.0) * float(rr)
+					disc_m = maxf(disc_m, absf(f[0] - gen.pad_height_at(q)))
 		var ws := PackedFloat64Array(); ws.resize(n)
 		for i in n:
 			var m := 0.0
 			for k in range(maxi(0, i - 12), mini(n, i + 13)): m = maxf(m, dh[k])
+			if road.has("disc") and (pts[i] as Vector2).distance_to(road.disc.at) <= float(road.disc.r) + VERGE + 4.0: m = maxf(m, disc_m)
 			ws[i] = clampf(SHOULDER_MIN + SHOULDER_PER_M * m, SHOULDER_MIN, SHOULDER_MAX)
 		# keep every LOOKUP_STEP-th sample (and the last)
 		var idx := []
@@ -572,7 +582,7 @@ static func grade_plan(gen) -> Dictionary:
 		var segs := []
 		for i in lp.size() - 1: segs.append([lp[i], lp[i + 1], lf[i], lf[i + 1], lw[i], lw[i + 1], core])
 		# a turnaround disc: one point segment whose core is the disc (+ verge)
-		if road.has("disc"): segs.append([road.disc.at, (road.disc.at as Vector2) + Vector2(0.001, 0.0), f[0], f[0], lw[0], lw[0], float(road.disc.r) + VERGE])
+		if road.has("disc"): segs.append([road.disc.at, (road.disc.at as Vector2) + Vector2(0.001, 0.0), f[0], f[0], ws[0], ws[0], float(road.disc.r) + VERGE])
 		for sg in segs:
 			var gi: int = seg.a.size()
 			var a: Vector2 = sg[0]; var b: Vector2 = sg[1]
