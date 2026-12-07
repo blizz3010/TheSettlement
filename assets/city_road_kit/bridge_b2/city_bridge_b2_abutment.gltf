@@ -1,0 +1,749 @@
+{
+ "asset": {
+  "generator": "Khronos glTF Blender I/O v4.2.83",
+  "version": "2.0"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "name": "Scene",
+   "nodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "name": "city_bridge_b2_abutment_LOD1"
+  },
+  {
+   "mesh": 1,
+   "name": "city_bridge_b2_abutment_LOD2"
+  },
+  {
+   "mesh": 2,
+   "name": "city_bridge_b2_abutment_LOD0"
+  },
+  {
+   "mesh": 3,
+   "name": "city_bridge_b2_abutment_col",
+   "extensions": {
+    "KHR_node_visibility": {
+     "visible": false
+    }
+   }
+  },
+  {
+   "name": "snap_deck",
+   "rotation": [
+    0,
+    -1,
+    0,
+    4.371138828673793e-08
+   ]
+  },
+  {
+   "name": "mk_bearing_line",
+   "translation": [
+    0,
+    -1.4500000476837158,
+    0.550000011920929
+   ]
+  },
+  {
+   "name": "mk_service_walkway_1",
+   "translation": [
+    -8,
+    -2.950000047683716,
+    1.649999976158142
+   ]
+  },
+  {
+   "name": "mk_service_walkway_2",
+   "translation": [
+    8,
+    -2.950000047683716,
+    1.649999976158142
+   ]
+  },
+  {
+   "name": "mk_stash_1",
+   "translation": [
+    -9.199999809265137,
+    -2.950000047683716,
+    1.649999976158142
+   ]
+  },
+  {
+   "name": "mk_stash_2",
+   "translation": [
+    0,
+    -2.950000047683716,
+    1.649999976158142
+   ]
+  },
+  {
+   "name": "mk_ladder_bottom",
+   "translation": [
+    10.300000190734863,
+    -2.950000047683716,
+    1.350000023841858
+   ]
+  },
+  {
+   "name": "mk_ladder_top",
+   "translation": [
+    10.300000190734863,
+    0,
+    1.350000023841858
+   ]
+  },
+  {
+   "name": "mk_escape_route",
+   "translation": [
+    10.300000190734863,
+    -2.950000047683716,
+    1.899999976158142
+   ]
+  },
+  {
+   "name": "mk_river_edge",
+   "translation": [
+    0,
+    -9.5,
+    3
+   ]
+  },
+  {
+   "name": "mk_cam_1",
+   "translation": [
+    0,
+    -1,
+    1.149999976158142
+   ]
+  },
+  {
+   "name": "mk_light_u1",
+   "translation": [
+    -5,
+    -2.0999999046325684,
+    1.7000000476837158
+   ]
+  },
+  {
+   "name": "mk_light_u2",
+   "translation": [
+    5,
+    -2.0999999046325684,
+    1.7000000476837158
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "CT_Concrete",
+   "normalTexture": {
+    "index": 0
+   },
+   "occlusionTexture": {
+    "index": 1
+   },
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 2
+    },
+    "metallicRoughnessTexture": {
+     "index": 1
+    }
+   }
+  },
+  {
+   "name": "CT_Dark",
+   "normalTexture": {
+    "index": 3
+   },
+   "occlusionTexture": {
+    "index": 4
+   },
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 5
+    },
+    "metallicRoughnessTexture": {
+     "index": 4
+    }
+   }
+  }
+ ],
+ "meshes": [
+  {
+   "name": "city_bridge_b2_abutment_LOD1",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    },
+    {
+     "attributes": {
+      "POSITION": 4,
+      "NORMAL": 5,
+      "TEXCOORD_0": 6
+     },
+     "indices": 7,
+     "material": 1
+    }
+   ]
+  },
+  {
+   "name": "city_bridge_b2_abutment_LOD2",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 8,
+      "NORMAL": 9,
+      "TEXCOORD_0": 10
+     },
+     "indices": 11,
+     "material": 0
+    },
+    {
+     "attributes": {
+      "POSITION": 12,
+      "NORMAL": 13,
+      "TEXCOORD_0": 14
+     },
+     "indices": 15,
+     "material": 1
+    }
+   ]
+  },
+  {
+   "name": "city_bridge_b2_abutment_LOD0",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 16,
+      "NORMAL": 17,
+      "TEXCOORD_0": 18
+     },
+     "indices": 19,
+     "material": 0
+    },
+    {
+     "attributes": {
+      "POSITION": 20,
+      "NORMAL": 21,
+      "TEXCOORD_0": 22
+     },
+     "indices": 23,
+     "material": 1
+    }
+   ]
+  },
+  {
+   "name": "city_bridge_b2_abutment_col",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 24,
+      "NORMAL": 25
+     },
+     "indices": 26
+    }
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "sampler": 0,
+   "source": 0
+  },
+  {
+   "sampler": 0,
+   "source": 1
+  },
+  {
+   "sampler": 0,
+   "source": 2
+  },
+  {
+   "sampler": 0,
+   "source": 3
+  },
+  {
+   "sampler": 0,
+   "source": 4
+  },
+  {
+   "sampler": 0,
+   "source": 5
+  }
+ ],
+ "images": [
+  {
+   "mimeType": "image/jpeg",
+   "name": "ct_concrete_normal",
+   "uri": "../textures/ct_concrete_normal.jpg"
+  },
+  {
+   "mimeType": "image/jpeg",
+   "name": "ct_concrete_orm",
+   "uri": "../textures/ct_concrete_orm.jpg"
+  },
+  {
+   "mimeType": "image/jpeg",
+   "name": "ct_concrete_base",
+   "uri": "../textures/ct_concrete_base.jpg"
+  },
+  {
+   "mimeType": "image/jpeg",
+   "name": "ct_dark_normal",
+   "uri": "../../settlement_shared_textures/ct_dark_normal.jpg"
+  },
+  {
+   "mimeType": "image/jpeg",
+   "name": "ct_dark_orm",
+   "uri": "../../settlement_shared_textures/ct_dark_orm.jpg"
+  },
+  {
+   "mimeType": "image/jpeg",
+   "name": "ct_dark_base",
+   "uri": "../../settlement_shared_textures/ct_dark_base.jpg"
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 192,
+   "max": [
+    11.5,
+    0.14000000059604645,
+    2.4499998092651367
+   ],
+   "min": [
+    -11.5,
+    -10.5,
+    -9
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 192,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 192,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 288,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5126,
+   "count": 336,
+   "max": [
+    10.520000457763672,
+    0,
+    2.299999952316284
+   ],
+   "min": [
+    -10.5,
+    -3.049999952316284,
+    0.33000001311302185
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 336,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5126,
+   "count": 336,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5123,
+   "count": 504,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 8,
+   "componentType": 5126,
+   "count": 72,
+   "max": [
+    11.300000190734863,
+    0,
+    2.4000000953674316
+   ],
+   "min": [
+    -11.300000190734863,
+    -9.5,
+    -9
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 9,
+   "componentType": 5126,
+   "count": 72,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 10,
+   "componentType": 5126,
+   "count": 72,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 11,
+   "componentType": 5123,
+   "count": 108,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 12,
+   "componentType": 5126,
+   "count": 24,
+   "max": [
+    10.5,
+    -2.950000047683716,
+    2.299999952316284
+   ],
+   "min": [
+    -10.5,
+    -3.049999952316284,
+    1
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 13,
+   "componentType": 5126,
+   "count": 24,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 14,
+   "componentType": 5126,
+   "count": 24,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 15,
+   "componentType": 5123,
+   "count": 36,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 16,
+   "componentType": 5126,
+   "count": 1072,
+   "max": [
+    11.5,
+    0.14000000059604645,
+    2.4499998092651367
+   ],
+   "min": [
+    -11.5,
+    -10.5,
+    -9
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 17,
+   "componentType": 5126,
+   "count": 1072,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 18,
+   "componentType": 5126,
+   "count": 1072,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 19,
+   "componentType": 5123,
+   "count": 2184,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 20,
+   "componentType": 5126,
+   "count": 1780,
+   "max": [
+    10.550000190734863,
+    0,
+    2.299999952316284
+   ],
+   "min": [
+    -10.550000190734863,
+    -7.900000095367432,
+    -1.0099999904632568
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 21,
+   "componentType": 5126,
+   "count": 1780,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 22,
+   "componentType": 5126,
+   "count": 1780,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 23,
+   "componentType": 5123,
+   "count": 2940,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 24,
+   "componentType": 5126,
+   "count": 120,
+   "max": [
+    11.5,
+    0.1399998664855957,
+    2.4000000953674316
+   ],
+   "min": [
+    -11.5,
+    -10.5,
+    -9
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 25,
+   "componentType": 5126,
+   "count": 120,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 26,
+   "componentType": 5123,
+   "count": 180,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteLength": 2304,
+   "byteOffset": 0,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 2304,
+   "byteOffset": 2304,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1536,
+   "byteOffset": 4608,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 576,
+   "byteOffset": 6144,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 4032,
+   "byteOffset": 6720,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 4032,
+   "byteOffset": 10752,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 2688,
+   "byteOffset": 14784,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1008,
+   "byteOffset": 17472,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 864,
+   "byteOffset": 18480,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 864,
+   "byteOffset": 19344,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 576,
+   "byteOffset": 20208,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 216,
+   "byteOffset": 20784,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 288,
+   "byteOffset": 21000,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 288,
+   "byteOffset": 21288,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 192,
+   "byteOffset": 21576,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 72,
+   "byteOffset": 21768,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 12864,
+   "byteOffset": 21840,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 12864,
+   "byteOffset": 34704,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 8576,
+   "byteOffset": 47568,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 4368,
+   "byteOffset": 56144,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 21360,
+   "byteOffset": 60512,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 21360,
+   "byteOffset": 81872,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 14240,
+   "byteOffset": 103232,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 5880,
+   "byteOffset": 117472,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1440,
+   "byteOffset": 123352,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1440,
+   "byteOffset": 124792,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 360,
+   "byteOffset": 126232,
+   "target": 34963
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 126592,
+   "uri": "city_bridge_b2_abutment.bin"
+  }
+ ],
+ "extensionsUsed": [
+  "KHR_node_visibility"
+ ]
+}

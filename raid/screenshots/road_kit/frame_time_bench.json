@@ -1,0 +1,79 @@
+{
+ "bridge_pieces": 22,
+ "frames": 40,
+ "res": "1280x720",
+ "results": {
+  "bridge_lod0": {
+   "draw_calls": 402,
+   "ms": [
+    153.77,
+    158.08,
+    152.76
+   ],
+   "ms_median": 153.77,
+   "primitives": 263082
+  },
+  "bridge_lod1": {
+   "draw_calls": 344,
+   "ms": [
+    92.47,
+    99.76,
+    90.88
+   ],
+   "ms_median": 92.47,
+   "primitives": 31594
+  },
+  "bridge_ranges": {
+   "draw_calls": 351,
+   "ms": [
+    121.89,
+    113.03,
+    114.74
+   ],
+   "ms_median": 114.74,
+   "primitives": 88962
+  },
+  "empty_lod0": {
+   "draw_calls": 18,
+   "ms": [
+    24.11,
+    22.49,
+    30.72
+   ],
+   "ms_median": 24.11,
+   "primitives": 166
+  },
+  "street_lod0": {
+   "draw_calls": 202,
+   "ms": [
+    69.53,
+    74.8,
+    79.04
+   ],
+   "ms_median": 74.8,
+   "primitives": 67896
+  },
+  "street_lod1": {
+   "draw_calls": 202,
+   "ms": [
+    52.34,
+    55.66,
+    52.49
+   ],
+   "ms_median": 52.49,
+   "primitives": 7052
+  },
+  "street_ranges": {
+   "draw_calls": 202,
+   "ms": [
+    70.12,
+    68.29,
+    67.13
+   ],
+   "ms_median": 68.29,
+   "primitives": 42122
+  }
+ },
+ "street_pieces": 17,
+ "note": "llvmpipe (software GL, 8 threads, Xvfb), Compatibility renderer, sun shadows on (4 cascades), 1280x720, median of 3 rounds x 40 frames; relative numbers only. No instancing / chunk merging."
+}

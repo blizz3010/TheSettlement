@@ -1,0 +1,839 @@
+{
+ "job": "E2 T1: headset, face cover, tactical rig, backpack (gear_tiers_plan.md 7b)",
+ "tool": "tools/blender_midstyle/build_gear_e2.py (+ gear_orient_fix.py); imports build_gear_e1.py (feat/gear-e1-t2 version) -> build_outfit.py -> build_gear_e0.py (E0-fix version from the gear_t3_fix handoff)",
+ "blender": "4.2.9",
+ "godot": "4.6.3-stable",
+ "budgets_used": {
+  "headset": "3-6k",
+  "face_cover": "2-4k",
+  "tactical_rig": "8-14k",
+  "backpack": "8-16k",
+  "source": "gear_tiers_plan.md line 106; tri_budget in proposed rows = upper bound",
+  "lod1": "~0.40 (E.LOD1_RATIO)"
+ },
+ "cells": {
+  "tactical_rig_t1_pouches": 2,
+  "backpack_t1_pockets": 4
+ },
+ "assets": {
+  "gear_headset_t1": {
+   "name": "Earmuff Set",
+   "mesh": "EarmuffSet",
+   "mesh_lod1": "EarmuffSet_LOD1",
+   "lod0_tris": 4652,
+   "lod1_tris": 1860,
+   "lod1_ratio": 0.4,
+   "budget_lod0": "3000-6000",
+   "within_budget": true,
+   "materials": [
+    "T1_Webbing",
+    "T1_Canvas",
+    "T1_Steel"
+   ],
+   "surfaces": 3,
+   "bones": [
+    "head"
+   ],
+   "files": {
+    "raid/assets/gear/t1/gear_headset_t1.gltf": {
+     "bytes": 30161,
+     "sha256": "5c9ad748c81434f105aedd85a67ecd451701df2c1bfb3df86fc4e9e1408c0ea5"
+    },
+    "raid/assets/gear/t1/gear_headset_t1.bin": {
+     "bytes": 360444,
+     "sha256": "f83cc838f395390267f157d62e2b97389a398370e3d1b835885ab3a1fd3f8071"
+    }
+   },
+   "MB_mesh": 0.391,
+   "textures": {
+    "raid/assets/gear/t1/textures/t1_canvas_base.jpg": {
+     "size": "2048x2048",
+     "bytes": 562124,
+     "sha256": "ddfdc883efb846cc0d587fcb5bb3513dd784c9cf66c58ed3c5134fb64910b84f",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_canvas_normal.jpg": {
+     "size": "1024x1024",
+     "bytes": 502986,
+     "sha256": "332218240c5541bfb61d05e24360e3f8e3a5a3770bbf09710dd52c11187c4d11",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_canvas_orm.jpg": {
+     "size": "1024x1024",
+     "bytes": 72673,
+     "sha256": "34ea454ba26148e9bbd9e1a1f30c3a0301383f56b12c80d138195386d6ff0ace",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_steel_base.jpg": {
+     "size": "512x512",
+     "bytes": 55397,
+     "sha256": "3607d14e9cb27a3dec09f46f2de94e8b48995d74e013cacbee6b34340f82d51e",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_steel_normal.jpg": {
+     "size": "512x512",
+     "bytes": 50431,
+     "sha256": "c3a9a8ba6032909b40fabd9266152e63c2d61ca98091d684e3d399db98ffe295",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_steel_orm.jpg": {
+     "size": "512x512",
+     "bytes": 32959,
+     "sha256": "ace3a025b48ed30bb91c4384956f0ebe8f36788b9fa596027962a1b382ff3f46",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_webbing_base.jpg": {
+     "size": "1024x1024",
+     "bytes": 212185,
+     "sha256": "9cbd1530995876125ff1b516ebe9652bdf1316546f9467b02dc6a2bba43ce5d5",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_webbing_normal.jpg": {
+     "size": "1024x1024",
+     "bytes": 308962,
+     "sha256": "1c96a054f0675f5c93029f160c3af96c3735a7ed8c8d12f70b4681bc516c60c7",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_webbing_orm.jpg": {
+     "size": "1024x1024",
+     "bytes": 175827,
+     "sha256": "9286367ea301eddbfd430e6cd474bfee746ac75521155ad63e61365c98561d71",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    }
+   },
+   "new_textures": [],
+   "rest_fit_build": {
+    "skin": {
+     "min_m": 0.0068,
+     "verts_inside": 0
+    },
+    "eyes_brows": {
+     "min_m": 0.0513,
+     "verts_inside": 0
+    },
+    "hair": {
+     "min_m": 0.0028,
+     "verts_inside": 0
+    },
+    "helmet": {
+     "min_m": 0.0032,
+     "verts_inside": 0
+    },
+    "visor": {
+     "min_m": 0.0363,
+     "verts_inside": 0
+    },
+    "face_cover": {
+     "min_m": 0.0103,
+     "verts_inside": 0
+    },
+    "vest": {
+     "min_m": 0.0679,
+     "verts_inside": 0
+    }
+   },
+   "fit_blender_posed": {
+    "LOD0": {
+     "skin_min_m_by_region": {
+      "ear": 0.0119,
+      "face": 0.0068
+     },
+     "in_skin_confirmed_max": 0,
+     "in_skin_sign_only_total": 1025,
+     "in_hair_total": 0,
+     "eyes_brows_min_m": 0.0513,
+     "gear_min_m": {
+      "ShellCap": 0.0032,
+      "PaddedVest": 0.068,
+      "ClipShade": 0.0363,
+      "ClothWrap": 0.0103,
+      "StrapRig": 0.0572,
+      "Satchel": 0.0475
+     },
+     "gear_inside_closed_total": 0
+    },
+    "LOD1": {
+     "skin_min_m_by_region": {
+      "ear": 0.0123,
+      "face": 0.0073
+     },
+     "in_skin_confirmed_max": 0,
+     "in_skin_sign_only_total": 665,
+     "in_hair_total": 0,
+     "eyes_brows_min_m": 0.051,
+     "gear_min_m": {
+      "ShellCap": 0.0034,
+      "PaddedVest": 0.0682,
+      "ClipShade": 0.0362,
+      "ClothWrap": 0.0105,
+      "StrapRig": 0.0572,
+      "Satchel": 0.0475
+     },
+     "gear_inside_closed_total": 0
+    }
+   },
+   "fit_godot_4_6_3_lod0": {
+    "skin_min_m": 0.0068,
+    "in_skin_confirmed_total": 0,
+    "in_skin_sign_only_total": 920,
+    "in_hair_total": 0,
+    "eyes_brows_min_m": 0.0541,
+    "gear_on_gear": {
+     "gear_backpack_t1": {
+      "min_m": 0.0475,
+      "inside_closed_total": 0
+     },
+     "gear_body_armor_t1": {
+      "min_m": 0.0679,
+      "inside_closed_total": 0
+     },
+     "gear_face_cover_t1": {
+      "min_m": 0.0103,
+      "inside_closed_total": 0
+     },
+     "gear_helmet_t1": {
+      "min_m": 0.0032,
+      "inside_closed_total": 0
+     },
+     "gear_tactical_rig_t1": {
+      "min_m": 0.0572,
+      "inside_closed_total": 0
+     },
+     "gear_visor_t1": {
+      "min_m": 0.0363,
+      "inside_closed_total": 0
+     }
+    }
+   },
+   "cups": {
+    "cup_l": {
+     "zc": 1.436,
+     "yc": -0.04,
+     "x_inner": 0.0898
+    },
+    "cup_r": {
+     "zc": 1.436,
+     "yc": -0.04,
+     "x_inner": -0.094
+    }
+   },
+   "band_back_z": 1.412
+  },
+  "gear_face_cover_t1": {
+   "name": "Cloth Wrap",
+   "mesh": "ClothWrap",
+   "mesh_lod1": "ClothWrap_LOD1",
+   "lod0_tris": 3948,
+   "lod1_tris": 1578,
+   "lod1_ratio": 0.4,
+   "budget_lod0": "2000-4000",
+   "within_budget": true,
+   "materials": [
+    "T1_Webbing",
+    "T1_Canvas",
+    "T1_Steel"
+   ],
+   "surfaces": 3,
+   "bones": [
+    "head"
+   ],
+   "files": {
+    "raid/assets/gear/t1/gear_face_cover_t1.gltf": {
+     "bytes": 30158,
+     "sha256": "1155bdc49e534d218e3f622dce4a9ded2e3ca813b0a2f3b565daa294768e8e45"
+    },
+    "raid/assets/gear/t1/gear_face_cover_t1.bin": {
+     "bytes": 286720,
+     "sha256": "96894a98f124e2b041d6f5b38384513caf30780a64815028584a9f8772887f82"
+    }
+   },
+   "MB_mesh": 0.317,
+   "textures": {
+    "raid/assets/gear/t1/textures/t1_canvas_base.jpg": {
+     "size": "2048x2048",
+     "bytes": 562124,
+     "sha256": "ddfdc883efb846cc0d587fcb5bb3513dd784c9cf66c58ed3c5134fb64910b84f",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_canvas_normal.jpg": {
+     "size": "1024x1024",
+     "bytes": 502986,
+     "sha256": "332218240c5541bfb61d05e24360e3f8e3a5a3770bbf09710dd52c11187c4d11",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_canvas_orm.jpg": {
+     "size": "1024x1024",
+     "bytes": 72673,
+     "sha256": "34ea454ba26148e9bbd9e1a1f30c3a0301383f56b12c80d138195386d6ff0ace",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_steel_base.jpg": {
+     "size": "512x512",
+     "bytes": 55397,
+     "sha256": "3607d14e9cb27a3dec09f46f2de94e8b48995d74e013cacbee6b34340f82d51e",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_steel_normal.jpg": {
+     "size": "512x512",
+     "bytes": 50431,
+     "sha256": "c3a9a8ba6032909b40fabd9266152e63c2d61ca98091d684e3d399db98ffe295",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_steel_orm.jpg": {
+     "size": "512x512",
+     "bytes": 32959,
+     "sha256": "ace3a025b48ed30bb91c4384956f0ebe8f36788b9fa596027962a1b382ff3f46",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_webbing_base.jpg": {
+     "size": "1024x1024",
+     "bytes": 212185,
+     "sha256": "9cbd1530995876125ff1b516ebe9652bdf1316546f9467b02dc6a2bba43ce5d5",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_webbing_normal.jpg": {
+     "size": "1024x1024",
+     "bytes": 308962,
+     "sha256": "1c96a054f0675f5c93029f160c3af96c3735a7ed8c8d12f70b4681bc516c60c7",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_webbing_orm.jpg": {
+     "size": "1024x1024",
+     "bytes": 175827,
+     "sha256": "9286367ea301eddbfd430e6cd474bfee746ac75521155ad63e61365c98561d71",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    }
+   },
+   "new_textures": [],
+   "rest_fit_build": {
+    "skin": {
+     "min_m": 0.0037,
+     "verts_inside": 0
+    },
+    "eyes_brows": {
+     "min_m": 0.0182,
+     "verts_inside": 0
+    },
+    "hair": {
+     "min_m": 0.003,
+     "verts_inside": 0
+    },
+    "helmet": {
+     "min_m": 0.0056,
+     "verts_inside": 0
+    },
+    "visor": {
+     "min_m": 0.0058,
+     "verts_inside": 0
+    },
+    "shirt": {
+     "min_m": 0.0271,
+     "verts_inside": 0
+    },
+    "vest": {
+     "min_m": 0.0135,
+     "verts_inside": 0
+    }
+   },
+   "fit_blender_posed": {
+    "LOD0": {
+     "skin_min_m_by_region": {
+      "face": 0.0037,
+      "ear": 0.0073,
+      "torso": 0.0413
+     },
+     "in_skin_confirmed_max": 0,
+     "in_skin_sign_only_total": 0,
+     "in_hair_total": 0,
+     "eyes_brows_min_m": 0.0182,
+     "gear_min_m": {
+      "ShellCap": 0.0056,
+      "PaddedVest": 0.0135,
+      "ClipShade": 0.0058,
+      "EarmuffSet": 0.0103,
+      "StrapRig": 0.0067,
+      "Satchel": 0.0167
+     },
+     "gear_inside_closed_total": 0
+    },
+    "LOD1": {
+     "skin_min_m_by_region": {
+      "face": 0.0037,
+      "ear": 0.008,
+      "torso": 0.0413
+     },
+     "in_skin_confirmed_max": 0,
+     "in_skin_sign_only_total": 0,
+     "in_hair_total": 0,
+     "eyes_brows_min_m": 0.0187,
+     "gear_min_m": {
+      "ShellCap": 0.0054,
+      "PaddedVest": 0.0135,
+      "ClipShade": 0.0057,
+      "EarmuffSet": 0.0103,
+      "StrapRig": 0.0067,
+      "Satchel": 0.0166
+     },
+     "gear_inside_closed_total": 0
+    }
+   },
+   "fit_godot_4_6_3_lod0": {
+    "skin_min_m": 0.0037,
+    "in_skin_confirmed_total": 0,
+    "in_skin_sign_only_total": 0,
+    "in_hair_total": 0,
+    "eyes_brows_min_m": 0.0182,
+    "gear_on_gear": {
+     "gear_backpack_t1": {
+      "min_m": 0.0167,
+      "inside_closed_total": 0
+     },
+     "gear_body_armor_t1": {
+      "min_m": 0.0135,
+      "inside_closed_total": 0
+     },
+     "gear_headset_t1": {
+      "min_m": 0.0103,
+      "inside_closed_total": 0
+     },
+     "gear_helmet_t1": {
+      "min_m": 0.0056,
+      "inside_closed_total": 0
+     },
+     "gear_tactical_rig_t1": {
+      "min_m": 0.0067,
+      "inside_closed_total": 0
+     },
+     "gear_visor_t1": {
+      "min_m": 0.0058,
+      "inside_closed_total": 0
+     }
+    }
+   }
+  },
+  "gear_tactical_rig_t1": {
+   "name": "Strap Rig",
+   "mesh": "StrapRig",
+   "mesh_lod1": "StrapRig_LOD1",
+   "lod0_tris": 11248,
+   "lod1_tris": 4498,
+   "lod1_ratio": 0.4,
+   "budget_lod0": "8000-14000",
+   "within_budget": true,
+   "materials": [
+    "T1_Webbing",
+    "T1_Steel",
+    "T1_Canvas"
+   ],
+   "surfaces": 3,
+   "bones": [
+    "clavicle_l",
+    "clavicle_r",
+    "pelvis",
+    "spine_01",
+    "spine_02",
+    "spine_03"
+   ],
+   "files": {
+    "raid/assets/gear/t1/gear_tactical_rig_t1.gltf": {
+     "bytes": 30193,
+     "sha256": "79962f5282a1d11355dc3c6e2db42ae2dcde74e6b0ed261eef024a9d1908e86f"
+    },
+    "raid/assets/gear/t1/gear_tactical_rig_t1.bin": {
+     "bytes": 858732,
+     "sha256": "8119b5e50101594a2fdb56de473d39ae8f371a33e2e8a125e38b2a51b09d715f"
+    }
+   },
+   "MB_mesh": 0.889,
+   "textures": {
+    "raid/assets/gear/t1/textures/t1_canvas_base.jpg": {
+     "size": "2048x2048",
+     "bytes": 562124,
+     "sha256": "ddfdc883efb846cc0d587fcb5bb3513dd784c9cf66c58ed3c5134fb64910b84f",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_canvas_normal.jpg": {
+     "size": "1024x1024",
+     "bytes": 502986,
+     "sha256": "332218240c5541bfb61d05e24360e3f8e3a5a3770bbf09710dd52c11187c4d11",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_canvas_orm.jpg": {
+     "size": "1024x1024",
+     "bytes": 72673,
+     "sha256": "34ea454ba26148e9bbd9e1a1f30c3a0301383f56b12c80d138195386d6ff0ace",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_steel_base.jpg": {
+     "size": "512x512",
+     "bytes": 55397,
+     "sha256": "3607d14e9cb27a3dec09f46f2de94e8b48995d74e013cacbee6b34340f82d51e",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_steel_normal.jpg": {
+     "size": "512x512",
+     "bytes": 50431,
+     "sha256": "c3a9a8ba6032909b40fabd9266152e63c2d61ca98091d684e3d399db98ffe295",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_steel_orm.jpg": {
+     "size": "512x512",
+     "bytes": 32959,
+     "sha256": "ace3a025b48ed30bb91c4384956f0ebe8f36788b9fa596027962a1b382ff3f46",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_webbing_base.jpg": {
+     "size": "1024x1024",
+     "bytes": 212185,
+     "sha256": "9cbd1530995876125ff1b516ebe9652bdf1316546f9467b02dc6a2bba43ce5d5",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_webbing_normal.jpg": {
+     "size": "1024x1024",
+     "bytes": 308962,
+     "sha256": "1c96a054f0675f5c93029f160c3af96c3735a7ed8c8d12f70b4681bc516c60c7",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_webbing_orm.jpg": {
+     "size": "1024x1024",
+     "bytes": 175827,
+     "sha256": "9286367ea301eddbfd430e6cd474bfee746ac75521155ad63e61365c98561d71",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    }
+   },
+   "new_textures": [],
+   "rest_fit_build": {
+    "skin": {
+     "min_m": 0.0132,
+     "verts_inside": 0
+    },
+    "shirt": {
+     "min_m": 0.0154,
+     "verts_inside": 0
+    },
+    "vest": {
+     "min_m": 0.0014,
+     "verts_inside": 0
+    }
+   },
+   "fit_blender_posed": {
+    "LOD0": {
+     "skin_min_m_by_region": {
+      "face": 0.0127,
+      "torso": 0.0246,
+      "arm": 0.0062
+     },
+     "in_skin_confirmed_max": 0,
+     "in_skin_sign_only_total": 0,
+     "in_hair_total": 0,
+     "eyes_brows_min_m": 0.1004,
+     "gear_min_m": {
+      "ShellCap": 0.0378,
+      "PaddedVest": 0.0009,
+      "ClipShade": 0.0808,
+      "EarmuffSet": 0.0574,
+      "ClothWrap": 0.0066,
+      "Satchel": 0.0015
+     },
+     "gear_inside_closed_total": 1,
+     "under_vest_total": 1
+    },
+    "LOD1": {
+     "skin_min_m_by_region": {
+      "face": 0.014,
+      "torso": 0.0246,
+      "arm": 0.0062
+     },
+     "in_skin_confirmed_max": 0,
+     "in_skin_sign_only_total": 0,
+     "in_hair_total": 0,
+     "eyes_brows_min_m": 0.1004,
+     "gear_min_m": {
+      "ShellCap": 0.0383,
+      "PaddedVest": 0.0016,
+      "ClipShade": 0.0809,
+      "EarmuffSet": 0.0586,
+      "ClothWrap": 0.0066,
+      "Satchel": 0.0015
+     },
+     "gear_inside_closed_total": 0,
+     "under_vest_total": 0
+    }
+   },
+   "fit_godot_4_6_3_lod0": {
+    "skin_min_m": 0.0062,
+    "in_skin_confirmed_total": 0,
+    "in_skin_sign_only_total": 0,
+    "in_hair_total": 0,
+    "eyes_brows_min_m": 0.1004,
+    "gear_on_gear": {
+     "gear_backpack_t1": {
+      "min_m": 0.0015,
+      "inside_closed_total": 0
+     },
+     "gear_body_armor_t1": {
+      "min_m": 0.0009,
+      "inside_closed_total": 1
+     },
+     "gear_face_cover_t1": {
+      "min_m": 0.0066,
+      "inside_closed_total": 0
+     },
+     "gear_headset_t1": {
+      "min_m": 0.0574,
+      "inside_closed_total": 0
+     },
+     "gear_helmet_t1": {
+      "min_m": 0.0378,
+      "inside_closed_total": 0
+     },
+     "gear_visor_t1": {
+      "min_m": 0.0808,
+      "inside_closed_total": 0
+     }
+    }
+   },
+   "pouches": 2,
+   "verts_under_vest_ray": 0
+  },
+  "gear_backpack_t1": {
+   "name": "Satchel",
+   "mesh": "Satchel",
+   "mesh_lod1": "Satchel_LOD1",
+   "lod0_tris": 12812,
+   "lod1_tris": 5124,
+   "lod1_ratio": 0.4,
+   "budget_lod0": "8000-16000",
+   "within_budget": true,
+   "materials": [
+    "T1_Canvas",
+    "T1_Webbing",
+    "T1_Decals",
+    "T1_Steel"
+   ],
+   "surfaces": 4,
+   "bones": [
+    "clavicle_l",
+    "clavicle_r",
+    "pelvis",
+    "spine_01",
+    "spine_02",
+    "spine_03"
+   ],
+   "files": {
+    "raid/assets/gear/t1/gear_backpack_t1.gltf": {
+     "bytes": 33716,
+     "sha256": "24c4ccbf6695c2000b3c5a46431c9c6d879b20dd46a3df5578dc7c9a40dd083d"
+    },
+    "raid/assets/gear/t1/gear_backpack_t1.bin": {
+     "bytes": 914252,
+     "sha256": "600678a8104205d570c8616cdaa3c8307047602812470c88810b1d4209a89494"
+    }
+   },
+   "MB_mesh": 0.948,
+   "textures": {
+    "raid/assets/gear/t1/textures/t1_canvas_base.jpg": {
+     "size": "2048x2048",
+     "bytes": 562124,
+     "sha256": "ddfdc883efb846cc0d587fcb5bb3513dd784c9cf66c58ed3c5134fb64910b84f",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_canvas_normal.jpg": {
+     "size": "1024x1024",
+     "bytes": 502986,
+     "sha256": "332218240c5541bfb61d05e24360e3f8e3a5a3770bbf09710dd52c11187c4d11",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_canvas_orm.jpg": {
+     "size": "1024x1024",
+     "bytes": 72673,
+     "sha256": "34ea454ba26148e9bbd9e1a1f30c3a0301383f56b12c80d138195386d6ff0ace",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_decals_base.jpg": {
+     "size": "1024x512",
+     "bytes": 131094,
+     "sha256": "b7e5a0eea16abbf10343df3ec973c804e482aa34a8b5f3e15b714ae0dc26d5da",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_decals_normal.jpg": {
+     "size": "512x256",
+     "bytes": 4603,
+     "sha256": "474bdfcc656fd3a8703a41d98b1043a2221da73147b3c4357b6ba19256c0c57d",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_decals_orm.jpg": {
+     "size": "512x256",
+     "bytes": 3385,
+     "sha256": "dcfc9d1dfd50a456c9e117fc05e817f03f5401136955b7ad1b39902fd5c2d6fa",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_steel_base.jpg": {
+     "size": "512x512",
+     "bytes": 55397,
+     "sha256": "3607d14e9cb27a3dec09f46f2de94e8b48995d74e013cacbee6b34340f82d51e",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_steel_normal.jpg": {
+     "size": "512x512",
+     "bytes": 50431,
+     "sha256": "c3a9a8ba6032909b40fabd9266152e63c2d61ca98091d684e3d399db98ffe295",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_steel_orm.jpg": {
+     "size": "512x512",
+     "bytes": 32959,
+     "sha256": "ace3a025b48ed30bb91c4384956f0ebe8f36788b9fa596027962a1b382ff3f46",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_webbing_base.jpg": {
+     "size": "1024x1024",
+     "bytes": 212185,
+     "sha256": "9cbd1530995876125ff1b516ebe9652bdf1316546f9467b02dc6a2bba43ce5d5",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_webbing_normal.jpg": {
+     "size": "1024x1024",
+     "bytes": 308962,
+     "sha256": "1c96a054f0675f5c93029f160c3af96c3735a7ed8c8d12f70b4681bc516c60c7",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    },
+    "raid/assets/gear/t1/textures/t1_webbing_orm.jpg": {
+     "size": "1024x1024",
+     "bytes": 175827,
+     "sha256": "9286367ea301eddbfd430e6cd474bfee746ac75521155ad63e61365c98561d71",
+     "status": "existing repo T1 texture, byte-identical, not shipped here"
+    }
+   },
+   "new_textures": [],
+   "rest_fit_build": {
+    "skin": {
+     "min_m": 0.0354,
+     "verts_inside": 0
+    },
+    "shirt": {
+     "min_m": 0.0259,
+     "verts_inside": 0
+    },
+    "vest": {
+     "min_m": 0.0068,
+     "verts_inside": 0
+    },
+    "rig": {
+     "min_m": 0.0031,
+     "verts_inside": 0
+    }
+   },
+   "fit_blender_posed": {
+    "LOD0": {
+     "skin_min_m_by_region": {
+      "face": 0.0353,
+      "torso": 0.0377,
+      "ear": 0.0539,
+      "arm": 0.0358
+     },
+     "in_skin_confirmed_max": 0,
+     "in_skin_sign_only_total": 0,
+     "in_hair_total": 0,
+     "eyes_brows_min_m": 0.1,
+     "gear_min_m": {
+      "ShellCap": 0.0382,
+      "PaddedVest": 0.0067,
+      "ClipShade": 0.0737,
+      "EarmuffSet": 0.0475,
+      "ClothWrap": 0.0167,
+      "StrapRig": 0.0031
+     },
+     "gear_inside_closed_total": 0,
+     "under_vest_total": 0,
+     "under_rig_total": 0
+    },
+    "LOD1": {
+     "skin_min_m_by_region": {
+      "face": 0.0353,
+      "torso": 0.0377,
+      "ear": 0.054,
+      "arm": 0.0358
+     },
+     "in_skin_confirmed_max": 0,
+     "in_skin_sign_only_total": 0,
+     "in_hair_total": 0,
+     "eyes_brows_min_m": 0.0999,
+     "gear_min_m": {
+      "ShellCap": 0.0384,
+      "PaddedVest": 0.0068,
+      "ClipShade": 0.0741,
+      "EarmuffSet": 0.0475,
+      "ClothWrap": 0.0171,
+      "StrapRig": 0.0032
+     },
+     "gear_inside_closed_total": 0,
+     "under_vest_total": 0,
+     "under_rig_total": 0
+    }
+   },
+   "fit_godot_4_6_3_lod0": {
+    "skin_min_m": 0.0353,
+    "in_skin_confirmed_total": 0,
+    "in_skin_sign_only_total": 0,
+    "in_hair_total": 0,
+    "eyes_brows_min_m": 0.1,
+    "gear_on_gear": {
+     "gear_body_armor_t1": {
+      "min_m": 0.0067,
+      "inside_closed_total": 0
+     },
+     "gear_face_cover_t1": {
+      "min_m": 0.0167,
+      "inside_closed_total": 0
+     },
+     "gear_headset_t1": {
+      "min_m": 0.0475,
+      "inside_closed_total": 0
+     },
+     "gear_helmet_t1": {
+      "min_m": 0.0382,
+      "inside_closed_total": 0
+     },
+     "gear_tactical_rig_t1": {
+      "min_m": 0.0031,
+      "inside_closed_total": 0
+     },
+     "gear_visor_t1": {
+      "min_m": 0.0737,
+      "inside_closed_total": 0
+     }
+    }
+   },
+   "pockets": 4,
+   "verts_under_vest_ray": 0,
+   "verts_under_rig_ray": 0
+  }
+ },
+ "totals": {
+  "lod0_tris": 32660,
+  "lod1_tris": 13060,
+  "MB_mesh": 2.54,
+  "surfaces": 13,
+  "new_texture_MB": 0.0
+ },
+ "reproducibility": "two clean full builds -> byte-identical gltf/bin (md5 compared); sort_elements + LOD1 UV snap 1/65536",
+ "fit_method": {
+  "blender": "tools/fit_check/fit_e2.py: full T1 kit (ShellCap+PaddedVest+ClipShade+4 E2) on Appearance-Proof, default outfit, hair_short02_v1, poses idle/walk+-pi/2/sprint+-pi/2/crouch (gear_avatar torso_gear arms), LOD0 and LOD1. skin sign test confirmed by 3-ray parity; gear-on-gear = min distance + verts inside any closed loose part (glTF seams welded); layer test = rig/pack verts covered by vest (pack: also by rig) along torso-skin normal",
+  "godot": "tools/fit_check/check.gd: gear_avatar.gd (unchanged copy) + gear_art.gd copy with the 4 proposed rows, full kit worn, CPU-skinned dumps per pose, analysed by godot_e2_fit.py"
+ },
+ "update_2026_11_19_t1_fix_pass": {
+  "what": "all four pieces rebuilt in place against the repaired Padded Vest / Shell Cap from /workspace/artie_handoff/gear_t1_fix, and with the inside-out (mirrored E.orient) repair",
+  "inside_out_repair": "build_gear_e2.py now installs gear_orient_fix.py: same placement, same UVs, reversed winding for mirrored placements. Winding check: 0 inside-out closed components in all four (before: Earmuff Set 2 inside-out closed parts, Cloth Wrap 10, Strap Rig 47, Satchel 40); winding/ has the output",
+  "tris_before_after": {
+   "gear_headset_t1": "4,652 -> 4,652",
+   "gear_face_cover_t1": "3,948 -> 3,948",
+   "gear_tactical_rig_t1": "11,234 -> 11,248 (+0.1%, rig strap follows the repaired vest)",
+   "gear_backpack_t1": "12,812 -> 12,812"
+  },
+  "face_cover_change": "the Cloth Wrap's front hem is lifted by up to 18 mm at 50-70 deg off the centre line (build_gear_e2.py HEM_LIFT): the repaired vest keeps its full-width shoulder strap, so the rig strap / pad / satchel strap stack (to z ~1.355) otherwise kissed the hem by 0.4-1.7 mm",
+  "fit": "fit/fit_all_t1.json (full kit incl. repaired vest / helmet, Blender LOD0+LOD1) and fit/godot_fit_all_t1.json (Godot 4.6.3): 0 verts in skin, 0 in hair, 0 gear-on-gear for the four pieces except 1 rig vert 0.9 mm inside a vest part at sprint (LOD0). Vest-side test: up to 56 vest verts 1-1.6 mm inside rig parts (41-58 with the repo vest too)",
+  "godot_strict_render": "previews/godot/*: 4.6.3 render with back-face culling forced on for every gear material: nothing see-through",
+  "reproducible": "two clean builds byte-identical"
+ }
+}

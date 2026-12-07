@@ -1,0 +1,4 @@
+{"city_road_res_8m": [800, 1500, 300], "city_road_res_8m_b": [800, 1500, 300], "city_road_res_crosswalk_8m": [800, 1500, 300],
+ "city_road_art_8m": [800, 1500, 300], "city_road_art_8m_b": [800, 1500, 300], "city_road_art_crosswalk_8m": [800, 1500, 300],
+ "city_junction_res_4way": [1000, 3000, 500], "city_junction_res_3way": [1000, 3000, 500], "city_junction_art_4way": [1000, 3000, 500], "city_junction_art_3way": [1000, 3000, 500],
+ "city_kerb_8m": [400, 1000, 200], "city_sidewalk_2m_8m": [1000, 2000, 400], "city_sidewalk_3m_8m": [1000, 2000, 400], "city_sidewalk_3m_treepit_8m": [1000, 2000, 400]}
