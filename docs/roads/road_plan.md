@@ -387,6 +387,24 @@ Chunk merging is the default going into R2. The MultiMesh path stays in the help
 
 Lamp markers counted: 24. The Medium pool is the default (plan §6).
 
+**Gear (E3 full kit) draw budget, 6 rigs (R0, gear part).** Same box, same method as the E1/E2/E3 bench (`raid/tests/gear_e1_bench.gd`, 6 rigs in the default outfit, 40 frames × 3 rounds, median; relative only, llvmpipe). Kit = T1 "vec" (all 11 pieces) unless noted. Full JSON: `raid/screenshots/road_r0_gear/gear_frame_time_bench.json`.
+
+| Mode | Draws | Primitives | Frame time | What it is |
+|---|---|---|---|---|
+| Empty kit (default outfit only) | 511 | 1.49 M | 283 ms | baseline |
+| **Before**: per-piece nodes, every piece casts (E3, T1 full kit) | 1528 | 3.04 M | **505.6 ms** | |
+| Shadow budget only (small slots and covered outfit stop casting) | 980 | 1.95 M | 461.9 ms | `show_worn` default |
+| **After**: shadow budget + one LOD1 shadow proxy (`show_worn_fast`, the raid avatar) | 503 | 1.63 M | **430.9 ms** | −15% frame time, draws ÷3.0 |
+| T4 full kit before → after | 1768 → 551 | 3.32 M → 1.75 M | 527.4 → 428.2 ms | −19% |
+| T1 E1+E2 only ("ve") before → after | 1261 → 685 | 2.28 M → 1.98 M | 414.1 → 397.4 ms | −4% (these pieces are mostly small) |
+| Diagnostic: the kit casts nothing at all | 479 | 1.06 M | 382.5 ms | lower bound for any shadow trick |
+
+What changed: (1) gloves, visor, headset, face cover and the tactical rig cast no shadow (small, inside another layer's silhouette), and the default shirt / pants / boots stop casting once the E3 jacket / pants / boots cover them; (2) the casting pieces no longer cast themselves, one `GearShadowProxy` does: their LOD1 meshes (~40% of the triangles) merged into one skinned surface, `SHADOWS_ONLY`. The colour pass stays one node per piece, so ids, LOD, fit and the select stage are unchanged. All 44 gear glTFs share one 53-joint skin, so the proxy needs no bone remap (`test_gear_batch.gd` proves it). Pixel diff of the 5 review views against the old draw: mean 0.1–1.1 of 255, 0.4–2.8% of pixels differ by more than 8 levels (shadow edges only; max 171 at silhouette edges), see `gear_pixel_diff.json`.
+
+Dead ends, measured, not shipped: merging the gear's **colour** meshes into one surface per material (T1 full kit 34 → 9 surfaces, 1528 → 329 draws) was **slower** on llvmpipe than per-piece colour (423 vs 352 ms with shadows off), and one merged mesh that also casts doubled the shadow work (4.09 M prims vs 3.04 M) because per-piece culling per cascade is lost. Draw count alone is not the llvmpipe cost; the box can't judge a real GPU, where fewer draws should help more. Re-run the same script on the min-spec machine.
+
+Worth knowing for R2: the same lesson holds for roads. Chunk merging cut draws 4–6.5× but frame time only 9–18% on llvmpipe, and merging made no difference to the lamp spike. Treat draw counts as the CPU-side budget and the frame times above as relative.
+
 ## 8. Phases
 
 Aligned with [7. Build plan](../raid_city/07_build_plan.md). Each phase lands as review-only PRs with before/after shots. Rendered tests run one at a time, as now.
