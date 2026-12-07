@@ -81,6 +81,7 @@ TESTS = [
     ("test_p2_walls_fixes", "P2_WALLS_FIXES_TESTS ", "rendered"),
     ("test_gear_e2_art", "GEAR_E2_ART_TESTS ", "rendered"),
     ("test_gear_e3_art", "GEAR_E3_ART_TESTS ", "rendered"),
+    ("test_gear_batch", "GEAR_BATCH_TESTS "),
 ]
 RENDERED_TIMEOUT = 1800
 

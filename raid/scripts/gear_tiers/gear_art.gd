@@ -17,6 +17,7 @@ extends RefCounted
 const Defs = preload("res://raid/scripts/gear_tiers/gear_defs.gd")
 const Placeholder = preload("res://raid/scripts/gear_tiers/gear_placeholder_art.gd")
 const State = preload("res://raid/scripts/gear_tiers/gear_locker_state.gd")
+const Batch = preload("res://raid/scripts/gear_tiers/gear_batch.gd")
 
 ## "covers": garment parts of the select-stage procedural outfit this piece sits over
 ## (hidden while worn so they don't poke through). "hair": helmet hair - the rig hair shown
@@ -202,7 +203,7 @@ static func detach(skeleton: Skeleton3D, def_id: String) -> void:
 static func detach_all(skeleton: Skeleton3D) -> void:
 	if skeleton == null: return
 	for c in skeleton.get_children():
-		if c.has_meta("gear_art_id"):
+		if c.has_meta("gear_art_id") or c.has_meta("gear_shadow_proxy"):
 			skeleton.remove_child(c); c.queue_free()
 
 ## Visor show rule (E1-2 default): every visor is fitted to its own tier's helmet, so a visor is drawn
@@ -255,14 +256,96 @@ static func e2_shown(def_id: String, worn_ids: Array) -> bool:
 		if fc != 0 and fc != tier and e2_shown("gear_face_cover_t%d" % fc, worn_ids): return false
 	return true
 
-## Shows exactly the worn pieces that have art (LOD as given; visors per visor_shown). Returns the
-## attached ids.
-static func show_worn(skeleton: Skeleton3D, worn_ids: Array, lod: int = 0) -> Array:
+## Shadow budget (road/perf phase R0): a piece that only adds small or hidden surface on top of another layer
+## doesn't cast its own shadow; the silhouette is the same because the layer under / around it still casts. Every
+## directional shadow cascade redraws every skinned surface, so a no-cast piece costs 1 pass instead of 5.
+## Gloves and the visor lens are small, the headset cups / face cover sit inside the helmet and head shadow, the rig
+## straps lie on the vest; the default shirt / pants / boots under an E3 jacket / pants / boots are fully covered.
+const NO_SHADOW_SLOTS := ["visor", "headset", "face_cover", "tactical_rig", "gloves"]
+const OUTFIT_UNDER := {"shirt": "jacket", "pants": "pants", "boots": "boots"}
+
+static func slot_of(def_id: String) -> String:
+	var r := def_id.trim_prefix("gear_")
+	var i := r.rfind("_t")
+	return r.substr(0, i) if i > 0 else ""
+
+static func casts_shadow(def_id: String) -> bool:
+	return not slot_of(def_id) in NO_SHADOW_SLOTS
+
+## Default-outfit piece ("shirt" / "pants" / "boots") that casts a shadow given the worn ids.
+static func outfit_casts_shadow(piece: String, worn_ids: Array) -> bool:
+	if not OUTFIT_UNDER.has(piece): return true
+	for id in worn_ids:
+		if slot_of(str(id)) == OUTFIT_UNDER[piece] and has_art(str(id)): return false
+	return true
+
+## Applies (budget) or lifts (not budget) the shadow rule on what is attached to the skeleton right now.
+static func apply_shadow_budget(skeleton: Skeleton3D, worn_ids: Array, budget: bool = true) -> void:
+	if skeleton == null: return
+	for c in skeleton.get_children():
+		var mi := c as MeshInstance3D
+		if mi == null: continue
+		if mi.has_meta("gear_art_id"):
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if (not budget or casts_shadow(str(mi.get_meta("gear_art_id")))) else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		elif mi.has_meta("outfit_piece"):
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if (not budget or outfit_casts_shadow(str(mi.get_meta("outfit_piece")), worn_ids)) else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+## Shows exactly the worn pieces that have art (LOD as given; visors per visor_shown), one MeshInstance3D per piece.
+## `budget` applies the shadow budget above (false = every piece casts, as before R0). Returns the attached ids.
+static func show_worn(skeleton: Skeleton3D, worn_ids: Array, lod: int = 0, budget: bool = true) -> Array:
 	detach_all(skeleton)
 	var shown := []
 	for id in worn_ids:
 		if not visor_shown(str(id), worn_ids) or not e2_shown(str(id), worn_ids): continue
 		if attach(skeleton, str(id), lod) != null: shown.append(str(id))
+	apply_shadow_budget(skeleton, worn_ids, budget)
+	return shown
+
+static var _src := {}
+
+static func _source(def_id: String, lod: int) -> Dictionary:
+	var key := "%s@%d" % [def_id, lod]
+	if _src.has(key): return _src[key]
+	var out := {}
+	if has_art(def_id):
+		var packed := load(scene_path(def_id)) as PackedScene
+		if packed != null:
+			var inst := packed.instantiate()
+			var src := inst.find_child(str(ART[def_id].mesh) + (LOD1_SUFFIX if lod == 1 else ""), true, false) as MeshInstance3D
+			if src != null: out = {"mesh": src.mesh, "skin": src.skin}
+			inst.free()
+	_src[key] = out
+	return out
+
+## The raid avatar's draw-budgeted form of show_worn: the same per-piece colour nodes (so ids, LOD, fit and the
+## default-outfit rules are unchanged), but no piece casts a shadow itself. One extra node "GearShadowProxy" casts for
+## all of them: the casting pieces' LOD1 meshes merged into one skinned surface (gear_batch.gd), SHADOWS_ONLY. Per rig
+## that is 4 shadow draws and ~40% of the casting triangles per cascade instead of ~25 draws and 100%. Returns the
+## shown ids.
+static func show_worn_fast(skeleton: Skeleton3D, worn_ids: Array, lod: int = 0) -> Array:
+	var shown := show_worn(skeleton, worn_ids, lod, true)
+	if skeleton == null: return shown
+	var srcs := []
+	for c in skeleton.get_children():
+		if not c.has_meta("gear_art_id"): continue
+		var id := str(c.get_meta("gear_art_id"))
+		if casts_shadow(id):
+			var m := _source(id, 1)
+			if m.is_empty(): continue	# no LOD1 mesh to proxy: this piece keeps casting itself
+			srcs.append({"id": id, "mesh": m.mesh, "skin": m.skin})
+		(c as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var ids := srcs.map(func(x): return x.id)
+	var built := Batch.shadow_proxy(srcs, ",".join(ids))
+	if built.mesh != null:
+		var px := MeshInstance3D.new()
+		px.name = "GearShadowProxy"
+		px.mesh = built.mesh
+		px.skin = built.skin
+		px.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+		px.set_meta("gear_shadow_proxy", true)
+		px.set_meta("gear_art_ids", ids)
+		skeleton.add_child(px)
+		px.skeleton = NodePath("..")
 	return shown
 
 ## Garment parts hidden by the worn pieces (union of "covers").

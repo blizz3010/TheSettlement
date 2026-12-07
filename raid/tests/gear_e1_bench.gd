@@ -5,6 +5,7 @@ extends SceneTree
 ## xvfb-run -a godot --rendering-driver opengl3 --path . --script res://raid/tests/gear_e1_bench.gd
 ## Env GEAR_KITS="none;t1;t2;t4;t4v" (tN = helmet + vest of tier N, tNv = plus the same-tier visor, tNve = plus E2,
 ## tNvec = plus E2 + E3 = full 11-piece kit),
+## Add "@raw" / "@policy" / "@fast" for the R0 gear draw modes (GEAR_KITS="t1vec@raw;t1vec@fast").
 ## GEAR_RIGS=6, GEAR_FRAMES=40, GEAR_ROUNDS=3. Prints GEAR_E1_BENCH {kit: {ms, draw_calls, primitives}}.
 const GearArt = preload("res://raid/scripts/gear_tiers/gear_art.gd")
 const DefaultOutfit = preload("res://raid/scripts/outfit/default_outfit.gd")
@@ -15,7 +16,11 @@ func _initialize():
 func env_i(k: String, d: int) -> int:
 	return int(OS.get_environment(k)) if OS.get_environment(k) != "" else d
 
-func kit_ids(kit: String) -> Array:
+## A kit may carry a draw mode after "@": raw (per piece, every piece casts = before R0), policy (per piece + shadow
+## budget: the small slots and the covered default outfit cast nothing), fast (policy + one LOD1 shadow proxy for the
+## rest, as the raid avatar wears it), piecesoff (diagnostic: no shadow from the kit at all). No suffix = policy.
+func kit_ids(kit_spec: String) -> Array:
+	var kit := kit_spec.get_slice("@", 0)
 	if kit == "none": return []
 	var t := int(kit.substr(1, 1))
 	var suf := kit.substr(2)
@@ -55,7 +60,14 @@ func run():
 	for r in env_i("GEAR_ROUNDS", 3):
 		for k in kits:
 			var shown := []
-			for sk in sks: shown = GearArt.show_worn(sk, kit_ids(k), 0)
+			var mode: String = k.get_slice("@", 1) if k.contains("@") else "policy"
+			for sk in sks:
+				if mode == "fast": shown = GearArt.show_worn_fast(sk, kit_ids(k), 0)
+				elif mode == "piecesoff":		# diagnostic: per-piece, nothing of the kit casts (no proxy)
+					shown = GearArt.show_worn(sk, kit_ids(k), 0, true)
+					for c in sk.get_children():
+						if c.has_meta("gear_art_id"): (c as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				else: shown = GearArt.show_worn(sk, kit_ids(k), 0, mode != "raw")
 			for i in 5: await process_frame
 			var t := Time.get_ticks_usec()
 			for i in frames: await process_frame
