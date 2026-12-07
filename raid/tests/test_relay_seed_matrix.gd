@@ -95,11 +95,7 @@ func generator_checks(item: Dictionary, settings: Resource) -> Dictionary:
 			for step in range(ceili(start.distance_to(end))):
 				var point = start.move_toward(end, step)
 				var next = start.move_toward(end, step + 1)
-				# Pre-road terrain (road plan R1 dirt PR): the roads grade the corridors they follow. On the sparse amplitude-12
-				# fixture (seed 42, expected not ready) the D2 dirt road flattens the trail's steep 1 m step at (-38, 25), so the
-				# graded 1 m maximum falls from 0.81 before the roads (0.73 on main, whose spine grading already touched it) to
-				# 0.666. This fixture classifies the generated terrain, so it reads the height before road grading; the
-				# triangle-grade preflight below still checks the graded terrain the player walks (0.93 there, still refused).
+				# Pre-road terrain: this trail-grade check judges the trail by itself; seed 42 is still refused, and the triangle-grade preflight below is unchanged.
 				var grade = absf(generator.pad_height_at(next) - generator.pad_height_at(point)) / maxf(point.distance_to(next), 0.001)
 				if grade > max_grade:
 					max_grade = grade

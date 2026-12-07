@@ -492,6 +492,7 @@ Worth knowing for R2: the same lesson holds for roads. Chunk merging cut draws 4
 | item | cost | status |
 |---|---|---|
 | Corner fill: the paved ribbon covers half the ground_corner frame (PR 1) | +17% frame time there on llvmpipe (208.0 → 243.1 ms), fill not draws | open: recheck on min-spec GPU before acting |
+| T junction frame cost (dirt PR): standing at the paved-to-dirt T, ground_t | **+31%** frame time there on llvmpipe (158.7 → 208.3 ms with the roads shown, +49.7 ms; main +4%), 71k road primitives on screen: triangles and fill, not draws (22 road draws) | open: shorter dirt LOD0 range (e.g. 45 m) or a lighter D2 run variant if min-spec needs it |
 | Graded height lookups (grading PR) | Relay ready 5.3 s → 7.3 s (`height_at` ~16 µs vs ~9 µs inside road cells) | **done in the dirt PR**: constant pad heights, pads past r + 19 m skipped, whole-metre heights computed once (bit-identical). Ready 5.0 s (main, today) → 2.1 s with the dirt roads; 18.9 s with the cache off |
 | Dirt LOD0 density (292k tris, mostly the D2 runs' 2,880-tri rut geometry) | +31% at ground_t, +14% at ground_y on llvmpipe (§2.2.3) | open: a shorter LOD0 range for dirt (e.g. 45 m) or a lighter run variant if min-spec needs it |
 
