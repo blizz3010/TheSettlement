@@ -3,7 +3,8 @@ extends SceneTree
 ## (llvmpipe here). A row of rigs in the default outfit wears the same kit; kits are measured in
 ## alternating rounds so drift hits them all alike. Needs a display (Xvfb ok):
 ## xvfb-run -a godot --rendering-driver opengl3 --path . --script res://raid/tests/gear_e1_bench.gd
-## Env GEAR_KITS="none;t1;t2;t4;t4v" (tN = helmet + vest of tier N, tNv = plus the same-tier visor),
+## Env GEAR_KITS="none;t1;t2;t4;t4v" (tN = helmet + vest of tier N, tNv = plus the same-tier visor, tNve = plus E2,
+## tNvec = plus E2 + E3 = full 11-piece kit),
 ## GEAR_RIGS=6, GEAR_FRAMES=40, GEAR_ROUNDS=3. Prints GEAR_E1_BENCH {kit: {ms, draw_calls, primitives}}.
 const GearArt = preload("res://raid/scripts/gear_tiers/gear_art.gd")
 const DefaultOutfit = preload("res://raid/scripts/outfit/default_outfit.gd")
@@ -17,12 +18,15 @@ func env_i(k: String, d: int) -> int:
 func kit_ids(kit: String) -> Array:
 	if kit == "none": return []
 	var t := int(kit.substr(1, 1))
+	var suf := kit.substr(2)
 	var ids := ["gear_helmet_t%d" % t, "gear_body_armor_t%d" % t]
-	if kit.ends_with("v"): ids.append("gear_visor_t%d" % t)
+	if suf.contains("v"): ids.append("gear_visor_t%d" % t)
 	# E2: "tNve" = helmet + visor + vest + headset, face cover, rig, backpack of tier N.
-	if kit.ends_with("ve"):
-		ids.append("gear_visor_t%d" % t)
+	if suf.contains("e"):
 		for slot in ["headset", "face_cover", "tactical_rig", "backpack"]: ids.append("gear_%s_t%d" % [slot, t])
+	# E3: "tNvec" = the full 11-piece kit (adds jacket, pants, gloves, boots of tier N).
+	if suf.contains("c"):
+		for slot in ["jacket", "pants", "gloves", "boots"]: ids.append("gear_%s_t%d" % [slot, t])
 	return ids
 
 func run():

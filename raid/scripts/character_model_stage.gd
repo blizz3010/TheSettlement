@@ -19,6 +19,7 @@ extends "res://scripts/character_profiles/selection_stage.gd"
 const SOURCE="res://models/Appearance-Proof.glb"
 const AppearanceDraft=preload("res://scripts/character_preview/creator_draft.gd")
 const GearArt=preload("res://raid/scripts/gear_tiers/gear_art.gd")
+const GearDefs=preload("res://raid/scripts/gear_tiers/gear_defs.gd")
 const DefaultOutfit=preload("res://raid/scripts/outfit/default_outfit.gd")
 const HAIR_NAMES=["hair_short02_v1","hair_bob01_v1"]
 const BROW_NAMES=["brow_009_v1","brow_001_v1"]
@@ -209,6 +210,7 @@ func show_gear(ids:Array)->Array:
 	if not model_ok or skeleton==null:return []
 	worn_gear=GearArt.show_worn(skeleton,ids,0)
 	_apply_gear_covers()
+	_apply_default_outfit()
 	_apply_helmet_hair()
 	if is_instance_valid(camera):redraw_preview()
 	return worn_gear
@@ -216,6 +218,11 @@ func show_gear(ids:Array)->Array:
 func _apply_gear_covers():
 	var cov:Array=GearArt.covered(worn_gear)
 	if garments.has("helmet"):_cover(garments.helmet,cov.has("helmet"))
+	# Gear art E3: a tiered jacket / pants / gloves / boots covers that slot's whole procedural garment, so the
+	# default outfit piece comes back under it (_apply_default_outfit): the shirt stays on under an E3 jacket here
+	# too (body mask 111 like the in-raid avatar), which hides the jacket's armpit-fold sliver at the arm swing.
+	for slot in GearDefs.CLOTHING_SLOTS:
+		if garments.has(slot):_cover(garments[slot],cov.has(slot))
 	if garments.has("jacket"):
 		for n in garments.jacket.get_children():
 			for prefix in JACKET_TORSO_PARTS:
