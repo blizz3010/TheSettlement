@@ -2,7 +2,7 @@
 
 [Raid City index](../raid_city_design.md) · related: [2. World layout](../raid_city/02_world_layout.md) · [3. Vehicles](../raid_city/03_vehicles.md) §3.5 · [5. Tech](../raid_city/05_tech_and_budgets.md) · [7. Build plan](../raid_city/07_build_plan.md)
 
-Status: **R1: paved spine on Relay Ridge ([§2.2.1](#221-r1-pr-1-relay-ridge-paved-spine-measured)), graded to ≤ 12% with no trail U-turns ([§2.2.2](#222-r1-grading-pr-spine--spawn-link-graded-u-turns-removed-measured)).** R0 (c)(d) measurements are in §7. The class / route / phase plan is unchanged (Ori's 14 defaults stand). Dec 7 2026.
+Status: **R1: paved spine on Relay Ridge ([§2.2.1](#221-r1-pr-1-relay-ridge-paved-spine-measured)), graded to ≤ 12% with no trail U-turns ([§2.2.2](#222-r1-grading-pr-spine--spawn-link-graded-u-turns-removed-measured)), D2 / D1 dirt roads from Artie's P1 pieces ([§2.2.3](#223-r1-dirt-pr-d2--d1-dirt-roads-measured)).** R0 (c)(d) measurements are in §7. The class / route / phase plan is unchanged (Ori's 14 defaults stand). Dec 7 2026.
 Q21 combat is decided ([§4.8](../raid_city/04_systems_integration.md#48-combat-q21-decided)) and is not reopened here.
 
 **Ask behind this doc.** Michael, Nov 16 via Ori: "roads on all the maps like going to the POI's etc" and "a variety, like some dirt roads to smaller POIs, guardrails, road signs, stop signs, traffic lights, etc."
@@ -169,6 +169,37 @@ The draw cost is +9 to +17 per frame. The ground_corner rise is mostly fill: tex
   - Draw calls are unchanged (the same 34 road chunks; terrain chunk count unchanged).
   - Frame time on llvmpipe is within noise (`r1_grade_bench.json`).
   - Headless scene ready goes from about 5.3 s to about 7.3 s, because `height_at` costs about 16 µs instead of 9 µs inside road cells.
+
+#### 2.2.3 R1 dirt PR: D2 / D1 dirt roads (measured)
+
+- **Pieces.** Artie's 14 P1 roadside pieces live in `assets/city_road_kit/r1_roadside/` (glTF texture URIs point at `../textures/`, so the three kit sets are not duplicated; 9 new textures: CT_Dirt_Relay, CT_Gravel, CT_VergeGrass). Imported in a scratch project. P2 props and P3 verge dressing are left for a later PR (that one uses `p3/p2_revisions/r1_guardrail_timber_4m` and its endpost, not the P2 timber rail).
+- **Network** (`road_wild.spec_for`, class `dirt`, same `grade_plan` / validators as the paved roads):
+  - `d2_east` (D2, 6 m + 1 m gravel verges, 283 m): a paved-to-dirt **T** on the spine at (−120, 18) (last 14 m along the spine normal), east 4 m off the West Substation pad, a dirt **Y** at (−8, 20), then east and south to the Research Annex and a **24 m pad turnaround** at (100, −56) (bunker footprint 7 m away).
+  - `d2_relay` (D2, 21 m): the Y's south arm, ending on the Relay Tower pad.
+  - `d1_weather` (D1, 3 m, 92 m): E0 pad to the Weather Station pad, **passing bay** on the long first leg (s 16–28 m, right side).
+  - The spine's last 12 m into the E0 pad break up into dirt (`r1_dirt_to_paved_8m` + a D2 fade): the only place the paved road ends.
+  - Medium POIs (r 21): relay and bunker by D2, the yard is already on the spine. Small POIs: weather by D1; camp (3 m from the spine) and substation (4 m from the D2) need no spur. The turnaround sits at the D2's dead end by the Annex, not on the camp pad: the camp has no spur.
+- **Placement.** 4 m runs (D2 a/b/c, D1 a/b) bent along the filleted centreline, stretched 0.982–1.002 to fill each gap exactly; a fade with its flat end on every junction snap, the turnaround entry and each road end; T bent with the spine, Y and turnaround rigid. Every vertex is moved to `mesh_height + y + lift` (dirt lift 0.11 m so the −0.10 rut floors stay over the terrain; T asphalt 0.075 ramping to 0.11 on the arm; transition 0.06 → 0.11). Snaps: 178 paired, worst 2 µm; the only free snaps are the 5 road ends. Gravel shoulders: both sides of the spine for 16 m each side of the T and past the paved end (24). Edge skirts: where the ribbon edge stands > 0.10 m over the terrain 0.5 m out (1 on the shipped seed).
+- **Grading.** Same `graded_height`: profile ≤ 9%, corridor flat, shoulders back to the natural ground. Changes: a road ending on any earlier road (spine T, the Y) meets that road's lookup profile; junction bounds use the branch length off the pads and yield to the anchors; a turnaround disc is a flat core of r 12 + 1 m whose shoulder is sized from the worst cut / fill around its rim (the Annex disc stands 2.5 m above the ground on its east side; sized from the road end alone, the trail across it hit 0.77 and the `adjacent_seed` matrix case caught it); the softmin measures distance past each segment's core (identical to before where the cores are equal). Results (shipped seed): d2_east 0.099, d2_relay 0.102, d1_weather 0.093 max grade over 4 m; spine 0.091 → 0.097 (T blend); fillets R 12 m (dirt) / 15 m (paved); max cut / fill 3.37 m at (−31.5, 24.4) where the D2 crosses the ridge flank (was 1.62 m); ~21,500 m² touched (was ~11,400). Matrix seeds 0, 1, 241108, 2147483647 and 42 pass for all five roads.
+- **Batching.** One `road_batch.merge` for ribbon + dirt: 445 → 89 LOD0 surfaces, 72 chunks. CT_Dirt_Relay, CT_Gravel and CT_VergeGrass join the no-shadow list (flat on the ground); only the pieces' stones / boulders (CT_Concrete) cast (16 chunks). `mat_key` now includes `vertex_color_use_as_albedo`, so Artie's CT_Asphalt / CT_RoadMark copies (vertex colour on) don't merge into the kit's ribbon surfaces.
+- **Size.** LOD0 302,487 tris (ribbon 10,356 + dirt 292,131), LOD1 dirt 16,980; LOD0 only within 70 m. Repo +9.0 MB (pieces 2.5 MB, textures 5.2 MB, sheets 1.4 MB). VRAM: imported textures 18.3 MB (VRAM-compressed with mips; Artie's estimate 25.3 MB; plan budget ≤ 40 MB).
+- **Ready time** (headless, 5 loads, median): main 03b751c 5.0 s today (7.3 s in the grading PR run, busier box) → this PR **2.1 s** with the height cache; 18.9 s with it switched off (the draping reads ~300k terrain heights).
+- **Frame time** (R0 method: 1280×720, scene sun + shadows, median of 40 frames × 3 rounds, `Roads` hidden vs shown in the same run; llvmpipe, relative only; the two runs had different box load, so compare the roads cost columns, not absolute ms). `raid/tests/road_r1_bench.gd`, JSON `raid/screenshots/road_r1/r1_dirt_bench.json`.
+
+| view | main: hidden → shown (roads cost) | this PR: hidden → shown (roads cost) | roads draws main → PR | roads primitives main → PR |
+|---|---|---|---|---|
+| ground_corner | 194.4 → 200.7 ms (**+6.3**, +3%) | 189.4 → 194.4 ms (**+5.0**, +3%) | 9 → 10 | 3,310 → 5,670 |
+| ground_d1_bay | 407.5 → 409.3 ms (**+1.8**, +0%) | 389.1 → 425.2 ms (**+36.1**, +9%) | 21 → 72 | 2,748 → 83,436 |
+| ground_d2_west | 520.3 → 525.7 ms (**+5.3**, +1%) | 481.7 → 519.4 ms (**+37.6**, +8%) | 5 → 33 | 248 → 63,574 |
+| ground_east | 399.7 → 423.8 ms (**+24.0**, +6%) | 348.0 → 371.2 ms (**+23.2**, +7%) | 10 → 11 | 2,296 → 3,046 |
+| ground_spawn | 543.1 → 541.8 ms (**-1.3**, -0%) | 479.2 → 507.5 ms (**+28.3**, +6%) | 13 → 44 | 2,918 → 17,434 |
+| ground_t | 164.5 → 170.6 ms (**+6.1**, +4%) | 158.7 → 208.3 ms (**+49.7**, +31%) | 6 → 22 | 2,112 → 71,079 |
+| ground_y | 409.6 → 410.1 ms (**+0.5**, +0%) | 383.0 → 438.3 ms (**+55.3**, +14%) | 2 → 35 | 120 → 102,890 |
+| overhead_map | 162.6 → 160.3 ms (**-2.3**, -1%) | 126.3 → 140.4 ms (**+14.0**, +11%) | 17 → 58 | 988 → 17,864 |
+
+  The dirt costs +5 to +14% where it fills the view, and **+31% at ground_t** (standing at the T, 71k road primitives on screen: the D2 runs' rut geometry plus the T apron and shoulders). Draws stay small (≤ 72 road draws in any view) because of the batching; the cost is triangles and fill, not draw calls. See the §7 backlog.
+- **Dirt tint.** `#88816b` reads too pale: a washed cream next to the light-green terrain, and it disappears into the trail tint from overhead. `r1_dirt_tint_compare.jpg` shows albedo × 0.78 with a slight warm shift (≈ `#6a624b`), which sits better. Not applied: Artie's or Ori's call.
+- **Sheets** (`raid/screenshots/road_r1/`): `r1_dirt_overhead_before_after.jpg`, `_2`, `r1_dirt_ground_before_after.jpg`, `_2`, `r1_dirt_junction_closeup_before_after.jpg` (paved-to-dirt T), `r1_dirt_transition_closeup_before_after.jpg`, `r1_dirt_tint_compare.jpg`, `r1_dirt_bench.json`.
 
 ### 2.3 Raid city street grid
 
@@ -455,6 +486,15 @@ What changed: (1) gloves, visor, headset, face cover and the tactical rig cast n
 Dead ends, measured, not shipped: merging the gear's **colour** meshes into one surface per material (T1 full kit 34 → 9 surfaces, 1528 → 329 draws) was **slower** on llvmpipe than per-piece colour (423 vs 352 ms with shadows off), and one merged mesh that also casts doubled the shadow work (4.09 M prims vs 3.04 M) because per-piece culling per cascade is lost. Draw count alone is not the llvmpipe cost; the box can't judge a real GPU, where fewer draws should help more. Re-run the same script on the min-spec machine.
 
 Worth knowing for R2: the same lesson holds for roads. Chunk merging cut draws 4–6.5× but frame time only 9–18% on llvmpipe, and the merged dusk bridge is not faster than raw on llvmpipe (154 vs 145 ms without lamp lights). Treat draw counts as the CPU-side budget and the frame times above as relative.
+
+**R1 perf backlog (wild roads).**
+
+| item | cost | status |
+|---|---|---|
+| Corner fill: the paved ribbon covers half the ground_corner frame (PR 1) | +17% frame time there on llvmpipe (208.0 → 243.1 ms), fill not draws | open: recheck on min-spec GPU before acting |
+| T junction frame cost (dirt PR): standing at the paved-to-dirt T, ground_t | **+31%** frame time there on llvmpipe (158.7 → 208.3 ms with the roads shown, +49.7 ms; main +4%), 71k road primitives on screen: triangles and fill, not draws (22 road draws) | open: shorter dirt LOD0 range (e.g. 45 m) or a lighter D2 run variant if min-spec needs it |
+| Graded height lookups (grading PR) | Relay ready 5.3 s → 7.3 s (`height_at` ~16 µs vs ~9 µs inside road cells) | **done in the dirt PR**: constant pad heights, pads past r + 19 m skipped, whole-metre heights computed once (bit-identical). Ready 5.0 s (main, today) → 2.1 s with the dirt roads; 18.9 s with the cache off |
+| Dirt LOD0 density (292k tris, mostly the D2 runs' 2,880-tri rut geometry) | +31% at ground_t, +14% at ground_y on llvmpipe (§2.2.3) | open: a shorter LOD0 range for dirt (e.g. 45 m) or a lighter run variant if min-spec needs it |
 
 ## 8. Phases
 

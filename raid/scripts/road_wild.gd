@@ -19,6 +19,17 @@ extends RefCounted
 ## - Visual only: no collider (the player still walks on the terrain collider, 6 cm under the asphalt).
 ## - Pieces: the centreline is cut into 8 m pieces (the kit module length), each a Node3D with road_LOD0 / road_LOD1
 ##   meshes, then road_batch.merge() folds them into 32 m chunks with the flat-surface shadow budget.
+## Dirt PR: Artie's P1 roadside pieces (assets/city_road_kit/r1_roadside) draped per vertex on the graded terrain:
+## - d2_east (D2, 6 m + verges): paved-to-dirt T on the spine at (-120, 18), 4 m off the West Substation pad, a dirt
+##   Y at (-8, 20) whose south arm (d2_relay) ends on the Relay Tower pad, east and south to the Research Annex and a
+##   24 m pad turnaround. d1_weather (D1, 3 m): E0 pad to the Weather Station pad with a passing bay on the long leg.
+##   The paved spine now breaks up into dirt over its last 12 m into the E0 pad (r1_dirt_to_paved_8m + a D2 fade).
+## - Runs are 4 m pieces bent along the filleted centreline (stretched <= ~12% to fill a gap exactly), fades put their
+##   flat end on every junction snap, the turnaround entry and road ends. Junctions / turnaround are placed rigidly
+##   (the T bends with the spine). Every vertex sits at mesh_height + its own y + lift, so seams meet in height.
+## - Same grading (grade_plan) and validators (12%, R >= 12 m) as the paved roads; road_batch merges everything.
+## - Gravel shoulders beside the spine ribbon next to the T and the paved end; edge skirts where the ribbon edge
+##   stands > SKIRT_DROP over the terrain 0.5 m out.
 const Batch = preload("res://raid/scripts/road_batch.gd")
 const KIT_PIECE := "res://assets/city_road_kit/v1/city_road_res_8m.gltf"
 const PAVED_WIDTH := 6.44          # kit residential carriageway (2 x 3.22 m)
@@ -32,6 +43,23 @@ const LOD_RANGES := [70.0]
 const DASH_V := [0.6445, 0.6758]   # kit atlas rows: centre dash (u 0..1 per 8 m)
 const EDGE_V := [0.609, 0.637]     # kit atlas solid_white rows 622-654 of 1024 (tools/road_layout.json), inset; u 0..1 per 8 m
 static var enabled := true         # benches / review shots switch roads off for the "before" frame
+# Dirt roads (dirt PR)
+const DIRT_DIR := "res://assets/city_road_kit/r1_roadside/"
+const D2_WIDTH := 6.0              # D2 packed earth (the piece adds 1 m gravel verges: 8 m corridor)
+const D1_WIDTH := 3.0              # D1 track (0.5 m verges: 4 m corridor)
+const DIRT_FILLET := 12.0          # RQ7 minimum
+const DIRT_LIFT := 0.11            # rut floors (-0.10) stay ~1 cm over the terrain; the -0.18 / -0.20 lips hide the edge
+const T_LIFT := 0.075              # T junction asphalt 1.5 cm over the spine ribbon, ramping to DIRT_LIFT on the arm
+const SHOULDER_LIFT := 0.05        # gravel shoulder top just under the ribbon edge
+const SKIRT_DROP := 0.10           # edge skirt where the ribbon edge stands this far over the terrain 0.5 m out
+const SHOULDER_SPAN := 16.0        # shoulders this far along the spine each side of the T (and past the paved end)
+const T_ARM := 5.25
+const Y_ARM := 9.0
+const Y_STEM := 6.0
+const Y_ANGLE := 32.0
+const TURN_R := 12.0
+const PAVED_END := 12              # spine metres at the E0 end that are dirt (8 m transition + 4 m fade)
+static var dirt_enabled := true
 # Grading (road plan R1 grading PR): cut / fill along the road corridor so vehicles see <= 12% (plan §1.2 dirt limit).
 const GRADE_LIMIT := 0.12          # validator limit (asserted by test_road_wild)
 const GRADE_TARGET := 0.09         # design profile slope; leaves room for fillet insides and the 2 m terrain triangles
@@ -49,28 +77,76 @@ static func spec_for(map_name: String, config) -> Array:
 	if map_name != "Relay Ridge": return []
 	var e0: Vector2 = config.EXTRACTS[0]; var e1: Vector2 = config.EXTRACTS[1]; var sp: Vector2 = config.SPAWN
 	var j := Vector2(-90, 100)
-	return [
-		{"id": "spine", "class": "paved", "width": PAVED_WIDTH, "fillet": PAVED_FILLET, "lift": LIFT, "trim": [6.0, 6.0],
-			"points": [e0, Vector2(-132, -58), Vector2(-120, 18), Vector2(-120, 100), j, Vector2(0, 112), Vector2(76, 78), e1]},
+	var spine := {"id": "spine", "class": "paved", "width": PAVED_WIDTH, "fillet": PAVED_FILLET, "lift": LIFT, "trim": [6.0, 6.0],
+			"points": [e0, Vector2(-132, -58), Vector2(-120, 18), Vector2(-120, 100), j, Vector2(0, 112), Vector2(76, 78), e1]}
+	var out := [spine,
 		{"id": "spawn_link", "class": "paved", "width": PAVED_WIDTH, "fillet": PAVED_FILLET, "lift": LINK_LIFT, "trim": [4.0, 0.0],
-			"points": [sp, j]},
-	]
+			"points": [sp, j]}]
+	if not dirt_enabled: return out
+	spine["ribbon_skip"] = PAVED_END
+	# T on the spine's west leg; the D2 arm leaves east (+x) along the spine normal for its last 14 m
+	var t := _attach(spine, Vector2(-120, 18))
+	var tn: Vector2 = t.n if (t.n as Vector2).x > 0.0 else -(t.n as Vector2)
+	var fork := Vector2(-8, 20)
+	var h := (fork - Vector2(-40, 26)).normalized()
+	var tc := Vector2(100, -56)
+	out.append({"id": "d2_east", "class": "dirt", "kind": "d2", "width": D2_WIDTH, "fillet": DIRT_FILLET, "lift": DIRT_LIFT,
+		"trim": [0.0, 0.0], "clear_half": 4.0,
+		"points": [tc, Vector2(84, -55), Vector2(35, -52), Vector2(32, 16), fork + y_branch(h, -1.0) * 14.0, fork,
+			Vector2(-40, 26), Vector2(-83, 22), (t.p as Vector2) + tn * 14.0, t.p],
+		"start": {"kind": "turnaround", "at": tc}, "end": {"kind": "t", "at": t.p, "side": tn},
+		"y": {"at": fork, "heading": h, "arm": -1.0}, "disc": {"at": tc, "r": TURN_R}})
+	out.append({"id": "d2_relay", "class": "dirt", "kind": "d2", "width": D2_WIDTH, "fillet": DIRT_FILLET, "lift": DIRT_LIFT,
+		"trim": [0.0, 0.0], "clear_half": 4.0, "points": [fork + y_branch(h, 1.0) * 21.0, fork],
+		"start": {"kind": "fade"}, "end": {"kind": "y", "at": fork, "heading": h, "arm": 1.0}})
+	out.append({"id": "d1_weather", "class": "dirt", "kind": "d1", "width": D1_WIDTH, "fillet": DIRT_FILLET, "lift": DIRT_LIFT,
+		"trim": [0.0, 0.0], "clear_half": 2.0,
+		"points": [Vector2(-116, -114), Vector2(-100, -62), Vector2(-74, -64), Vector2(-62, -72)],
+		"start": {"kind": "fade"}, "end": {"kind": "fade"}, "bay": {"s": 16.0, "side": 1.0}})
+	return out
 
-static func junctions_for(map_name: String) -> Array:
-	return [Vector2(-90, 100)] if map_name == "Relay Ridge" else []
+## Unit direction of a Y junction arm: heading h is the Y's local +Z (stem -> fork); side +1 = snap_ne (local +X).
+static func y_branch(h: Vector2, side: float) -> Vector2:
+	var a := deg_to_rad(Y_ANGLE)
+	return h * cos(a) + h.orthogonal() * (side * sin(a))
+
+## Nearest 1 m centreline sample of `road` to `near`: {p, n (left-hand normal), s (sample index)}.
+static func _attach(road: Dictionary, near: Vector2) -> Dictionary:
+	var pts: Array = centreline(road).points
+	var best := 0; var bd := INF
+	for k in pts.size():
+		var d := near.distance_to(pts[k])
+		if d < bd: bd = d; best = k
+	return {"p": pts[best], "n": _tangent(pts, best).orthogonal(), "s": best}
+
+## Spine junctions that keep the ribbon marks clear (spawn link; the dirt T at (-120, 18), exact point from the spec).
+static func junctions_for(map_name: String, roads: Array = []) -> Array:
+	if map_name != "Relay Ridge": return []
+	var out := [Vector2(-90, 100)]
+	for r in roads:
+		if r.has("end") and r.end.kind == "t": out.append(r.end.at)
+	if roads.is_empty() and dirt_enabled: out.append(Vector2(-120, 18))
+	return out
 
 ## Prop clearance for the generator's reserved(): 1 m cell -> distance from the cell centre to the nearest road edge,
 ## for cells within 6 m of an edge. Empty when the map has no roads.
 static func clearance_grid(map_name: String, config) -> Dictionary:
 	var grid := {}
 	for road in spec_for(map_name, config):
-		var half: float = road.width * 0.5
-		var reach := half + 6.0
-		for c in centreline(road).points:
-			var p: Vector2 = c
+		var half: float = road.get("clear_half", road.width * 0.5)
+		var pts: Array = centreline(road).points
+		var discs := []
+		if road.has("disc"): discs.append([road.disc.at, road.disc.r])
+		if road.has("bay"):
+			var k0 := int(road.bay.s) + 6
+			discs.append([(pts[k0] as Vector2) + _tangent(pts, k0).orthogonal() * (3.5 * float(road.bay.side)), 6.5])
+		for c in pts: discs.append([c, half])
+		for dc in discs:
+			var p: Vector2 = dc[0]; var r: float = dc[1]
+			var reach := r + 6.0
 			for z in range(floori(p.y - reach), floori(p.y + reach) + 1):
 				for x in range(floori(p.x - reach), floori(p.x + reach) + 1):
-					var d := Vector2(x + 0.5, z + 0.5).distance_to(p) - half
+					var d := Vector2(x + 0.5, z + 0.5).distance_to(p) - r
 					if d > 6.0: continue
 					var k := Vector2i(x, z)
 					if d < grid.get(k, INF): grid[k] = d
@@ -188,6 +264,7 @@ static func build_pieces(into: Node3D, gen, roads: Array, junctions: Array, mats
 	var length := 0.0
 	var asphalt: Material = mats.get("CT_Asphalt"); var mark: Material = mats.get("CT_RoadMark")
 	for road in roads:
+		if road.class != "paved": continue
 		var cl := centreline(road)
 		var pts: Array = cl.points
 		var half: float = road.width * 0.5
@@ -195,13 +272,13 @@ static func build_pieces(into: Node3D, gen, roads: Array, junctions: Array, mats
 		for q in nc: cols0.append(-half + road.width * q / (nc - 1))
 		var cols1 := [-half, 0.0, half]
 		var per := int(PIECE_LEN)
-		var start := 0
-		length += float(pts.size() - 1)
+		var start: int = road.get("ribbon_skip", 0)
+		length += float(pts.size() - 1 - start)
 		while start < pts.size() - 1:
 			var stop := mini(start + per, pts.size() - 1)
 			var c: Vector2 = pts[start]
 			var origin := Vector3(c.x, mesh_height(gen, c), c.y)
-			var piece := Node3D.new(); piece.name = "%s_%03d" % [road.id, start / per]
+			var piece := Node3D.new(); piece.name = "%s_%03d" % [road.id, (start - int(road.get("ribbon_skip", 0))) / per]
 			into.add_child(piece); piece.position = origin  # `into` sits at the origin
 			for lv in [0, 1]:
 				var am := ArrayMesh.new()
@@ -247,14 +324,16 @@ static func build(world: Node3D, gen, map_name: String) -> Dictionary:
 	var root := Node3D.new(); root.name = "Roads"; world.add_child(root)
 	var src := Node3D.new(); src.name = "RoadPieces"; root.add_child(src)
 	var mats := kit_materials()
-	var built := build_pieces(src, gen, roads, junctions_for(map_name), mats)
-	var merged := Batch.merge(root, built.pieces, {"lod_ranges": LOD_RANGES, "source": "free"})
+	var built := build_pieces(src, gen, roads, junctions_for(map_name, roads), mats)
+	var dirt := build_dirt(src, gen, roads)
+	var merged := Batch.merge(root, built.pieces + dirt.pieces, {"lod_ranges": LOD_RANGES, "source": "free"})
 	src.queue_free()  # the empty 8 m piece nodes: the merged chunks are all that stays
 	var val := validate(gen, roads); var lay := validate_layout(gen)
 	if not val.ok or not lay.ok: push_warning("road_wild: %s fails road validation (see build_result.roads)" % map_name)
-	return {"roads": roads.size(), "length_m": built.length, "pieces": built.pieces.size(), "chunks": merged.chunks.size(),
+	return {"roads": roads.size(), "length_m": built.length, "pieces": built.pieces.size() + dirt.pieces.size(), "chunks": merged.chunks.size(),
+		"dirt": {"pieces": dirt.pieces.size(), "counts": dirt.counts, "tris_lod0": dirt.tris_lod0, "tris_lod1": dirt.tris_lod1},
 		"surfaces_before": merged.surfaces_before, "surfaces_after": merged.surfaces_after, "no_shadow_surfaces": merged.no_shadow_surfaces,
-		"tris_lod0": built.tris_lod0, "materials": mats.keys(), "validation": val, "layout": lay, "graded": not gen.road_grade.is_empty()}
+		"tris_lod0": built.tris_lod0 + dirt.tris_lod0, "ribbon_tris_lod0": built.tris_lod0, "materials": mats.keys(), "validation": val, "layout": lay, "graded": not gen.road_grade.is_empty()}
 
 # ------------------------------------------------------------------ validators (asserted since the grading PR)
 ## Per road: length, corner fillets, U-turns, longitudinal grade over 4 m on the exact terrain triangles, cross grade
@@ -381,9 +460,20 @@ static func _profile(h0: PackedFloat64Array, s: PackedFloat64Array, anchors: Dic
 	if anchors.is_empty() and bounds.is_empty(): return f
 	var up := PackedFloat64Array(); var dn := PackedFloat64Array(); up.resize(n); dn.resize(n)
 	for i in n:
-		up[i] = anchors[i] if anchors.has(i) else (bounds[i][1] if bounds.has(i) else INF)
-		dn[i] = anchors[i] if anchors.has(i) else (bounds[i][0] if bounds.has(i) else -INF)
+		up[i] = anchors[i] if anchors.has(i) else INF
+		dn[i] = anchors[i] if anchors.has(i) else -INF
 	up = _envelope(up, s, g, true); dn = _envelope(dn, s, g, false)
+	if not bounds.is_empty():
+		# the anchors (pads, ends) win: a junction bound is cut to what they leave reachable
+		var up2 := PackedFloat64Array(); var dn2 := PackedFloat64Array(); up2.resize(n); dn2.resize(n)
+		for i in n:
+			up2[i] = anchors[i] if anchors.has(i) else INF
+			dn2[i] = anchors[i] if anchors.has(i) else -INF
+			if bounds.has(i) and not anchors.has(i):
+				var blo := maxf(float(bounds[i][0]), dn[i]); var bhi := minf(float(bounds[i][1]), up[i])
+				if blo > bhi: blo = clampf(0.5 * (float(bounds[i][0]) + float(bounds[i][1])), dn[i], up[i]); bhi = blo
+				up2[i] = bhi; dn2[i] = blo
+		up = _envelope(up2, s, g, true); dn = _envelope(dn2, s, g, false)
 	for i in n: f[i] = clampf(f[i], dn[i], up[i]) if dn[i] <= up[i] else 0.5 * (dn[i] + up[i])
 	return f
 
@@ -404,7 +494,7 @@ static func grade_plan(gen) -> Dictionary:
 	var guards := _pad_guard(gen)
 	var roads := []
 	var cells := {}
-	var spine_pts: Array = []; var spine_f := PackedFloat64Array()
+	var planned := []  # [centreline points, graded profile] of the roads done so far
 	# flat per-segment arrays for graded_height (one entry per 4 m lookup segment of every road)
 	var seg := {"a": PackedVector2Array(), "ab": PackedVector2Array(), "il": PackedFloat64Array(), "fa": PackedFloat64Array(),
 		"fb": PackedFloat64Array(), "wa": PackedFloat64Array(), "wb": PackedFloat64Array(), "core": PackedFloat64Array()}
@@ -422,34 +512,41 @@ static func grade_plan(gen) -> Dictionary:
 		for i in n:
 			for gd in guards:
 				if (pts[i] as Vector2).distance_to(gd.at) < gd.radius: anchors[i] = gd.h
-		# a road ending on the spine meets the spine's graded height
+		# a turnaround disc is flat at the road end's natural height
+		if road.has("disc"):
+			for i in n:
+				if (pts[i] as Vector2).distance_to(road.disc.at) <= road.disc.r: anchors[i] = h0[0]
+		# a road ending on an earlier road (spine, or a dirt road's Y) meets that road's graded height
+		anchors[n - 1] = h0[n - 1]
 		var last: Vector2 = pts[n - 1]
-		if ri > 0 and spine_pts.size() > 0:
-			var best := 0; var bd := INF
-			for k in spine_pts.size():
-				var d := last.distance_to(spine_pts[k])
-				if d < bd: bd = d; best = k
-			if bd < 2.0: anchors[n - 1] = spine_f[best]
-			else: anchors[n - 1] = h0[n - 1]
-		else: anchors[n - 1] = h0[n - 1]
-		# On the spine, each junction is held within reach of the branch road's far end (its pad height +/- g * length),
+		var bd_last := 2.0
+		for pr in planned:  # the parent's 4 m lookup profile (what graded_height gives there), not its 1 m samples
+			var lpp: PackedVector2Array = pr[0]; var lff: PackedFloat64Array = pr[1]
+			for k in lpp.size() - 1:
+				var la: Vector2 = lpp[k]; var lab: Vector2 = lpp[k + 1] - la
+				var lt := clampf((last - la).dot(lab) / maxf(lab.length_squared(), 1e-9), 0.0, 1.0)
+				var d := last.distance_to(la + lab * lt)
+				if d < bd_last: bd_last = d; anchors[n - 1] = lerpf(lff[k], lff[k + 1], lt)
+		# Each junction on this road is held within reach of the branch road's far end (its pad height +/- g * length),
 		# so the branch can meet both ends at <= GRADE_TARGET.
 		var bounds := {}
-		if ri == 0:
-			for rj in range(1, specs.size()):
-				var br: Dictionary = specs[rj]
-				var bpts: Array = centreline(br).points
-				var far: Vector2 = bpts[0]; var j: Vector2 = bpts[bpts.size() - 1]
-				var blen := 0.0
-				for k in range(1, bpts.size()): blen += (bpts[k] as Vector2).distance_to(bpts[k - 1])
-				var hf: float = gen.pad_height_at(far)
-				var best := 0; var bd := INF
-				for k in n:
-					var d := j.distance_to(pts[k])
-					if d < bd: bd = d; best = k
-				if bd < 2.0: bounds[best] = [hf - GRADE_TARGET * blen * 0.9, hf + GRADE_TARGET * blen * 0.9]
+		for rj in range(ri + 1, specs.size()):
+			var br: Dictionary = specs[rj]
+			var bpts: Array = centreline(br).points
+			var far: Vector2 = bpts[0]; var j: Vector2 = bpts[bpts.size() - 1]
+			var blen := 0.0  # the branch's length off the pads (its pad samples are pinned to the pad height)
+			for k in range(1, bpts.size()):
+				var pinned := false
+				for gd in guards:
+					if (bpts[k] as Vector2).distance_to(gd.at) < gd.radius or (bpts[k - 1] as Vector2).distance_to(gd.at) < gd.radius: pinned = true
+				if not pinned: blen += (bpts[k] as Vector2).distance_to(bpts[k - 1])
+			var hf: float = gen.pad_height_at(far)
+			var best := 0; var bd := INF
+			for k in n:
+				var d := j.distance_to(pts[k])
+				if d < bd: bd = d; best = k
+			if bd < 2.0: bounds[best] = [hf - GRADE_TARGET * blen * 0.9, hf + GRADE_TARGET * blen * 0.9]
 		var f := _profile(h0, s, anchors, GRADE_TARGET, bounds)
-		if ri == 0: spine_pts = pts; spine_f = f
 		# shoulder width from the worst cut / fill at the corridor edges, dilated along the road
 		var half: float = road.width * 0.5
 		var core := half + VERGE
@@ -458,10 +555,20 @@ static func grade_plan(gen) -> Dictionary:
 			var nrm := _tangent(pts, i).orthogonal()
 			var p: Vector2 = pts[i]
 			dh[i] = maxf(absf(f[i] - h0[i]), maxf(absf(f[i] - gen.pad_height_at(p + nrm * core)), absf(f[i] - gen.pad_height_at(p - nrm * core))))
+		# a turnaround disc sits on one level but its rim can stand well off the natural ground: size its shoulder
+		# from the worst cut / fill around the whole rim (rings at the rim and half way in), not just the road end
+		var disc_m := 0.0
+		if road.has("disc"):
+			var dc: Vector2 = road.disc.at
+			for rr: float in [float(road.disc.r) + VERGE, (float(road.disc.r) + VERGE) * 0.5]:
+				for a in 24:
+					var q: Vector2 = dc + Vector2.from_angle(TAU * float(a) / 24.0) * float(rr)
+					disc_m = maxf(disc_m, absf(f[0] - gen.pad_height_at(q)))
 		var ws := PackedFloat64Array(); ws.resize(n)
 		for i in n:
 			var m := 0.0
 			for k in range(maxi(0, i - 12), mini(n, i + 13)): m = maxf(m, dh[k])
+			if road.has("disc") and (pts[i] as Vector2).distance_to(road.disc.at) <= float(road.disc.r) + VERGE + 4.0: m = maxf(m, disc_m)
 			ws[i] = clampf(SHOULDER_MIN + SHOULDER_PER_M * m, SHOULDER_MIN, SHOULDER_MAX)
 		# keep every LOOKUP_STEP-th sample (and the last)
 		var idx := []
@@ -469,14 +576,20 @@ static func grade_plan(gen) -> Dictionary:
 		if idx[idx.size() - 1] != n - 1: idx.append(n - 1)
 		var lp := PackedVector2Array(); var lf := PackedFloat64Array(); var lw := PackedFloat64Array()
 		for i in idx: lp.append(pts[i]); lf.append(f[i]); lw.append(ws[i])
+		planned.append([lp, lf])
 		var entry := {"id": road.id, "pts": lp, "f": lf, "ws": lw, "core": core, "profile": f, "h0": h0, "s": s}
 		roads.append(entry)
-		for i in lp.size() - 1:
+		var segs := []
+		for i in lp.size() - 1: segs.append([lp[i], lp[i + 1], lf[i], lf[i + 1], lw[i], lw[i + 1], core])
+		# a turnaround disc: one point segment whose core is the disc (+ verge)
+		if road.has("disc"): segs.append([road.disc.at, (road.disc.at as Vector2) + Vector2(0.001, 0.0), f[0], f[0], ws[0], ws[0], float(road.disc.r) + VERGE])
+		for sg in segs:
 			var gi: int = seg.a.size()
-			var a: Vector2 = lp[i]; var b: Vector2 = lp[i + 1]
+			var a: Vector2 = sg[0]; var b: Vector2 = sg[1]
+			var sc: float = sg[6]
 			seg.a.append(a); seg.ab.append(b - a); seg.il.append(1.0 / maxf((b - a).length_squared(), 1e-6))
-			seg.fa.append(lf[i]); seg.fb.append(lf[i + 1]); seg.wa.append(lw[i]); seg.wb.append(lw[i + 1]); seg.core.append(core)
-			var reach := core + maxf(lw[i], lw[i + 1]) + SOFTMIN_M * 4.0
+			seg.fa.append(sg[2]); seg.fb.append(sg[3]); seg.wa.append(sg[4]); seg.wb.append(sg[5]); seg.core.append(sc)
+			var reach := sc + maxf(sg[4], sg[5]) + SOFTMIN_M * 4.0
 			var x0 := floori((minf(a.x, b.x) - reach) / LOOKUP_CELL); var x1 := floori((maxf(a.x, b.x) + reach) / LOOKUP_CELL)
 			var z0 := floori((minf(a.y, b.y) - reach) / LOOKUP_CELL); var z1 := floori((maxf(a.y, b.y) + reach) / LOOKUP_CELL)
 			for z in range(z0, z1 + 1):
@@ -499,26 +612,384 @@ static func graded_height(plan: Dictionary, p: Vector2, h: float) -> float:
 	var FA: PackedFloat64Array = seg.fa; var FB: PackedFloat64Array = seg.fb; var WA: PackedFloat64Array = seg.wa
 	var WB: PackedFloat64Array = seg.wb; var CO: PackedFloat64Array = seg.core
 	# online softmin over the candidate segments (rescaled whenever a nearer one turns up)
-	var dmin := INF; var sw := 0.0; var F := 0.0; var WS := 0.0; var C := 0.0
+	# distances are measured past each segment's core (corridor half width; a turnaround disc's radius)
+	var dmin := INF; var sw := 0.0; var F := 0.0; var WS := 0.0
 	for gi: int in cand:
 		var a: Vector2 = A[gi]; var ab: Vector2 = AB[gi]
 		var t := clampf((p - a).dot(ab) * IL[gi], 0.0, 1.0)
-		var d := p.distance_to(a + ab * t)
 		var ws := WA[gi] + (WB[gi] - WA[gi]) * t
-		var co: float = CO[gi]
-		if d >= co + ws + SOFTMIN_M * 4.0: continue
+		var d := p.distance_to(a + ab * t) - CO[gi]
+		if d >= ws + SOFTMIN_M * 4.0: continue
 		var f := FA[gi] + (FB[gi] - FA[gi]) * t
 		if d < dmin:
 			var r := exp(-(dmin - d) / SOFTMIN_M) if dmin < INF else 0.0
-			sw *= r; F *= r; WS *= r; C *= r
+			sw *= r; F *= r; WS *= r
 			dmin = d
 		var e := exp(-(d - dmin) / SOFTMIN_M)
-		sw += e; F += e * f; WS += e * ws; C += e * co
+		sw += e; F += e * f; WS += e * ws
 	if sw <= 0.0: return h
-	F /= sw; WS /= sw; C /= sw
-	var w := 1.0 - smoothstep(C, C + WS, dmin)
+	F /= sw; WS /= sw
+	var w := 1.0 - smoothstep(0.0, WS, dmin)
 	if w <= 0.0: return h
 	for gd in plan.guards:
 		var dist := p.distance_to(gd.at)
 		if dist < gd.outer: w *= smoothstep(gd.inner, gd.outer, dist)
 	return lerpf(h, F, w)
+
+# ------------------------------------------------------------------ dirt pieces (dirt PR)
+## Fractional sample index of the point of the 1 m polyline `pts` nearest p.
+static func _s_of(pts: Array, p: Vector2) -> float:
+	var best := 0.0; var bd := INF
+	for i in pts.size() - 1:
+		var a: Vector2 = pts[i]; var ab: Vector2 = (pts[i + 1] as Vector2) - a
+		var t := clampf((p - a).dot(ab) / maxf(ab.length_squared(), 1e-9), 0.0, 1.0)
+		var d := p.distance_to(a + ab * t)
+		if d < bd: bd = d; best = i + t
+	return best
+
+## A road's 1 m centreline as packed points + tangents (draping reads these per vertex).
+static func _line(road: Dictionary) -> Dictionary:
+	var pts: Array = centreline(road).points
+	var P := PackedVector2Array(); var T := PackedVector2Array()
+	for i in pts.size():
+		P.append(pts[i]); T.append(_tangent(pts, i))
+	return {"pts": pts, "P": P, "T": T}
+
+## Placement of one piece. mode "run": local +Z along the road from sample s0 (dir -1 = laid backwards, so its z = 0
+## end is at s0 and it runs toward lower s), local X across (+ lat; mirror = scale X -1), z stretched by k.
+## mode "x" (the T): local X along the road, local -Z across to side dir. mode "rigid": origin `at`, +Z = `ez`.
+static func _pl_run(id: String, road: String, s0: float, dir: float) -> Dictionary:
+	return {"id": id, "road": road, "mode": "run", "s0": s0, "dir": dir, "k": 1.0, "mirror": false, "lat": 0.0,
+		"lift": DIRT_LIFT, "ramp": []}
+
+static func _pl_rigid(id: String, road: String, at: Vector2, ez: Vector2) -> Dictionary:
+	return {"id": id, "road": road, "mode": "rigid", "at": at, "ez": ez.normalized(), "dir": 1.0, "k": 1.0, "mirror": false,
+		"lat": 0.0, "lift": DIRT_LIFT, "ramp": []}
+
+## Local (x, z) of a placed piece -> [world xz, image of local +X, image of local +Z, xz where the height is read].
+static func _frame(pl: Dictionary, lines: Dictionary, x: float, z: float) -> Array:
+	if pl.mode == "rigid":
+		var rz: Vector2 = pl.ez; var rx := rz.orthogonal()
+		var rw: Vector2 = (pl.at as Vector2) + rx * x + rz * z
+		return [rw, rx, rz, rw]
+	var ln: Dictionary = lines[pl.road]
+	var P: PackedVector2Array = ln.P; var T: PackedVector2Array = ln.T
+	var sg: float = pl.dir
+	var along: float; var lat: float
+	if pl.mode == "x":
+		along = pl.s0 + sg * x; lat = -sg * z
+	else:
+		along = pl.s0 + sg * z * pl.k; lat = sg * (-x if pl.mirror else x) + pl.lat
+	var i0 := clampi(floori(along), 0, P.size() - 2)
+	var f := along - i0
+	var c := P[i0].lerp(P[i0 + 1], f)
+	var t := T[i0].lerp(T[i0 + 1], clampf(f, 0.0, 1.0)).normalized()
+	var nn := t.orthogonal()
+	var w := c + nn * lat
+	var ex: Vector2; var ez: Vector2
+	if pl.mode == "x":
+		ex = t * sg; ez = -nn * sg
+	else:
+		ex = nn * (sg * (-1.0 if pl.mirror else 1.0)); ez = t * sg
+	var hp := (c + nn * float(pl.edge)) if pl.has("edge") else w  # skirts hang from the road edge height
+	return [w, ex, ez, hp]
+
+static func _lift(pl: Dictionary, z: float) -> float:
+	var r: Array = pl.ramp
+	if r.is_empty(): return pl.lift
+	var u := float(r[0]) * z
+	return lerpf(r[3], r[4], clampf((u - float(r[1])) / (float(r[2]) - float(r[1])), 0.0, 1.0))
+
+## Where every dirt piece goes: {lines: {road id: line}, placements: [placement]}. Deterministic (no randomness).
+static func dirt_layout(gen, roads: Array) -> Dictionary:
+	var lines := {}; var pls := []
+	if not roads.any(func(r): return r.class == "dirt"): return {"lines": lines, "placements": pls}
+	var spine: Dictionary = roads[0]
+	for r in roads:
+		if r.class == "paved": lines[r.id] = _line(r)
+	for r in roads:
+		if r.class != "dirt": continue
+		var ln := _line(r); lines[r.id] = ln
+		var pts: Array = ln.pts
+		var L := float(pts.size() - 1)
+		var kind: String = r.kind
+		var runs := ["r1_dirt_d2_4m", "r1_dirt_d2_4m_b", "r1_dirt_d2_4m_c"] if kind == "d2" else ["r1_dirt_d1_4m", "r1_dirt_d1_4m_b"]
+		var fade := "r1_dirt_%s_fade_4m" % kind
+		var lo := 0.0; var hi := L
+		var cuts := []
+		match String(r.start.kind):
+			"turnaround":
+				pls.append(_pl_rigid("r1_pad_turnaround_24m", r.id, r.start.at, (pts[0] as Vector2) - (pts[int(TURN_R)] as Vector2)))
+				pls.append(_pl_run(fade, r.id, TURN_R + 4.0, -1.0)); lo = TURN_R + 4.0
+			"fade":
+				pls.append(_pl_run(fade, r.id, 4.0, -1.0)); lo = 4.0
+		match String(r.end.kind):
+			"t":
+				var st := _s_of(pts, (r.end.at as Vector2) + (r.end.side as Vector2) * T_ARM)
+				pls.append(_pl_run(fade, r.id, st - 4.0, 1.0)); hi = st - 4.0
+			"y":
+				var sy := _s_of(pts, (r.end.at as Vector2) + y_branch(r.end.heading, r.end.arm) * Y_ARM)
+				pls.append(_pl_run(fade, r.id, sy - 4.0, 1.0)); hi = sy - 4.0
+			"fade":
+				pls.append(_pl_run(fade, r.id, L - 4.0, 1.0)); hi = L - 4.0
+		if r.has("y"):
+			var sa := _s_of(pts, (r.y.at as Vector2) + y_branch(r.y.heading, r.y.arm) * Y_ARM)
+			var ss := _s_of(pts, (r.y.at as Vector2) - (r.y.heading as Vector2) * Y_STEM)
+			pls.append(_pl_run(fade, r.id, sa - 4.0, 1.0))
+			pls.append(_pl_rigid("r1_junction_dirt_y", r.id, r.y.at, r.y.heading))
+			pls.append(_pl_run(fade, r.id, ss + 4.0, -1.0))
+			cuts.append([sa - 4.0, ss + 4.0])
+		if r.has("bay"):
+			var bp := _pl_run("r1_passing_bay_d1_12m", r.id, r.bay.s, 1.0); bp.mirror = float(r.bay.side) < 0.0
+			pls.append(bp); cuts.append([float(r.bay.s), float(r.bay.s) + 12.0])
+		var free := [[lo, hi]]
+		for c in cuts:
+			var nf := []
+			for iv in free:
+				if c[1] <= iv[0] or c[0] >= iv[1]: nf.append(iv); continue
+				if c[0] > iv[0]: nf.append([iv[0], c[0]])
+				if c[1] < iv[1]: nf.append([c[1], iv[1]])
+			free = nf
+		var ri := 0
+		for iv in free:
+			var span: float = iv[1] - iv[0]
+			if span < 0.05: continue
+			var cnt := maxi(1, roundi(span / 4.0))
+			var k := span / (4.0 * cnt)
+			for q in cnt:
+				var pl := _pl_run(runs[(ri * 5 + 1) % runs.size()], r.id, iv[0] + q * 4.0 * k, 1.0)
+				pl.k = k; pls.append(pl); ri += 1
+	# The spine: its E0 end breaks up into dirt, the paved-to-dirt T, gravel shoulders, edge skirts.
+	var sp: Dictionary = lines[spine.id]
+	var half := PAVED_WIDTH * 0.5
+	var shoulder_at := []  # [road id, s0] of 4 m spans that get a shoulder on both sides
+	var keep_out := []     # [road id, s from, s to] with no skirts
+	if spine.has("ribbon_skip"):
+		var e := float(spine.ribbon_skip)
+		var tr := _pl_run("r1_dirt_to_paved_8m", spine.id, e, -1.0); tr.ramp = [1.0, 0.0, 8.0, LIFT, DIRT_LIFT]
+		pls.append(tr)
+		pls.append(_pl_run("r1_dirt_d2_fade_4m", spine.id, e - 8.0, -1.0))
+		for q in int(SHOULDER_SPAN / 4.0): shoulder_at.append([spine.id, e + q * 4.0])
+		keep_out.append([spine.id, -INF, e + SHOULDER_SPAN])
+	for r in roads:
+		if not (r.has("end") and r.end.kind == "t"): continue
+		var st := _s_of(sp.pts, r.end.at)
+		var nn: Vector2 = sp.T[clampi(roundi(st), 0, sp.T.size() - 1)].orthogonal()
+		var tp := _pl_run("r1_junction_paved_dirt_t", spine.id, st, 1.0 if nn.dot(r.end.side) > 0.0 else -1.0)
+		tp.mode = "x"; tp.lift = T_LIFT; tp.ramp = [-1.0, 3.4, T_ARM, T_LIFT, DIRT_LIFT]
+		pls.append(tp)
+		for q in int(SHOULDER_SPAN / 4.0):
+			shoulder_at.append([spine.id, st + 6.0 + q * 4.0]); shoulder_at.append([spine.id, st - 10.0 - q * 4.0])
+		keep_out.append([spine.id, st - 6.0 - SHOULDER_SPAN, st + 6.0 + SHOULDER_SPAN])
+	for sa in shoulder_at:
+		for side in [1.0, -1.0]:
+			var sh := _pl_run("r1_gravel_shoulder_4m", sa[0], sa[1], 1.0)
+			sh.mirror = side < 0.0; sh.lat = side * half; sh.lift = SHOULDER_LIFT
+			pls.append(sh)
+	# Skirts: 4 m spans of the paved ribbons whose edge stands > SKIRT_DROP over the terrain 0.5 m out (not at
+	# junctions / shoulders / where a dirt road comes near).
+	var dirt_pts := {}  # 8 m cell -> [[point, reach]]
+	for r in roads:
+		if r.class == "dirt":
+			for c in (lines[r.id] as Dictionary).pts:
+				var dk := Vector2i(floori((c as Vector2).x / 8.0), floori((c as Vector2).y / 8.0))
+				if not dirt_pts.has(dk): dirt_pts[dk] = []
+				dirt_pts[dk].append([c, float(r.clear_half) + 1.5])
+	var juncs := junctions_for("Relay Ridge", roads)
+	for r in roads:
+		if r.class != "paved": continue
+		var ln: Dictionary = lines[r.id]
+		var lift: float = r.lift
+		var s := float(r.get("ribbon_skip", 0))
+		while s + 4.0 <= float(ln.P.size() - 1):
+			var mid := int(s) + 2
+			var c: Vector2 = ln.P[mid]; var nn: Vector2 = (ln.T[mid] as Vector2).orthogonal()
+			var blocked := false
+			for ko in keep_out:
+				if ko[0] == r.id and s + 4.0 > ko[1] and s < ko[2]: blocked = true
+			for j in juncs:
+				if c.distance_to(j) < 12.0: blocked = true
+			if not blocked:
+				for side in [1.0, -1.0]:
+					var edge: Vector2 = c + nn * (side * half)
+					var near_dirt := false
+					var ek := Vector2i(floori(edge.x / 8.0), floori(edge.y / 8.0))
+					for dz in range(-1, 2):
+						for dx in range(-1, 2):
+							for dp in dirt_pts.get(ek + Vector2i(dx, dz), []):
+								if edge.distance_to(dp[0]) < dp[1]: near_dirt = true
+					if near_dirt: continue
+					var drop := mesh_height(gen, edge) + lift - mesh_height(gen, edge + nn * (side * 0.5))
+					if drop > SKIRT_DROP:
+						var sk := _pl_run("r1_edge_skirt_4m", r.id, s, 1.0)
+						sk.mirror = side < 0.0; sk.lat = side * half; sk.lift = lift; sk.edge = side * half
+						pls.append(sk)
+			s += 4.0
+	return {"lines": lines, "placements": pls}
+
+## Render meshes of a piece by LOD: {0: [[arrays, material], ...], 1: [...]} (cached per build).
+static func _piece_src(cache: Dictionary, id: String) -> Dictionary:
+	if cache.has(id): return cache[id]
+	var out := {}
+	var ps := load(DIRT_DIR + id + ".gltf") as PackedScene
+	if ps != null:
+		var inst := ps.instantiate()
+		for lv in [0, 1]:
+			var mi := inst.find_child("%s_LOD%d" % [id, lv], true, false) as MeshInstance3D
+			if mi == null or mi.mesh == null: continue
+			var l := []
+			for s in mi.mesh.get_surface_count(): l.append([mi.mesh.surface_get_arrays(s), mi.mesh.surface_get_material(s)])
+			out[lv] = l
+		inst.free()
+	cache[id] = out
+	return out
+
+## Snap empties of a piece in its own space: {snap name: Vector3}.
+static func piece_snaps(id: String) -> Dictionary:
+	var out := {}
+	var ps := load(DIRT_DIR + id + ".gltf") as PackedScene
+	if ps == null: return out
+	var inst := ps.instantiate()
+	for n in inst.find_children("snap_*", "Node3D", true, false): out[String(n.name)] = (n as Node3D).position
+	inst.free()
+	return out
+
+## One draped copy of a piece under `into`: every vertex bent / moved into place and set on the terrain triangles
+## (same frame as _frame(), inlined: ~300k vertices per map).
+static func _drape(into: Node3D, gen, src: Dictionary, pl: Dictionary, lines: Dictionary, name: String) -> Node3D:
+	var o := _frame(pl, lines, 0.0, 0.0)
+	var ow: Vector2 = o[0]
+	var origin := Vector3(ow.x, mesh_height(gen, o[3]), ow.y)
+	var piece := Node3D.new(); piece.name = name
+	into.add_child(piece); piece.position = origin
+	var mir: bool = pl.mirror
+	var rigid: bool = pl.mode == "rigid"; var xmode: bool = pl.mode == "x"
+	var sg: float = pl.dir; var k: float = pl.k; var s0: float = pl.get("s0", 0.0); var plat: float = pl.lat
+	var msg := -1.0 if mir else 1.0
+	var has_edge: bool = pl.has("edge"); var edge: float = pl.get("edge", 0.0)
+	var ramp: Array = pl.ramp; var lift0: float = pl.lift
+	var rz := Vector2.ZERO; var rx := Vector2.ZERO; var rat := Vector2.ZERO
+	var P := PackedVector2Array(); var T := PackedVector2Array()
+	if rigid:
+		rz = pl.ez; rx = rz.orthogonal(); rat = pl.at
+	else:
+		P = lines[pl.road].P; T = lines[pl.road].T
+	var np := P.size()
+	# terrain triangles straight from the generator's whole-metre height cache when it has one
+	var H := PackedFloat64Array(); var hh := 0; var hw := 0
+	if "_hc_w" in gen and gen._hc_w > 0 and is_equal_approx(float(gen.config.CELL), 2.0):
+		H = gen._hc; hh = gen._hc_half; hw = gen._hc_w
+	for lv in src.keys():
+		var am := ArrayMesh.new()
+		for sf in src[lv]:
+			var a: Array = sf[0]
+			var V: PackedVector3Array = a[Mesh.ARRAY_VERTEX]; var N: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
+			var TG: PackedFloat32Array = a[Mesh.ARRAY_TANGENT]
+			var nv := V.size()
+			var V2 := PackedVector3Array(); V2.resize(nv)
+			var N2 := PackedVector3Array(); N2.resize(nv)
+			var T2 := PackedFloat32Array(); T2.resize(nv * 4)
+			for i in nv:
+				var v := V[i]
+				var w: Vector2; var ex: Vector2; var ez: Vector2; var hp: Vector2
+				if rigid:
+					w = rat + rx * v.x + rz * v.z; ex = rx; ez = rz; hp = w
+				else:
+					var along := (s0 + sg * v.x) if xmode else (s0 + sg * v.z * k)
+					var lat := (-sg * v.z) if xmode else (sg * msg * v.x + plat)
+					var i0 := clampi(floori(along), 0, np - 2)
+					var f := along - i0
+					var c := P[i0].lerp(P[i0 + 1], f)
+					var t := T[i0].lerp(T[i0 + 1], clampf(f, 0.0, 1.0)).normalized()
+					var nn := t.orthogonal()
+					w = c + nn * lat
+					if xmode:
+						ex = t * sg; ez = -nn * sg
+					else:
+						ex = nn * (sg * msg); ez = t * sg
+					hp = (c + nn * edge) if has_edge else w
+				var y := NAN
+				if hw > 0:
+					var hx := hp.x * 0.5; var hz := hp.y * 0.5
+					var cx := floori(hx); var cz := floori(hz)
+					var ix := cx * 2 + hh; var iz := cz * 2 + hh
+					if ix >= 0 and iz >= 0 and ix + 2 < hw and iz + 2 < hw:
+						var lx := hx - cx; var lz := hz - cz
+						var ia := iz * hw + ix
+						if lx + lz <= 1.0:
+							var ha := H[ia]; var hb := H[ia + 2]; var hc := H[ia + 2 * hw]
+							y = ha + (hb - ha) * lx + (hc - ha) * lz
+						else:
+							var hb := H[ia + 2]; var hc := H[ia + 2 * hw]; var hd := H[ia + 2 * hw + 2]
+							y = hd + (hc - hd) * (1.0 - lx) + (hb - hd) * (1.0 - lz)
+				if is_nan(y): y = mesh_height(gen, hp)  # also fills the cache
+				var lift := lift0
+				if not ramp.is_empty():
+					lift = lerpf(ramp[3], ramp[4], clampf((float(ramp[0]) * v.z - float(ramp[1])) / (float(ramp[2]) - float(ramp[1])), 0.0, 1.0))
+				V2[i] = Vector3(w.x - origin.x, y + v.y + lift - origin.y, w.y - origin.z)
+				var nr := N[i]
+				N2[i] = Vector3(ex.x * nr.x + ez.x * nr.z, nr.y, ex.y * nr.x + ez.y * nr.z)
+				var tx := TG[i * 4]; var tz := TG[i * 4 + 2]
+				T2[i * 4] = ex.x * tx + ez.x * tz; T2[i * 4 + 1] = TG[i * 4 + 1]; T2[i * 4 + 2] = ex.y * tx + ez.y * tz
+				T2[i * 4 + 3] = -TG[i * 4 + 3] if mir else TG[i * 4 + 3]
+			var idx: PackedInt32Array = a[Mesh.ARRAY_INDEX]
+			if mir:
+				idx = idx.duplicate()
+				for q in range(0, idx.size(), 3):
+					var tmp := idx[q + 1]; idx[q + 1] = idx[q + 2]; idx[q + 2] = tmp
+			var arr := []; arr.resize(Mesh.ARRAY_MAX)
+			arr[Mesh.ARRAY_VERTEX] = V2; arr[Mesh.ARRAY_NORMAL] = N2; arr[Mesh.ARRAY_TANGENT] = T2
+			arr[Mesh.ARRAY_COLOR] = a[Mesh.ARRAY_COLOR]; arr[Mesh.ARRAY_TEX_UV] = a[Mesh.ARRAY_TEX_UV]; arr[Mesh.ARRAY_INDEX] = idx
+			am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+			am.surface_set_material(am.get_surface_count() - 1, sf[1])
+		var mi := MeshInstance3D.new(); mi.name = "%s_LOD%d" % [pl.id, lv]; mi.mesh = am
+		piece.add_child(mi)
+	piece.set_meta("road_id", pl.road); piece.set_meta("piece", pl.id)
+	return piece
+
+## Builds the draped dirt pieces under `into`. {pieces, counts: {piece id: n}, tris_lod0, tris_lod1}.
+static func build_dirt(into: Node3D, gen, roads: Array) -> Dictionary:
+	var out := {"pieces": [], "counts": {}, "tris_lod0": 0, "tris_lod1": 0}
+	var lay := dirt_layout(gen, roads)
+	var cache := {}
+	var pls: Array = lay.placements
+	for i in pls.size():
+		var pl: Dictionary = pls[i]
+		var src := _piece_src(cache, pl.id)
+		if src.is_empty(): continue
+		var pc := _drape(into, gen, src, pl, lay.lines, "%s_%s_%03d" % [pl.road, String(pl.id).trim_prefix("r1_"), i])
+		out.pieces.append(pc)
+		out.counts[pl.id] = out.counts.get(pl.id, 0) + 1
+		for mi in pc.get_children():
+			var m: Mesh = (mi as MeshInstance3D).mesh
+			for s in m.get_surface_count():
+				if String(mi.name).ends_with("_LOD0"): out.tris_lod0 += m.surface_get_array_index_len(s) / 3
+				else: out.tris_lod1 += m.surface_get_array_index_len(s) / 3
+	return out
+
+## Snap check: every snap of every placed junction / run / fade / bay / transition / turnaround in world xz, paired
+## with the nearest snap of another piece. {pairs: [{a, b, gap_m}], free: [{piece, snap, at}], max_gap_m}.
+static func dirt_seams(lay: Dictionary) -> Dictionary:
+	var ends := []
+	var snaps := {}
+	var pls: Array = lay.placements
+	for i in pls.size():
+		var pl: Dictionary = pls[i]
+		if pl.id in ["r1_gravel_shoulder_4m", "r1_edge_skirt_4m"]: continue
+		if not snaps.has(pl.id): snaps[pl.id] = piece_snaps(pl.id)
+		for sn in snaps[pl.id]:
+			if pl.id == "r1_junction_paved_dirt_t" and sn != "snap_south": continue  # east / west lie on the ribbon
+			var v: Vector3 = snaps[pl.id][sn]
+			ends.append({"i": i, "piece": pl.id, "snap": sn, "at": _frame(pl, lay.lines, v.x, v.z)[0]})
+	var pairs := []; var free := []; var worst := 0.0
+	for a in ends:
+		var bd := INF; var bb = null
+		for b in ends:
+			if b.i == a.i: continue
+			var d: float = (a.at as Vector2).distance_to(b.at)
+			if d < bd: bd = d; bb = b
+		if bd < 1.0:
+			pairs.append({"a": "%s.%s" % [a.piece, a.snap], "b": "%s.%s" % [bb.piece, bb.snap], "gap_m": bd})
+			worst = maxf(worst, bd)
+		else: free.append({"piece": a.piece, "snap": a.snap, "at": a.at})
+	return {"pairs": pairs, "free": free, "max_gap_m": worst}

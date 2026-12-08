@@ -18,7 +18,7 @@ extends RefCounted
 ## instance(): the MultiMesh alternative for comparison (one MultiMeshInstance3D per unique mesh per cell and level).
 ## It keeps the import's per-piece meshes untouched but can't split shadows per surface.
 const CELL := 32.0
-const NO_SHADOW_MATERIALS := ["CT_Asphalt", "CT_RoadMark", "CT_Pavers"]
+const NO_SHADOW_MATERIALS := ["CT_Asphalt", "CT_RoadMark", "CT_Pavers", "CT_Dirt_Relay", "CT_Gravel", "CT_VergeGrass"]  # + R1 dirt surfaces (flat on the ground)
 const SMALL_PROP_HEIGHT := 1.2
 
 static func _tex(t: Texture) -> String:
@@ -26,7 +26,8 @@ static func _tex(t: Texture) -> String:
 	return t.resource_path if t.resource_path != "" else "#%d" % t.get_instance_id()
 
 ## Materials that render identically share one merged surface. Imported glTFs each carry their own material copy, so
-## identity is the material's name plus everything that changes how it draws.
+## identity is the material's name plus everything that changes how it draws (incl. vertex colour as albedo: the R1
+## roadside pieces carry their own CT_Asphalt / CT_RoadMark copies with it on, the kit's have it off).
 static func mat_key(m: Material) -> String:
 	if m == null: return "<null>"
 	if not (m is BaseMaterial3D): return "%s#%d" % [m.resource_name, m.get_instance_id()]
@@ -35,7 +36,7 @@ static func mat_key(m: Material) -> String:
 		_tex(b.metallic_texture), _tex(b.emission_texture), _tex(b.ao_texture), str(b.albedo_color), str(b.uv1_scale),
 		str(b.uv1_offset), str(b.roughness), str(b.metallic), str(b.transparency), str(b.alpha_scissor_threshold),
 		str(b.cull_mode), str(b.emission_enabled), str(b.emission), str(b.emission_energy_multiplier),
-		str(b.normal_enabled), str(b.normal_scale), str(b.shading_mode)])
+		str(b.normal_enabled), str(b.normal_scale), str(b.shading_mode), str(b.vertex_color_use_as_albedo)])
 
 ## Render meshes of a piece by LOD level: {0: [MeshInstance3D], 1: [...], ...} (nodes named *_LOD<n>).
 static func lod_meshes(piece: Node) -> Dictionary:

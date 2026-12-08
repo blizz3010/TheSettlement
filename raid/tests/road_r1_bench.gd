@@ -4,7 +4,8 @@ extends SceneTree
 ## shadows, median of R1_FRAMES (40) frames x R1_ROUNDS (3) rounds, before/after alternating per round. llvmpipe here:
 ## relative numbers only. Needs a window (Xvfb ok):
 ## xvfb-run -a godot --rendering-driver opengl3 --path . --script res://raid/tests/road_r1_bench.gd
-## Env R1_MODE=bench|views, R1_OUT=<dir> (views: <dir>/<view>__before.png / __after.png). Prints R1_BENCH {...}.
+## Env R1_MODE=bench|views, R1_OUT=<dir> (views: <dir>/<view>__before.png / __after.png), R1_VIEWS=a,b (subset; bench:
+## the views to time). Prints R1_BENCH {...}.
 const VIEWS := {
 	"overhead_map": [Vector3(-5, 330, 0), Vector3(-5, 0, 0.5), 50.0],
 	"overhead_junction": [Vector3(-104, 80, 104), Vector3(-104, 0, 104.5), 50.0],
@@ -18,6 +19,17 @@ const VIEWS := {
 	"ground_side_cut": [Vector3(-150, 4.0, -85), Vector3(-127, 0.0, -92), 55.0],
 	"ground_j_east": [Vector3(-84, 1.7, 103), Vector3(-50, 0.5, 106), 60.0],
 	"closeup_edge": [Vector3(-118.2, 1.1, 54), Vector3(-116.9, 0.0, 59), 50.0],
+	# dirt PR: the T, the Y, the turnaround, the D2 / D1 at eye height, the paved-to-dirt T and transition close up
+	"overhead_t": [Vector3(-112, 46, 18), Vector3(-112, 0, 18.5), 50.0],
+	"overhead_y": [Vector3(-4, 52, 18), Vector3(-4, 0, 18.5), 50.0],
+	"overhead_turnaround": [Vector3(94, 56, -56), Vector3(94, 0, -55.5), 50.0],
+	"ground_d2_west": [Vector3(-66, 1.7, 23.5), Vector3(-30, 0.5, 25), 60.0],
+	"ground_y": [Vector3(-34, 1.7, 26), Vector3(-2, 0.5, 18), 60.0],
+	"ground_d2_bunker": [Vector3(56, 1.7, -53), Vector3(100, 0.5, -56), 60.0],
+	"ground_d1_bay": [Vector3(-114.6, 1.7, -110), Vector3(-104, 0.5, -78), 60.0],
+	"ground_t": [Vector3(-96, 1.7, 15), Vector3(-120, 0.5, 18), 60.0],
+	"closeup_t": [Vector3(-111.5, 2.4, 11.5), Vector3(-118, 0.0, 17), 55.0],
+	"closeup_transition": [Vector3(-121.5, 2.2, -97.5), Vector3(-125.6, 0.0, -107.5), 55.0],
 }
 
 func _initialize():
@@ -48,8 +60,18 @@ func run():
 	var out := OS.get_environment("R1_OUT")
 	var res := {"roads": scene.build_result.get("roads", {}).duplicate(true)}
 	res.roads.erase("validation")
+	var only := OS.get_environment("R1_VIEWS").split(",", false)
+	# R1_DIRT_TINT=<f>: multiply CT_Dirt_Relay's albedo (review of Artie's #88816b dirt tint against the terrain)
+	if OS.get_environment("R1_DIRT_TINT") != "" and roads:
+		var tint := float(OS.get_environment("R1_DIRT_TINT")); var done := {}
+		for mi in roads.find_children("*", "MeshInstance3D", true, false):
+			for si in (mi as MeshInstance3D).mesh.get_surface_count():
+				var m := (mi as MeshInstance3D).mesh.surface_get_material(si) as BaseMaterial3D
+				if m != null and m.resource_name == "CT_Dirt_Relay" and not done.has(m):
+					done[m] = true; m.albedo_color = Color(m.albedo_color.r * tint, m.albedo_color.g * tint * 0.97, m.albedo_color.b * tint * 0.9)
 	if mode == "views":
 		for v in VIEWS:
+			if not only.is_empty() and not only.has(v): continue
 			place(cam, scene, v)
 			for state in ["before", "after"]:
 				if roads: roads.visible = state == "after"
@@ -59,7 +81,9 @@ func run():
 		print("R1_VIEWS ", JSON.stringify(res)); quit(0); return
 	var frames := env_i("R1_FRAMES", 40)
 	var rows := {}
-	for v in ["overhead_map", "ground_spawn", "ground_corner", "ground_east"]:
+	var bench_views := ["overhead_map", "ground_spawn", "ground_corner", "ground_east"]
+	if not only.is_empty(): bench_views = Array(only)
+	for v in bench_views:
 		place(cam, scene, v)
 		for state in ["before", "after"]: rows["%s__%s" % [v, state]] = {"ms": [], "draw_calls": 0, "primitives": 0}
 		for r in env_i("R1_ROUNDS", 3):

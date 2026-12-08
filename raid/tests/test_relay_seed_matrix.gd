@@ -95,7 +95,8 @@ func generator_checks(item: Dictionary, settings: Resource) -> Dictionary:
 			for step in range(ceili(start.distance_to(end))):
 				var point = start.move_toward(end, step)
 				var next = start.move_toward(end, step + 1)
-				var grade = absf(generator.height_at(next) - generator.height_at(point)) / maxf(point.distance_to(next), 0.001)
+				# Pre-road terrain: this trail-grade check judges the trail by itself; seed 42 is still refused, and the triangle-grade preflight below is unchanged.
+				var grade = absf(generator.pad_height_at(next) - generator.pad_height_at(point)) / maxf(point.distance_to(next), 0.001)
 				if grade > max_grade:
 					max_grade = grade
 					steepest_segment = {"route": route_index, "segment": segment_index, "at": point_json(point), "grade": grade}
