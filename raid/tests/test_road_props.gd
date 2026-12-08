@@ -116,11 +116,11 @@ func run():
 		await process_frame
 		ok(rs.get_node_or_null("PropPieces") == null, "source prop pieces freed after merge")
 		var mis := rs.find_children("*", "MeshInstance3D", true, false)
-		var culled := 0
-		for m in mis:
-			if (m as MeshInstance3D).visibility_range_end > 0.0: culled += 1
 		ok(mis.size() > 0 and mis.size() == rep.get("chunks", -1), "Roadside holds merged chunks only (%d)" % mis.size())
-		ok(culled > 0 or Props.DRESS_CULL == 0.0, "verge dressing chunks are distance-culled, or LOD-only by default (%d culled, DRESS_CULL %.0f)" % [culled, Props.DRESS_CULL])
+		var at_cull := 0
+		for m in mis:
+			if is_equal_approx((m as MeshInstance3D).visibility_range_end, Props.DRESS_CULL): at_cull += 1
+		ok(Props.DRESS_CULL > 0.0 and at_cull > 0, "verge dressing is distance-culled at %.0f m (%d LOD1 chunks end there)" % [Props.DRESS_CULL, at_cull])
 		ok(rs.find_children("*", "CollisionShape3D", true, false).is_empty(), "visual only: no prop colliders")
 		ok(rep.get("props", 0) == pls.size(), "every placement built (%s / %d)" % [rep.get("props", 0), pls.size()])
 	facts["scene"] = rep

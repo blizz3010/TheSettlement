@@ -47,7 +47,7 @@ const SIGN_OFFSET := 0.9          # sign pole this far outside the corridor edge
 const CRUMBLE_LIFT := 0.012       # decal over the asphalt (road lift + this)
 const VERGE_LIFT := 0.01
 const LOD_RANGES := [70.0]        # LOD0 -> LOD1 at 70 m, as the roads
-const DRESS_CULL := 0.0           # 0 = no hard cull (the overhead camera is ~330 m up); LOD1 from 70 m
+const DRESS_CULL := 150.0         # verge dressing (crumble, gravel, grass: ~900k of the ~1M LOD0 tris) is hidden past 150 m; LOD1 from 70 m. Structure (rails, signs, culverts) is never culled. The 330 m overhead_map review camera therefore shows no dressing
 const VEHICLE_CLEAR := 0.3        # m: standing props keep this far outside the carriageway edge
 
 const ON_ROAD := ["r1_cattle_grid", "r1_ford_slab_4m"]   # crossing structures, flush, on the road by design
