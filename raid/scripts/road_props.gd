@@ -398,6 +398,16 @@ static func _verge(ctx: Dictionary, pls: Array) -> void:
 						pls.append(_run(tv, r.id, s2 + 2.0, 1.0, side, off, 0.0, "grass"))
 				s2 += 4.0
 
+## Cost group of a piece id: "structure", "crumble", "gravel" or "grass" (chunks carry it as meta "group").
+static func group_of(id: String) -> String:
+	if id.begins_with("r1_edge_crumble"): return "crumble"
+	if id.begins_with("r1_gravel_scatter"): return "gravel"
+	if id.begins_with("r1_grass"): return "grass"
+	return "structure"
+
+static func _tag(chunks: Array, group: String) -> void:
+	for c in chunks: (c as Node).set_meta("group", group)
+
 # ------------------------------------------------------------------ build
 ## Builds the draped props under a new "Roadside" node (sibling of "Roads") and merges them per 32 m chunk
 ## (structure and dressing separately, so the dressing can be distance-culled). Report for build_result.
@@ -426,8 +436,18 @@ static func build(world: Node3D, gen, map_name: String) -> Dictionary:
 				else: t1 += m.surface_get_array_index_len(s) / 3
 		if DRESSING.has(pl.id): dressing.append(pc)
 		else: structure.append(pc)
+		pc.set_meta("group", group_of(pl.id))
 	var ms := Batch.merge(root, structure, {"lod_ranges": LOD_RANGES, "source": "free"})
-	var md := Batch.merge(root, dressing, {"lod_ranges": LOD_RANGES, "source": "free"})
+	_tag(ms.chunks, "structure")
+	var md := {"chunks": [], "surfaces_after": 0}
+	for g in ["crumble", "gravel", "grass"]:   # merged per kind so the bench can attribute their cost
+		var part := []
+		for pc in dressing:
+			if pc.get_meta("group") == g: part.append(pc)
+		if part.is_empty(): continue
+		var m := Batch.merge(root, part, {"lod_ranges": LOD_RANGES, "source": "free"})
+		_tag(m.chunks, g)
+		md.chunks += m.chunks; md.surfaces_after += m.surfaces_after
 	if DRESS_CULL > 0.0:
 		for c in md.chunks:
 			var mi := c as MeshInstance3D
