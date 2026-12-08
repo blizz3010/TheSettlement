@@ -330,32 +330,12 @@ static func build(world: Node3D, gen, map_name: String) -> Dictionary:
 	var dirt := build_dirt(src, gen, roads)
 	var merged := Batch.merge(root, built.pieces + dirt.pieces, {"lod_ranges": LOD_RANGES, "source": "free"})
 	src.queue_free()  # the empty 8 m piece nodes: the merged chunks are all that stays
-	_cheap_far_materials(merged.chunks)
 	var val := validate(gen, roads); var lay := validate_layout(gen)
 	if not val.ok or not lay.ok: push_warning("road_wild: %s fails road validation (see build_result.roads)" % map_name)
 	return {"roads": roads.size(), "length_m": built.length, "pieces": built.pieces.size() + dirt.pieces.size(), "chunks": merged.chunks.size(),
 		"dirt": {"pieces": dirt.pieces.size(), "counts": dirt.counts, "tris_lod0": dirt.tris_lod0, "tris_lod1": dirt.tris_lod1},
 		"surfaces_before": merged.surfaces_before, "surfaces_after": merged.surfaces_after, "no_shadow_surfaces": merged.no_shadow_surfaces,
 		"tris_lod0": built.tris_lod0 + dirt.tris_lod0, "ribbon_tris_lod0": built.tris_lod0, "materials": mats.keys(), "validation": val, "layout": lay, "graded": not gen.road_grade.is_empty()}
-
-## Past LOD0 a road surface is small on screen: its LOD1 chunks use a cheaper material (no normal map, no ORM maps, no shadow
-## receive; ~45% of the road fill on the T). One duplicate per source material, so the chunks still batch.
-static func _cheap_far_materials(chunks: Array) -> void:
-	var cache := {}
-	for c in chunks:
-		var mi := c as MeshInstance3D
-		if mi.visibility_range_begin <= 0.0: continue
-		var m := mi.mesh as ArrayMesh
-		for si in m.get_surface_count():
-			var mat := m.surface_get_material(si)
-			if not (mat is BaseMaterial3D): continue
-			if not cache.has(mat):
-				var d := (mat as BaseMaterial3D).duplicate() as BaseMaterial3D
-				d.normal_enabled = false; d.ao_enabled = false
-				d.roughness_texture = null; d.metallic_texture = null
-				d.disable_receive_shadows = true
-				cache[mat] = d
-			m.surface_set_material(si, cache[mat])
 
 # ------------------------------------------------------------------ validators (asserted since the grading PR)
 ## Per road: length, corner fillets, U-turns, longitudinal grade over 4 m on the exact terrain triangles, cross grade
