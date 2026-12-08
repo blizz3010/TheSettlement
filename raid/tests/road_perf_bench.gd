@@ -9,6 +9,8 @@ extends SceneTree
 ##   roads material probes (reset between states): prio (render_priority -10: drawn before the terrain), nonormal, noorm,
 ##            vtx (per-vertex shading), noshrecv (no shadow receive), unshaded
 ##   roadside material probes: rprio, rvtx, rnoshrecv
+##   surface hides (a discard shader on every surface of that material, so only the vertex work is left): m:CT_Dirt_Relay,
+##            r:CT_GrassCards (roads / roadside). resource names as in the glTFs
 ## "none" = noroads+noroadside. Prints R1_PERF {...} with per view/state median ms, draw calls, primitives, and texture memory.
 const R1 := preload("res://raid/tests/road_r1_bench.gd")
 const DRESS := ["crumble", "gravel", "grass"]
@@ -22,6 +24,15 @@ func place(cam: Camera3D, scene, v: String) -> void:
 		at.y += scene.generator.height_at(Vector2(at.x, at.z)); to.y += scene.generator.height_at(Vector2(to.x, to.z))
 	cam.position = at; cam.fov = R1.VIEWS[v][2]
 	cam.look_at(to, Vector3.FORWARD if v.begins_with("overhead") else Vector3.UP)
+
+## Process CPU seconds (user+system, all threads: llvmpipe rasterises on worker threads) from /proc: far less sensitive to
+## other jobs on the box than wall time, which is what this bench's "ms" column is.
+func _cpu() -> float:
+	var out := []
+	if OS.execute("cat", ["/proc/%d/stat" % OS.get_process_id()], out) != 0 or out.is_empty(): return 0.0
+	var line: String = out[0]
+	var parts := line.substr(line.rfind(")") + 2).split(" ")   # field 3 (state) is parts[0]
+	return (float(parts[11]) + float(parts[12])) / 100.0
 
 func _initialize():
 	call_deferred("run")
@@ -38,6 +49,21 @@ func _mats(node: Node) -> Array:
 	return out
 
 var _saved := {}   # material -> {prop: value}
+var _ovr := []     # [MeshInstance3D, surface] with a discard override
+var _discard: ShaderMaterial
+
+func _hide_mats(node: Node, ops: Array, pre: String) -> void:
+	if node == null: return
+	if _discard == null:
+		_discard = ShaderMaterial.new(); _discard.shader = Shader.new()
+		_discard.shader.code = "shader_type spatial; void fragment() { discard; }"
+	for mi in node.find_children("*", "MeshInstance3D", true, false):
+		var m: Mesh = (mi as MeshInstance3D).mesh
+		if m == null: continue
+		for sf in m.get_surface_count():
+			var mat := m.surface_get_material(sf)
+			if mat != null and ops.has(pre + mat.resource_name):
+				(mi as MeshInstance3D).set_surface_override_material(sf, _discard); _ovr.append([mi, sf])
 func _probe(mats: Array, ops: Array, pre: String) -> void:
 	for m in mats:
 		var b := m as BaseMaterial3D
@@ -54,6 +80,8 @@ func _probe(mats: Array, ops: Array, pre: String) -> void:
 		if ops.has(pre + "unshaded"): b.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
 func _reset() -> void:
+	for o in _ovr: (o[0] as MeshInstance3D).set_surface_override_material(o[1], null)
+	_ovr.clear()
 	for b in _saved:
 		var m := b as BaseMaterial3D; var d: Dictionary = _saved[b]
 		m.render_priority = d.render_priority; m.normal_enabled = d.normal_enabled; m.shading_mode = d.shading_mode
@@ -90,7 +118,7 @@ func run():
 	var rows := {}
 	for v in views:
 		place(cam, scene, v)
-		for st in states: rows["%s__%s" % [v, st]] = {"ms": [], "draw_calls": 0, "primitives": 0}
+		for st in states: rows["%s__%s" % [v, st]] = {"ms": [], "cpu": [], "draw_calls": 0, "primitives": 0}
 		for r in env_i("R1_ROUNDS", 3):
 			for st in states:
 				var ops: Array = [] if st == "all" else (["noroads", "noroadside"] if st == "none" else Array(st.split("+")))
@@ -101,17 +129,22 @@ func run():
 					var hide: bool = ops.has("no" + g) or (ops.has("nodressing") and DRESS.has(g))
 					for c in groups[g]: (c as Node3D).visible = not hide
 				_probe(road_mats, ops, ""); _probe(side_mats, ops, "r")
+				_hide_mats(roads, ops, "m:"); _hide_mats(roadside, ops, "r:")
 				for i in 5: await process_frame
-				var t := Time.get_ticks_usec()
+				var t := Time.get_ticks_usec(); var c0 := _cpu()
 				for i in frames: await process_frame
 				var row: Dictionary = rows["%s__%s" % [v, st]]
 				row.ms.append((Time.get_ticks_usec() - t) / 1000.0 / frames)
+				row.cpu.append((_cpu() - c0) * 1000.0 / frames)
 				row.draw_calls = RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)
 				row.primitives = RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)
 	for k in rows:
 		var ms: Array = rows[k].ms; ms.sort()
 		rows[k]["ms_median"] = snappedf(ms[ms.size() / 2], 0.01)
 		rows[k].ms = ms.map(func(x): return snappedf(x, 0.01))
+		var cp: Array = rows[k].cpu; cp.sort()
+		rows[k]["cpu_median"] = snappedf(cp[cp.size() / 2], 0.1)
+		rows[k].cpu = cp.map(func(x): return snappedf(x, 0.1))
 	var rs: Dictionary = scene.build_result.get("roadside", {})
 	var res := {"frames": frames, "states": Array(states), "rows": rows, "ready_ms": ready_ms,
 		"texture_mem_mb": snappedf(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TEXTURE_MEM_USED) / 1048576.0, 0.1),

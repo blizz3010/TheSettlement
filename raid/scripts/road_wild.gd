@@ -53,6 +53,8 @@ const T_LIFT := 0.075              # T junction asphalt 1.5 cm over the spine ri
 const SHOULDER_LIFT := 0.05        # gravel shoulder top just under the ribbon edge
 const SKIRT_DROP := 0.10           # edge skirt where the ribbon edge stands this far over the terrain 0.5 m out
 const SHOULDER_SPAN := 16.0        # shoulders this far along the spine each side of the T (and past the paved end)
+const GRID_S := 24.0               # d2_east station of the cattle grid (from the turnaround disc centre; the disc ends at 12 m)
+const GRID_LEN := 4.0              # the grid's run (r1_cattle_grid_6m4, z 0..4); the road under it is cut, fades on both sides
 const T_ARM := 5.25
 const Y_ARM := 9.0
 const Y_STEM := 6.0
@@ -91,7 +93,7 @@ static func spec_for(map_name: String, config) -> Array:
 	var h := (fork - Vector2(-40, 26)).normalized()
 	var tc := Vector2(100, -56)
 	out.append({"id": "d2_east", "class": "dirt", "kind": "d2", "width": D2_WIDTH, "fillet": DIRT_FILLET, "lift": DIRT_LIFT,
-		"trim": [0.0, 0.0], "clear_half": 4.0,
+		"trim": [0.0, 0.0], "clear_half": 4.0, "grid_s": GRID_S,
 		"points": [tc, Vector2(84, -55), Vector2(35, -52), Vector2(32, 16), fork + y_branch(h, -1.0) * 14.0, fork,
 			Vector2(-40, 26), Vector2(-83, 22), (t.p as Vector2) + tn * 14.0, t.p],
 		"start": {"kind": "turnaround", "at": tc}, "end": {"kind": "t", "at": t.p, "side": tn},
@@ -703,7 +705,8 @@ static func _lift(pl: Dictionary, z: float) -> float:
 ## Where every dirt piece goes: {lines: {road id: line}, placements: [placement]}. Deterministic (no randomness).
 static func dirt_layout(gen, roads: Array) -> Dictionary:
 	var lines := {}; var pls := []
-	if not roads.any(func(r): return r.class == "dirt"): return {"lines": lines, "placements": pls}
+	var grid_sites := []   # {road, s}: a 4 m cattle grid between two fades (the grid itself is a roadside prop)
+	if not roads.any(func(r): return r.class == "dirt"): return {"lines": lines, "placements": pls, "grid_sites": grid_sites}
 	var spine: Dictionary = roads[0]
 	for r in roads:
 		if r.class == "paved": lines[r.id] = _line(r)
@@ -742,6 +745,11 @@ static func dirt_layout(gen, roads: Array) -> Dictionary:
 		if r.has("bay"):
 			var bp := _pl_run("r1_passing_bay_d1_12m", r.id, r.bay.s, 1.0); bp.mirror = float(r.bay.side) < 0.0
 			pls.append(bp); cuts.append([float(r.bay.s), float(r.bay.s) + 12.0])
+		if r.has("grid_s"):   # ruts fade to flat D2 on each side of the grid; nothing under the grid's own 4 m
+			var gs := float(r.grid_s)
+			pls.append(_pl_run(fade, r.id, gs - 4.0, 1.0))
+			pls.append(_pl_run(fade, r.id, gs + GRID_LEN + 4.0, -1.0))
+			cuts.append([gs - 4.0, gs + GRID_LEN + 4.0]); grid_sites.append({"road": r.id, "s": gs})
 		var free := [[lo, hi]]
 		for c in cuts:
 			var nf := []
@@ -825,7 +833,7 @@ static func dirt_layout(gen, roads: Array) -> Dictionary:
 						sk.mirror = side < 0.0; sk.lat = side * half; sk.lift = lift; sk.edge = side * half
 						pls.append(sk)
 			s += 4.0
-	return {"lines": lines, "placements": pls}
+	return {"lines": lines, "placements": pls, "grid_sites": grid_sites}
 
 ## Render meshes of a piece by LOD: {0: [[arrays, material], ...], 1: [...]} (cached per build).
 static func _piece_src(cache: Dictionary, id: String) -> Dictionary:
@@ -859,7 +867,9 @@ static func piece_snaps(id: String) -> Dictionary:
 static func _drape(into: Node3D, gen, src: Dictionary, pl: Dictionary, lines: Dictionary, name: String) -> Node3D:
 	var o := _frame(pl, lines, 0.0, 0.0)
 	var ow: Vector2 = o[0]
-	var origin := Vector3(ow.x, mesh_height(gen, o[3]), ow.y)
+	var plane: Array = pl.get("plane", [])   # [a, b, c]: road reference y = a + b z + c x in the piece frame (a rigid, pitched piece)
+	var has_plane := not plane.is_empty()
+	var origin := Vector3(ow.x, float(plane[0]) if has_plane else mesh_height(gen, o[3]), ow.y)
 	var piece := Node3D.new(); piece.name = name
 	into.add_child(piece); piece.position = origin
 	var mir: bool = pl.mirror
@@ -909,7 +919,8 @@ static func _drape(into: Node3D, gen, src: Dictionary, pl: Dictionary, lines: Di
 						ex = nn * (sg * msg); ez = t * sg
 					hp = (c + nn * edge) if has_edge else w
 				var y := NAN
-				if hw > 0:
+				if has_plane: y = float(plane[0]) + float(plane[1]) * v.z + float(plane[2]) * v.x
+				elif hw > 0:
 					var hx := hp.x * 0.5; var hz := hp.y * 0.5
 					var cx := floori(hx); var cz := floori(hz)
 					var ix := cx * 2 + hh; var iz := cz * 2 + hh
@@ -928,6 +939,7 @@ static func _drape(into: Node3D, gen, src: Dictionary, pl: Dictionary, lines: Di
 					lift = lerpf(ramp[3], ramp[4], clampf((float(ramp[0]) * v.z - float(ramp[1])) / (float(ramp[2]) - float(ramp[1])), 0.0, 1.0))
 				V2[i] = Vector3(w.x - origin.x, y + v.y + lift - origin.y, w.y - origin.z)
 				var nr := N[i]
+				if has_plane: nr = Vector3(nr.x - float(plane[2]) * nr.y, nr.y, nr.z - float(plane[1]) * nr.y).normalized()
 				N2[i] = Vector3(ex.x * nr.x + ez.x * nr.z, nr.y, ex.y * nr.x + ez.y * nr.z)
 				var tx := TG[i * 4]; var tz := TG[i * 4 + 2]
 				T2[i * 4] = ex.x * tx + ez.x * tz; T2[i * 4 + 1] = TG[i * 4 + 1]; T2[i * 4 + 2] = ex.y * tx + ez.y * tz
@@ -981,6 +993,10 @@ static func dirt_seams(lay: Dictionary) -> Dictionary:
 			if pl.id == "r1_junction_paved_dirt_t" and sn != "snap_south": continue  # east / west lie on the ribbon
 			var v: Vector3 = snaps[pl.id][sn]
 			ends.append({"i": i, "piece": pl.id, "snap": sn, "at": _frame(pl, lay.lines, v.x, v.z)[0]})
+	for g in lay.get("grid_sites", []):   # the cattle grid's snap_start / snap_end sit on its two fades' flat ends
+		var gp := _pl_run("r1_cattle_grid_6m4", g.road, g.s, 1.0)
+		ends.append({"i": 1000000, "piece": "r1_cattle_grid_6m4", "snap": "snap_start", "at": _frame(gp, lay.lines, 0.0, 0.0)[0]})
+		ends.append({"i": 1000001, "piece": "r1_cattle_grid_6m4", "snap": "snap_end", "at": _frame(gp, lay.lines, 0.0, GRID_LEN)[0]})
 	var pairs := []; var free := []; var worst := 0.0
 	for a in ends:
 		var bd := INF; var bb = null

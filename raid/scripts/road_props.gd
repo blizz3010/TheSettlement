@@ -5,8 +5,7 @@ extends RefCounted
 ##   guardrails   fill / drop-off sides: the terrain 6 m beyond the graded corridor is >= RAIL_DROP below the road,
 ##                over >= RAIL_MIN_RUN m. Paved: W-beam modules + flared terminals. Dirt: revised timber modules
 ##                (p3/p2_revisions) + timber end posts.
-##   culverts     longitudinal sags (the road dips into a hollow and climbs out) that keep falling on one side:
-##                headwall on the downhill side, its face looking away from the road.
+##   (culverts    dropped in the perf pass: the headwall stood on open grass with no ditch or road over it; the asset stays unused)
 ##   cattle grid  across the D2 to the bunker turnaround, before the disc (a compound boundary). On the road by design.
 ##   signs        yield + junction warning at the T, junction warning at the Y and the spawn junction, curve warnings
 ##                before curves with radius < CURVE_WARN_R, timber pointer posts at the POI approaches.
@@ -26,6 +25,7 @@ static var debug := false
 const DIR := "res://assets/city_road_kit/r1_roadside/"
 const PIECE_DIR := {
 	"r1_guardrail_timber_4m": "p3/p2_revisions/", "r1_guardrail_timber_endpost": "p3/p2_revisions/",
+	"r1_cattle_grid_6m4": "p2_cattle_grid_v2/",
 }
 
 # ---- defaults (noted in the PR)
@@ -35,10 +35,9 @@ const RAIL_MIN_RUN := 12.0        # m of contiguous drop-off for a rail run (3 m
 const RAIL_GAP := 8.0             # gaps this short inside a run are bridged
 const RAIL_OFFSET := 0.6          # rail line (local x = 0) this far outside the corridor edge
 const CORRIDOR_EXTRA := 1.0       # graded flat verge each side of the carriageway (Wild.VERGE)
-const SAG_DEPTH := 1.0            # m: a sag's rims (within +-40 m) rise this much above its bottom
-const SAG_SIDE := 0.5             # m: and the ground keeps falling on one side, 6 m out
-const CATTLE_GRID_RAISE := 0.10     # bar tops 10 cm over the D2 surface: the D2 ruts are +-3 cm and the crowned centre +4 cm, so the bars clear the dirt
-const CATTLE_GRID_S := 24.0       # d2_east station (from the turnaround disc centre; the disc ends at 12 m)
+const CATTLE_GRID := "r1_cattle_grid_6m4"   # D2 (6 m packed earth + 0.2 m beams, wing fences at the 8 m corridor edge); the 4.6 m r1_cattle_grid stays for D1 / narrow tracks
+const CATTLE_GRID_RAISE := 0.03     # m over the road reference: the grid stands between two r1_dirt_d2_fade_4m (flat D2, crown +3 cm, 0 at +-3), so it is flush at the centre
+const CATTLE_GRID_RAISE_RUTTED := 0.055   # m: what it needs on an unfaded rutted D2 (berms +5 cm, rut floors -9 cm) to clear every bar (Artie's note); not used while the fades are there
 const CURVE_R := 30.0             # delineators on curves tighter than this
 const CURVE_WARN_R := 20.0        # curve warning signs before curves tighter than this
 const DELIN_STEP := 8.0
@@ -47,10 +46,15 @@ const SIGN_OFFSET := 0.9          # sign pole this far outside the corridor edge
 const CRUMBLE_LIFT := 0.012       # decal over the asphalt (road lift + this)
 const VERGE_LIFT := 0.01
 const LOD_RANGES := [70.0]        # LOD0 -> LOD1 at 70 m, as the roads
-const DRESS_CULL := 150.0         # verge dressing (crumble, gravel, grass: ~900k of the ~1M LOD0 tris) is hidden past 150 m; LOD1 from 70 m. Structure (rails, signs, culverts) is never culled. The 330 m overhead_map review camera therefore shows no dressing
+const DRESS_LOD0 := {"crumble": 45.0, "gravel": 35.0, "grass": 30.0}   # m (from a 32 m cell's centre): LOD0 inside, LOD1 beyond
+const DRESS_CULL := {"crumble": 110.0, "gravel": 90.0, "grass": 70.0}    # m: the dressing is hidden past this (its LOD1 is still ~40% of LOD0); structure (rails, signs, grid) is never culled
+const DENS_CRUMBLE := 0.70        # share of the 2 m asphalt-edge slots that get a crumble decal
+const DENS_GRAVEL := 0.30         # share of the 4 m dirt-verge slots that get a gravel strip
+const DENS_GRASS := 0.18          # share of the 4 m slots (both sides) that get a grass edge strip ...
+const DENS_TUFT := 0.08           # ... and a tuft (the grass edge strip is 3,840 LOD0 tris, a tuft 1,440: ~75% of the dressing cost)
 const VEHICLE_CLEAR := 0.3        # m: standing props keep this far outside the carriageway edge
 
-const ON_ROAD := ["r1_cattle_grid", "r1_ford_slab_4m"]   # crossing structures, flush, on the road by design
+const ON_ROAD := ["r1_cattle_grid", "r1_cattle_grid_6m4", "r1_ford_slab_4m"]   # crossing structures, flush, on the road by design
 const DRESSING := ["r1_edge_crumble_a_2m", "r1_edge_crumble_b_2m", "r1_edge_crumble_c_2m", "r1_edge_crumble_d_2m",
 	"r1_gravel_scatter_strip_4m", "r1_gravel_scatter_a_2m", "r1_gravel_scatter_b_2m", "r1_grass_edge_4m",
 	"r1_grass_tuft_dry", "r1_grass_tuft_green", "r1_grass_tuft_tall"]
@@ -222,44 +226,30 @@ static func _guardrails(ctx: Dictionary, pls: Array) -> void:
 				pls.append(_run(endp, r.id, start, -1.0, side, rail_lat, 0.0, "rail_end"))
 				pls.append(_run(endp, r.id, end_s, 1.0, side, rail_lat, 0.0, "rail_end"))
 
-## Longitudinal sags of the road profile: local minima whose rims within +-40 m rise >= SAG_DEPTH.
-static func _sags(prof: PackedFloat64Array) -> Array:
-	var out := []
-	for i in range(4, prof.size() - 4):
-		var lo := true
-		for j in range(i - 4, i + 5):
-			if prof[j] < prof[i] - 1e-6: lo = false
-		if not lo: continue
-		var rl := prof[i]; var rr := prof[i]
-		for j in range(maxi(0, i - 40), i): rl = maxf(rl, prof[j])
-		for j in range(i + 1, mini(prof.size(), i + 41)): rr = maxf(rr, prof[j])
-		if minf(rl, rr) - prof[i] >= SAG_DEPTH:
-			if not out.is_empty() and i - int(out[-1]) < 30: continue
-			out.append(i)
-	return out
-
+## Crossing structures. (The R1 culvert headwalls are dropped: the spine's longitudinal sags are plain grass with no ditch or
+## road over them - nothing for the headwall to drain - so they floated; terrain shaping is not this module's job.)
 static func _crossings(ctx: Dictionary, pls: Array) -> void:
+	# cattle grid across d2_east before the bunker turnaround: rigid, pitched to the road plane, between two fades
 	for r in ctx.roads:
+		if not r.has("grid_s"): continue
 		var ln: Dictionary = ctx.lines[r.id]
-		var prof: PackedFloat64Array = ctx.an[r.id].profile
-		var ch := _corridor_half(r)
-		for i in _sags(prof):
-			var dl: float = ctx.an[r.id].drops[1.0][i]; var dr: float = ctx.an[r.id].drops[-1.0][i]
-			var side := 1.0 if dl >= dr else -1.0
-			if maxf(dl, dr) < SAG_SIDE: continue
-			if not _side_clear(ctx, r, float(i), side, ch + 2.0, 6.0): continue
-			# headwall: snap_outlet (origin) on the wall face, +Z = the face, looking away from the road
-			var a := _at_s(ln, float(i))
-			var nn: Vector2 = (a[1] as Vector2).orthogonal()
-			var at: Vector2 = (a[0] as Vector2) + nn * (side * (ch + 3.0))
-			var pl := _rigid("r1_culvert_headwall", r.id, at, nn * side, -0.15, "culvert")
-			pl.side = side
-			pls.append(pl)
-	# cattle grid across d2_east before the bunker turnaround
-	if ctx.by_id.has("d2_east"):
-		var r: Dictionary = ctx.by_id.d2_east
-		var pl := _run("r1_cattle_grid", "d2_east", CATTLE_GRID_S, 1.0, 1.0, 0.0, float(r.lift) + CATTLE_GRID_RAISE, "cattle_grid")
+		var gs := float(r.grid_s)
+		var a0 := _at_s(ln, gs); var a1 := _at_s(ln, gs + Wild.GRID_LEN)
+		var ez: Vector2 = ((a1[0] as Vector2) - (a0[0] as Vector2)).normalized()
+		var pl := _rigid(CATTLE_GRID, r.id, a0[0], ez, CATTLE_GRID_RAISE, "cattle_grid")
+		pl.plane = grid_plane(ctx.gen, pl, ctx.lines)
 		pls.append(pl)
+
+## Least-squares plane y = a + b z + c x of the road reference (terrain + DIRT_LIFT) under a rigid grid: 3 x 3 samples over the
+## 4 m run and +-3 m across. Returns [a, b, c] in the piece frame.
+static func grid_plane(gen, pl: Dictionary, lines: Dictionary) -> Array:
+	var sh := 0.0; var sz := 0.0; var sx := 0.0; var zz := 0.0; var xx := 0.0
+	for xi in [-3.0, 0.0, 3.0]:
+		for zi in [0.0, 2.0, 4.0]:
+			var h := Wild.mesh_height(gen, Wild._frame(pl, lines, xi, zi)[0]) + Wild.DIRT_LIFT
+			sh += h; sz += (zi - 2.0) * h; sx += xi * h; zz += (zi - 2.0) * (zi - 2.0); xx += xi * xi
+	var b := sz / zz; var c := sx / xx
+	return [sh / 9.0 - b * 2.0, b, c]
 
 ## A standing sign at station s on `side`, `off` m outside the corridor edge. `face` -1: the plate looks back toward
 ## lower s (traffic driving +s sees it); +1: it looks toward higher s.
@@ -374,7 +364,7 @@ static func _verge(ctx: Dictionary, pls: Array) -> void:
 					for sh in shoulders:
 						if sh[0] == r.id and s + 2.0 > sh[1] - 0.1 and s < sh[2] + 0.1: ok = false
 					if ok and not _side_clear(ctx, r, s + 1.0, side, _paved_edge(r), 2.0): ok = false
-					if ok and _h(int(s), int(side) + 3, 11) < 0.8:
+					if ok and _h(int(s), int(side) + 3, 11) < DENS_CRUMBLE:
 						var v: String = ["a", "b", "c", "d"][int(_h(int(s), int(side) + 3, 5) * 3.999)]
 						pls.append(_run("r1_edge_crumble_%s_2m" % v, r.id, s, 1.0, side, _paved_edge(r), float(r.lift) + CRUMBLE_LIFT, "crumble"))
 					s += 2.0
@@ -382,7 +372,7 @@ static func _verge(ctx: Dictionary, pls: Array) -> void:
 			else:
 				var s := 6.0
 				while s + 4.0 <= L - 6.0:
-					if _side_clear(ctx, r, s + 2.0, side, ch, 3.0) and _h(int(s), int(side) + 3, 21) < 0.45:
+					if _side_clear(ctx, r, s + 2.0, side, ch, 3.0) and not _near_grid(r, s, s + 4.0) and _h(int(s), int(side) + 3, 21) < DENS_GRAVEL:
 						pls.append(_run("r1_gravel_scatter_strip_4m", r.id, s, 1.0, side, float(r.width) * 0.5 + 0.3, VERGE_LIFT, "gravel"))
 					s += 4.0
 			# --- both: grass edge strips and tufts outside the corridor
@@ -390,13 +380,19 @@ static func _verge(ctx: Dictionary, pls: Array) -> void:
 			while s2 + 4.0 <= L - 4.0:
 				var hv := _h(int(s2), int(side) + 3, 31 + r.id.length())
 				if _side_clear(ctx, r, s2 + 2.0, side, ch + 1.5, 3.0):
-					if hv < 0.30:
+					if hv < DENS_GRASS:
 						pls.append(_run("r1_grass_edge_4m", r.id, s2, 1.0, side, ch + 0.6, VERGE_LIFT, "grass"))
-					elif hv < 0.45:
+					elif hv < DENS_GRASS + DENS_TUFT:
 						var tv: String = ["r1_grass_tuft_dry", "r1_grass_tuft_green", "r1_grass_tuft_tall"][int(_h(int(s2), int(side) + 3, 41) * 2.999)]
 						var off := ch + 1.0 + 1.2 * _h(int(s2), int(side) + 3, 51)
 						pls.append(_run(tv, r.id, s2 + 2.0, 1.0, side, off, 0.0, "grass"))
 				s2 += 4.0
+
+## True if the station span [s0, s1] of `r` is within 1 m of its cattle grid (its wing bays stand where a gravel strip would lie).
+static func _near_grid(r: Dictionary, s0: float, s1: float) -> bool:
+	if not r.has("grid_s"): return false
+	var gs := float(r.grid_s)
+	return s1 > gs - 1.0 and s0 < gs + Wild.GRID_LEN + 1.0
 
 ## Cost group of a piece id: "structure", "crumble", "gravel" or "grass" (chunks carry it as meta "group").
 static func group_of(id: String) -> String:
@@ -404,6 +400,21 @@ static func group_of(id: String) -> String:
 	if id.begins_with("r1_gravel_scatter"): return "gravel"
 	if id.begins_with("r1_grass"): return "grass"
 	return "structure"
+
+## Dressing lies on the ground and its shadows would only be the trees' on grass cards / decals: no shadow receive (a
+## per-fragment cascade lookup; ~45% of the dressing's cost). One duplicate per source material, so the chunks still batch.
+static func _no_shadow_receive(chunks: Array) -> void:
+	var cache := {}
+	for c in chunks:
+		var m := (c as MeshInstance3D).mesh as ArrayMesh
+		for si in m.get_surface_count():
+			var mat := m.surface_get_material(si)
+			if not (mat is BaseMaterial3D): continue
+			if not cache.has(mat):
+				var d := (mat as BaseMaterial3D).duplicate() as BaseMaterial3D
+				d.disable_receive_shadows = true
+				cache[mat] = d
+			m.surface_set_material(si, cache[mat])
 
 static func _tag(chunks: Array, group: String) -> void:
 	for c in chunks: (c as Node).set_meta("group", group)
@@ -440,18 +451,18 @@ static func build(world: Node3D, gen, map_name: String) -> Dictionary:
 	var ms := Batch.merge(root, structure, {"lod_ranges": LOD_RANGES, "source": "free"})
 	_tag(ms.chunks, "structure")
 	var md := {"chunks": [], "surfaces_after": 0}
-	for g in ["crumble", "gravel", "grass"]:   # merged per kind so the bench can attribute their cost
+	for g in ["crumble", "gravel", "grass"]:   # merged per kind: own LOD / cull range, and the bench can attribute their cost
 		var part := []
 		for pc in dressing:
 			if pc.get_meta("group") == g: part.append(pc)
 		if part.is_empty(): continue
-		var m := Batch.merge(root, part, {"lod_ranges": LOD_RANGES, "source": "free"})
+		var m := Batch.merge(root, part, {"lod_ranges": [DRESS_LOD0[g]], "source": "free"})
 		_tag(m.chunks, g)
-		md.chunks += m.chunks; md.surfaces_after += m.surfaces_after
-	if DRESS_CULL > 0.0:
-		for c in md.chunks:
+		for c in m.chunks:
 			var mi := c as MeshInstance3D
-			if mi.visibility_range_end == 0.0 or mi.visibility_range_end > DRESS_CULL: mi.visibility_range_end = DRESS_CULL
+			if mi.visibility_range_end == 0.0 or mi.visibility_range_end > DRESS_CULL[g]: mi.visibility_range_end = DRESS_CULL[g]
+		md.chunks += m.chunks; md.surfaces_after += m.surfaces_after
+	_no_shadow_receive(md.chunks)
 	src.queue_free()
 	return {"props": structure.size() + dressing.size(), "structure": structure.size(), "dressing": dressing.size(),
 		"counts": counts, "roles": roles, "chunks": ms.chunks.size() + md.chunks.size(),
@@ -494,7 +505,7 @@ static func _nearest_road(roads: Array, lines: Dictionary, p: Vector2) -> Array:
 ## Placement validators:
 ## - road overlap: no vertex of a standing / verge prop lies on a carriageway (cattle grid excepted: a crossing);
 ##   crumble decals lie on the asphalt edge by design and must not reach more than CRUMBLE_IN m into it;
-## - clearance: standing props (rails, signs, delineators, culvert) keep >= VEHICLE_CLEAR m outside the carriageway
+## - clearance: standing props (rails, signs, delineators) keep >= VEHICLE_CLEAR m outside the carriageway
 ##   edge, so a vehicle on the road has the full carriageway;
 ## - determinism: two layouts give identical placements.
 const CRUMBLE_IN := 0.15
@@ -508,7 +519,7 @@ static func validate(gen, roads: Array, lay: Dictionary = {}) -> Dictionary:
 		var hull := _footprint(cache, pl.id)
 		var on_road: bool = ON_ROAD.has(pl.id)
 		var crumble: bool = String(pl.id).begins_with("r1_edge_crumble")
-		var standing: bool = pl.role in ["rail", "rail_end", "sign", "sign_curve", "sign_poi", "delineator", "culvert"]
+		var standing: bool = pl.role in ["rail", "rail_end", "sign", "sign_curve", "sign_poi", "delineator"]
 		for h in hull:
 			var w := world_of(pl, lay.lines, h.x, h.y)
 			for r in roads:
