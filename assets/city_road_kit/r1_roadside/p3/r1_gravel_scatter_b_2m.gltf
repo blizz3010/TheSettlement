@@ -1,0 +1,245 @@
+{
+ "asset": {
+  "generator": "Khronos glTF Blender I/O v4.2.83",
+  "version": "2.0"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "name": "Scene",
+   "nodes": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "name": "r1_gravel_scatter_b_2m_LOD1"
+  },
+  {
+   "mesh": 1,
+   "name": "r1_gravel_scatter_b_2m_LOD0"
+  },
+  {
+   "name": "snap_base"
+  }
+ ],
+ "materials": [
+  {
+   "name": "CT_Gravel",
+   "normalTexture": {
+    "index": 0
+   },
+   "occlusionTexture": {
+    "index": 1
+   },
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 2
+    },
+    "metallicRoughnessTexture": {
+     "index": 1
+    }
+   }
+  }
+ ],
+ "meshes": [
+  {
+   "name": "r1_gravel_scatter_b_2m_LOD1",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    }
+   ]
+  },
+  {
+   "name": "r1_gravel_scatter_b_2m_LOD0",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 4,
+      "NORMAL": 5,
+      "TEXCOORD_0": 6
+     },
+     "indices": 7,
+     "material": 0
+    }
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "sampler": 0,
+   "source": 0
+  },
+  {
+   "sampler": 0,
+   "source": 1
+  },
+  {
+   "sampler": 0,
+   "source": 2
+  }
+ ],
+ "images": [
+  {
+   "mimeType": "image/jpeg",
+   "name": "ct_gravel_normal",
+   "uri": "../../textures/ct_gravel_normal.jpg"
+  },
+  {
+   "mimeType": "image/jpeg",
+   "name": "ct_gravel_orm",
+   "uri": "../../textures/ct_gravel_orm.jpg"
+  },
+  {
+   "mimeType": "image/jpeg",
+   "name": "ct_gravel_base",
+   "uri": "../../textures/ct_gravel_base.jpg"
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 2639,
+   "max": [
+    1.0640337467193604,
+    0.04945167899131775,
+    0.9820846319198608
+   ],
+   "min": [
+    -1.21122145652771,
+    -0.02150607481598854,
+    -0.9543625712394714
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 2639,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 2639,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 4995,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5126,
+   "count": 4749,
+   "max": [
+    1.0704498291015625,
+    0.051141515374183655,
+    0.9841764569282532
+   ],
+   "min": [
+    -1.3038939237594604,
+    -0.02150607481598854,
+    -1.002689242362976
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 4749,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5126,
+   "count": 4749,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5123,
+   "count": 10206,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteLength": 31668,
+   "byteOffset": 0,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 31668,
+   "byteOffset": 31668,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 21112,
+   "byteOffset": 63336,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 9990,
+   "byteOffset": 84448,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 56988,
+   "byteOffset": 94440,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 56988,
+   "byteOffset": 151428,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 37992,
+   "byteOffset": 208416,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 20412,
+   "byteOffset": 246408,
+   "target": 34963
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 266820,
+   "uri": "r1_gravel_scatter_b_2m.bin"
+  }
+ ],
+ "extensionsUsed": [
+  "KHR_node_visibility"
+ ]
+}

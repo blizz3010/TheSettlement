@@ -1,0 +1,507 @@
+{
+ "asset": {
+  "generator": "Khronos glTF Blender I/O v4.2.83",
+  "version": "2.0"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "name": "Scene",
+   "nodes": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "name": "r1_guardrail_wbeam_rust_4m_LOD1"
+  },
+  {
+   "mesh": 1,
+   "name": "r1_guardrail_wbeam_rust_4m_LOD0"
+  },
+  {
+   "mesh": 2,
+   "name": "r1_guardrail_wbeam_rust_4m_col",
+   "extensions": {
+    "KHR_node_visibility": {
+     "visible": false
+    }
+   }
+  },
+  {
+   "name": "snap_start",
+   "rotation": [
+    0,
+    -1,
+    0,
+    4.371138828673793e-08
+   ]
+  },
+  {
+   "name": "snap_end",
+   "translation": [
+    0,
+    0,
+    4
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "CT_Steel_Rust",
+   "normalTexture": {
+    "index": 0
+   },
+   "occlusionTexture": {
+    "index": 1
+   },
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 2
+    },
+    "metallicRoughnessTexture": {
+     "index": 1
+    }
+   }
+  },
+  {
+   "name": "CT_Timber",
+   "normalTexture": {
+    "index": 3,
+    "scale": 0.800000011920929
+   },
+   "occlusionTexture": {
+    "index": 4
+   },
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 5
+    },
+    "metallicRoughnessTexture": {
+     "index": 4
+    }
+   }
+  }
+ ],
+ "meshes": [
+  {
+   "name": "r1_guardrail_wbeam_rust_4m_LOD1",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    },
+    {
+     "attributes": {
+      "POSITION": 4,
+      "NORMAL": 5,
+      "TEXCOORD_0": 6
+     },
+     "indices": 7,
+     "material": 1
+    }
+   ]
+  },
+  {
+   "name": "r1_guardrail_wbeam_rust_4m_LOD0",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 8,
+      "NORMAL": 9,
+      "TEXCOORD_0": 10
+     },
+     "indices": 11,
+     "material": 0
+    },
+    {
+     "attributes": {
+      "POSITION": 12,
+      "NORMAL": 13,
+      "TEXCOORD_0": 14
+     },
+     "indices": 15,
+     "material": 1
+    }
+   ]
+  },
+  {
+   "name": "r1_guardrail_wbeam_rust_4m_col",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 16,
+      "NORMAL": 17
+     },
+     "indices": 18
+    }
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "sampler": 0,
+   "source": 0
+  },
+  {
+   "sampler": 0,
+   "source": 1
+  },
+  {
+   "sampler": 0,
+   "source": 2
+  },
+  {
+   "sampler": 0,
+   "source": 3
+  },
+  {
+   "sampler": 0,
+   "source": 4
+  },
+  {
+   "sampler": 0,
+   "source": 5
+  }
+ ],
+ "images": [
+  {
+   "mimeType": "image/jpeg",
+   "name": "ct_steel_galv_normal",
+   "uri": "../../textures/ct_steel_galv_normal.jpg"
+  },
+  {
+   "mimeType": "image/jpeg",
+   "name": "ct_steel_rust_orm",
+   "uri": "../../textures/ct_steel_rust_orm.jpg"
+  },
+  {
+   "mimeType": "image/jpeg",
+   "name": "ct_steel_rust_base",
+   "uri": "../../textures/ct_steel_rust_base.jpg"
+  },
+  {
+   "mimeType": "image/jpeg",
+   "name": "ct_timber_normal",
+   "uri": "../../textures/ct_timber_normal.jpg"
+  },
+  {
+   "mimeType": "image/jpeg",
+   "name": "ct_timber_orm",
+   "uri": "../../textures/ct_timber_orm.jpg"
+  },
+  {
+   "mimeType": "image/jpeg",
+   "name": "ct_timber_base",
+   "uri": "../../textures/ct_timber_base.jpg"
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 956,
+   "max": [
+    0.3179999887943268,
+    0.7799999713897705,
+    4
+   ],
+   "min": [
+    -0.09399999678134918,
+    -0.3499999940395355,
+    -0.05000000074505806
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 956,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 956,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 2418,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5126,
+   "count": 48,
+   "max": [
+    0.15399999916553497,
+    0.7250000238418579,
+    2.049999952316284
+   ],
+   "min": [
+    0.004000000189989805,
+    0.5249999761581421,
+    -0.05000000074505806
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 48,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5126,
+   "count": 48,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5123,
+   "count": 72,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 8,
+   "componentType": 5126,
+   "count": 1670,
+   "max": [
+    0.3179999887943268,
+    0.7809575796127319,
+    4
+   ],
+   "min": [
+    -0.09399999678134918,
+    -0.3499999940395355,
+    -0.05000000074505806
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 9,
+   "componentType": 5126,
+   "count": 1670,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 10,
+   "componentType": 5126,
+   "count": 1670,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 11,
+   "componentType": 5123,
+   "count": 5736,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 12,
+   "componentType": 5126,
+   "count": 96,
+   "max": [
+    0.15399999916553497,
+    0.7250000238418579,
+    2.049999952316284
+   ],
+   "min": [
+    0.004000000189989805,
+    0.5249999761581421,
+    -0.05000000074505806
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 13,
+   "componentType": 5126,
+   "count": 96,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 14,
+   "componentType": 5126,
+   "count": 96,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 15,
+   "componentType": 5123,
+   "count": 168,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 16,
+   "componentType": 5126,
+   "count": 24,
+   "max": [
+    0.3199999928474426,
+    0.800000011920929,
+    4.059999942779541
+   ],
+   "min": [
+    -0.09000000357627869,
+    0,
+    -0.05999999865889549
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 17,
+   "componentType": 5126,
+   "count": 24,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 18,
+   "componentType": 5123,
+   "count": 36,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteLength": 11472,
+   "byteOffset": 0,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 11472,
+   "byteOffset": 11472,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 7648,
+   "byteOffset": 22944,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 4836,
+   "byteOffset": 30592,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 576,
+   "byteOffset": 35428,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 576,
+   "byteOffset": 36004,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 384,
+   "byteOffset": 36580,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 144,
+   "byteOffset": 36964,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 20040,
+   "byteOffset": 37108,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 20040,
+   "byteOffset": 57148,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 13360,
+   "byteOffset": 77188,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 11472,
+   "byteOffset": 90548,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1152,
+   "byteOffset": 102020,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1152,
+   "byteOffset": 103172,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 768,
+   "byteOffset": 104324,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 336,
+   "byteOffset": 105092,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 288,
+   "byteOffset": 105428,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 288,
+   "byteOffset": 105716,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 72,
+   "byteOffset": 106004,
+   "target": 34963
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 106076,
+   "uri": "r1_guardrail_wbeam_rust_4m.bin"
+  }
+ ],
+ "extensionsUsed": [
+  "KHR_node_visibility"
+ ]
+}

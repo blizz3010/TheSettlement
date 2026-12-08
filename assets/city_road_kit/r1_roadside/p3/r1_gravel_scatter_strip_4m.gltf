@@ -1,0 +1,260 @@
+{
+ "asset": {
+  "generator": "Khronos glTF Blender I/O v4.2.83",
+  "version": "2.0"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "name": "Scene",
+   "nodes": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "name": "r1_gravel_scatter_strip_4m_LOD1"
+  },
+  {
+   "mesh": 1,
+   "name": "r1_gravel_scatter_strip_4m_LOD0"
+  },
+  {
+   "name": "snap_start",
+   "rotation": [
+    0,
+    -1,
+    0,
+    4.371138828673793e-08
+   ]
+  },
+  {
+   "name": "snap_end",
+   "translation": [
+    0,
+    0,
+    4
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "CT_Gravel",
+   "normalTexture": {
+    "index": 0
+   },
+   "occlusionTexture": {
+    "index": 1
+   },
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 2
+    },
+    "metallicRoughnessTexture": {
+     "index": 1
+    }
+   }
+  }
+ ],
+ "meshes": [
+  {
+   "name": "r1_gravel_scatter_strip_4m_LOD1",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    }
+   ]
+  },
+  {
+   "name": "r1_gravel_scatter_strip_4m_LOD0",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 4,
+      "NORMAL": 5,
+      "TEXCOORD_0": 6
+     },
+     "indices": 7,
+     "material": 0
+    }
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "sampler": 0,
+   "source": 0
+  },
+  {
+   "sampler": 0,
+   "source": 1
+  },
+  {
+   "sampler": 0,
+   "source": 2
+  }
+ ],
+ "images": [
+  {
+   "mimeType": "image/jpeg",
+   "name": "ct_gravel_normal",
+   "uri": "../../textures/ct_gravel_normal.jpg"
+  },
+  {
+   "mimeType": "image/jpeg",
+   "name": "ct_gravel_orm",
+   "uri": "../../textures/ct_gravel_orm.jpg"
+  },
+  {
+   "mimeType": "image/jpeg",
+   "name": "ct_gravel_base",
+   "uri": "../../textures/ct_gravel_base.jpg"
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 2844,
+   "max": [
+    1.4096990823745728,
+    0.036524124443531036,
+    4.004554748535156
+   ],
+   "min": [
+    -0.05241866409778595,
+    -0.02043731138110161,
+    0.03330869972705841
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 2844,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 2844,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 5331,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5126,
+   "count": 5613,
+   "max": [
+    1.4096990823745728,
+    0.03782104328274727,
+    3.998089075088501
+   ],
+   "min": [
+    -0.19467303156852722,
+    -0.02043731138110161,
+    -0.01134374737739563
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 5613,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5126,
+   "count": 5613,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5123,
+   "count": 11370,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteLength": 34128,
+   "byteOffset": 0,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 34128,
+   "byteOffset": 34128,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 22752,
+   "byteOffset": 68256,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 10662,
+   "byteOffset": 91008,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 67356,
+   "byteOffset": 101672,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 67356,
+   "byteOffset": 169028,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 44904,
+   "byteOffset": 236384,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 22740,
+   "byteOffset": 281288,
+   "target": 34963
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 304028,
+   "uri": "r1_gravel_scatter_strip_4m.bin"
+  }
+ ],
+ "extensionsUsed": [
+  "KHR_node_visibility"
+ ]
+}
