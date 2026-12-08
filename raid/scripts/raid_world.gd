@@ -80,6 +80,7 @@ func _ready():
 	# Road plan R1: vehicle-width roads on the wild map (draped, visual only; see road_wild.gd).
 	build_result["roads"]=preload("res://raid/scripts/road_wild.gd").build(self,generator,_map_name())
 	build_result["roadside"]=preload("res://raid/scripts/road_props.gd").build(self,generator,_map_name())  # R1 P2/P3 roadside props (own "Roadside" node)
+	build_result["vehicles"]=preload("res://raid/scripts/road_vehicles.gd").build(self,generator,_map_name())  # parked pickup / buggy + roadside wrecks (own "ParkedVehicles" node, with colliders)
 	var foliage=Node3D.new();foliage.name="SeededFoliage";add_child(foliage)
 	build_result["foliage"]=_build_foliage(foliage)
 	if not build_result.foliage.get("ok",false):_fail_generation(build_result.foliage.reason);return

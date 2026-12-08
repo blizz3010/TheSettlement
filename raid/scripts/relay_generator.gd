@@ -36,6 +36,7 @@ func _init(settings: Resource = null):
 	for pad in pads:_pad_h.append(base_height(pad.at))
 	var road_wild=preload("res://raid/scripts/road_wild.gd")
 	road_clear=road_wild.clearance_grid(map_name(),config)
+	preload("res://raid/scripts/road_vehicle_sites.gd").reserve(road_clear,map_name(),config)  # parked vehicles / wrecks: keep foliage off their footprints
 	road_grade=road_wild.grade_plan(self)
 	if height_cache:
 		_hc_half=int(config.HALF_SIZE);_hc_w=2*_hc_half+1
