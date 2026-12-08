@@ -46,12 +46,12 @@ const SIGN_OFFSET := 0.9          # sign pole this far outside the corridor edge
 const CRUMBLE_LIFT := 0.012       # decal over the asphalt (road lift + this)
 const VERGE_LIFT := 0.01
 const LOD_RANGES := [70.0]        # LOD0 -> LOD1 at 70 m, as the roads
-const DRESS_LOD0 := {"crumble": 45.0, "gravel": 35.0, "grass": 30.0}   # m (from a 32 m cell's centre): LOD0 inside, LOD1 beyond
-const DRESS_CULL := {"crumble": 110.0, "gravel": 90.0, "grass": 70.0}    # m: the dressing is hidden past this (its LOD1 is still ~40% of LOD0); structure (rails, signs, grid) is never culled
-const DENS_CRUMBLE := 0.70        # share of the 2 m asphalt-edge slots that get a crumble decal
+const DRESS_LOD0 := {"crumble": 24.0, "gravel": 32.0, "grass": 22.0}   # m (from a 32 m cell's centre): LOD0 inside, LOD1 beyond
+const DRESS_CULL := {"crumble": 60.0, "gravel": 70.0, "grass": 55.0}    # m: the dressing is hidden past this (its LOD1 is still ~40% of LOD0); structure (rails, signs, grid) is never culled
+const DENS_CRUMBLE := 0.45        # share of the 2 m asphalt-edge slots that get a crumble decal
 const DENS_GRAVEL := 0.30         # share of the 4 m dirt-verge slots that get a gravel strip
-const DENS_GRASS := 0.18          # share of the 4 m slots (both sides) that get a grass edge strip ...
-const DENS_TUFT := 0.08           # ... and a tuft (the grass edge strip is 3,840 LOD0 tris, a tuft 1,440: ~75% of the dressing cost)
+const DENS_GRASS := 0.12          # share of the 4 m slots (both sides) that get a grass edge strip ...
+const DENS_TUFT := 0.04           # ... and a tuft (the grass edge strip is 3,840 LOD0 tris, a tuft 1,440: ~75% of the dressing cost)
 const VEHICLE_CLEAR := 0.3        # m: standing props keep this far outside the carriageway edge
 
 const ON_ROAD := ["r1_cattle_grid", "r1_cattle_grid_6m4", "r1_ford_slab_4m"]   # crossing structures, flush, on the road by design
@@ -401,8 +401,9 @@ static func group_of(id: String) -> String:
 	if id.begins_with("r1_grass"): return "grass"
 	return "structure"
 
-## Dressing lies on the ground and its shadows would only be the trees' on grass cards / decals: no shadow receive (a
-## per-fragment cascade lookup; ~45% of the dressing's cost). One duplicate per source material, so the chunks still batch.
+## Dressing lies on the ground (its shadows would only be the trees' on grass cards / decals) and the rails / signs / grid are
+## thin: no shadow receive (a per-fragment cascade lookup; ~45% of the dressing's cost, ~25% of the rails'). They still cast.
+## One duplicate per source material, so the chunks still batch.
 static func _no_shadow_receive(chunks: Array) -> void:
 	var cache := {}
 	for c in chunks:
@@ -450,6 +451,7 @@ static func build(world: Node3D, gen, map_name: String) -> Dictionary:
 		pc.set_meta("group", group_of(pl.id))
 	var ms := Batch.merge(root, structure, {"lod_ranges": LOD_RANGES, "source": "free"})
 	_tag(ms.chunks, "structure")
+	_no_shadow_receive(ms.chunks)
 	var md := {"chunks": [], "surfaces_after": 0}
 	for g in ["crumble", "gravel", "grass"]:   # merged per kind: own LOD / cull range, and the bench can attribute their cost
 		var part := []

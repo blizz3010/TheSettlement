@@ -129,6 +129,18 @@ func run():
 			for j in [Vector2(-90, 100), Vector2(-120, 18), Vector2(-8, 20)]:
 				if w.distance_to(j) < 45.0: near_j += 1; break
 	ok(near_j >= 6, "junction signs within 45 m of the spawn junction, the T and the Y (%d)" % near_j)
+	# ---- texture imports: every R1 texture is VRAM-compressed with mipmaps (the perf pass: 78 MB lossless no-mip -> ~19 MB)
+	var tdir := "res://assets/city_road_kit/textures/"
+	var n_tex := 0; var bad_tex := []
+	for f in DirAccess.get_files_at(tdir):
+		if not f.ends_with(".import"): continue
+		var cf := ConfigFile.new()
+		if cf.load(tdir + f) != OK: bad_tex.append(f); continue
+		n_tex += 1
+		var mode := int(cf.get_value("params", "compress/mode", -1)); var mips := bool(cf.get_value("params", "mipmaps/generate", false))
+		var nrm := int(cf.get_value("params", "compress/normal_map", 0))
+		if mode != 2 or not mips or (f.contains("_normal.") and nrm != 1): bad_tex.append(f)
+	ok(n_tex >= 45 and bad_tex.is_empty(), "all %d kit textures import VRAM-compressed with mipmaps (normals as normal maps): bad %s" % [n_tex, bad_tex])
 	# ---- validators
 	var val := Props.validate(g, roads, lay)
 	ok(val.ok, "placement validators: %s" % [val.failures.slice(0, 5)])
