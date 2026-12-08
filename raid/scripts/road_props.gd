@@ -17,6 +17,7 @@ extends RefCounted
 ## Visual only (no colliders), like the roads.
 
 const Wild = preload("res://raid/scripts/road_wild.gd")
+const Sites = preload("res://raid/scripts/road_vehicle_sites.gd")
 const Batch = preload("res://raid/scripts/road_batch.gd")
 
 static var enabled := true
@@ -182,7 +183,7 @@ static func layout(gen, roads: Array) -> Dictionary:
 	var pls := []
 	if roads.is_empty(): return {"lines": lines, "placements": pls}
 	var an := _drops(gen, roads, lines)
-	var ctx := {"roads": roads, "lines": lines, "an": an, "gen": gen, "by_id": {}}
+	var ctx := {"roads": roads, "lines": lines, "an": an, "gen": gen, "by_id": {}, "sites": Sites.sites(roads, lines)}
 	for r in roads: ctx.by_id[r.id] = r
 	_guardrails(ctx, pls)
 	_crossings(ctx, pls)
@@ -195,7 +196,7 @@ static func layout(gen, roads: Array) -> Dictionary:
 static func _side_clear(ctx: Dictionary, r: Dictionary, s: float, side: float, off: float, margin: float) -> bool:
 	var a := _at_s(ctx.lines[r.id], s)
 	var p: Vector2 = (a[0] as Vector2) + (a[1] as Vector2).orthogonal() * (side * off)
-	return not _near_other_road(r, ctx.roads, ctx.lines, p, margin)
+	return not _near_other_road(r, ctx.roads, ctx.lines, p, margin) and not Sites.near(ctx.sites, p, 2.0)   # nor under a parked vehicle / wreck
 
 static func _guardrails(ctx: Dictionary, pls: Array) -> void:
 	for r in ctx.roads:

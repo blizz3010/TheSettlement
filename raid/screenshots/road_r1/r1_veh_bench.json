@@ -1,0 +1,623 @@
+{
+    "frames": 25,
+    "roadside": {
+        "chunks": 158,
+        "dressing": 271,
+        "props": 320,
+        "roles": {
+            "cattle_grid": 1,
+            "crumble": 162,
+            "delineator": 5,
+            "grass": 65,
+            "gravel": 44,
+            "rail": 15,
+            "rail_end": 4,
+            "sign": 8,
+            "sign_curve": 10,
+            "sign_poi": 6
+        },
+        "structure": 49,
+        "surfaces_lod0": 122,
+        "tris_lod0": 513344,
+        "tris_lod1": 209452
+    },
+    "rows": {
+        "c_buggy__all": {
+            "cpu": [
+                1953.6,
+                1995.2,
+                2020.0
+            ],
+            "cpu_median": 1995.2,
+            "draw_calls": 465,
+            "ms": [
+                328.64,
+                431.25,
+                682.55
+            ],
+            "ms_median": 431.25,
+            "primitives": 615546
+        },
+        "c_buggy__fullshadow": {
+            "cpu": [
+                1954.0,
+                1981.6,
+                2002.0
+            ],
+            "cpu_median": 1981.6,
+            "draw_calls": 468,
+            "ms": [
+                310.53,
+                333.55,
+                636.64
+            ],
+            "ms_median": 333.55,
+            "primitives": 664686
+        },
+        "c_buggy__none": {
+            "cpu": [
+                1694.8,
+                1712.8,
+                1772.8
+            ],
+            "cpu_median": 1712.8,
+            "draw_calls": 444,
+            "ms": [
+                275.94,
+                561.63,
+                678.89
+            ],
+            "ms_median": 561.63,
+            "primitives": 568702
+        },
+        "c_burnt__all": {
+            "cpu": [
+                4489.6,
+                4530.0,
+                4698.8
+            ],
+            "cpu_median": 4530.0,
+            "draw_calls": 985,
+            "ms": [
+                657.92,
+                695.53,
+                710.83
+            ],
+            "ms_median": 695.53,
+            "primitives": 1106422
+        },
+        "c_burnt__fullshadow": {
+            "cpu": [
+                4396.4,
+                4468.8,
+                4590.4
+            ],
+            "cpu_median": 4468.8,
+            "draw_calls": 985,
+            "ms": [
+                650.37,
+                679.46,
+                756.5
+            ],
+            "ms_median": 679.46,
+            "primitives": 1166248
+        },
+        "c_burnt__none": {
+            "cpu": [
+                2877.6,
+                2941.2,
+                2964.0
+            ],
+            "cpu_median": 2941.2,
+            "draw_calls": 981,
+            "ms": [
+                456.92,
+                461.81,
+                528.74
+            ],
+            "ms_median": 461.81,
+            "primitives": 1068652
+        },
+        "c_pickup__all": {
+            "cpu": [
+                3080.8,
+                3216.8,
+                3232.0
+            ],
+            "cpu_median": 3216.8,
+            "draw_calls": 743,
+            "ms": [
+                466.63,
+                872.61,
+                997.71
+            ],
+            "ms_median": 872.61,
+            "primitives": 964528
+        },
+        "c_pickup__fullshadow": {
+            "cpu": [
+                3158.8,
+                3162.0,
+                3218.8
+            ],
+            "cpu_median": 3162.0,
+            "draw_calls": 743,
+            "ms": [
+                519.95,
+                711.43,
+                996.64
+            ],
+            "ms_median": 711.43,
+            "primitives": 1050432
+        },
+        "c_pickup__none": {
+            "cpu": [
+                2649.6,
+                2695.6,
+                2714.0
+            ],
+            "cpu_median": 2695.6,
+            "draw_calls": 709,
+            "ms": [
+                408.33,
+                462.22,
+                928.14
+            ],
+            "ms_median": 462.22,
+            "primitives": 897604
+        },
+        "c_rolled__all": {
+            "cpu": [
+                3230.0,
+                3239.2,
+                3285.6
+            ],
+            "cpu_median": 3239.2,
+            "draw_calls": 1039,
+            "ms": [
+                492.43,
+                501.07,
+                565.69
+            ],
+            "ms_median": 501.07,
+            "primitives": 1091220
+        },
+        "c_rolled__fullshadow": {
+            "cpu": [
+                3212.8,
+                3267.2,
+                3346.0
+            ],
+            "cpu_median": 3267.2,
+            "draw_calls": 1038,
+            "ms": [
+                491.46,
+                519.53,
+                550.37
+            ],
+            "ms_median": 519.53,
+            "primitives": 1158871
+        },
+        "c_rolled__none": {
+            "cpu": [
+                2150.8,
+                2155.2,
+                2196.0
+            ],
+            "cpu_median": 2155.2,
+            "draw_calls": 1011,
+            "ms": [
+                356.68,
+                363.02,
+                387.39
+            ],
+            "ms_median": 363.02,
+            "primitives": 1047369
+        },
+        "c_stripped__all": {
+            "cpu": [
+                3891.6,
+                3911.2,
+                3994.0
+            ],
+            "cpu_median": 3911.2,
+            "draw_calls": 867,
+            "ms": [
+                627.17,
+                654.91,
+                1213.39
+            ],
+            "ms_median": 654.91,
+            "primitives": 1249675
+        },
+        "c_stripped__fullshadow": {
+            "cpu": [
+                3830.8,
+                3872.0,
+                3877.6
+            ],
+            "cpu_median": 3872.0,
+            "draw_calls": 866,
+            "ms": [
+                610.3,
+                625.58,
+                655.55
+            ],
+            "ms_median": 625.58,
+            "primitives": 1288619
+        },
+        "c_stripped__none": {
+            "cpu": [
+                2904.4,
+                2924.0,
+                3058.0
+            ],
+            "cpu_median": 2924.0,
+            "draw_calls": 863,
+            "ms": [
+                507.96,
+                510.25,
+                1054.85
+            ],
+            "ms_median": 510.25,
+            "primitives": 1220091
+        },
+        "ground_d2_bunker__all": {
+            "cpu": [
+                2384.0,
+                2494.8,
+                2572.4
+            ],
+            "cpu_median": 2494.8,
+            "draw_calls": 769,
+            "ms": [
+                372.38,
+                389.85,
+                408.48
+            ],
+            "ms_median": 389.85,
+            "primitives": 885988
+        },
+        "ground_d2_bunker__fullshadow": {
+            "cpu": [
+                2432.4,
+                2503.6,
+                2524.4
+            ],
+            "cpu_median": 2503.6,
+            "draw_calls": 769,
+            "ms": [
+                390.05,
+                392.05,
+                394.3
+            ],
+            "ms_median": 392.05,
+            "primitives": 912004
+        },
+        "ground_d2_bunker__none": {
+            "cpu": [
+                2398.4,
+                2425.2,
+                2480.8
+            ],
+            "cpu_median": 2425.2,
+            "draw_calls": 749,
+            "ms": [
+                376.63,
+                378.13,
+                385.73
+            ],
+            "ms_median": 378.13,
+            "primitives": 855884
+        },
+        "overhead_turnaround__all": {
+            "cpu": [
+                1418.8,
+                1448.4,
+                1456.8
+            ],
+            "cpu_median": 1448.4,
+            "draw_calls": 667,
+            "ms": [
+                270.17,
+                282.4,
+                285.93
+            ],
+            "ms_median": 282.4,
+            "primitives": 809151
+        },
+        "overhead_turnaround__fullshadow": {
+            "cpu": [
+                1440.4,
+                1451.2,
+                1463.2
+            ],
+            "cpu_median": 1451.2,
+            "draw_calls": 667,
+            "ms": [
+                274.97,
+                276.75,
+                293.05
+            ],
+            "ms_median": 276.75,
+            "primitives": 809151
+        },
+        "overhead_turnaround__none": {
+            "cpu": [
+                1405.6,
+                1412.8,
+                1454.0
+            ],
+            "cpu_median": 1412.8,
+            "draw_calls": 645,
+            "ms": [
+                265.8,
+                267.55,
+                282.34
+            ],
+            "ms_median": 267.55,
+            "primitives": 784967
+        },
+        "v_buggy__all": {
+            "cpu": [
+                1695.2,
+                1719.2,
+                1745.6
+            ],
+            "cpu_median": 1719.2,
+            "draw_calls": 564,
+            "ms": [
+                267.49,
+                269.19,
+                272.53
+            ],
+            "ms_median": 269.19,
+            "primitives": 644547
+        },
+        "v_buggy__fullshadow": {
+            "cpu": [
+                1687.6,
+                1710.4,
+                1776.0
+            ],
+            "cpu_median": 1710.4,
+            "draw_calls": 568,
+            "ms": [
+                266.21,
+                270.2,
+                285.92
+            ],
+            "ms_median": 270.2,
+            "primitives": 710067
+        },
+        "v_buggy__none": {
+            "cpu": [
+                1569.6,
+                1595.6,
+                1660.8
+            ],
+            "cpu_median": 1595.6,
+            "draw_calls": 538,
+            "ms": [
+                253.6,
+                255.61,
+                267.28
+            ],
+            "ms_median": 255.61,
+            "primitives": 590087
+        },
+        "v_burnt__all": {
+            "cpu": [
+                3281.2,
+                3348.4,
+                3380.0
+            ],
+            "cpu_median": 3348.4,
+            "draw_calls": 930,
+            "ms": [
+                532.81,
+                538.73,
+                560.05
+            ],
+            "ms_median": 538.73,
+            "primitives": 1054437
+        },
+        "v_burnt__fullshadow": {
+            "cpu": [
+                3243.2,
+                3302.4,
+                3373.6
+            ],
+            "cpu_median": 3302.4,
+            "draw_calls": 930,
+            "ms": [
+                540.12,
+                542.17,
+                559.19
+            ],
+            "ms_median": 542.17,
+            "primitives": 1094321
+        },
+        "v_burnt__none": {
+            "cpu": [
+                2859.2,
+                2902.4,
+                2928.4
+            ],
+            "cpu_median": 2902.4,
+            "draw_calls": 922,
+            "ms": [
+                464.95,
+                472.19,
+                482.86
+            ],
+            "ms_median": 472.19,
+            "primitives": 1018740
+        },
+        "v_pickup__all": {
+            "cpu": [
+                2861.2,
+                2997.6,
+                3096.4
+            ],
+            "cpu_median": 2997.6,
+            "draw_calls": 819,
+            "ms": [
+                462.96,
+                476.91,
+                481.57
+            ],
+            "ms_median": 476.91,
+            "primitives": 1062062
+        },
+        "v_pickup__fullshadow": {
+            "cpu": [
+                2895.6,
+                2901.2,
+                2974.8
+            ],
+            "cpu_median": 2901.2,
+            "draw_calls": 819,
+            "ms": [
+                469.56,
+                477.7,
+                797.59
+            ],
+            "ms_median": 477.7,
+            "primitives": 1147966
+        },
+        "v_pickup__none": {
+            "cpu": [
+                2607.6,
+                2694.0,
+                2726.0
+            ],
+            "cpu_median": 2694.0,
+            "draw_calls": 783,
+            "ms": [
+                427.9,
+                431.29,
+                506.97
+            ],
+            "ms_median": 431.29,
+            "primitives": 994338
+        },
+        "v_rolled__all": {
+            "cpu": [
+                2719.6,
+                2777.6,
+                2807.2
+            ],
+            "cpu_median": 2777.6,
+            "draw_calls": 1118,
+            "ms": [
+                436.41,
+                456.0,
+                511.8
+            ],
+            "ms_median": 456.0,
+            "primitives": 1237982
+        },
+        "v_rolled__fullshadow": {
+            "cpu": [
+                2714.4,
+                2824.0,
+                2849.2
+            ],
+            "cpu_median": 2824.0,
+            "draw_calls": 1117,
+            "ms": [
+                439.49,
+                459.26,
+                486.31
+            ],
+            "ms_median": 459.26,
+            "primitives": 1328210
+        },
+        "v_rolled__none": {
+            "cpu": [
+                2342.0,
+                2402.4,
+                2428.0
+            ],
+            "cpu_median": 2402.4,
+            "draw_calls": 1086,
+            "ms": [
+                384.34,
+                399.57,
+                429.78
+            ],
+            "ms_median": 399.57,
+            "primitives": 1189357
+        },
+        "v_stripped__all": {
+            "cpu": [
+                3296.4,
+                3330.4,
+                3370.8
+            ],
+            "cpu_median": 3330.4,
+            "draw_calls": 1001,
+            "ms": [
+                547.45,
+                549.63,
+                561.6
+            ],
+            "ms_median": 549.63,
+            "primitives": 1357254
+        },
+        "v_stripped__fullshadow": {
+            "cpu": [
+                3228.8,
+                3457.2,
+                3505.2
+            ],
+            "cpu_median": 3457.2,
+            "draw_calls": 1000,
+            "ms": [
+                564.21,
+                576.11,
+                576.29
+            ],
+            "ms_median": 576.11,
+            "primitives": 1396198
+        },
+        "v_stripped__none": {
+            "cpu": [
+                2984.8,
+                3036.4,
+                3085.6
+            ],
+            "cpu_median": 3036.4,
+            "draw_calls": 985,
+            "ms": [
+                504.33,
+                514.36,
+                527.61
+            ],
+            "ms_median": 514.36,
+            "primitives": 1313348
+        }
+    },
+    "states": [
+        "all",
+        "none",
+        "fullshadow"
+    ],
+    "texture_mem_mb": 216.7,
+    "vehicles": {
+        "chunks": 8,
+        "kinds": {
+            "settlement_buggy": 1,
+            "settlement_pickup": 1,
+            "settlement_wreck_burnt": 1,
+            "settlement_wreck_rolled": 1,
+            "settlement_wreck_stripped": 1
+        },
+        "tris_lod0": 121646,
+        "tris_lod1": 28263,
+        "tris_lod2": 3537,
+        "vehicles": 13
+    },
+    "video_mem_mb": 269.8
+}
