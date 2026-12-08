@@ -24,482 +24,578 @@
     "rows": {
         "c_buggy__all": {
             "cpu": [
-                2075.2,
-                2121.2,
-                2186.4
+                1953.6,
+                1995.2,
+                2020.0
             ],
-            "cpu_median": 2121.2,
+            "cpu_median": 1995.2,
             "draw_calls": 465,
             "ms": [
-                322.92,
-                328.26,
-                337.23
+                328.64,
+                431.25,
+                682.55
             ],
-            "ms_median": 328.26,
+            "ms_median": 431.25,
             "primitives": 615546
         },
         "c_buggy__fullshadow": {
             "cpu": [
-                2108.0,
-                2152.4,
-                2158.8
+                1954.0,
+                1981.6,
+                2002.0
             ],
-            "cpu_median": 2152.4,
+            "cpu_median": 1981.6,
             "draw_calls": 468,
             "ms": [
-                326.77,
-                334.22,
-                349.41
+                310.53,
+                333.55,
+                636.64
             ],
-            "ms_median": 334.22,
+            "ms_median": 333.55,
             "primitives": 664686
         },
         "c_buggy__none": {
             "cpu": [
-                1835.2,
-                1848.0,
-                1878.0
+                1694.8,
+                1712.8,
+                1772.8
             ],
-            "cpu_median": 1848.0,
+            "cpu_median": 1712.8,
             "draw_calls": 444,
             "ms": [
-                293.57,
-                299.51,
-                299.83
+                275.94,
+                561.63,
+                678.89
             ],
-            "ms_median": 299.51,
+            "ms_median": 561.63,
             "primitives": 568702
         },
         "c_burnt__all": {
             "cpu": [
-                4794.0,
-                4926.4,
-                5011.2
+                4489.6,
+                4530.0,
+                4698.8
             ],
-            "cpu_median": 4926.4,
+            "cpu_median": 4530.0,
             "draw_calls": 985,
             "ms": [
-                723.87,
-                727.39,
-                735.25
+                657.92,
+                695.53,
+                710.83
             ],
-            "ms_median": 727.39,
+            "ms_median": 695.53,
             "primitives": 1106422
         },
         "c_burnt__fullshadow": {
             "cpu": [
-                4868.8,
-                4936.8,
-                5071.6
+                4396.4,
+                4468.8,
+                4590.4
             ],
-            "cpu_median": 4936.8,
+            "cpu_median": 4468.8,
             "draw_calls": 985,
             "ms": [
-                728.03,
-                742.67,
-                784.14
+                650.37,
+                679.46,
+                756.5
             ],
-            "ms_median": 742.67,
+            "ms_median": 679.46,
             "primitives": 1166248
         },
         "c_burnt__none": {
             "cpu": [
-                3146.0,
-                3264.8,
-                3330.4
+                2877.6,
+                2941.2,
+                2964.0
             ],
-            "cpu_median": 3264.8,
+            "cpu_median": 2941.2,
             "draw_calls": 981,
             "ms": [
-                514.58,
-                526.42,
-                533.46
+                456.92,
+                461.81,
+                528.74
             ],
-            "ms_median": 526.42,
+            "ms_median": 461.81,
             "primitives": 1068652
         },
         "c_pickup__all": {
             "cpu": [
-                1560.0,
-                1567.6,
-                1570.4
+                3080.8,
+                3216.8,
+                3232.0
             ],
-            "cpu_median": 1567.6,
-            "draw_calls": 206,
+            "cpu_median": 3216.8,
+            "draw_calls": 743,
             "ms": [
-                243.54,
-                249.38,
-                263.1
+                466.63,
+                872.61,
+                997.71
             ],
-            "ms_median": 249.38,
-            "primitives": 378738
+            "ms_median": 872.61,
+            "primitives": 964528
         },
         "c_pickup__fullshadow": {
             "cpu": [
-                1548.0,
-                1556.0,
-                1561.6
+                3158.8,
+                3162.0,
+                3218.8
             ],
-            "cpu_median": 1556.0,
-            "draw_calls": 206,
+            "cpu_median": 3162.0,
+            "draw_calls": 743,
             "ms": [
-                244.13,
-                245.72,
-                273.79
+                519.95,
+                711.43,
+                996.64
             ],
-            "ms_median": 245.72,
-            "primitives": 464642
+            "ms_median": 711.43,
+            "primitives": 1050432
         },
         "c_pickup__none": {
             "cpu": [
-                1052.8,
-                1053.2,
-                1086.4
+                2649.6,
+                2695.6,
+                2714.0
             ],
-            "cpu_median": 1053.2,
-            "draw_calls": 176,
+            "cpu_median": 2695.6,
+            "draw_calls": 709,
             "ms": [
-                171.23,
-                171.4,
-                186.56
+                408.33,
+                462.22,
+                928.14
             ],
-            "ms_median": 171.4,
-            "primitives": 320902
+            "ms_median": 462.22,
+            "primitives": 897604
         },
         "c_rolled__all": {
             "cpu": [
-                3420.0,
-                3460.0,
-                3558.0
+                3230.0,
+                3239.2,
+                3285.6
             ],
-            "cpu_median": 3460.0,
-            "draw_calls": 1038,
+            "cpu_median": 3239.2,
+            "draw_calls": 1039,
             "ms": [
-                527.28,
-                544.19,
-                557.18
+                492.43,
+                501.07,
+                565.69
             ],
-            "ms_median": 544.19,
-            "primitives": 1091140
+            "ms_median": 501.07,
+            "primitives": 1091220
         },
         "c_rolled__fullshadow": {
             "cpu": [
-                3506.0,
-                3521.2,
-                3522.4
+                3212.8,
+                3267.2,
+                3346.0
             ],
-            "cpu_median": 3521.2,
-            "draw_calls": 1039,
+            "cpu_median": 3267.2,
+            "draw_calls": 1038,
             "ms": [
-                538.61,
-                539.36,
-                576.82
+                491.46,
+                519.53,
+                550.37
             ],
-            "ms_median": 539.36,
-            "primitives": 1158951
+            "ms_median": 519.53,
+            "primitives": 1158871
         },
         "c_rolled__none": {
             "cpu": [
-                2382.8,
-                2403.6,
-                2516.4
+                2150.8,
+                2155.2,
+                2196.0
             ],
-            "cpu_median": 2403.6,
+            "cpu_median": 2155.2,
             "draw_calls": 1011,
             "ms": [
-                396.26,
-                415.39,
-                422.93
+                356.68,
+                363.02,
+                387.39
             ],
-            "ms_median": 415.39,
+            "ms_median": 363.02,
             "primitives": 1047369
         },
         "c_stripped__all": {
             "cpu": [
-                4048.8,
-                4058.4,
-                4140.0
+                3891.6,
+                3911.2,
+                3994.0
             ],
-            "cpu_median": 4058.4,
-            "draw_calls": 866,
+            "cpu_median": 3911.2,
+            "draw_calls": 867,
             "ms": [
-                639.74,
-                648.73,
-                672.08
+                627.17,
+                654.91,
+                1213.39
             ],
-            "ms_median": 648.73,
-            "primitives": 1249595
+            "ms_median": 654.91,
+            "primitives": 1249675
         },
         "c_stripped__fullshadow": {
             "cpu": [
-                3905.6,
-                4044.4,
-                4082.0
+                3830.8,
+                3872.0,
+                3877.6
             ],
-            "cpu_median": 4044.4,
-            "draw_calls": 867,
+            "cpu_median": 3872.0,
+            "draw_calls": 866,
             "ms": [
-                613.36,
-                647.06,
-                675.35
+                610.3,
+                625.58,
+                655.55
             ],
-            "ms_median": 647.06,
-            "primitives": 1288699
+            "ms_median": 625.58,
+            "primitives": 1288619
         },
         "c_stripped__none": {
             "cpu": [
-                3052.0,
-                3063.2,
-                3091.2
+                2904.4,
+                2924.0,
+                3058.0
             ],
-            "cpu_median": 3063.2,
+            "cpu_median": 2924.0,
             "draw_calls": 863,
             "ms": [
-                506.72,
-                512.94,
-                571.3
+                507.96,
+                510.25,
+                1054.85
             ],
-            "ms_median": 512.94,
+            "ms_median": 510.25,
             "primitives": 1220091
+        },
+        "ground_d2_bunker__all": {
+            "cpu": [
+                2384.0,
+                2494.8,
+                2572.4
+            ],
+            "cpu_median": 2494.8,
+            "draw_calls": 769,
+            "ms": [
+                372.38,
+                389.85,
+                408.48
+            ],
+            "ms_median": 389.85,
+            "primitives": 885988
+        },
+        "ground_d2_bunker__fullshadow": {
+            "cpu": [
+                2432.4,
+                2503.6,
+                2524.4
+            ],
+            "cpu_median": 2503.6,
+            "draw_calls": 769,
+            "ms": [
+                390.05,
+                392.05,
+                394.3
+            ],
+            "ms_median": 392.05,
+            "primitives": 912004
+        },
+        "ground_d2_bunker__none": {
+            "cpu": [
+                2398.4,
+                2425.2,
+                2480.8
+            ],
+            "cpu_median": 2425.2,
+            "draw_calls": 749,
+            "ms": [
+                376.63,
+                378.13,
+                385.73
+            ],
+            "ms_median": 378.13,
+            "primitives": 855884
+        },
+        "overhead_turnaround__all": {
+            "cpu": [
+                1418.8,
+                1448.4,
+                1456.8
+            ],
+            "cpu_median": 1448.4,
+            "draw_calls": 667,
+            "ms": [
+                270.17,
+                282.4,
+                285.93
+            ],
+            "ms_median": 282.4,
+            "primitives": 809151
+        },
+        "overhead_turnaround__fullshadow": {
+            "cpu": [
+                1440.4,
+                1451.2,
+                1463.2
+            ],
+            "cpu_median": 1451.2,
+            "draw_calls": 667,
+            "ms": [
+                274.97,
+                276.75,
+                293.05
+            ],
+            "ms_median": 276.75,
+            "primitives": 809151
+        },
+        "overhead_turnaround__none": {
+            "cpu": [
+                1405.6,
+                1412.8,
+                1454.0
+            ],
+            "cpu_median": 1412.8,
+            "draw_calls": 645,
+            "ms": [
+                265.8,
+                267.55,
+                282.34
+            ],
+            "ms_median": 267.55,
+            "primitives": 784967
         },
         "v_buggy__all": {
             "cpu": [
-                1881.2,
-                1925.6,
-                1930.8
+                1695.2,
+                1719.2,
+                1745.6
             ],
-            "cpu_median": 1925.6,
+            "cpu_median": 1719.2,
             "draw_calls": 564,
             "ms": [
-                351.6,
-                353.01,
-                365.79
+                267.49,
+                269.19,
+                272.53
             ],
-            "ms_median": 353.01,
+            "ms_median": 269.19,
             "primitives": 644547
         },
         "v_buggy__fullshadow": {
             "cpu": [
-                1839.2,
-                1893.2,
-                1996.4
+                1687.6,
+                1710.4,
+                1776.0
             ],
-            "cpu_median": 1893.2,
+            "cpu_median": 1710.4,
             "draw_calls": 568,
             "ms": [
-                337.59,
-                350.58,
-                372.94
+                266.21,
+                270.2,
+                285.92
             ],
-            "ms_median": 350.58,
+            "ms_median": 270.2,
             "primitives": 710067
         },
         "v_buggy__none": {
             "cpu": [
-                1718.0,
-                1724.4,
-                1780.0
+                1569.6,
+                1595.6,
+                1660.8
             ],
-            "cpu_median": 1724.4,
+            "cpu_median": 1595.6,
             "draw_calls": 538,
             "ms": [
-                324.34,
-                325.14,
-                346.85
+                253.6,
+                255.61,
+                267.28
             ],
-            "ms_median": 325.14,
+            "ms_median": 255.61,
             "primitives": 590087
         },
         "v_burnt__all": {
             "cpu": [
-                3405.2,
-                3522.4,
-                3570.8
+                3281.2,
+                3348.4,
+                3380.0
             ],
-            "cpu_median": 3522.4,
+            "cpu_median": 3348.4,
             "draw_calls": 930,
             "ms": [
-                565.71,
-                574.85,
-                575.52
+                532.81,
+                538.73,
+                560.05
             ],
-            "ms_median": 574.85,
+            "ms_median": 538.73,
             "primitives": 1054437
         },
         "v_burnt__fullshadow": {
             "cpu": [
-                3432.4,
-                3512.4,
-                3514.4
+                3243.2,
+                3302.4,
+                3373.6
             ],
-            "cpu_median": 3512.4,
+            "cpu_median": 3302.4,
             "draw_calls": 930,
             "ms": [
-                557.9,
-                558.34,
-                568.7
+                540.12,
+                542.17,
+                559.19
             ],
-            "ms_median": 558.34,
+            "ms_median": 542.17,
             "primitives": 1094321
         },
         "v_burnt__none": {
             "cpu": [
-                3018.0,
-                3064.8,
-                3137.6
+                2859.2,
+                2902.4,
+                2928.4
             ],
-            "cpu_median": 3064.8,
+            "cpu_median": 2902.4,
             "draw_calls": 922,
             "ms": [
-                489.85,
-                501.59,
-                531.85
+                464.95,
+                472.19,
+                482.86
             ],
-            "ms_median": 501.59,
+            "ms_median": 472.19,
             "primitives": 1018740
         },
         "v_pickup__all": {
             "cpu": [
-                1482.4,
-                1514.0,
-                1534.8
+                2861.2,
+                2997.6,
+                3096.4
             ],
-            "cpu_median": 1514.0,
-            "draw_calls": 242,
+            "cpu_median": 2997.6,
+            "draw_calls": 819,
             "ms": [
-                287.56,
-                293.22,
-                300.26
+                462.96,
+                476.91,
+                481.57
             ],
-            "ms_median": 293.22,
-            "primitives": 446756
+            "ms_median": 476.91,
+            "primitives": 1062062
         },
         "v_pickup__fullshadow": {
             "cpu": [
-                1486.8,
-                1498.4,
-                1614.4
+                2895.6,
+                2901.2,
+                2974.8
             ],
-            "cpu_median": 1498.4,
-            "draw_calls": 242,
+            "cpu_median": 2901.2,
+            "draw_calls": 819,
             "ms": [
-                279.15,
-                281.39,
-                312.45
+                469.56,
+                477.7,
+                797.59
             ],
-            "ms_median": 281.39,
-            "primitives": 532660
+            "ms_median": 477.7,
+            "primitives": 1147966
         },
         "v_pickup__none": {
             "cpu": [
-                1212.4,
-                1256.0,
-                1292.4
+                2607.6,
+                2694.0,
+                2726.0
             ],
-            "cpu_median": 1256.0,
-            "draw_calls": 212,
+            "cpu_median": 2694.0,
+            "draw_calls": 783,
             "ms": [
-                235.01,
-                241.84,
-                249.42
+                427.9,
+                431.29,
+                506.97
             ],
-            "ms_median": 241.84,
-            "primitives": 388920
+            "ms_median": 431.29,
+            "primitives": 994338
         },
         "v_rolled__all": {
             "cpu": [
-                2863.6,
-                2918.8,
-                2953.6
+                2719.6,
+                2777.6,
+                2807.2
             ],
-            "cpu_median": 2918.8,
-            "draw_calls": 1117,
+            "cpu_median": 2777.6,
+            "draw_calls": 1118,
             "ms": [
-                463.91,
-                467.99,
-                468.57
+                436.41,
+                456.0,
+                511.8
             ],
-            "ms_median": 467.99,
-            "primitives": 1237902
+            "ms_median": 456.0,
+            "primitives": 1237982
         },
         "v_rolled__fullshadow": {
             "cpu": [
-                2876.0,
-                2934.0,
-                2977.6
+                2714.4,
+                2824.0,
+                2849.2
             ],
-            "cpu_median": 2934.0,
-            "draw_calls": 1118,
+            "cpu_median": 2824.0,
+            "draw_calls": 1117,
             "ms": [
-                463.03,
-                472.4,
-                512.49
+                439.49,
+                459.26,
+                486.31
             ],
-            "ms_median": 472.4,
-            "primitives": 1328290
+            "ms_median": 459.26,
+            "primitives": 1328210
         },
         "v_rolled__none": {
             "cpu": [
-                2428.8,
-                2482.0,
-                2600.0
+                2342.0,
+                2402.4,
+                2428.0
             ],
-            "cpu_median": 2482.0,
+            "cpu_median": 2402.4,
             "draw_calls": 1086,
             "ms": [
-                401.09,
-                406.27,
-                424.1
+                384.34,
+                399.57,
+                429.78
             ],
-            "ms_median": 406.27,
+            "ms_median": 399.57,
             "primitives": 1189357
         },
         "v_stripped__all": {
             "cpu": [
-                3400.8,
-                3458.4,
-                3485.2
+                3296.4,
+                3330.4,
+                3370.8
             ],
-            "cpu_median": 3458.4,
-            "draw_calls": 1000,
+            "cpu_median": 3330.4,
+            "draw_calls": 1001,
             "ms": [
-                599.65,
-                626.16,
-                627.33
+                547.45,
+                549.63,
+                561.6
             ],
-            "ms_median": 626.16,
-            "primitives": 1357174
+            "ms_median": 549.63,
+            "primitives": 1357254
         },
         "v_stripped__fullshadow": {
             "cpu": [
-                3450.4,
-                3453.2,
-                3595.2
+                3228.8,
+                3457.2,
+                3505.2
             ],
-            "cpu_median": 3453.2,
-            "draw_calls": 1001,
+            "cpu_median": 3457.2,
+            "draw_calls": 1000,
             "ms": [
-                566.04,
-                606.99,
-                653.78
+                564.21,
+                576.11,
+                576.29
             ],
-            "ms_median": 606.99,
-            "primitives": 1396278
+            "ms_median": 576.11,
+            "primitives": 1396198
         },
         "v_stripped__none": {
             "cpu": [
-                3226.0,
-                3233.2,
-                3249.6
+                2984.8,
+                3036.4,
+                3085.6
             ],
-            "cpu_median": 3233.2,
+            "cpu_median": 3036.4,
             "draw_calls": 985,
             "ms": [
-                536.1,
-                572.94,
-                581.44
+                504.33,
+                514.36,
+                527.61
             ],
-            "ms_median": 572.94,
+            "ms_median": 514.36,
             "primitives": 1313348
         }
     },

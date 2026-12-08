@@ -186,6 +186,13 @@ func run():
 	var sp: Dictionary = by["parked_pickup_d2_turnaround"].duplicate(); sp.pos = d2.disc.at + Vector2(11.5, 0.0)
 	var rp := RV.check_site(g, roads, lines, lay, sp, others)
 	ok(rp.fails.any(func(f): return String(f).contains("pad")), "a pickup hanging off the pad rim is rejected")
+	# the earlier pickup spot (40 deg on the south-east rim) stood on the authored trail crossing the pad: the seed matrix caught it
+	var old_pk: Dictionary = by["parked_pickup_d2_turnaround"].duplicate()
+	var oa := deg_to_rad(40.0); var orad := Vector2(cos(oa), sin(oa))
+	old_pk.pos = d2.disc.at + orad * Sites.PICKUP_RADIUS; old_pk.yaw = atan2(-orad.y, orad.x)
+	var ro := RV.check_site(g, roads, lines, lay, old_pk, others)
+	ok(ro.fails.any(func(f): return String(f).contains("authored trail")), "the old pickup spot on the trail across the pad is rejected (%s)" % str(ro.fails.slice(0, 1)))
+	ok(by["parked_pickup_d2_turnaround"].has("pos") and float(RV.validate(g, roads).sites["parked_pickup_d2_turnaround"].get("min_trail_gap_m", 0.0)) >= RV.TRAIL_GAP, "the parked pickup clears every authored trail corridor")
 	var sb: Dictionary = by["parked_buggy_d1_bay"].duplicate(); sb.pos += Vector2(1.5, 1.5)
 	var rbb := RV.check_site(g, roads, lines, lay, sb, others)
 	ok(not rbb.fails.is_empty(), "a buggy moved out of the bay is rejected")

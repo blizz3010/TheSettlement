@@ -14,7 +14,10 @@ const Wild = preload("res://raid/scripts/road_wild.gd")
 
 static var enabled := true
 
-const PICKUP_ANGLE_DEG := 40.0      # on the turnaround disc, measured from +x (map xz) around the pad centre
+const PICKUP_ANGLE_DEG := 310.0     # on the turnaround disc, measured from +x (map xz) around the pad centre: the north-east rim.
+                                    # 40 deg (south-east rim) put the pickup on the authored trail (84,-55)->(117,-44) that crosses the pad, and the
+                                    # seed matrix's standing-capsule corridor check failed (relay-matrix-case 0-3). Due north (270 deg) overlaps the bunker POI pad;
+                                    # 310 deg clears every trail by ~4.5 m and the bunker pad by ~3 m
 const PICKUP_RADIUS := 8.0          # m from the pad centre to the vehicle centre (the pad is 12 m); the ring inside it stays free
 const BUGGY_X := 3.15               # passing-bay local x (the bay's wide side, local +x, 1.5..4.7 m) and z of the buggy centre
 const BUGGY_Z := 6.0

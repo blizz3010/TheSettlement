@@ -25,6 +25,7 @@ const WRECK_BODY := Vector2(1.4, 2.7)
 const WRECK_EDGE_GAP := 2.0         # m: wreck footprint (debris included) stays this far off any carriageway edge
 const PROP_GAP := 1.0               # m: from rails, signs, delineators, the cattle grid ... (not the flat dressing)
 const SITE_GAP := 1.0               # m between two sites' footprints
+const TRAIL_GAP := 1.3              # m: footprint to an authored trail centreline (corridor +-0.6 m + standing capsule r 0.32 + 0.38 margin)
 const WRECK_FLOAT_MAX := 0.30       # m: gap under / bite into the ground at the body probes
 const WRECK_SLOPE_MAX_DEG := 9.0
 const VEHICLE_WHEEL_ERR := 0.10     # m: terrain vs the fitted plane under a wheel
@@ -304,6 +305,19 @@ static func check_site(gen, roads: Array, lines: Dictionary, lay: Dictionary, si
 		var dd := poly_dist(wh, o[1])
 		m["gap_to_" + String(o[0])] = dd
 		if dd < SITE_GAP: fails.append("%s within %.2f m of %s" % [site.name, dd, o[0]])
+	# --- authored trail corridors: the seed matrix sweeps a standing capsule (r 0.32) along the centre and both sides
+	# (+-0.6 m) of every generator route; a site whose footprint reaches into that band blocks the trail
+	if "routes" in gen:
+		var min_trail := INF
+		for route in gen.routes:
+			for i in range(route.size() - 1):
+				for k in wh.size():
+					var a: Vector2 = wh[k]; var b: Vector2 = wh[(k + 1) % wh.size()]
+					for q in 9:
+						min_trail = minf(min_trail, _seg_dist(a.lerp(b, q / 8.0), route[i], route[i + 1]))
+		if min_trail < INF:
+			m["min_trail_gap_m"] = min_trail
+			if min_trail < TRAIL_GAP: fails.append("%s footprint %.2f m from an authored trail centreline (< %.2f: 0.6 m corridor side + 0.32 m capsule + margin)" % [site.name, min_trail, TRAIL_GAP])
 	# --- foliage reservation (relay_generator.reserved)
 	if gen.road_clear.get(Vector2i(floori(site.pos.x), floori(site.pos.y)), INF) >= 1.21: fails.append("%s centre not reserved for foliage" % site.name)
 	return {"fails": fails, "m": m}
