@@ -5,6 +5,7 @@ extends SceneTree
 ##   R1_VIEWS=ground_t,ground_corner R1_STATES=all,noroadside,noroads,none \
 ##   xvfb-run -a godot --rendering-driver opengl3 --path . --script res://raid/tests/road_perf_bench.gd
 ## A state is "all" or ops joined by "+":
+##   shadows: nocast (structure chunks stop casting shadows)
 ##   hide:    noroads, noroadside, nostructure, nocrumble, nogravel, nograss, nodressing (crumble+gravel+grass)
 ##   roads material probes (reset between states): prio (render_priority -10: drawn before the terrain), nonormal, noorm,
 ##            vtx (per-vertex shading), noshrecv (no shadow receive), unshaded
@@ -127,7 +128,10 @@ func run():
 				if roadside: roadside.visible = not ops.has("noroadside")
 				for g in groups:
 					var hide: bool = ops.has("no" + g) or (ops.has("nodressing") and DRESS.has(g))
-					for c in groups[g]: (c as Node3D).visible = not hide
+					for c in groups[g]:
+						(c as Node3D).visible = not hide
+						if g == "structure":
+							(c as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if ops.has("nocast") else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 				_probe(road_mats, ops, ""); _probe(side_mats, ops, "r")
 				_hide_mats(roads, ops, "m:"); _hide_mats(roadside, ops, "r:")
 				for i in 5: await process_frame
