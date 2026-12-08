@@ -1,0 +1,930 @@
+{
+ "metric": "CPU ms per frame (process user+sys, all threads) median of 3 rounds x 20 frames; wall ms alongside",
+ "views": {
+  "closeup_verge": {
+   "main": {
+    "all": {
+     "cpu": 1749.5,
+     "wall": 329.32,
+     "draws": 473,
+     "prims": 1108276
+    },
+    "noroadside": {
+     "cpu": 1371.5,
+     "wall": 234.71,
+     "draws": 364,
+     "prims": 469835
+    },
+    "noroads": {
+     "cpu": 1371.0,
+     "wall": 247.15,
+     "draws": 443,
+     "prims": 1065837
+    },
+    "none": {
+     "cpu": 1042.5,
+     "wall": 190.07,
+     "draws": 334,
+     "prims": 427396
+    }
+   },
+   "pr": {
+    "all": {
+     "cpu": 1458.0,
+     "wall": 237.7,
+     "draws": 403,
+     "prims": 529557
+    },
+    "noroadside": {
+     "cpu": 1419.0,
+     "wall": 231.62,
+     "draws": 363,
+     "prims": 465727
+    },
+    "noroads": {
+     "cpu": 1107.0,
+     "wall": 195.93,
+     "draws": 374,
+     "prims": 491226
+    },
+    "none": {
+     "cpu": 1078.0,
+     "wall": 191.64,
+     "draws": 334,
+     "prims": 427396
+    },
+    "nodressing": {
+     "cpu": 1430.0,
+     "wall": 234.83,
+     "draws": 399,
+     "prims": 514771
+    },
+    "nostructure": {
+     "cpu": 1419.0,
+     "wall": 240.74,
+     "draws": 367,
+     "prims": 480513
+    }
+   },
+   "lossless": {
+    "all": {
+     "cpu": 1417.0,
+     "wall": 233.03,
+     "draws": 403,
+     "prims": 529557
+    },
+    "noroadside": {
+     "cpu": 1385.5,
+     "wall": 225.9,
+     "draws": 363,
+     "prims": 465727
+    },
+    "noroads": {
+     "cpu": 1088.5,
+     "wall": 193.23,
+     "draws": 374,
+     "prims": 491226
+    },
+    "none": {
+     "cpu": 1056.5,
+     "wall": 187.61,
+     "draws": 334,
+     "prims": 427396
+    }
+   }
+  },
+  "ground_corner": {
+   "main": {
+    "all": {
+     "cpu": 1402.0,
+     "wall": 237.52,
+     "draws": 408,
+     "prims": 939393
+    },
+    "noroadside": {
+     "cpu": 1136.0,
+     "wall": 196.88,
+     "draws": 308,
+     "prims": 387043
+    },
+    "noroads": {
+     "cpu": 1269.5,
+     "wall": 217.07,
+     "draws": 398,
+     "prims": 933723
+    },
+    "none": {
+     "cpu": 999.5,
+     "wall": 165.28,
+     "draws": 298,
+     "prims": 381373
+    }
+   },
+   "pr": {
+    "all": {
+     "cpu": 1167.5,
+     "wall": 192.76,
+     "draws": 366,
+     "prims": 442047
+    },
+    "noroadside": {
+     "cpu": 1104.0,
+     "wall": 192.44,
+     "draws": 307,
+     "prims": 385625
+    },
+    "noroads": {
+     "cpu": 1062.0,
+     "wall": 180.19,
+     "draws": 358,
+     "prims": 437875
+    },
+    "none": {
+     "cpu": 984.0,
+     "wall": 161.42,
+     "draws": 298,
+     "prims": 381373
+    },
+    "nodressing": {
+     "cpu": 1094.5,
+     "wall": 176.69,
+     "draws": 362,
+     "prims": 419391
+    },
+    "nostructure": {
+     "cpu": 1144.0,
+     "wall": 181.38,
+     "draws": 310,
+     "prims": 408201
+    }
+   },
+   "lossless": {
+    "all": {
+     "cpu": 1165.0,
+     "wall": 188.86,
+     "draws": 367,
+     "prims": 442127
+    },
+    "noroadside": {
+     "cpu": 1113.5,
+     "wall": 181.25,
+     "draws": 306,
+     "prims": 385545
+    },
+    "noroads": {
+     "cpu": 1062.0,
+     "wall": 174.91,
+     "draws": 358,
+     "prims": 437875
+    },
+    "none": {
+     "cpu": 1017.5,
+     "wall": 170.0,
+     "draws": 298,
+     "prims": 381373
+    }
+   }
+  },
+  "ground_east": {
+   "main": {
+    "all": {
+     "cpu": 2702.5,
+     "wall": 428.42,
+     "draws": 733,
+     "prims": 1270452
+    },
+    "noroadside": {
+     "cpu": 2352.0,
+     "wall": 364.49,
+     "draws": 658,
+     "prims": 908232
+    },
+    "noroads": {
+     "cpu": 2544.5,
+     "wall": 407.36,
+     "draws": 722,
+     "prims": 1267406
+    },
+    "none": {
+     "cpu": 2186.0,
+     "wall": 342.82,
+     "draws": 647,
+     "prims": 905186
+    }
+   },
+   "pr": {
+    "all": {
+     "cpu": 2426.5,
+     "wall": 372.74,
+     "draws": 689,
+     "prims": 940128
+    },
+    "noroadside": {
+     "cpu": 2311.0,
+     "wall": 353.66,
+     "draws": 657,
+     "prims": 907432
+    },
+    "noroads": {
+     "cpu": 2289.5,
+     "wall": 349.43,
+     "draws": 679,
+     "prims": 937882
+    },
+    "none": {
+     "cpu": 2178.0,
+     "wall": 342.92,
+     "draws": 647,
+     "prims": 905186
+    },
+    "nodressing": {
+     "cpu": 2326.0,
+     "wall": 368.66,
+     "draws": 686,
+     "prims": 916956
+    },
+    "nostructure": {
+     "cpu": 2449.0,
+     "wall": 373.73,
+     "draws": 660,
+     "prims": 930604
+    }
+   },
+   "lossless": {
+    "all": {
+     "cpu": 2454.0,
+     "wall": 375.38,
+     "draws": 689,
+     "prims": 940128
+    },
+    "noroadside": {
+     "cpu": 2388.0,
+     "wall": 367.32,
+     "draws": 657,
+     "prims": 907432
+    },
+    "noroads": {
+     "cpu": 2316.0,
+     "wall": 357.74,
+     "draws": 679,
+     "prims": 937882
+    },
+    "none": {
+     "cpu": 2220.0,
+     "wall": 347.33,
+     "draws": 647,
+     "prims": 905186
+    }
+   }
+  },
+  "ground_rail_spine": {
+   "main": {
+    "all": {
+     "cpu": 1608.0,
+     "wall": 265.69,
+     "draws": 502,
+     "prims": 1015478
+    },
+    "noroadside": {
+     "cpu": 1175.5,
+     "wall": 199.77,
+     "draws": 377,
+     "prims": 355568
+    },
+    "noroads": {
+     "cpu": 1477.5,
+     "wall": 249.41,
+     "draws": 481,
+     "prims": 1007554
+    },
+    "none": {
+     "cpu": 1029.0,
+     "wall": 171.35,
+     "draws": 356,
+     "prims": 347644
+    }
+   },
+   "pr": {
+    "all": {
+     "cpu": 1330.0,
+     "wall": 203.28,
+     "draws": 427,
+     "prims": 472218
+    },
+    "noroadside": {
+     "cpu": 1169.5,
+     "wall": 188.42,
+     "draws": 377,
+     "prims": 355568
+    },
+    "noroads": {
+     "cpu": 1174.0,
+     "wall": 187.39,
+     "draws": 406,
+     "prims": 464294
+    },
+    "none": {
+     "cpu": 1019.5,
+     "wall": 166.22,
+     "draws": 356,
+     "prims": 347644
+    },
+    "nodressing": {
+     "cpu": 1232.5,
+     "wall": 194.98,
+     "draws": 419,
+     "prims": 446146
+    },
+    "nostructure": {
+     "cpu": 1243.5,
+     "wall": 193.76,
+     "draws": 385,
+     "prims": 381640
+    }
+   },
+   "lossless": {
+    "all": {
+     "cpu": 1275.5,
+     "wall": 202.78,
+     "draws": 427,
+     "prims": 472218
+    },
+    "noroadside": {
+     "cpu": 1181.0,
+     "wall": 193.57,
+     "draws": 377,
+     "prims": 355568
+    },
+    "noroads": {
+     "cpu": 1132.0,
+     "wall": 188.21,
+     "draws": 406,
+     "prims": 464294
+    },
+    "none": {
+     "cpu": 1031.5,
+     "wall": 174.84,
+     "draws": 356,
+     "prims": 347644
+    }
+   }
+  },
+  "ground_sign_junction": {
+   "main": {
+    "all": {
+     "cpu": 1140.5,
+     "wall": 195.66,
+     "draws": 172,
+     "prims": 463005
+    },
+    "noroadside": {
+     "cpu": 976.0,
+     "wall": 163.92,
+     "draws": 126,
+     "prims": 163785
+    },
+    "noroads": {
+     "cpu": 1077.5,
+     "wall": 183.63,
+     "draws": 167,
+     "prims": 461049
+    },
+    "none": {
+     "cpu": 905.5,
+     "wall": 148.83,
+     "draws": 122,
+     "prims": 161909
+    }
+   },
+   "pr": {
+    "all": {
+     "cpu": 1073.0,
+     "wall": 167.19,
+     "draws": 157,
+     "prims": 205453
+    },
+    "noroadside": {
+     "cpu": 1037.0,
+     "wall": 163.34,
+     "draws": 127,
+     "prims": 163865
+    },
+    "noroads": {
+     "cpu": 991.5,
+     "wall": 171.55,
+     "draws": 153,
+     "prims": 203577
+    },
+    "none": {
+     "cpu": 942.5,
+     "wall": 154.67,
+     "draws": 122,
+     "prims": 161909
+    },
+    "nodressing": {
+     "cpu": 1007.5,
+     "wall": 156.18,
+     "draws": 153,
+     "prims": 182797
+    },
+    "nostructure": {
+     "cpu": 1054.0,
+     "wall": 164.15,
+     "draws": 130,
+     "prims": 186441
+    }
+   },
+   "lossless": {
+    "all": {
+     "cpu": 997.0,
+     "wall": 153.59,
+     "draws": 158,
+     "prims": 205533
+    },
+    "noroadside": {
+     "cpu": 966.0,
+     "wall": 148.04,
+     "draws": 126,
+     "prims": 163785
+    },
+    "noroads": {
+     "cpu": 929.5,
+     "wall": 144.39,
+     "draws": 154,
+     "prims": 203657
+    },
+    "none": {
+     "cpu": 890.0,
+     "wall": 137.13,
+     "draws": 122,
+     "prims": 161909
+    }
+   }
+  },
+  "ground_spawn": {
+   "main": {
+    "all": {
+     "cpu": 3162.5,
+     "wall": 540.96,
+     "draws": 1395,
+     "prims": 1934741
+    },
+    "noroadside": {
+     "cpu": 2843.5,
+     "wall": 491.36,
+     "draws": 1202,
+     "prims": 1244107
+    },
+    "noroads": {
+     "cpu": 3098.5,
+     "wall": 557.85,
+     "draws": 1351,
+     "prims": 1917307
+    },
+    "none": {
+     "cpu": 2713.0,
+     "wall": 471.37,
+     "draws": 1158,
+     "prims": 1226673
+    }
+   },
+   "pr": {
+    "all": {
+     "cpu": 2863.5,
+     "wall": 485.52,
+     "draws": 1332,
+     "prims": 1333265
+    },
+    "noroadside": {
+     "cpu": 2783.0,
+     "wall": 476.0,
+     "draws": 1201,
+     "prims": 1243653
+    },
+    "noroads": {
+     "cpu": 2739.0,
+     "wall": 470.92,
+     "draws": 1289,
+     "prims": 1316285
+    },
+    "none": {
+     "cpu": 2705.0,
+     "wall": 465.32,
+     "draws": 1158,
+     "prims": 1226673
+    },
+    "nodressing": {
+     "cpu": 2816.0,
+     "wall": 479.19,
+     "draws": 1327,
+     "prims": 1317649
+    },
+    "nostructure": {
+     "cpu": 2811.5,
+     "wall": 473.77,
+     "draws": 1206,
+     "prims": 1259269
+    }
+   },
+   "lossless": {
+    "all": {
+     "cpu": 2882.5,
+     "wall": 477.18,
+     "draws": 1332,
+     "prims": 1333265
+    },
+    "noroadside": {
+     "cpu": 2809.0,
+     "wall": 479.78,
+     "draws": 1201,
+     "prims": 1243653
+    },
+    "noroads": {
+     "cpu": 2759.5,
+     "wall": 473.0,
+     "draws": 1289,
+     "prims": 1316285
+    },
+    "none": {
+     "cpu": 2712.0,
+     "wall": 459.17,
+     "draws": 1158,
+     "prims": 1226673
+    }
+   }
+  },
+  "ground_t": {
+   "main": {
+    "all": {
+     "cpu": 1511.0,
+     "wall": 248.97,
+     "draws": 244,
+     "prims": 1102735
+    },
+    "noroadside": {
+     "cpu": 1210.5,
+     "wall": 193.58,
+     "draws": 180,
+     "prims": 413312
+    },
+    "noroads": {
+     "cpu": 1183.0,
+     "wall": 212.61,
+     "draws": 222,
+     "prims": 1031656
+    },
+    "none": {
+     "cpu": 881.5,
+     "wall": 150.99,
+     "draws": 158,
+     "prims": 342233
+    }
+   },
+   "pr": {
+    "all": {
+     "cpu": 1466.0,
+     "wall": 226.15,
+     "draws": 200,
+     "prims": 470886
+    },
+    "noroadside": {
+     "cpu": 1393.0,
+     "wall": 217.34,
+     "draws": 180,
+     "prims": 413312
+    },
+    "noroads": {
+     "cpu": 990.5,
+     "wall": 170.23,
+     "draws": 178,
+     "prims": 399807
+    },
+    "none": {
+     "cpu": 935.5,
+     "wall": 161.28,
+     "draws": 158,
+     "prims": 342233
+    },
+    "nodressing": {
+     "cpu": 1438.0,
+     "wall": 227.23,
+     "draws": 195,
+     "prims": 449282
+    },
+    "nostructure": {
+     "cpu": 1446.0,
+     "wall": 223.17,
+     "draws": 185,
+     "prims": 434916
+    }
+   },
+   "lossless": {
+    "all": {
+     "cpu": 1308.0,
+     "wall": 222.31,
+     "draws": 200,
+     "prims": 470886
+    },
+    "noroadside": {
+     "cpu": 1247.0,
+     "wall": 209.96,
+     "draws": 180,
+     "prims": 413312
+    },
+    "noroads": {
+     "cpu": 948.0,
+     "wall": 172.56,
+     "draws": 178,
+     "prims": 399807
+    },
+    "none": {
+     "cpu": 893.5,
+     "wall": 162.01,
+     "draws": 158,
+     "prims": 342233
+    }
+   }
+  },
+  "ground_timber_rail": {
+   "main": {
+    "all": {
+     "cpu": 3067.5,
+     "wall": 498.72,
+     "draws": 885,
+     "prims": 2174341
+    },
+    "noroadside": {
+     "cpu": 2704.0,
+     "wall": 417.03,
+     "draws": 772,
+     "prims": 1176559
+    },
+    "noroads": {
+     "cpu": 2732.5,
+     "wall": 471.23,
+     "draws": 852,
+     "prims": 2050451
+    },
+    "none": {
+     "cpu": 2289.5,
+     "wall": 374.7,
+     "draws": 739,
+     "prims": 1052669
+    }
+   },
+   "pr": {
+    "all": {
+     "cpu": 2856.5,
+     "wall": 448.05,
+     "draws": 828,
+     "prims": 1366691
+    },
+    "noroadside": {
+     "cpu": 2725.0,
+     "wall": 447.53,
+     "draws": 769,
+     "prims": 1141327
+    },
+    "noroads": {
+     "cpu": 2435.5,
+     "wall": 402.57,
+     "draws": 798,
+     "prims": 1278033
+    },
+    "none": {
+     "cpu": 2268.0,
+     "wall": 360.27,
+     "draws": 739,
+     "prims": 1052669
+    },
+    "nodressing": {
+     "cpu": 2788.0,
+     "wall": 438.3,
+     "draws": 822,
+     "prims": 1295239
+    },
+    "nostructure": {
+     "cpu": 2770.5,
+     "wall": 429.99,
+     "draws": 775,
+     "prims": 1212779
+    }
+   },
+   "lossless": {
+    "all": {
+     "cpu": 2719.5,
+     "wall": 441.8,
+     "draws": 828,
+     "prims": 1366691
+    },
+    "noroadside": {
+     "cpu": 2620.5,
+     "wall": 426.97,
+     "draws": 769,
+     "prims": 1141327
+    },
+    "noroads": {
+     "cpu": 2424.5,
+     "wall": 398.8,
+     "draws": 798,
+     "prims": 1278033
+    },
+    "none": {
+     "cpu": 2313.0,
+     "wall": 367.6,
+     "draws": 739,
+     "prims": 1052669
+    }
+   }
+  },
+  "overhead_map": {
+   "main": {
+    "all": {
+     "cpu": 958.0,
+     "wall": 157.39,
+     "draws": 676,
+     "prims": 166431
+    },
+    "noroadside": {
+     "cpu": 911.5,
+     "wall": 141.09,
+     "draws": 603,
+     "prims": 133822
+    },
+    "noroads": {
+     "cpu": 817.0,
+     "wall": 125.24,
+     "draws": 616,
+     "prims": 148407
+    },
+    "none": {
+     "cpu": 787.5,
+     "wall": 120.26,
+     "draws": 545,
+     "prims": 115958
+    }
+   },
+   "pr": {
+    "all": {
+     "cpu": 986.5,
+     "wall": 162.55,
+     "draws": 669,
+     "prims": 167718
+    },
+    "noroadside": {
+     "cpu": 956.5,
+     "wall": 144.57,
+     "draws": 603,
+     "prims": 133966
+    },
+    "noroads": {
+     "cpu": 838.5,
+     "wall": 130.33,
+     "draws": 609,
+     "prims": 149550
+    },
+    "none": {
+     "cpu": 816.5,
+     "wall": 126.88,
+     "draws": 545,
+     "prims": 115958
+    },
+    "nodressing": {
+     "cpu": 977.5,
+     "wall": 161.19,
+     "draws": 667,
+     "prims": 167558
+    },
+    "nostructure": {
+     "cpu": 947.0,
+     "wall": 143.02,
+     "draws": 604,
+     "prims": 134046
+    }
+   },
+   "lossless": {
+    "all": {
+     "cpu": 942.5,
+     "wall": 152.2,
+     "draws": 668,
+     "prims": 167638
+    },
+    "noroadside": {
+     "cpu": 916.0,
+     "wall": 137.9,
+     "draws": 603,
+     "prims": 133966
+    },
+    "noroads": {
+     "cpu": 812.5,
+     "wall": 123.88,
+     "draws": 608,
+     "prims": 149470
+    },
+    "none": {
+     "cpu": 793.5,
+     "wall": 120.84,
+     "draws": 545,
+     "prims": 115958
+    }
+   }
+  }
+ },
+ "main_texture_mem_mb": 302.2,
+ "main_roadside": {
+  "chunks": 122,
+  "counts": {
+   "r1_cattle_grid": 1,
+   "r1_culvert_headwall": 3,
+   "r1_delineator_post": 5,
+   "r1_edge_crumble_a_2m": 62,
+   "r1_edge_crumble_b_2m": 88,
+   "r1_edge_crumble_c_2m": 69,
+   "r1_edge_crumble_d_2m": 79,
+   "r1_grass_edge_4m": 117,
+   "r1_grass_tuft_dry": 20,
+   "r1_grass_tuft_green": 31,
+   "r1_grass_tuft_tall": 17,
+   "r1_gravel_scatter_strip_4m": 76,
+   "r1_guardrail_terminal_4m": 2,
+   "r1_guardrail_timber_4m": 9,
+   "r1_guardrail_timber_endpost": 2,
+   "r1_guardrail_wbeam_4m": 6,
+   "r1_sign_chevron": 6,
+   "r1_sign_timber_post": 6,
+   "r1_sign_warn_curve": 4,
+   "r1_sign_warn_junction": 7,
+   "r1_sign_yield": 1
+  },
+  "props": 611,
+  "tris_lod0": 996849,
+  "tris_lod1": 400133
+ },
+ "main_roads": {
+  "chunks": 72
+ },
+ "pr_texture_mem_mb": 195.4,
+ "pr_roadside": {
+  "chunks": 158,
+  "counts": {
+   "r1_cattle_grid_6m4": 1,
+   "r1_delineator_post": 5,
+   "r1_edge_crumble_a_2m": 32,
+   "r1_edge_crumble_b_2m": 40,
+   "r1_edge_crumble_c_2m": 40,
+   "r1_edge_crumble_d_2m": 50,
+   "r1_grass_edge_4m": 52,
+   "r1_grass_tuft_dry": 6,
+   "r1_grass_tuft_green": 5,
+   "r1_grass_tuft_tall": 2,
+   "r1_gravel_scatter_strip_4m": 47,
+   "r1_guardrail_terminal_4m": 2,
+   "r1_guardrail_timber_4m": 9,
+   "r1_guardrail_timber_endpost": 2,
+   "r1_guardrail_wbeam_4m": 6,
+   "r1_sign_chevron": 6,
+   "r1_sign_timber_post": 6,
+   "r1_sign_warn_curve": 4,
+   "r1_sign_warn_junction": 7,
+   "r1_sign_yield": 1
+  },
+  "props": 323,
+  "tris_lod0": 524714,
+  "tris_lod1": 214783
+ },
+ "pr_roads": {
+  "chunks": 72
+ },
+ "lossless_texture_mem_mb": 302.2,
+ "lossless_roadside": {
+  "chunks": 158,
+  "counts": {
+   "r1_cattle_grid_6m4": 1,
+   "r1_delineator_post": 5,
+   "r1_edge_crumble_a_2m": 32,
+   "r1_edge_crumble_b_2m": 40,
+   "r1_edge_crumble_c_2m": 40,
+   "r1_edge_crumble_d_2m": 50,
+   "r1_grass_edge_4m": 52,
+   "r1_grass_tuft_dry": 6,
+   "r1_grass_tuft_green": 5,
+   "r1_grass_tuft_tall": 2,
+   "r1_gravel_scatter_strip_4m": 47,
+   "r1_guardrail_terminal_4m": 2,
+   "r1_guardrail_timber_4m": 9,
+   "r1_guardrail_timber_endpost": 2,
+   "r1_guardrail_wbeam_4m": 6,
+   "r1_sign_chevron": 6,
+   "r1_sign_timber_post": 6,
+   "r1_sign_warn_curve": 4,
+   "r1_sign_warn_junction": 7,
+   "r1_sign_yield": 1
+  },
+  "props": 323,
+  "tris_lod0": 524714,
+  "tris_lod1": 214783
+ },
+ "lossless_roads": {
+  "chunks": 72
+ }
+}

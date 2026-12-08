@@ -1,0 +1,1242 @@
+{
+ "note": "CPU ms per frame (process user+sys, all threads), median of 3 rounds x 20 frames, same run per table; wall ms alongside. Probe runs on code as of that step.",
+ "runs": {
+  "base_A_main_d3a8812_code_lossless_tex": {
+   "states": [
+    "all",
+    "noroadside",
+    "noroads",
+    "none",
+    "nodressing",
+    "nograss",
+    "nogravel"
+   ],
+   "texture_mem_mb": 302.2,
+   "rows": {
+    "closeup_verge__all": {
+     "cpu": 1690.0,
+     "wall": 285.83,
+     "draws": 433,
+     "prims": 687498
+    },
+    "closeup_verge__nodressing": {
+     "cpu": 1407.0,
+     "wall": 231.94,
+     "draws": 415,
+     "prims": 527160
+    },
+    "closeup_verge__nograss": {
+     "cpu": 1469.0,
+     "wall": 241.96,
+     "draws": 425,
+     "prims": 573938
+    },
+    "closeup_verge__nogravel": {
+     "cpu": 1662.0,
+     "wall": 280.15,
+     "draws": 430,
+     "prims": 654568
+    },
+    "closeup_verge__none": {
+     "cpu": 1049.0,
+     "wall": 187.67,
+     "draws": 334,
+     "prims": 427396
+    },
+    "closeup_verge__noroads": {
+     "cpu": 1345.0,
+     "wall": 226.34,
+     "draws": 403,
+     "prims": 645059
+    },
+    "closeup_verge__noroadside": {
+     "cpu": 1400.5,
+     "wall": 231.97,
+     "draws": 364,
+     "prims": 469835
+    },
+    "ground_corner__all": {
+     "cpu": 1371.0,
+     "wall": 229.21,
+     "draws": 374,
+     "prims": 513217
+    },
+    "ground_corner__nodressing": {
+     "cpu": 1153.0,
+     "wall": 192.82,
+     "draws": 365,
+     "prims": 420969
+    },
+    "ground_corner__nograss": {
+     "cpu": 1202.5,
+     "wall": 195.09,
+     "draws": 370,
+     "prims": 445129
+    },
+    "ground_corner__nogravel": {
+     "cpu": 1381.5,
+     "wall": 219.34,
+     "draws": 375,
+     "prims": 513297
+    },
+    "ground_corner__none": {
+     "cpu": 1031.0,
+     "wall": 172.92,
+     "draws": 299,
+     "prims": 381453
+    },
+    "ground_corner__noroads": {
+     "cpu": 1248.0,
+     "wall": 203.43,
+     "draws": 365,
+     "prims": 507627
+    },
+    "ground_corner__noroadside": {
+     "cpu": 1147.5,
+     "wall": 191.58,
+     "draws": 308,
+     "prims": 387043
+    },
+    "ground_east__all": {
+     "cpu": 2707.5,
+     "wall": 422.96,
+     "draws": 701,
+     "prims": 1004868
+    },
+    "ground_east__nodressing": {
+     "cpu": 2381.0,
+     "wall": 370.32,
+     "draws": 687,
+     "prims": 917756
+    },
+    "ground_east__nograss": {
+     "cpu": 2451.5,
+     "wall": 381.15,
+     "draws": 694,
+     "prims": 938012
+    },
+    "ground_east__nogravel": {
+     "cpu": 2760.0,
+     "wall": 432.28,
+     "draws": 701,
+     "prims": 1004868
+    },
+    "ground_east__none": {
+     "cpu": 2217.5,
+     "wall": 350.29,
+     "draws": 647,
+     "prims": 905186
+    },
+    "ground_east__noroads": {
+     "cpu": 2548.5,
+     "wall": 423.11,
+     "draws": 690,
+     "prims": 1001822
+    },
+    "ground_east__noroadside": {
+     "cpu": 2369.5,
+     "wall": 377.3,
+     "draws": 658,
+     "prims": 908232
+    },
+    "ground_rail_spine__all": {
+     "cpu": 1555.5,
+     "wall": 245.56,
+     "draws": 447,
+     "prims": 586294
+    },
+    "ground_rail_spine__nodressing": {
+     "cpu": 1220.0,
+     "wall": 193.1,
+     "draws": 430,
+     "prims": 448960
+    },
+    "ground_rail_spine__nograss": {
+     "cpu": 1288.5,
+     "wall": 207.83,
+     "draws": 439,
+     "prims": 489174
+    },
+    "ground_rail_spine__nogravel": {
+     "cpu": 1532.5,
+     "wall": 239.43,
+     "draws": 444,
+     "prims": 561416
+    },
+    "ground_rail_spine__none": {
+     "cpu": 1004.0,
+     "wall": 163.11,
+     "draws": 356,
+     "prims": 347644
+    },
+    "ground_rail_spine__noroads": {
+     "cpu": 1384.5,
+     "wall": 217.86,
+     "draws": 426,
+     "prims": 578370
+    },
+    "ground_rail_spine__noroadside": {
+     "cpu": 1173.5,
+     "wall": 189.42,
+     "draws": 377,
+     "prims": 355568
+    },
+    "ground_t__all": {
+     "cpu": 1479.5,
+     "wall": 226.31,
+     "draws": 210,
+     "prims": 575325
+    },
+    "ground_t__nodressing": {
+     "cpu": 1256.0,
+     "wall": 201.42,
+     "draws": 202,
+     "prims": 455597
+    },
+    "ground_t__nograss": {
+     "cpu": 1299.5,
+     "wall": 205.59,
+     "draws": 205,
+     "prims": 479205
+    },
+    "ground_t__nogravel": {
+     "cpu": 1422.5,
+     "wall": 222.3,
+     "draws": 209,
+     "prims": 560165
+    },
+    "ground_t__none": {
+     "cpu": 891.5,
+     "wall": 153.28,
+     "draws": 158,
+     "prims": 342233
+    },
+    "ground_t__noroads": {
+     "cpu": 1141.0,
+     "wall": 189.27,
+     "draws": 188,
+     "prims": 504246
+    },
+    "ground_t__noroadside": {
+     "cpu": 1242.0,
+     "wall": 198.02,
+     "draws": 180,
+     "prims": 413312
+    }
+   }
+  },
+  "base_B_roads_material_probes": {
+   "states": [
+    "all",
+    "noroads",
+    "prio",
+    "nonormal",
+    "noorm",
+    "vtx",
+    "noshrecv",
+    "unshaded",
+    "prio+nonormal+noorm+vtx+noshrecv"
+   ],
+   "texture_mem_mb": 302.2,
+   "rows": {
+    "ground_corner__all": {
+     "cpu": 1351.0,
+     "wall": 229.39,
+     "draws": 375,
+     "prims": 513297
+    },
+    "ground_corner__nonormal": {
+     "cpu": 1337.5,
+     "wall": 222.59,
+     "draws": 375,
+     "prims": 513297
+    },
+    "ground_corner__noorm": {
+     "cpu": 1352.0,
+     "wall": 227.59,
+     "draws": 375,
+     "prims": 513297
+    },
+    "ground_corner__noroads": {
+     "cpu": 1251.5,
+     "wall": 213.83,
+     "draws": 365,
+     "prims": 507627
+    },
+    "ground_corner__noshrecv": {
+     "cpu": 1331.5,
+     "wall": 223.31,
+     "draws": 375,
+     "prims": 513297
+    },
+    "ground_corner__prio": {
+     "cpu": 1361.5,
+     "wall": 228.43,
+     "draws": 375,
+     "prims": 513297
+    },
+    "ground_corner__prio+nonormal+noorm+vtx+noshrecv": {
+     "cpu": 1267.0,
+     "wall": 222.92,
+     "draws": 375,
+     "prims": 513297
+    },
+    "ground_corner__unshaded": {
+     "cpu": 1261.5,
+     "wall": 217.75,
+     "draws": 375,
+     "prims": 513297
+    },
+    "ground_corner__vtx": {
+     "cpu": 1366.0,
+     "wall": 226.97,
+     "draws": 375,
+     "prims": 513297
+    },
+    "ground_t__all": {
+     "cpu": 1472.0,
+     "wall": 248.2,
+     "draws": 210,
+     "prims": 575325
+    },
+    "ground_t__nonormal": {
+     "cpu": 1449.5,
+     "wall": 237.68,
+     "draws": 210,
+     "prims": 575325
+    },
+    "ground_t__noorm": {
+     "cpu": 1453.5,
+     "wall": 240.12,
+     "draws": 210,
+     "prims": 575325
+    },
+    "ground_t__noroads": {
+     "cpu": 1129.5,
+     "wall": 196.74,
+     "draws": 188,
+     "prims": 504246
+    },
+    "ground_t__noshrecv": {
+     "cpu": 1311.0,
+     "wall": 225.91,
+     "draws": 210,
+     "prims": 575325
+    },
+    "ground_t__prio": {
+     "cpu": 1459.5,
+     "wall": 234.97,
+     "draws": 210,
+     "prims": 575325
+    },
+    "ground_t__prio+nonormal+noorm+vtx+noshrecv": {
+     "cpu": 1257.0,
+     "wall": 213.81,
+     "draws": 210,
+     "prims": 575325
+    },
+    "ground_t__unshaded": {
+     "cpu": 1224.0,
+     "wall": 212.44,
+     "draws": 210,
+     "prims": 575325
+    },
+    "ground_t__vtx": {
+     "cpu": 1447.0,
+     "wall": 236.65,
+     "draws": 210,
+     "prims": 575325
+    }
+   }
+  },
+  "base_C_roadside_material_probes": {
+   "states": [
+    "all",
+    "noroadside",
+    "rprio",
+    "rvtx",
+    "rnoshrecv",
+    "nostructure",
+    "nocrumble"
+   ],
+   "texture_mem_mb": 302.2,
+   "rows": {
+    "closeup_verge__all": {
+     "cpu": 1660.0,
+     "wall": 280.08,
+     "draws": 433,
+     "prims": 687498
+    },
+    "closeup_verge__nocrumble": {
+     "cpu": 1654.5,
+     "wall": 283.99,
+     "draws": 426,
+     "prims": 673650
+    },
+    "closeup_verge__noroadside": {
+     "cpu": 1378.5,
+     "wall": 223.94,
+     "draws": 364,
+     "prims": 469835
+    },
+    "closeup_verge__nostructure": {
+     "cpu": 1672.5,
+     "wall": 279.64,
+     "draws": 382,
+     "prims": 630173
+    },
+    "closeup_verge__rnoshrecv": {
+     "cpu": 1582.0,
+     "wall": 263.07,
+     "draws": 433,
+     "prims": 687498
+    },
+    "closeup_verge__rprio": {
+     "cpu": 1663.0,
+     "wall": 260.0,
+     "draws": 433,
+     "prims": 687498
+    },
+    "closeup_verge__rvtx": {
+     "cpu": 1666.5,
+     "wall": 291.97,
+     "draws": 433,
+     "prims": 687498
+    },
+    "ground_rail_spine__all": {
+     "cpu": 1594.5,
+     "wall": 251.37,
+     "draws": 447,
+     "prims": 586294
+    },
+    "ground_rail_spine__nocrumble": {
+     "cpu": 1536.5,
+     "wall": 240.23,
+     "draws": 441,
+     "prims": 570958
+    },
+    "ground_rail_spine__noroadside": {
+     "cpu": 1218.5,
+     "wall": 197.78,
+     "draws": 377,
+     "prims": 355568
+    },
+    "ground_rail_spine__nostructure": {
+     "cpu": 1485.0,
+     "wall": 236.55,
+     "draws": 394,
+     "prims": 492902
+    },
+    "ground_rail_spine__rnoshrecv": {
+     "cpu": 1420.0,
+     "wall": 225.13,
+     "draws": 447,
+     "prims": 586294
+    },
+    "ground_rail_spine__rprio": {
+     "cpu": 1599.5,
+     "wall": 248.78,
+     "draws": 447,
+     "prims": 586294
+    },
+    "ground_rail_spine__rvtx": {
+     "cpu": 1590.5,
+     "wall": 256.67,
+     "draws": 447,
+     "prims": 586294
+    }
+   }
+  },
+  "c1_dressing_thinned_textures_compressed": {
+   "states": [
+    "all",
+    "noroadside",
+    "noroads",
+    "none"
+   ],
+   "texture_mem_mb": 195.4,
+   "rows": {
+    "closeup_verge__all": {
+     "cpu": 1496.5,
+     "wall": 265.22,
+     "draws": 410,
+     "prims": 565221
+    },
+    "closeup_verge__none": {
+     "cpu": 1051.5,
+     "wall": 191.8,
+     "draws": 334,
+     "prims": 427396
+    },
+    "closeup_verge__noroads": {
+     "cpu": 1126.0,
+     "wall": 205.96,
+     "draws": 380,
+     "prims": 522782
+    },
+    "closeup_verge__noroadside": {
+     "cpu": 1405.5,
+     "wall": 247.5,
+     "draws": 364,
+     "prims": 469835
+    },
+    "ground_corner__all": {
+     "cpu": 1221.0,
+     "wall": 203.51,
+     "draws": 373,
+     "prims": 461001
+    },
+    "ground_corner__none": {
+     "cpu": 1005.5,
+     "wall": 172.97,
+     "draws": 298,
+     "prims": 381373
+    },
+    "ground_corner__noroads": {
+     "cpu": 1103.0,
+     "wall": 189.06,
+     "draws": 362,
+     "prims": 455251
+    },
+    "ground_corner__noroadside": {
+     "cpu": 1117.0,
+     "wall": 187.88,
+     "draws": 308,
+     "prims": 387043
+    },
+    "ground_east__all": {
+     "cpu": 2532.0,
+     "wall": 381.87,
+     "draws": 696,
+     "prims": 957612
+    },
+    "ground_east__none": {
+     "cpu": 2195.5,
+     "wall": 348.37,
+     "draws": 647,
+     "prims": 905186
+    },
+    "ground_east__noroads": {
+     "cpu": 2387.0,
+     "wall": 363.6,
+     "draws": 685,
+     "prims": 954566
+    },
+    "ground_east__noroadside": {
+     "cpu": 2343.5,
+     "wall": 361.44,
+     "draws": 658,
+     "prims": 908232
+    },
+    "ground_rail_spine__all": {
+     "cpu": 1443.5,
+     "wall": 241.18,
+     "draws": 431,
+     "prims": 501220
+    },
+    "ground_rail_spine__none": {
+     "cpu": 1035.0,
+     "wall": 177.42,
+     "draws": 356,
+     "prims": 347644
+    },
+    "ground_rail_spine__noroads": {
+     "cpu": 1301.5,
+     "wall": 220.84,
+     "draws": 410,
+     "prims": 493296
+    },
+    "ground_rail_spine__noroadside": {
+     "cpu": 1182.0,
+     "wall": 198.57,
+     "draws": 377,
+     "prims": 355568
+    },
+    "ground_t__all": {
+     "cpu": 1467.0,
+     "wall": 249.03,
+     "draws": 202,
+     "prims": 490086
+    },
+    "ground_t__none": {
+     "cpu": 894.0,
+     "wall": 162.27,
+     "draws": 158,
+     "prims": 342233
+    },
+    "ground_t__noroads": {
+     "cpu": 1009.5,
+     "wall": 180.2,
+     "draws": 180,
+     "prims": 419007
+    },
+    "ground_t__noroadside": {
+     "cpu": 1360.0,
+     "wall": 232.81,
+     "draws": 180,
+     "prims": 413312
+    }
+   }
+  },
+  "E1_T_corner_road_surface_hides_compressed": {
+   "states": [
+    "all",
+    "noroads",
+    "m:CT_Dirt_Relay",
+    "m:CT_Gravel",
+    "m:CT_VergeGrass",
+    "m:CT_Asphalt",
+    "m:CT_RoadMark",
+    "m:CT_Concrete",
+    "m:CT_Pavers",
+    "noshrecv",
+    "nonormal+noorm"
+   ],
+   "texture_mem_mb": 195.4,
+   "rows": {
+    "ground_corner__all": {
+     "cpu": 1232.0,
+     "wall": 208.5,
+     "draws": 372,
+     "prims": 460921
+    },
+    "ground_corner__m:CT_Asphalt": {
+     "cpu": 1172.5,
+     "wall": 199.98,
+     "draws": 372,
+     "prims": 460921
+    },
+    "ground_corner__m:CT_Concrete": {
+     "cpu": 1231.0,
+     "wall": 208.32,
+     "draws": 373,
+     "prims": 461001
+    },
+    "ground_corner__m:CT_Dirt_Relay": {
+     "cpu": 1221.0,
+     "wall": 210.23,
+     "draws": 372,
+     "prims": 460921
+    },
+    "ground_corner__m:CT_Gravel": {
+     "cpu": 1232.5,
+     "wall": 207.77,
+     "draws": 372,
+     "prims": 460921
+    },
+    "ground_corner__m:CT_Pavers": {
+     "cpu": 1225.5,
+     "wall": 206.72,
+     "draws": 372,
+     "prims": 460921
+    },
+    "ground_corner__m:CT_RoadMark": {
+     "cpu": 1224.5,
+     "wall": 207.16,
+     "draws": 372,
+     "prims": 460921
+    },
+    "ground_corner__m:CT_VergeGrass": {
+     "cpu": 1224.0,
+     "wall": 206.77,
+     "draws": 371,
+     "prims": 460841
+    },
+    "ground_corner__nonormal+noorm": {
+     "cpu": 1183.0,
+     "wall": 199.93,
+     "draws": 372,
+     "prims": 460921
+    },
+    "ground_corner__noroads": {
+     "cpu": 1111.0,
+     "wall": 190.52,
+     "draws": 362,
+     "prims": 455251
+    },
+    "ground_corner__noshrecv": {
+     "cpu": 1189.0,
+     "wall": 202.65,
+     "draws": 372,
+     "prims": 460921
+    },
+    "ground_t__all": {
+     "cpu": 1466.0,
+     "wall": 241.5,
+     "draws": 202,
+     "prims": 490086
+    },
+    "ground_t__m:CT_Asphalt": {
+     "cpu": 1458.0,
+     "wall": 241.39,
+     "draws": 202,
+     "prims": 490086
+    },
+    "ground_t__m:CT_Concrete": {
+     "cpu": 1453.0,
+     "wall": 242.7,
+     "draws": 202,
+     "prims": 490086
+    },
+    "ground_t__m:CT_Dirt_Relay": {
+     "cpu": 1348.0,
+     "wall": 227.3,
+     "draws": 202,
+     "prims": 490086
+    },
+    "ground_t__m:CT_Gravel": {
+     "cpu": 1408.5,
+     "wall": 232.6,
+     "draws": 202,
+     "prims": 490086
+    },
+    "ground_t__m:CT_Pavers": {
+     "cpu": 1465.0,
+     "wall": 240.66,
+     "draws": 202,
+     "prims": 490086
+    },
+    "ground_t__m:CT_RoadMark": {
+     "cpu": 1467.5,
+     "wall": 248.88,
+     "draws": 202,
+     "prims": 490086
+    },
+    "ground_t__m:CT_VergeGrass": {
+     "cpu": 1464.0,
+     "wall": 240.08,
+     "draws": 202,
+     "prims": 490086
+    },
+    "ground_t__nonormal+noorm": {
+     "cpu": 1283.0,
+     "wall": 215.03,
+     "draws": 202,
+     "prims": 490086
+    },
+    "ground_t__noroads": {
+     "cpu": 1004.0,
+     "wall": 179.72,
+     "draws": 180,
+     "prims": 419007
+    },
+    "ground_t__noshrecv": {
+     "cpu": 1341.5,
+     "wall": 225.41,
+     "draws": 202,
+     "prims": 490086
+    }
+   }
+  },
+  "E3_rail_verge_structure_probe": {
+   "states": [
+    "all",
+    "noroadside",
+    "nostructure",
+    "nodressing",
+    "nograss",
+    "rnoshrecv",
+    "nocast"
+   ],
+   "texture_mem_mb": 195.4,
+   "rows": {
+    "closeup_verge__all": {
+     "cpu": 1515.5,
+     "wall": 269.46,
+     "draws": 410,
+     "prims": 565221
+    },
+    "closeup_verge__nocast": {
+     "cpu": 1511.0,
+     "wall": 276.07,
+     "draws": 384,
+     "prims": 531793
+    },
+    "closeup_verge__nodressing": {
+     "cpu": 1422.0,
+     "wall": 249.89,
+     "draws": 400,
+     "prims": 518879
+    },
+    "closeup_verge__nograss": {
+     "cpu": 1446.5,
+     "wall": 254.68,
+     "draws": 406,
+     "prims": 531141
+    },
+    "closeup_verge__noroadside": {
+     "cpu": 1422.0,
+     "wall": 246.82,
+     "draws": 364,
+     "prims": 469835
+    },
+    "closeup_verge__nostructure": {
+     "cpu": 1486.0,
+     "wall": 256.58,
+     "draws": 374,
+     "prims": 516177
+    },
+    "closeup_verge__rnoshrecv": {
+     "cpu": 1500.0,
+     "wall": 272.0,
+     "draws": 410,
+     "prims": 565221
+    },
+    "ground_rail_spine__all": {
+     "cpu": 1427.0,
+     "wall": 233.04,
+     "draws": 431,
+     "prims": 501220
+    },
+    "ground_rail_spine__nocast": {
+     "cpu": 1418.0,
+     "wall": 241.02,
+     "draws": 399,
+     "prims": 430490
+    },
+    "ground_rail_spine__nodressing": {
+     "cpu": 1301.5,
+     "wall": 214.5,
+     "draws": 419,
+     "prims": 446146
+    },
+    "ground_rail_spine__nograss": {
+     "cpu": 1347.0,
+     "wall": 233.06,
+     "draws": 427,
+     "prims": 469204
+    },
+    "ground_rail_spine__noroadside": {
+     "cpu": 1197.5,
+     "wall": 214.09,
+     "draws": 377,
+     "prims": 355568
+    },
+    "ground_rail_spine__nostructure": {
+     "cpu": 1316.5,
+     "wall": 219.08,
+     "draws": 389,
+     "prims": 410642
+    },
+    "ground_rail_spine__rnoshrecv": {
+     "cpu": 1398.0,
+     "wall": 245.73,
+     "draws": 431,
+     "prims": 501220
+    }
+   }
+  },
+  "F1_structure_materials": {
+   "states": [
+    "all",
+    "noroadside",
+    "nostructure",
+    "r:CT_Steel_Galv",
+    "r:CT_Timber",
+    "r:CT_RoadSigns",
+    "r:CT_Concrete",
+    "rnonormal+rnoorm",
+    "rnoshrecv",
+    "nocast",
+    "nostructure+nodressing"
+   ],
+   "texture_mem_mb": 195.4,
+   "rows": {
+    "ground_rail_spine__all": {
+     "cpu": 1447.0,
+     "wall": 256.32,
+     "draws": 431,
+     "prims": 501220
+    },
+    "ground_rail_spine__nocast": {
+     "cpu": 1433.5,
+     "wall": 233.93,
+     "draws": 399,
+     "prims": 430490
+    },
+    "ground_rail_spine__noroadside": {
+     "cpu": 1243.5,
+     "wall": 210.31,
+     "draws": 377,
+     "prims": 355568
+    },
+    "ground_rail_spine__nostructure": {
+     "cpu": 1340.0,
+     "wall": 229.6,
+     "draws": 389,
+     "prims": 410642
+    },
+    "ground_rail_spine__nostructure+nodressing": {
+     "cpu": 1202.0,
+     "wall": 204.21,
+     "draws": 377,
+     "prims": 355568
+    },
+    "ground_rail_spine__r:CT_Concrete": {
+     "cpu": 1427.5,
+     "wall": 233.01,
+     "draws": 431,
+     "prims": 501220
+    },
+    "ground_rail_spine__r:CT_RoadSigns": {
+     "cpu": 1433.0,
+     "wall": 246.62,
+     "draws": 431,
+     "prims": 501220
+    },
+    "ground_rail_spine__r:CT_Steel_Galv": {
+     "cpu": 1407.0,
+     "wall": 245.31,
+     "draws": 431,
+     "prims": 501220
+    },
+    "ground_rail_spine__r:CT_Timber": {
+     "cpu": 1423.0,
+     "wall": 249.43,
+     "draws": 431,
+     "prims": 501220
+    },
+    "ground_rail_spine__rnonormal+rnoorm": {
+     "cpu": 1385.0,
+     "wall": 228.97,
+     "draws": 431,
+     "prims": 501220
+    },
+    "ground_rail_spine__rnoshrecv": {
+     "cpu": 1390.0,
+     "wall": 229.78,
+     "draws": 431,
+     "prims": 501220
+    },
+    "ground_timber_rail__all": {
+     "cpu": 3018.5,
+     "wall": 466.5,
+     "draws": 835,
+     "prims": 1418308
+    },
+    "ground_timber_rail__nocast": {
+     "cpu": 2982.5,
+     "wall": 464.26,
+     "draws": 791,
+     "prims": 1293308
+    },
+    "ground_timber_rail__noroadside": {
+     "cpu": 2796.5,
+     "wall": 434.95,
+     "draws": 772,
+     "prims": 1176703
+    },
+    "ground_timber_rail__nostructure": {
+     "cpu": 2903.5,
+     "wall": 443.4,
+     "draws": 782,
+     "prims": 1264396
+    },
+    "ground_timber_rail__nostructure+nodressing": {
+     "cpu": 2849.0,
+     "wall": 456.08,
+     "draws": 772,
+     "prims": 1176703
+    },
+    "ground_timber_rail__r:CT_Concrete": {
+     "cpu": 3017.0,
+     "wall": 462.42,
+     "draws": 835,
+     "prims": 1418308
+    },
+    "ground_timber_rail__r:CT_RoadSigns": {
+     "cpu": 3016.5,
+     "wall": 463.1,
+     "draws": 835,
+     "prims": 1418308
+    },
+    "ground_timber_rail__r:CT_Steel_Galv": {
+     "cpu": 3033.5,
+     "wall": 468.01,
+     "draws": 835,
+     "prims": 1418308
+    },
+    "ground_timber_rail__r:CT_Timber": {
+     "cpu": 2973.5,
+     "wall": 461.89,
+     "draws": 835,
+     "prims": 1418308
+    },
+    "ground_timber_rail__rnonormal+rnoorm": {
+     "cpu": 2963.5,
+     "wall": 459.21,
+     "draws": 835,
+     "prims": 1418308
+    },
+    "ground_timber_rail__rnoshrecv": {
+     "cpu": 3002.0,
+     "wall": 465.84,
+     "draws": 835,
+     "prims": 1418308
+    }
+   }
+  },
+  "c2_structure_norecv_roadsLOD48": {
+   "states": [
+    "all",
+    "noroads",
+    "noroadside"
+   ],
+   "texture_mem_mb": 195.4,
+   "rows": {
+    "closeup_verge__all": {
+     "cpu": 1422.0,
+     "wall": 240.75,
+     "draws": 409,
+     "prims": 561113
+    },
+    "closeup_verge__noroads": {
+     "cpu": 1101.0,
+     "wall": 199.06,
+     "draws": 380,
+     "prims": 522782
+    },
+    "closeup_verge__noroadside": {
+     "cpu": 1351.0,
+     "wall": 225.38,
+     "draws": 363,
+     "prims": 465727
+    },
+    "ground_corner__all": {
+     "cpu": 1238.0,
+     "wall": 210.38,
+     "draws": 370,
+     "prims": 459423
+    },
+    "ground_corner__noroads": {
+     "cpu": 1136.0,
+     "wall": 197.73,
+     "draws": 362,
+     "prims": 455251
+    },
+    "ground_corner__noroadside": {
+     "cpu": 1144.5,
+     "wall": 202.82,
+     "draws": 306,
+     "prims": 385545
+    },
+    "ground_rail_spine__all": {
+     "cpu": 1405.0,
+     "wall": 244.87,
+     "draws": 431,
+     "prims": 501220
+    },
+    "ground_rail_spine__noroads": {
+     "cpu": 1254.0,
+     "wall": 226.13,
+     "draws": 410,
+     "prims": 493296
+    },
+    "ground_rail_spine__noroadside": {
+     "cpu": 1180.5,
+     "wall": 205.97,
+     "draws": 377,
+     "prims": 355568
+    },
+    "ground_t__all": {
+     "cpu": 1489.5,
+     "wall": 240.95,
+     "draws": 202,
+     "prims": 490086
+    },
+    "ground_t__noroads": {
+     "cpu": 1016.0,
+     "wall": 182.06,
+     "draws": 180,
+     "prims": 419007
+    },
+    "ground_t__noroadside": {
+     "cpu": 1377.5,
+     "wall": 224.5,
+     "draws": 180,
+     "prims": 413312
+    }
+   }
+  },
+  "G1_dressing_groups": {
+   "states": [
+    "all",
+    "noroadside",
+    "nodressing",
+    "nograss",
+    "nocrumble",
+    "nogravel",
+    "nostructure"
+   ],
+   "texture_mem_mb": 195.4,
+   "rows": {
+    "closeup_verge__all": {
+     "cpu": 1460.0,
+     "wall": 250.69,
+     "draws": 409,
+     "prims": 561113
+    },
+    "closeup_verge__nocrumble": {
+     "cpu": 1438.5,
+     "wall": 245.56,
+     "draws": 404,
+     "prims": 552405
+    },
+    "closeup_verge__nodressing": {
+     "cpu": 1414.5,
+     "wall": 241.32,
+     "draws": 399,
+     "prims": 514771
+    },
+    "closeup_verge__nograss": {
+     "cpu": 1460.5,
+     "wall": 251.82,
+     "draws": 405,
+     "prims": 527033
+    },
+    "closeup_verge__nogravel": {
+     "cpu": 1467.5,
+     "wall": 250.21,
+     "draws": 408,
+     "prims": 557559
+    },
+    "closeup_verge__noroadside": {
+     "cpu": 1406.0,
+     "wall": 239.83,
+     "draws": 363,
+     "prims": 465727
+    },
+    "closeup_verge__nostructure": {
+     "cpu": 1441.0,
+     "wall": 242.51,
+     "draws": 373,
+     "prims": 512069
+    },
+    "ground_rail_spine__all": {
+     "cpu": 1426.0,
+     "wall": 238.08,
+     "draws": 431,
+     "prims": 501220
+    },
+    "ground_rail_spine__nocrumble": {
+     "cpu": 1354.5,
+     "wall": 229.18,
+     "draws": 425,
+     "prims": 488824
+    },
+    "ground_rail_spine__nodressing": {
+     "cpu": 1253.5,
+     "wall": 209.28,
+     "draws": 419,
+     "prims": 446146
+    },
+    "ground_rail_spine__nograss": {
+     "cpu": 1284.5,
+     "wall": 214.28,
+     "draws": 427,
+     "prims": 469204
+    },
+    "ground_rail_spine__nogravel": {
+     "cpu": 1393.5,
+     "wall": 241.5,
+     "draws": 429,
+     "prims": 490558
+    },
+    "ground_rail_spine__noroadside": {
+     "cpu": 1169.0,
+     "wall": 198.11,
+     "draws": 377,
+     "prims": 355568
+    },
+    "ground_rail_spine__nostructure": {
+     "cpu": 1322.0,
+     "wall": 219.1,
+     "draws": 389,
+     "prims": 410642
+    }
+   }
+  },
+  "c3_dressing_round2": {
+   "states": [
+    "all",
+    "noroadside",
+    "nodressing"
+   ],
+   "texture_mem_mb": 195.4,
+   "rows": {
+    "closeup_verge__all": {
+     "cpu": 1436.0,
+     "wall": 244.66,
+     "draws": 405,
+     "prims": 532437
+    },
+    "closeup_verge__nodressing": {
+     "cpu": 1400.5,
+     "wall": 238.61,
+     "draws": 399,
+     "prims": 514771
+    },
+    "closeup_verge__noroadside": {
+     "cpu": 1389.0,
+     "wall": 235.53,
+     "draws": 363,
+     "prims": 465727
+    },
+    "ground_east__all": {
+     "cpu": 2481.0,
+     "wall": 382.92,
+     "draws": 691,
+     "prims": 941852
+    },
+    "ground_east__nodressing": {
+     "cpu": 2364.5,
+     "wall": 365.94,
+     "draws": 686,
+     "prims": 916956
+    },
+    "ground_east__noroadside": {
+     "cpu": 2380.5,
+     "wall": 367.04,
+     "draws": 657,
+     "prims": 907432
+    },
+    "ground_rail_spine__all": {
+     "cpu": 1387.5,
+     "wall": 231.0,
+     "draws": 429,
+     "prims": 475554
+    },
+    "ground_rail_spine__nodressing": {
+     "cpu": 1284.5,
+     "wall": 219.04,
+     "draws": 419,
+     "prims": 446146
+    },
+    "ground_rail_spine__noroadside": {
+     "cpu": 1202.5,
+     "wall": 206.13,
+     "draws": 377,
+     "prims": 355568
+    },
+    "ground_timber_rail__all": {
+     "cpu": 2830.5,
+     "wall": 445.95,
+     "draws": 828,
+     "prims": 1366691
+    },
+    "ground_timber_rail__nodressing": {
+     "cpu": 2754.0,
+     "wall": 435.53,
+     "draws": 822,
+     "prims": 1295239
+    },
+    "ground_timber_rail__noroadside": {
+     "cpu": 2670.5,
+     "wall": 418.98,
+     "draws": 769,
+     "prims": 1141327
+    }
+   }
+  }
+ }
+}
