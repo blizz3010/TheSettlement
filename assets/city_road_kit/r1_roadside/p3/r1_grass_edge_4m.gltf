@@ -1,0 +1,237 @@
+{
+ "asset": {
+  "generator": "Khronos glTF Blender I/O v4.2.83",
+  "version": "2.0"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "name": "Scene",
+   "nodes": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "name": "r1_grass_edge_4m_LOD1"
+  },
+  {
+   "mesh": 1,
+   "name": "r1_grass_edge_4m_LOD0"
+  },
+  {
+   "name": "snap_start",
+   "rotation": [
+    0,
+    -1,
+    0,
+    4.371138828673793e-08
+   ]
+  },
+  {
+   "name": "snap_end",
+   "translation": [
+    0,
+    0,
+    4
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "alphaMode": "MASK",
+   "name": "CT_GrassCards",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 0
+    },
+    "metallicFactor": 0,
+    "roughnessFactor": 0.8500000238418579
+   },
+   "alphaCutoff": 0.5
+  }
+ ],
+ "meshes": [
+  {
+   "name": "r1_grass_edge_4m_LOD1",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    }
+   ]
+  },
+  {
+   "name": "r1_grass_edge_4m_LOD0",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 4,
+      "NORMAL": 5,
+      "TEXCOORD_0": 6
+     },
+     "indices": 7,
+     "material": 0
+    }
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "sampler": 0,
+   "source": 0
+  }
+ ],
+ "images": [
+  {
+   "mimeType": "image/png",
+   "name": "ct_grass_cards_base",
+   "uri": "../../textures/ct_grass_cards_base.png"
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 1440,
+   "max": [
+    0.9690403342247009,
+    0.6251969933509827,
+    3.909217596054077
+   ],
+   "min": [
+    -0.060943666845560074,
+    0,
+    -0.006698123179376125
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 1440,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 1440,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 4320,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5126,
+   "count": 3600,
+   "max": [
+    0.9795189499855042,
+    0.6251969933509827,
+    3.944936513900757
+   ],
+   "min": [
+    -0.15909366309642792,
+    0,
+    -0.038699496537446976
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 3600,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5126,
+   "count": 3600,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5123,
+   "count": 11520,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteLength": 17280,
+   "byteOffset": 0,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 17280,
+   "byteOffset": 17280,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 11520,
+   "byteOffset": 34560,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 8640,
+   "byteOffset": 46080,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 43200,
+   "byteOffset": 54720,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 43200,
+   "byteOffset": 97920,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 28800,
+   "byteOffset": 141120,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 23040,
+   "byteOffset": 169920,
+   "target": 34963
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 192960,
+   "uri": "r1_grass_edge_4m.bin"
+  }
+ ],
+ "extensionsUsed": [
+  "KHR_node_visibility"
+ ]
+}

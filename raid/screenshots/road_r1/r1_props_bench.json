@@ -1,0 +1,701 @@
+{
+ "main_8f34ea9": {
+  "frames": 40,
+  "roads": {
+   "chunks": 72,
+   "dirt": {
+    "counts": {
+     "r1_dirt_d1_4m": 9,
+     "r1_dirt_d1_4m_b": 9,
+     "r1_dirt_d1_fade_4m": 2,
+     "r1_dirt_d2_4m": 20,
+     "r1_dirt_d2_4m_b": 21,
+     "r1_dirt_d2_4m_c": 19,
+     "r1_dirt_d2_fade_4m": 7,
+     "r1_dirt_to_paved_8m": 1,
+     "r1_edge_skirt_4m": 1,
+     "r1_gravel_shoulder_4m": 24,
+     "r1_junction_dirt_y": 1,
+     "r1_junction_paved_dirt_t": 1,
+     "r1_pad_turnaround_24m": 1,
+     "r1_passing_bay_d1_12m": 1
+    },
+    "pieces": 117,
+    "tris_lod0": 292131,
+    "tris_lod1": 16980
+   },
+   "graded": true,
+   "layout": {
+    "corners_ge_45": 10,
+    "failures": [],
+    "max_corridor_grade": 0.4,
+    "min_fit_radius_m": 24.0,
+    "min_turn_radius_m": 12.0,
+    "ok": true,
+    "pct_corridor_over_12": 10.3,
+    "routes": [
+     {
+      "length_m": 137.1,
+      "max_corridor_grade": 0.4,
+      "turns_deg": [
+       6.3,
+       90.0
+      ]
+     },
+     {
+      "length_m": 378.0,
+      "max_corridor_grade": 0.242,
+      "turns_deg": [
+       25.9,
+       8.6,
+       14.6,
+       22.7,
+       71.6,
+       32.7
+      ]
+     },
+     {
+      "length_m": 262.7,
+      "max_corridor_grade": 0.097,
+      "turns_deg": [
+       39.7,
+       31.7,
+       37.0
+      ]
+     },
+     {
+      "length_m": 211.3,
+      "max_corridor_grade": 0.324,
+      "turns_deg": [
+       24.6,
+       33.3,
+       70.7,
+       90.0
+      ]
+     },
+     {
+      "length_m": 149.2,
+      "max_corridor_grade": 0.112,
+      "turns_deg": [
+       87.5,
+       84.0
+      ]
+     },
+     {
+      "length_m": 192.1,
+      "max_corridor_grade": 0.286,
+      "turns_deg": [
+       80.1,
+       12.8,
+       4.4
+      ]
+     },
+     {
+      "length_m": 176.5,
+      "max_corridor_grade": 0.4,
+      "turns_deg": [
+       16.3,
+       81.0
+      ]
+     },
+     {
+      "length_m": 30.0,
+      "max_corridor_grade": 0.083,
+      "turns_deg": []
+     },
+     {
+      "length_m": 174.6,
+      "max_corridor_grade": 0.373,
+      "turns_deg": [
+       85.1,
+       39.2,
+       55.8,
+       2.7
+      ]
+     },
+     {
+      "length_m": 34.0,
+      "max_corridor_grade": 0.133,
+      "turns_deg": []
+     },
+     {
+      "length_m": 41.0,
+      "max_corridor_grade": 0.332,
+      "turns_deg": []
+     }
+    ],
+    "total_length_m": 1786.5,
+    "uturns": []
+   },
+   "length_m": 480.0,
+   "materials": [
+    "CT_Asphalt",
+    "CT_Concrete",
+    "CT_Pavers",
+    "CT_RoadMark"
+   ],
+   "no_shadow_surfaces": 74,
+   "pieces": 178,
+   "ribbon_tris_lod0": 10356,
+   "roads": 5,
+   "surfaces_after": 89,
+   "surfaces_before": 445,
+   "tris_lod0": 302487
+  },
+  "roadside": {},
+  "rows": {
+   "closeup_verge__after": {
+    "draw_calls": 364,
+    "ms": [
+     236.8,
+     243.68,
+     246.19
+    ],
+    "ms_median": 243.68,
+    "primitives": 469835
+   },
+   "closeup_verge__before": {
+    "draw_calls": 364,
+    "ms": [
+     228.13,
+     231.7,
+     254.6
+    ],
+    "ms_median": 231.7,
+    "primitives": 469835
+   },
+   "ground_corner__after": {
+    "draw_calls": 308,
+    "ms": [
+     210.77,
+     211.53,
+     212.67
+    ],
+    "ms_median": 211.53,
+    "primitives": 387043
+   },
+   "ground_corner__before": {
+    "draw_calls": 308,
+    "ms": [
+     210.82,
+     211.59,
+     221.47
+    ],
+    "ms_median": 211.59,
+    "primitives": 387043
+   },
+   "ground_east__after": {
+    "draw_calls": 658,
+    "ms": [
+     429.65,
+     547.05,
+     765.39
+    ],
+    "ms_median": 547.05,
+    "primitives": 908232
+   },
+   "ground_east__before": {
+    "draw_calls": 658,
+    "ms": [
+     436.93,
+     691.96,
+     710.98
+    ],
+    "ms_median": 691.96,
+    "primitives": 908232
+   },
+   "ground_rail_spine__after": {
+    "draw_calls": 377,
+    "ms": [
+     224.28,
+     240.05,
+     267.07
+    ],
+    "ms_median": 240.05,
+    "primitives": 355568
+   },
+   "ground_rail_spine__before": {
+    "draw_calls": 377,
+    "ms": [
+     223.18,
+     253.98,
+     277.07
+    ],
+    "ms_median": 253.98,
+    "primitives": 355568
+   },
+   "ground_sign_junction__after": {
+    "draw_calls": 127,
+    "ms": [
+     171.28,
+     269.95,
+     273.07
+    ],
+    "ms_median": 269.95,
+    "primitives": 163865
+   },
+   "ground_sign_junction__before": {
+    "draw_calls": 127,
+    "ms": [
+     273.18,
+     276.32,
+     276.83
+    ],
+    "ms_median": 276.32,
+    "primitives": 163865
+   },
+   "ground_spawn__after": {
+    "draw_calls": 1202,
+    "ms": [
+     511.6,
+     568.25,
+     575.79
+    ],
+    "ms_median": 568.25,
+    "primitives": 1244107
+   },
+   "ground_spawn__before": {
+    "draw_calls": 1202,
+    "ms": [
+     536.49,
+     561.88,
+     617.35
+    ],
+    "ms_median": 561.88,
+    "primitives": 1244107
+   },
+   "ground_t__after": {
+    "draw_calls": 180,
+    "ms": [
+     231.25,
+     277.74,
+     335.76
+    ],
+    "ms_median": 277.74,
+    "primitives": 413312
+   },
+   "ground_t__before": {
+    "draw_calls": 180,
+    "ms": [
+     248.76,
+     270.74,
+     335.8
+    ],
+    "ms_median": 270.74,
+    "primitives": 413312
+   },
+   "ground_timber_rail__after": {
+    "draw_calls": 772,
+    "ms": [
+     512.98,
+     541.17,
+     573.76
+    ],
+    "ms_median": 541.17,
+    "primitives": 1176559
+   },
+   "ground_timber_rail__before": {
+    "draw_calls": 772,
+    "ms": [
+     482.23,
+     482.29,
+     518.61
+    ],
+    "ms_median": 482.29,
+    "primitives": 1176559
+   },
+   "overhead_map__after": {
+    "draw_calls": 604,
+    "ms": [
+     149.24,
+     156.56,
+     160.23
+    ],
+    "ms_median": 156.56,
+    "primitives": 133902
+   },
+   "overhead_map__before": {
+    "draw_calls": 604,
+    "ms": [
+     148.96,
+     155.63,
+     159.42
+    ],
+    "ms_median": 155.63,
+    "primitives": 133902
+   }
+  }
+ },
+ "method": "R0: 1280x720, scene sun + shadows, median of 40 frames x 3 rounds; this PR: Roadside hidden (before) vs shown (after) in the same run; main: both states identical (no Roadside node), so run A / run B is the noise floor; llvmpipe, relative only",
+ "pr": {
+  "frames": 40,
+  "roads": {
+   "chunks": 72,
+   "dirt": {
+    "counts": {
+     "r1_dirt_d1_4m": 9,
+     "r1_dirt_d1_4m_b": 9,
+     "r1_dirt_d1_fade_4m": 2,
+     "r1_dirt_d2_4m": 20,
+     "r1_dirt_d2_4m_b": 21,
+     "r1_dirt_d2_4m_c": 19,
+     "r1_dirt_d2_fade_4m": 7,
+     "r1_dirt_to_paved_8m": 1,
+     "r1_edge_skirt_4m": 1,
+     "r1_gravel_shoulder_4m": 24,
+     "r1_junction_dirt_y": 1,
+     "r1_junction_paved_dirt_t": 1,
+     "r1_pad_turnaround_24m": 1,
+     "r1_passing_bay_d1_12m": 1
+    },
+    "pieces": 117,
+    "tris_lod0": 292131,
+    "tris_lod1": 16980
+   },
+   "graded": true,
+   "layout": {
+    "corners_ge_45": 10,
+    "failures": [],
+    "max_corridor_grade": 0.4,
+    "min_fit_radius_m": 24.0,
+    "min_turn_radius_m": 12.0,
+    "ok": true,
+    "pct_corridor_over_12": 10.3,
+    "routes": [
+     {
+      "length_m": 137.1,
+      "max_corridor_grade": 0.4,
+      "turns_deg": [
+       6.3,
+       90.0
+      ]
+     },
+     {
+      "length_m": 378.0,
+      "max_corridor_grade": 0.242,
+      "turns_deg": [
+       25.9,
+       8.6,
+       14.6,
+       22.7,
+       71.6,
+       32.7
+      ]
+     },
+     {
+      "length_m": 262.7,
+      "max_corridor_grade": 0.097,
+      "turns_deg": [
+       39.7,
+       31.7,
+       37.0
+      ]
+     },
+     {
+      "length_m": 211.3,
+      "max_corridor_grade": 0.324,
+      "turns_deg": [
+       24.6,
+       33.3,
+       70.7,
+       90.0
+      ]
+     },
+     {
+      "length_m": 149.2,
+      "max_corridor_grade": 0.112,
+      "turns_deg": [
+       87.5,
+       84.0
+      ]
+     },
+     {
+      "length_m": 192.1,
+      "max_corridor_grade": 0.286,
+      "turns_deg": [
+       80.1,
+       12.8,
+       4.4
+      ]
+     },
+     {
+      "length_m": 176.5,
+      "max_corridor_grade": 0.4,
+      "turns_deg": [
+       16.3,
+       81.0
+      ]
+     },
+     {
+      "length_m": 30.0,
+      "max_corridor_grade": 0.083,
+      "turns_deg": []
+     },
+     {
+      "length_m": 174.6,
+      "max_corridor_grade": 0.373,
+      "turns_deg": [
+       85.1,
+       39.2,
+       55.8,
+       2.7
+      ]
+     },
+     {
+      "length_m": 34.0,
+      "max_corridor_grade": 0.133,
+      "turns_deg": []
+     },
+     {
+      "length_m": 41.0,
+      "max_corridor_grade": 0.332,
+      "turns_deg": []
+     }
+    ],
+    "total_length_m": 1786.5,
+    "uturns": []
+   },
+   "length_m": 480.0,
+   "materials": [
+    "CT_Asphalt",
+    "CT_Concrete",
+    "CT_Pavers",
+    "CT_RoadMark"
+   ],
+   "no_shadow_surfaces": 74,
+   "pieces": 178,
+   "ribbon_tris_lod0": 10356,
+   "roads": 5,
+   "surfaces_after": 89,
+   "surfaces_before": 445,
+   "tris_lod0": 302487
+  },
+  "roadside": {
+   "chunks": 122,
+   "counts": {
+    "r1_cattle_grid": 1,
+    "r1_culvert_headwall": 3,
+    "r1_delineator_post": 5,
+    "r1_edge_crumble_a_2m": 62,
+    "r1_edge_crumble_b_2m": 88,
+    "r1_edge_crumble_c_2m": 69,
+    "r1_edge_crumble_d_2m": 79,
+    "r1_grass_edge_4m": 117,
+    "r1_grass_tuft_dry": 20,
+    "r1_grass_tuft_green": 31,
+    "r1_grass_tuft_tall": 17,
+    "r1_gravel_scatter_strip_4m": 76,
+    "r1_guardrail_terminal_4m": 2,
+    "r1_guardrail_timber_4m": 9,
+    "r1_guardrail_timber_endpost": 2,
+    "r1_guardrail_wbeam_4m": 6,
+    "r1_sign_chevron": 6,
+    "r1_sign_timber_post": 6,
+    "r1_sign_warn_curve": 4,
+    "r1_sign_warn_junction": 7,
+    "r1_sign_yield": 1
+   },
+   "dressing": 559,
+   "props": 611,
+   "roles": {
+    "cattle_grid": 1,
+    "crumble": 298,
+    "culvert": 3,
+    "delineator": 5,
+    "grass": 185,
+    "gravel": 76,
+    "rail": 15,
+    "rail_end": 4,
+    "sign": 8,
+    "sign_curve": 10,
+    "sign_poi": 6
+   },
+   "structure": 52,
+   "surfaces_lod0": 140,
+   "tris_lod0": 996849,
+   "tris_lod1": 400133
+  },
+  "rows": {
+   "closeup_verge__after": {
+    "draw_calls": 432,
+    "ms": [
+     308.02,
+     326.38,
+     341.03
+    ],
+    "ms_median": 326.38,
+    "primitives": 685192
+   },
+   "closeup_verge__before": {
+    "draw_calls": 364,
+    "ms": [
+     237.51,
+     250.39,
+     262.91
+    ],
+    "ms_median": 250.39,
+    "primitives": 469835
+   },
+   "ground_corner__after": {
+    "draw_calls": 376,
+    "ms": [
+     211.3,
+     213.21,
+     216.45
+    ],
+    "ms_median": 213.21,
+    "primitives": 539457
+   },
+   "ground_corner__before": {
+    "draw_calls": 308,
+    "ms": [
+     183.18,
+     183.92,
+     185.42
+    ],
+    "ms_median": 183.92,
+    "primitives": 387043
+   },
+   "ground_east__after": {
+    "draw_calls": 701,
+    "ms": [
+     442.73,
+     457.47,
+     458.13
+    ],
+    "ms_median": 457.47,
+    "primitives": 1004868
+   },
+   "ground_east__before": {
+    "draw_calls": 658,
+    "ms": [
+     376.5,
+     392.14,
+     424.51
+    ],
+    "ms_median": 392.14,
+    "primitives": 908232
+   },
+   "ground_rail_spine__after": {
+    "draw_calls": 448,
+    "ms": [
+     257.13,
+     267.2,
+     316.79
+    ],
+    "ms_median": 267.2,
+    "primitives": 589566
+   },
+   "ground_rail_spine__before": {
+    "draw_calls": 377,
+    "ms": [
+     205.4,
+     210.93,
+     227.15
+    ],
+    "ms_median": 210.93,
+    "primitives": 355568
+   },
+   "ground_sign_junction__after": {
+    "draw_calls": 158,
+    "ms": [
+     175.95,
+     177.78,
+     184.78
+    ],
+    "ms_median": 177.78,
+    "primitives": 246213
+   },
+   "ground_sign_junction__before": {
+    "draw_calls": 126,
+    "ms": [
+     149.93,
+     157.46,
+     172.32
+    ],
+    "ms_median": 157.46,
+    "primitives": 163785
+   },
+   "ground_spawn__after": {
+    "draw_calls": 1349,
+    "ms": [
+     520.49,
+     543.37,
+     548.23
+    ],
+    "ms_median": 543.37,
+    "primitives": 1500233
+   },
+   "ground_spawn__before": {
+    "draw_calls": 1202,
+    "ms": [
+     478.58,
+     481.12,
+     488.94
+    ],
+    "ms_median": 481.12,
+    "primitives": 1244107
+   },
+   "ground_t__after": {
+    "draw_calls": 212,
+    "ms": [
+     235.59,
+     243.74,
+     246.5
+    ],
+    "ms_median": 243.74,
+    "primitives": 615273
+   },
+   "ground_t__before": {
+    "draw_calls": 180,
+    "ms": [
+     207.73,
+     208.63,
+     214.46
+    ],
+    "ms_median": 208.63,
+    "primitives": 413312
+   },
+   "ground_timber_rail__after": {
+    "draw_calls": 839,
+    "ms": [
+     522.2,
+     548.63,
+     554.67
+    ],
+    "ms_median": 548.63,
+    "primitives": 1522821
+   },
+   "ground_timber_rail__before": {
+    "draw_calls": 772,
+    "ms": [
+     464.34,
+     476.26,
+     506.57
+    ],
+    "ms_median": 476.26,
+    "primitives": 1176559
+   },
+   "overhead_map__after": {
+    "draw_calls": 676,
+    "ms": [
+     153.51,
+     158.31,
+     161.1
+    ],
+    "ms_median": 158.31,
+    "primitives": 166431
+   },
+   "overhead_map__before": {
+    "draw_calls": 604,
+    "ms": [
+     137.06,
+     137.66,
+     141.44
+    ],
+    "ms_median": 137.66,
+    "primitives": 133902
+   }
+  }
+ }
+}

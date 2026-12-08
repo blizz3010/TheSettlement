@@ -1,0 +1,3251 @@
+{
+ "asset_group": "r1_roadside / p2 (Priority 2: roadside props)",
+ "units": "meters",
+ "up": "+Y (glTF); checked from the exported accessors and Godot AABBs (every prop's top matches its design height)",
+ "front": "+Z (glTF): a sign face looks along +Z; guardrail / barrier / ford / cattle grid run along +Z",
+ "tools": "Blender 4.2.9 headless (tools/build_r1_p2.py, reuses the P1 MB mesh helpers), textures numpy + PIL (tools/make_textures_r1_p2.py), Godot 4.6.3 Compatibility import",
+ "vram_model": "RGBA8 + full mips = w*h*4*4/3; compressed (BC/ETC) estimated at 1/4",
+ "material_tiles": {
+  "CT_Steel_Galv": "1 m (1024 px/m)",
+  "CT_Steel_Rust": "1 m (1024 px/m), shares ct_steel_galv_normal",
+  "CT_Timber": "1 m (1024 px/m), grain along v",
+  "CT_RoadSigns": "atlas 2048 x 2048 (4 x 4 cells of 512 px, shapes mapped at 0.94 of a cell; ORM + normal 1024), numerals and symbols only",
+  "CT_RoadPlastic": "atlas 1024 (4 x 4 solid-colour cells with wear; ORM + normal 512)",
+  "CT_Concrete": "2 m (kit)",
+  "CT_Gravel": "2 m (P1)"
+ },
+ "vertex_colour": "none (props are textured only; export_vertex_color NONE)",
+ "textures": {
+  "ct_concrete_base.jpg": {
+   "px": [
+    1024,
+    1024
+   ],
+   "set": "ct_concrete",
+   "origin": "reused (city_road_kit v1, byte-identical copy)",
+   "bytes": 226706,
+   "vram_MB_uncompressed_mips": 5.33,
+   "vram_MB_compressed_est": 1.33
+  },
+  "ct_concrete_normal.jpg": {
+   "px": [
+    1024,
+    1024
+   ],
+   "set": "ct_concrete",
+   "origin": "reused (city_road_kit v1, byte-identical copy)",
+   "bytes": 642066,
+   "vram_MB_uncompressed_mips": 5.33,
+   "vram_MB_compressed_est": 1.33
+  },
+  "ct_concrete_orm.jpg": {
+   "px": [
+    1024,
+    1024
+   ],
+   "set": "ct_concrete",
+   "origin": "reused (city_road_kit v1, byte-identical copy)",
+   "bytes": 272240,
+   "vram_MB_uncompressed_mips": 5.33,
+   "vram_MB_compressed_est": 1.33
+  },
+  "ct_gravel_base.jpg": {
+   "px": [
+    2048,
+    2048
+   ],
+   "set": "ct_gravel",
+   "origin": "reused (P1, byte-identical copy)",
+   "bytes": 1261696,
+   "vram_MB_uncompressed_mips": 21.33,
+   "vram_MB_compressed_est": 5.33
+  },
+  "ct_gravel_normal.jpg": {
+   "px": [
+    1024,
+    1024
+   ],
+   "set": "ct_gravel",
+   "origin": "reused (P1, byte-identical copy)",
+   "bytes": 619834,
+   "vram_MB_uncompressed_mips": 5.33,
+   "vram_MB_compressed_est": 1.33
+  },
+  "ct_gravel_orm.jpg": {
+   "px": [
+    1024,
+    1024
+   ],
+   "set": "ct_gravel",
+   "origin": "reused (P1, byte-identical copy)",
+   "bytes": 254177,
+   "vram_MB_uncompressed_mips": 5.33,
+   "vram_MB_compressed_est": 1.33
+  },
+  "ct_roadplastic_base.jpg": {
+   "px": [
+    1024,
+    1024
+   ],
+   "set": "ct_roadplastic",
+   "origin": "new (P2)",
+   "bytes": 68023,
+   "vram_MB_uncompressed_mips": 5.33,
+   "vram_MB_compressed_est": 1.33
+  },
+  "ct_roadplastic_normal.jpg": {
+   "px": [
+    512,
+    512
+   ],
+   "set": "ct_roadplastic",
+   "origin": "new (P2)",
+   "bytes": 20056,
+   "vram_MB_uncompressed_mips": 1.33,
+   "vram_MB_compressed_est": 0.33
+  },
+  "ct_roadplastic_orm.jpg": {
+   "px": [
+    512,
+    512
+   ],
+   "set": "ct_roadplastic",
+   "origin": "new (P2)",
+   "bytes": 13893,
+   "vram_MB_uncompressed_mips": 1.33,
+   "vram_MB_compressed_est": 0.33
+  },
+  "ct_roadsigns_base.jpg": {
+   "px": [
+    2048,
+    2048
+   ],
+   "set": "ct_roadsigns",
+   "origin": "new (P2)",
+   "bytes": 539602,
+   "vram_MB_uncompressed_mips": 21.33,
+   "vram_MB_compressed_est": 5.33
+  },
+  "ct_roadsigns_normal.jpg": {
+   "px": [
+    1024,
+    1024
+   ],
+   "set": "ct_roadsigns",
+   "origin": "new (P2)",
+   "bytes": 108782,
+   "vram_MB_uncompressed_mips": 5.33,
+   "vram_MB_compressed_est": 1.33
+  },
+  "ct_roadsigns_orm.jpg": {
+   "px": [
+    1024,
+    1024
+   ],
+   "set": "ct_roadsigns",
+   "origin": "new (P2)",
+   "bytes": 53450,
+   "vram_MB_uncompressed_mips": 5.33,
+   "vram_MB_compressed_est": 1.33
+  },
+  "ct_steel_galv_base.jpg": {
+   "px": [
+    1024,
+    1024
+   ],
+   "set": "ct_steel_galv",
+   "origin": "new (P2)",
+   "bytes": 171818,
+   "vram_MB_uncompressed_mips": 5.33,
+   "vram_MB_compressed_est": 1.33
+  },
+  "ct_steel_galv_normal.jpg": {
+   "px": [
+    1024,
+    1024
+   ],
+   "set": "ct_steel_galv",
+   "origin": "new (P2)",
+   "bytes": 389300,
+   "vram_MB_uncompressed_mips": 5.33,
+   "vram_MB_compressed_est": 1.33
+  },
+  "ct_steel_galv_orm.jpg": {
+   "px": [
+    1024,
+    1024
+   ],
+   "set": "ct_steel_galv",
+   "origin": "new (P2)",
+   "bytes": 218254,
+   "vram_MB_uncompressed_mips": 5.33,
+   "vram_MB_compressed_est": 1.33
+  },
+  "ct_steel_rust_base.jpg": {
+   "px": [
+    1024,
+    1024
+   ],
+   "set": "ct_steel_rust",
+   "origin": "new (P2)",
+   "bytes": 231836,
+   "vram_MB_uncompressed_mips": 5.33,
+   "vram_MB_compressed_est": 1.33
+  },
+  "ct_steel_rust_orm.jpg": {
+   "px": [
+    1024,
+    1024
+   ],
+   "set": "ct_steel_rust",
+   "origin": "new (P2)",
+   "bytes": 230290,
+   "vram_MB_uncompressed_mips": 5.33,
+   "vram_MB_compressed_est": 1.33
+  },
+  "ct_timber_base.jpg": {
+   "px": [
+    1024,
+    1024
+   ],
+   "set": "ct_timber",
+   "origin": "new (P2)",
+   "bytes": 89265,
+   "vram_MB_uncompressed_mips": 5.33,
+   "vram_MB_compressed_est": 1.33
+  },
+  "ct_timber_normal.jpg": {
+   "px": [
+    1024,
+    1024
+   ],
+   "set": "ct_timber",
+   "origin": "new (P2)",
+   "bytes": 167615,
+   "vram_MB_uncompressed_mips": 5.33,
+   "vram_MB_compressed_est": 1.33
+  },
+  "ct_timber_orm.jpg": {
+   "px": [
+    1024,
+    1024
+   ],
+   "set": "ct_timber",
+   "origin": "new (P2)",
+   "bytes": 88982,
+   "vram_MB_uncompressed_mips": 5.33,
+   "vram_MB_compressed_est": 1.33
+  }
+ },
+ "vram_new_sets_MB": {
+  "uncompressed_mips": 82.6,
+  "compressed_est": 20.6
+ },
+ "assets": {
+  "r1_bollard": {
+   "description": "road bollard 1.02 m: yellow plastic with moulding ridges, retroreflective band, concrete collar sunk 0.25 m; origin at the ground",
+   "nodes": {
+    "r1_bollard_LOD1": {
+     "tris": 620,
+     "size_xyz_m": [
+      0.28,
+      1.27,
+      0.28
+     ],
+     "min": [
+      -0.14,
+      -0.25,
+      -0.14
+     ],
+     "max": [
+      0.14,
+      1.02,
+      0.14
+     ]
+    },
+    "r1_bollard_LOD0": {
+     "tris": 1328,
+     "size_xyz_m": [
+      0.28,
+      1.27,
+      0.28
+     ],
+     "min": [
+      -0.14,
+      -0.25,
+      -0.14
+     ],
+     "max": [
+      0.14,
+      1.02,
+      0.14
+     ]
+    }
+   },
+   "LOD0_tris": 1328,
+   "LOD1_tris": 620,
+   "lod1_ratio": 0.467,
+   "lod_bbox_xz_delta_m": 0.0,
+   "footprint_xz_m": [
+    0.28,
+    0.28
+   ],
+   "height_m": 1.02,
+   "materials": [
+    "CT_RoadPlastic",
+    "CT_Concrete"
+   ],
+   "material_count": 2,
+   "draw_calls_per_LOD": 2,
+   "textures": {
+    "ct_concrete_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_roadplastic_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_roadplastic_normal.jpg": [
+     512,
+     512
+    ],
+    "ct_roadplastic_orm.jpg": [
+     512,
+     512
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 24.0,
+    "compressed_est": 6.0
+   },
+   "spec_checks": {
+    "up_axis_ok": true,
+    "top_y_m": 1.02,
+    "top_expected_m": 1.02,
+    "top_ok": true
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "snap_base": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 62,
+    "LOD1": 38
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 7382,
+   "bytes_bin": 54448,
+   "sha256": {
+    "r1_bollard.gltf": "b9c653db23c97d88b5a405b60c5d59517ac3f9e628f20d720d4af194cb8f1a00",
+    "r1_bollard.bin": "aa72bf7b8d5b905b7099efbebf02257f04c4c651ebb68f20b20f1ac6e58d76d8"
+   }
+  },
+  "r1_cattle_grid": {
+   "description": "cattle grid 4 x 4.6 m: concrete aprons and pit, 17 galv tube bars (90 mm, 140 mm pitch) over a 3.8 m clear width, bar top at y = 0.0, pit floor at -0.42, cross beams; run along +Z",
+   "nodes": {
+    "r1_cattle_grid_LOD1": {
+     "tris": 576,
+     "size_xyz_m": [
+      4.6,
+      0.52,
+      4.0
+     ],
+     "min": [
+      -2.3,
+      -0.52,
+      0.0
+     ],
+     "max": [
+      2.3,
+      0.0,
+      4.0
+     ]
+    },
+    "r1_cattle_grid_LOD0": {
+     "tris": 1904,
+     "size_xyz_m": [
+      4.6,
+      0.532,
+      4.0
+     ],
+     "min": [
+      -2.3,
+      -0.52,
+      0.0
+     ],
+     "max": [
+      2.3,
+      0.012,
+      4.0
+     ]
+    }
+   },
+   "LOD0_tris": 1904,
+   "LOD1_tris": 576,
+   "lod1_ratio": 0.303,
+   "lod_bbox_xz_delta_m": 0.0,
+   "footprint_xz_m": [
+    4.6,
+    4.0
+   ],
+   "height_m": 0.012,
+   "materials": [
+    "CT_Steel_Galv",
+    "CT_Concrete"
+   ],
+   "material_count": 2,
+   "draw_calls_per_LOD": 2,
+   "textures": {
+    "ct_concrete_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 32.0,
+    "compressed_est": 8.0
+   },
+   "spec_checks": {
+    "up_axis_ok": true,
+    "top_y_m": 0.012,
+    "top_expected_m": 0.012,
+    "top_ok": true
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 4.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 372,
+    "LOD1": 152
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 7457,
+   "bytes_bin": 119656,
+   "sha256": {
+    "r1_cattle_grid.gltf": "063d240c001414801cc74701c8c490e455d07d28d923ae5d752d5da8044cc8c3",
+    "r1_cattle_grid.bin": "38d67b56449a57f2039412f154cd28b5290a847bcda21bb010b320109d58b063"
+   }
+  },
+  "r1_cone": {
+   "description": "traffic cone 0.72 m: orange with two retroreflective bands, black rubber base 0.4 m square",
+   "nodes": {
+    "r1_cone_LOD1": {
+     "tris": 436,
+     "size_xyz_m": [
+      0.4,
+      0.7,
+      0.4
+     ],
+     "min": [
+      -0.2,
+      0.0,
+      -0.2
+     ],
+     "max": [
+      0.2,
+      0.7,
+      0.2
+     ]
+    },
+    "r1_cone_LOD0": {
+     "tris": 1378,
+     "size_xyz_m": [
+      0.4,
+      0.74,
+      0.4
+     ],
+     "min": [
+      -0.2,
+      0.0,
+      -0.2
+     ],
+     "max": [
+      0.2,
+      0.74,
+      0.2
+     ]
+    }
+   },
+   "LOD0_tris": 1378,
+   "LOD1_tris": 436,
+   "lod1_ratio": 0.316,
+   "lod_bbox_xz_delta_m": 0.0,
+   "footprint_xz_m": [
+    0.4,
+    0.4
+   ],
+   "height_m": 0.74,
+   "materials": [
+    "CT_RoadPlastic"
+   ],
+   "material_count": 1,
+   "draw_calls_per_LOD": 1,
+   "textures": {
+    "ct_roadplastic_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_roadplastic_normal.jpg": [
+     512,
+     512
+    ],
+    "ct_roadplastic_orm.jpg": [
+     512,
+     512
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 8.0,
+    "compressed_est": 2.0
+   },
+   "spec_checks": {
+    "up_axis_ok": true,
+    "top_y_m": 0.74,
+    "top_expected_m": 0.74,
+    "top_ok": true
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "snap_base": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 192,
+    "LOD1": 80
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 4596,
+   "bytes_bin": 56204,
+   "sha256": {
+    "r1_cone.gltf": "e41b2e793e23fa083d6f26346972f5465ef07f92872d178d4eaebcf4ab840530",
+    "r1_cone.bin": "635f16ee3d2a1462e960cb05e009072e3ab87bac425a6b6e8431144335a0089c"
+   }
+  },
+  "r1_culvert_headwall": {
+   "description": "culvert headwall: concrete wall 2.6 m wide with a 0.9 m (inner diameter) corrugated galv pipe stub + smooth bore, two 35 deg wingwalls, coping cap, apron and riprap (CT_Gravel); face looks along +Z, pipe centre at y = 0.60 (mk_pipe_centre), snap_outlet at the wall face",
+   "nodes": {
+    "r1_culvert_headwall_LOD1": {
+     "tris": 559,
+     "size_xyz_m": [
+      4.96,
+      1.82,
+      3.065
+     ],
+     "min": [
+      -2.4799,
+      -0.4,
+      -1.0
+     ],
+     "max": [
+      2.4799,
+      1.42,
+      2.0652
+     ]
+    },
+    "r1_culvert_headwall_LOD0": {
+     "tris": 2315,
+     "size_xyz_m": [
+      4.96,
+      1.82,
+      3.061
+     ],
+     "min": [
+      -2.4799,
+      -0.4,
+      -1.0
+     ],
+     "max": [
+      2.4799,
+      1.42,
+      2.0613
+     ]
+    }
+   },
+   "LOD0_tris": 2315,
+   "LOD1_tris": 559,
+   "lod1_ratio": 0.241,
+   "lod_bbox_xz_delta_m": 0.0039,
+   "footprint_xz_m": [
+    4.96,
+    3.06
+   ],
+   "height_m": 1.42,
+   "materials": [
+    "CT_Steel_Galv",
+    "CT_Concrete",
+    "CT_Gravel"
+   ],
+   "material_count": 3,
+   "draw_calls_per_LOD": 3,
+   "textures": {
+    "ct_concrete_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_gravel_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_gravel_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_gravel_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 64.0,
+    "compressed_est": 16.0
+   },
+   "spec_checks": {
+    "up_axis_ok": true,
+    "top_y_m": 1.42,
+    "top_expected_m": 1.42,
+    "top_ok": true
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "mk_pipe_centre": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.6, 0.0)"
+    },
+    "snap_outlet": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 1012,
+    "LOD1": 162
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 10386,
+   "bytes_bin": 94664,
+   "sha256": {
+    "r1_culvert_headwall.gltf": "b68a936a0aefded4463ca040a1ded4e7fece56cc5b7c65bd48b18347baaf9147",
+    "r1_culvert_headwall.bin": "4ea701649b8292af4aba8f312ffd523c98ad91719844dfeb126531a48c8b9516"
+   }
+  },
+  "r1_delineator_post": {
+   "description": "edge delineator post 1.1 m: white flexible post (r 4 cm, tapered), retroreflective cap band + dome, rubber base with anchor bolts",
+   "nodes": {
+    "r1_delineator_post_LOD1": {
+     "tris": 412,
+     "size_xyz_m": [
+      0.17,
+      1.1,
+      0.17
+     ],
+     "min": [
+      -0.085,
+      0.0,
+      -0.085
+     ],
+     "max": [
+      0.085,
+      1.1,
+      0.085
+     ]
+    },
+    "r1_delineator_post_LOD0": {
+     "tris": 1156,
+     "size_xyz_m": [
+      0.17,
+      1.1,
+      0.17
+     ],
+     "min": [
+      -0.085,
+      0.0,
+      -0.085
+     ],
+     "max": [
+      0.085,
+      1.1,
+      0.085
+     ]
+    }
+   },
+   "LOD0_tris": 1156,
+   "LOD1_tris": 412,
+   "lod1_ratio": 0.356,
+   "lod_bbox_xz_delta_m": 0.0,
+   "footprint_xz_m": [
+    0.17,
+    0.17
+   ],
+   "height_m": 1.1,
+   "materials": [
+    "CT_RoadPlastic",
+    "CT_Steel_Galv"
+   ],
+   "material_count": 2,
+   "draw_calls_per_LOD": 2,
+   "textures": {
+    "ct_roadplastic_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_roadplastic_normal.jpg": [
+     512,
+     512
+    ],
+    "ct_roadplastic_orm.jpg": [
+     512,
+     512
+    ],
+    "ct_steel_galv_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 24.0,
+    "compressed_est": 6.0
+   },
+   "spec_checks": {
+    "up_axis_ok": true,
+    "top_y_m": 1.1,
+    "top_expected_m": 1.1,
+    "top_ok": true
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "snap_base": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 64,
+    "LOD1": 32
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 6464,
+   "bytes_bin": 48840,
+   "sha256": {
+    "r1_delineator_post.gltf": "603d4953468344a080be70b951789a4fdc1b8056ad11dc3f2404cf1a3693db5b",
+    "r1_delineator_post.bin": "a649df15b3c0e969b51534d79d0246d86225ad3f7f5f8995e596d7affc7e70c0"
+   }
+  },
+  "r1_ford_slab_4m": {
+   "description": "stream ford slab 4 m x 7 m (3.5 m each side of the axis) concrete, flush top at y = 0, transverse grooves every 0.25 m (LOD0), toe walls and bed stones; run along +Z, stream axis along X (mk_stream_axis_pos/neg)",
+   "nodes": {
+    "r1_ford_slab_4m_LOD1": {
+     "tris": 486,
+     "size_xyz_m": [
+      9.688,
+      0.7,
+      4.246
+     ],
+     "min": [
+      -4.8954,
+      -0.7,
+      -0.0332
+     ],
+     "max": [
+      4.7925,
+      0.0,
+      4.2124
+     ]
+    },
+    "r1_ford_slab_4m_LOD0": {
+     "tris": 1286,
+     "size_xyz_m": [
+      9.748,
+      0.7,
+      4.24
+     ],
+     "min": [
+      -4.9086,
+      -0.7,
+      -0.0314
+     ],
+     "max": [
+      4.8392,
+      0.0,
+      4.209
+     ]
+    }
+   },
+   "LOD0_tris": 1286,
+   "LOD1_tris": 486,
+   "lod1_ratio": 0.378,
+   "lod_bbox_xz_delta_m": 0.0467,
+   "footprint_xz_m": [
+    9.75,
+    4.24
+   ],
+   "height_m": 0.0,
+   "materials": [
+    "CT_Concrete",
+    "CT_Gravel"
+   ],
+   "material_count": 2,
+   "draw_calls_per_LOD": 2,
+   "textures": {
+    "ct_concrete_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_gravel_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_gravel_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_gravel_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 48.0,
+    "compressed_est": 12.0
+   },
+   "spec_checks": {
+    "up_axis_ok": true,
+    "top_y_m": 0.0,
+    "top_expected_m": 0.0,
+    "top_ok": true
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "mk_stream_axis_neg": {
+     "out(+Z)": "(-1.0, 0.0, 0.0)",
+     "pos": "(-3.5, 0.0, 2.0)"
+    },
+    "mk_stream_axis_pos": {
+     "out(+Z)": "(1.0, 0.0, 0.0)",
+     "pos": "(3.5, 0.0, 2.0)"
+    },
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 4.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 320,
+    "LOD1": 81
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 7818,
+   "bytes_bin": 95088,
+   "sha256": {
+    "r1_ford_slab_4m.gltf": "755850e43055cc8f2fe8886ad1d4465406a8506c4af5a343d4222bc225265083",
+    "r1_ford_slab_4m.bin": "40f33b412d2846d1e42c5b3bc6f6390091c0d2b331f1902fefdc4b5788edf87f"
+   }
+  },
+  "r1_guardrail_terminal_4m": {
+   "description": "flared end terminal 4 m: W-beam that flares 0.9 m outward (+X) and drops 0.28 m at the tip, 3 posts (z 0, 2, 3.8); connects to a W-beam module at z = 0 (snap_start)",
+   "nodes": {
+    "r1_guardrail_terminal_4m_LOD1": {
+     "tris": 1162,
+     "size_xyz_m": [
+      1.196,
+      1.13,
+      4.05
+     ],
+     "min": [
+      -0.094,
+      -0.35,
+      -0.05
+     ],
+     "max": [
+      1.102,
+      0.78,
+      4.0
+     ]
+    },
+    "r1_guardrail_terminal_4m_LOD0": {
+     "tris": 3118,
+     "size_xyz_m": [
+      1.196,
+      1.13,
+      4.05
+     ],
+     "min": [
+      -0.094,
+      -0.35,
+      -0.05
+     ],
+     "max": [
+      1.102,
+      0.78,
+      4.0
+     ]
+    }
+   },
+   "LOD0_tris": 3118,
+   "LOD1_tris": 1162,
+   "lod1_ratio": 0.373,
+   "lod_bbox_xz_delta_m": 0.0,
+   "footprint_xz_m": [
+    1.2,
+    4.05
+   ],
+   "height_m": 0.78,
+   "materials": [
+    "CT_Steel_Galv",
+    "CT_Timber"
+   ],
+   "material_count": 2,
+   "draw_calls_per_LOD": 2,
+   "textures": {
+    "ct_steel_galv_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_timber_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_timber_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_timber_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 32.0,
+    "compressed_est": 8.0
+   },
+   "spec_checks": {
+    "up_axis_ok": true,
+    "post_top_y_m_max": 0.78,
+    "tip_x_offset_m": 1.102
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.9, -0.28, 4.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 978,
+    "LOD1": 362
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 7692,
+   "bytes_bin": 149592,
+   "sha256": {
+    "r1_guardrail_terminal_4m.gltf": "8142b1fbac81ea83d2ec0fa257e91443d4849bd64e61829ef8d5f527bfc35266",
+    "r1_guardrail_terminal_4m.bin": "ece9b1f63d6d368ff356c364e76f76403e4a1f23dcbfb71496bec124b7b33d9b"
+   }
+  },
+  "r1_guardrail_terminal_rust_4m": {
+   "description": "same flared terminal in light rust",
+   "nodes": {
+    "r1_guardrail_terminal_rust_4m_LOD1": {
+     "tris": 1162,
+     "size_xyz_m": [
+      1.196,
+      1.13,
+      4.05
+     ],
+     "min": [
+      -0.094,
+      -0.35,
+      -0.05
+     ],
+     "max": [
+      1.102,
+      0.78,
+      4.0
+     ]
+    },
+    "r1_guardrail_terminal_rust_4m_LOD0": {
+     "tris": 3118,
+     "size_xyz_m": [
+      1.196,
+      1.13,
+      4.05
+     ],
+     "min": [
+      -0.094,
+      -0.35,
+      -0.05
+     ],
+     "max": [
+      1.102,
+      0.78,
+      4.0
+     ]
+    }
+   },
+   "LOD0_tris": 3118,
+   "LOD1_tris": 1162,
+   "lod1_ratio": 0.373,
+   "lod_bbox_xz_delta_m": 0.0,
+   "footprint_xz_m": [
+    1.2,
+    4.05
+   ],
+   "height_m": 0.78,
+   "materials": [
+    "CT_Steel_Rust",
+    "CT_Timber"
+   ],
+   "material_count": 2,
+   "draw_calls_per_LOD": 2,
+   "textures": {
+    "ct_steel_galv_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_rust_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_rust_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_timber_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_timber_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_timber_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 32.0,
+    "compressed_est": 8.0
+   },
+   "spec_checks": {
+    "up_axis_ok": true,
+    "post_top_y_m_max": 0.78,
+    "tip_x_offset_m": 1.102
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.9, -0.28, 4.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 978,
+    "LOD1": 362
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 7727,
+   "bytes_bin": 149592,
+   "sha256": {
+    "r1_guardrail_terminal_rust_4m.gltf": "3c63fc80d00f2ac47089de98cd9a7111e1a4882e80321abc5991268603ddafa2",
+    "r1_guardrail_terminal_rust_4m.bin": "ece9b1f63d6d368ff356c364e76f76403e4a1f23dcbfb71496bec124b7b33d9b"
+   }
+  },
+  "r1_guardrail_timber_4m": {
+   "description": "timber post-and-rail guardrail for dirt drops, 4 m: two log rails (top 0.78 m) on three log posts (top 0.80 m) with galv carriage bolts; rails on the -X side of the posts",
+   "nodes": {
+    "r1_guardrail_timber_4m_LOD1": {
+     "tris": 828,
+     "size_xyz_m": [
+      0.317,
+      1.2,
+      4.17
+     ],
+     "min": [
+      -0.0128,
+      -0.4,
+      -0.0841
+     ],
+     "max": [
+      0.304,
+      0.8,
+      4.0863
+     ]
+    },
+    "r1_guardrail_timber_4m_LOD0": {
+     "tris": 2424,
+     "size_xyz_m": [
+      0.317,
+      1.2,
+      4.176
+     ],
+     "min": [
+      -0.0128,
+      -0.4,
+      -0.0885
+     ],
+     "max": [
+      0.304,
+      0.8,
+      4.0874
+     ]
+    }
+   },
+   "LOD0_tris": 2424,
+   "LOD1_tris": 828,
+   "lod1_ratio": 0.342,
+   "lod_bbox_xz_delta_m": 0.0044,
+   "footprint_xz_m": [
+    0.32,
+    4.18
+   ],
+   "height_m": 0.8,
+   "materials": [
+    "CT_Steel_Galv",
+    "CT_Timber"
+   ],
+   "material_count": 2,
+   "draw_calls_per_LOD": 2,
+   "textures": {
+    "ct_steel_galv_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_timber_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_timber_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_timber_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 32.0,
+    "compressed_est": 8.0
+   },
+   "spec_checks": {
+    "up_axis_ok": true,
+    "top_y_m": 0.8,
+    "top_expected_m": 0.8,
+    "top_ok": true,
+    "rail_top_y_m": 0.762,
+    "rail_top_in_0p75_0p80": true,
+    "post_top_y_m": 0.8,
+    "rail_length_z_m": 4.04
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 4.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 504,
+    "LOD1": 148
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 7689,
+   "bytes_bin": 106048,
+   "sha256": {
+    "r1_guardrail_timber_4m.gltf": "dfb85e9ee278462eae7b525483aad5b0d6eff7a64da1f55685a0108b58a9a255",
+    "r1_guardrail_timber_4m.bin": "226ca3180ab8bc09c1de2019a36b25a3e4bea6fcb61cee199af294c736d50103"
+   }
+  },
+  "r1_guardrail_wbeam_4m": {
+   "description": "W-beam guardrail module 4 m: real corrugation (83 mm, 0.31 m deep profile from y 0.47 to 0.78), I-beam posts at z = 0 and 2 with timber blockouts, bolts, 4 splice bolts per end; rail face toward -X, posts toward +X; the module has NO post at z = 4 (the next module or a terminal brings it)",
+   "nodes": {
+    "r1_guardrail_wbeam_4m_LOD1": {
+     "tris": 830,
+     "size_xyz_m": [
+      0.412,
+      1.13,
+      4.05
+     ],
+     "min": [
+      -0.094,
+      -0.35,
+      -0.05
+     ],
+     "max": [
+      0.318,
+      0.78,
+      4.0
+     ]
+    },
+    "r1_guardrail_wbeam_4m_LOD0": {
+     "tris": 1968,
+     "size_xyz_m": [
+      0.412,
+      1.131,
+      4.05
+     ],
+     "min": [
+      -0.094,
+      -0.35,
+      -0.05
+     ],
+     "max": [
+      0.318,
+      0.781,
+      4.0
+     ]
+    }
+   },
+   "LOD0_tris": 1968,
+   "LOD1_tris": 830,
+   "lod1_ratio": 0.422,
+   "lod_bbox_xz_delta_m": 0.0,
+   "footprint_xz_m": [
+    0.41,
+    4.05
+   ],
+   "height_m": 0.781,
+   "materials": [
+    "CT_Steel_Galv",
+    "CT_Timber"
+   ],
+   "material_count": 2,
+   "draw_calls_per_LOD": 2,
+   "textures": {
+    "ct_steel_galv_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_timber_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_timber_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_timber_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 32.0,
+    "compressed_est": 8.0
+   },
+   "spec_checks": {
+    "up_axis_ok": true,
+    "top_y_m": 0.781,
+    "top_expected_m": 0.78,
+    "top_ok": true,
+    "rail_top_y_m": 0.781,
+    "rail_top_in_0p75_0p80": true,
+    "post_top_y_m": 0.781,
+    "rail_length_z_m": 4.042
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 4.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 604,
+    "LOD1": 256
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 7661,
+   "bytes_bin": 106076,
+   "sha256": {
+    "r1_guardrail_wbeam_4m.gltf": "a28b97d24f516f14e6e5792ab8cee4c7258ba6ace4577ce7e0e7fa132921de3f",
+    "r1_guardrail_wbeam_4m.bin": "66c68af5f20f86c21f61c2fbf54a06f2ae3f003ab2ef4a4e4f0a8a524afeb402"
+   }
+  },
+  "r1_guardrail_wbeam_rust_4m": {
+   "description": "same as the W-beam module with the light-rust steel (CT_Steel_Rust)",
+   "nodes": {
+    "r1_guardrail_wbeam_rust_4m_LOD1": {
+     "tris": 830,
+     "size_xyz_m": [
+      0.412,
+      1.13,
+      4.05
+     ],
+     "min": [
+      -0.094,
+      -0.35,
+      -0.05
+     ],
+     "max": [
+      0.318,
+      0.78,
+      4.0
+     ]
+    },
+    "r1_guardrail_wbeam_rust_4m_LOD0": {
+     "tris": 1968,
+     "size_xyz_m": [
+      0.412,
+      1.131,
+      4.05
+     ],
+     "min": [
+      -0.094,
+      -0.35,
+      -0.05
+     ],
+     "max": [
+      0.318,
+      0.781,
+      4.0
+     ]
+    }
+   },
+   "LOD0_tris": 1968,
+   "LOD1_tris": 830,
+   "lod1_ratio": 0.422,
+   "lod_bbox_xz_delta_m": 0.0,
+   "footprint_xz_m": [
+    0.41,
+    4.05
+   ],
+   "height_m": 0.781,
+   "materials": [
+    "CT_Steel_Rust",
+    "CT_Timber"
+   ],
+   "material_count": 2,
+   "draw_calls_per_LOD": 2,
+   "textures": {
+    "ct_steel_galv_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_rust_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_rust_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_timber_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_timber_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_timber_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 32.0,
+    "compressed_est": 8.0
+   },
+   "spec_checks": {
+    "up_axis_ok": true,
+    "top_y_m": 0.781,
+    "top_expected_m": 0.78,
+    "top_ok": true,
+    "rail_top_y_m": 0.781,
+    "rail_top_in_0p75_0p80": true,
+    "post_top_y_m": 0.781,
+    "rail_length_z_m": 4.042
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 4.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 604,
+    "LOD1": 256
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 7696,
+   "bytes_bin": 106076,
+   "sha256": {
+    "r1_guardrail_wbeam_rust_4m.gltf": "02c58787d205a5329369621d105b7febd1f50060660b93930a67ad168b0b9e21",
+    "r1_guardrail_wbeam_rust_4m.bin": "66c68af5f20f86c21f61c2fbf54a06f2ae3f003ab2ef4a4e4f0a8a524afeb402"
+   }
+  },
+  "r1_jersey_barrier_4m": {
+   "description": "Jersey barrier 4 m: concrete, 0.81 m (steel lifting loops to 0.878 m), 0.61 m wide base, joint grooves at 1.3 / 2.65 m; run along +Z",
+   "nodes": {
+    "r1_jersey_barrier_4m_LOD1": {
+     "tris": 316,
+     "size_xyz_m": [
+      0.61,
+      0.81,
+      4.0
+     ],
+     "min": [
+      -0.305,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.305,
+      0.81,
+      4.0
+     ]
+    },
+    "r1_jersey_barrier_4m_LOD0": {
+     "tris": 1124,
+     "size_xyz_m": [
+      0.61,
+      0.878,
+      4.0
+     ],
+     "min": [
+      -0.305,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.305,
+      0.878,
+      4.0
+     ]
+    }
+   },
+   "LOD0_tris": 1124,
+   "LOD1_tris": 316,
+   "lod1_ratio": 0.281,
+   "lod_bbox_xz_delta_m": 0.0,
+   "footprint_xz_m": [
+    0.61,
+    4.0
+   ],
+   "height_m": 0.878,
+   "materials": [
+    "CT_Concrete",
+    "CT_Steel_Galv"
+   ],
+   "material_count": 2,
+   "draw_calls_per_LOD": 2,
+   "textures": {
+    "ct_concrete_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 32.0,
+    "compressed_est": 8.0
+   },
+   "spec_checks": {
+    "up_axis_ok": true,
+    "top_y_m": 0.878,
+    "top_expected_m": 0.878,
+    "top_ok": true
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 4.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 86,
+    "LOD1": 18
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 6457,
+   "bytes_bin": 44104,
+   "sha256": {
+    "r1_jersey_barrier_4m.gltf": "ab9a9559ca1d00e8474ce1c464b3f5039dd2edfef40f6fdad2f51012d478890f",
+    "r1_jersey_barrier_4m.bin": "27dc8f9421383abe51e32670a2d55153347537f9ab5fc93c2ea3bdd5805694f1"
+   }
+  },
+  "r1_sign_chevron": {
+   "description": "dirt-road chevron board 0.9 x 0.6 m on two log posts (plate bottom 1.0 m), atlas cell chevron (yellow, black chevron), bolted to galv straps",
+   "nodes": {
+    "r1_sign_chevron_LOD1": {
+     "tris": 804,
+     "size_xyz_m": [
+      0.9,
+      2.11,
+      0.127
+     ],
+     "min": [
+      -0.45,
+      -0.45,
+      -0.0585
+     ],
+     "max": [
+      0.45,
+      1.66,
+      0.068
+     ]
+    },
+    "r1_sign_chevron_LOD0": {
+     "tris": 1944,
+     "size_xyz_m": [
+      0.9,
+      2.12,
+      0.136
+     ],
+     "min": [
+      -0.45,
+      -0.45,
+      -0.0596
+     ],
+     "max": [
+      0.45,
+      1.67,
+      0.076
+     ]
+    }
+   },
+   "LOD0_tris": 1944,
+   "LOD1_tris": 804,
+   "lod1_ratio": 0.414,
+   "lod_bbox_xz_delta_m": 0.008,
+   "footprint_xz_m": [
+    0.9,
+    0.14
+   ],
+   "height_m": 1.67,
+   "materials": [
+    "CT_Steel_Galv",
+    "CT_Timber",
+    "CT_RoadSigns"
+   ],
+   "material_count": 3,
+   "draw_calls_per_LOD": 3,
+   "textures": {
+    "ct_roadsigns_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_roadsigns_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_roadsigns_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_timber_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_timber_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_timber_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 64.0,
+    "compressed_est": 16.0
+   },
+   "spec_checks": {
+    "up_axis_ok": true,
+    "top_y_m": 1.67,
+    "top_expected_m": 1.67,
+    "top_ok": true
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "mk_sign_face": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 1.3, 0.068)"
+    },
+    "snap_base": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 354,
+    "LOD1": 38
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 10508,
+   "bytes_bin": 79984,
+   "sha256": {
+    "r1_sign_chevron.gltf": "6a1e0711d0f9f7d411daf7ff053767ffd388a423f713aa7d667c50c8996b1015",
+    "r1_sign_chevron.bin": "c3106f22a78fc53e0dd7e122e3782f647c01dcbb14062b036805aed929a6dd26"
+   }
+  },
+  "r1_sign_hover_lane": {
+   "description": "road sign on a galv post, hover lane (blue square 0.6 m, hover craft + arrow symbol, no text), plate bottom 2.10 m",
+   "nodes": {
+    "r1_sign_hover_lane_LOD1": {
+     "tris": 406,
+     "size_xyz_m": [
+      0.6,
+      3.37,
+      0.32
+     ],
+     "min": [
+      -0.3,
+      -0.5,
+      -0.16
+     ],
+     "max": [
+      0.3,
+      2.87,
+      0.16
+     ]
+    },
+    "r1_sign_hover_lane_LOD0": {
+     "tris": 1054,
+     "size_xyz_m": [
+      0.6,
+      3.37,
+      0.32
+     ],
+     "min": [
+      -0.3,
+      -0.5,
+      -0.16
+     ],
+     "max": [
+      0.3,
+      2.87,
+      0.16
+     ]
+    }
+   },
+   "LOD0_tris": 1054,
+   "LOD1_tris": 406,
+   "lod1_ratio": 0.385,
+   "lod_bbox_xz_delta_m": 0.0,
+   "footprint_xz_m": [
+    0.6,
+    0.32
+   ],
+   "height_m": 2.87,
+   "materials": [
+    "CT_Steel_Galv",
+    "CT_RoadSigns",
+    "CT_Concrete"
+   ],
+   "material_count": 3,
+   "draw_calls_per_LOD": 3,
+   "textures": {
+    "ct_concrete_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_roadsigns_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_roadsigns_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_roadsigns_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 64.0,
+    "compressed_est": 16.0
+   },
+   "spec_checks": {
+    "up_axis_ok": true,
+    "plate_bottom_y_m": 2.1,
+    "plate_face_tris_facing_plusZ": 18,
+    "plate_bottom_ok_2p1_to_2p12": true
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "mk_sign_face": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 2.4, 0.064)"
+    },
+    "snap_base": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 208,
+    "LOD1": 74
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 10387,
+   "bytes_bin": 61344,
+   "sha256": {
+    "r1_sign_hover_lane.gltf": "0c899cbcc812ebd3ab3054a064ee9c86bf129495e3fe006b7588d6d4d470f99f",
+    "r1_sign_hover_lane.bin": "5bd437de5a757a49b4d484303e28b11f734a37110eacc8f5ae2839bed1d40dca"
+   }
+  },
+  "r1_sign_milemarker": {
+   "description": "dirt-road mile marker: small plate 0.26 x 0.4 m on a log post (plate bottom 0.72 m), atlas cell shows the numeral 12 only",
+   "nodes": {
+    "r1_sign_milemarker_LOD1": {
+     "tris": 424,
+     "size_xyz_m": [
+      0.26,
+      1.66,
+      0.137
+     ],
+     "min": [
+      -0.13,
+      -0.4,
+      -0.0688
+     ],
+     "max": [
+      0.13,
+      1.26,
+      0.068
+     ]
+    },
+    "r1_sign_milemarker_LOD0": {
+     "tris": 1228,
+     "size_xyz_m": [
+      0.26,
+      1.67,
+      0.145
+     ],
+     "min": [
+      -0.13,
+      -0.4,
+      -0.0712
+     ],
+     "max": [
+      0.13,
+      1.27,
+      0.074
+     ]
+    }
+   },
+   "LOD0_tris": 1228,
+   "LOD1_tris": 424,
+   "lod1_ratio": 0.345,
+   "lod_bbox_xz_delta_m": 0.006,
+   "footprint_xz_m": [
+    0.26,
+    0.15
+   ],
+   "height_m": 1.27,
+   "materials": [
+    "CT_Steel_Galv",
+    "CT_Timber",
+    "CT_RoadSigns"
+   ],
+   "material_count": 3,
+   "draw_calls_per_LOD": 3,
+   "textures": {
+    "ct_roadsigns_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_roadsigns_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_roadsigns_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_timber_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_timber_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_timber_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 64.0,
+    "compressed_est": 16.0
+   },
+   "spec_checks": {
+    "up_axis_ok": true,
+    "top_y_m": 1.27,
+    "top_expected_m": 1.27,
+    "top_ok": true
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "mk_sign_face": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.92, 0.068)"
+    },
+    "snap_base": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 280,
+    "LOD1": 38
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 10520,
+   "bytes_bin": 50816,
+   "sha256": {
+    "r1_sign_milemarker.gltf": "01531a1e7447b7281488cbfee3c162fa69482217cb1f280f9f08f672d7c8ef49",
+    "r1_sign_milemarker.bin": "3e2f131e4d8a0b2b675b43afbab2a4d5cedbd42711422bd96f109022ae62fd49"
+   }
+  },
+  "r1_sign_speed30": {
+   "description": "road sign on a galv post, speed 30 (round 0.6 m, numerals only), plate bottom 2.10 m",
+   "nodes": {
+    "r1_sign_speed30_LOD1": {
+     "tris": 486,
+     "size_xyz_m": [
+      0.6,
+      3.37,
+      0.32
+     ],
+     "min": [
+      -0.3,
+      -0.5,
+      -0.16
+     ],
+     "max": [
+      0.3,
+      2.87,
+      0.16
+     ]
+    },
+    "r1_sign_speed30_LOD0": {
+     "tris": 1334,
+     "size_xyz_m": [
+      0.6,
+      3.37,
+      0.32
+     ],
+     "min": [
+      -0.3,
+      -0.5,
+      -0.16
+     ],
+     "max": [
+      0.3,
+      2.87,
+      0.16
+     ]
+    }
+   },
+   "LOD0_tris": 1334,
+   "LOD1_tris": 486,
+   "lod1_ratio": 0.364,
+   "lod_bbox_xz_delta_m": 0.0,
+   "footprint_xz_m": [
+    0.6,
+    0.32
+   ],
+   "height_m": 2.87,
+   "materials": [
+    "CT_Steel_Galv",
+    "CT_RoadSigns",
+    "CT_Concrete"
+   ],
+   "material_count": 3,
+   "draw_calls_per_LOD": 3,
+   "textures": {
+    "ct_concrete_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_roadsigns_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_roadsigns_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_roadsigns_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 64.0,
+    "compressed_est": 16.0
+   },
+   "spec_checks": {
+    "up_axis_ok": true,
+    "plate_bottom_y_m": 2.1,
+    "plate_face_tris_facing_plusZ": 46,
+    "plate_bottom_ok_2p1_to_2p12": true
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "mk_sign_face": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 2.4, 0.064)"
+    },
+    "snap_base": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 294,
+    "LOD1": 104
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 10368,
+   "bytes_bin": 73872,
+   "sha256": {
+    "r1_sign_speed30.gltf": "0521cc39d7beb24572ea5ab5a92f1ca9d2fb19a1dfec892c8d659ea4e829ff13",
+    "r1_sign_speed30.bin": "c235fd2c741c04b3e5cc062e234ea2a237017e3132086e5511d5e1ed557e4154"
+   }
+  },
+  "r1_sign_speed50": {
+   "description": "road sign on a galv post, speed 50 (round 0.6 m, numerals only), plate bottom 2.10 m",
+   "nodes": {
+    "r1_sign_speed50_LOD1": {
+     "tris": 486,
+     "size_xyz_m": [
+      0.6,
+      3.37,
+      0.32
+     ],
+     "min": [
+      -0.3,
+      -0.5,
+      -0.16
+     ],
+     "max": [
+      0.3,
+      2.87,
+      0.16
+     ]
+    },
+    "r1_sign_speed50_LOD0": {
+     "tris": 1334,
+     "size_xyz_m": [
+      0.6,
+      3.37,
+      0.32
+     ],
+     "min": [
+      -0.3,
+      -0.5,
+      -0.16
+     ],
+     "max": [
+      0.3,
+      2.87,
+      0.16
+     ]
+    }
+   },
+   "LOD0_tris": 1334,
+   "LOD1_tris": 486,
+   "lod1_ratio": 0.364,
+   "lod_bbox_xz_delta_m": 0.0,
+   "footprint_xz_m": [
+    0.6,
+    0.32
+   ],
+   "height_m": 2.87,
+   "materials": [
+    "CT_Steel_Galv",
+    "CT_RoadSigns",
+    "CT_Concrete"
+   ],
+   "material_count": 3,
+   "draw_calls_per_LOD": 3,
+   "textures": {
+    "ct_concrete_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_roadsigns_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_roadsigns_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_roadsigns_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 64.0,
+    "compressed_est": 16.0
+   },
+   "spec_checks": {
+    "up_axis_ok": true,
+    "plate_bottom_y_m": 2.1,
+    "plate_face_tris_facing_plusZ": 46,
+    "plate_bottom_ok_2p1_to_2p12": true
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "mk_sign_face": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 2.4, 0.064)"
+    },
+    "snap_base": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 294,
+    "LOD1": 104
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 10368,
+   "bytes_bin": 73872,
+   "sha256": {
+    "r1_sign_speed50.gltf": "8a23ec630bee42afae1a1e0d1b231f0a99e39c4b485f3d21fb78ca4e0156da72",
+    "r1_sign_speed50.bin": "2d78677d158c421842375f6b0e1a023c236e717b57f833c99346af93bce39ba2"
+   }
+  },
+  "r1_sign_stop": {
+   "description": "road sign on a 76 mm galv post, stop sign (octagon 0.75 m, white hand symbol, no text), plate bottom edge at 2.10 m, concrete footing collar",
+   "nodes": {
+    "r1_sign_stop_LOD1": {
+     "tris": 522,
+     "size_xyz_m": [
+      0.75,
+      3.52,
+      0.32
+     ],
+     "min": [
+      -0.375,
+      -0.5,
+      -0.16
+     ],
+     "max": [
+      0.375,
+      3.02,
+      0.16
+     ]
+    },
+    "r1_sign_stop_LOD0": {
+     "tris": 1174,
+     "size_xyz_m": [
+      0.75,
+      3.52,
+      0.32
+     ],
+     "min": [
+      -0.375,
+      -0.5,
+      -0.16
+     ],
+     "max": [
+      0.375,
+      3.02,
+      0.16
+     ]
+    }
+   },
+   "LOD0_tris": 1174,
+   "LOD1_tris": 522,
+   "lod1_ratio": 0.445,
+   "lod_bbox_xz_delta_m": 0.0,
+   "footprint_xz_m": [
+    0.75,
+    0.32
+   ],
+   "height_m": 3.02,
+   "materials": [
+    "CT_Steel_Galv",
+    "CT_RoadSigns",
+    "CT_Concrete"
+   ],
+   "material_count": 3,
+   "draw_calls_per_LOD": 3,
+   "textures": {
+    "ct_concrete_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_roadsigns_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_roadsigns_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_roadsigns_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 64.0,
+    "compressed_est": 16.0
+   },
+   "spec_checks": {
+    "up_axis_ok": true,
+    "plate_bottom_y_m": 2.1,
+    "plate_face_tris_facing_plusZ": 30,
+    "plate_bottom_ok_2p1_to_2p12": true
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "mk_sign_face": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 2.475, 0.064)"
+    },
+    "snap_base": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 244,
+    "LOD1": 110
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 10236,
+   "bytes_bin": 69416,
+   "sha256": {
+    "r1_sign_stop.gltf": "401251f1cdd51998731b5f4327f5003b54e0b0ed610c7b6c3292ebd744fb8cf3",
+    "r1_sign_stop.bin": "515138ead38fdb5bb8b82c2f4e4360e9cfeec8602e607fc39afa9f07601416c0"
+   }
+  },
+  "r1_sign_timber_post": {
+   "description": "dirt-road timber sign post: weathered log post (r 7.5 cm, 3 m tall incl. 0.45 m buried), two pointer boards (arrow shape, chamfered, bolted with galv straps), no lettering; origin at the ground, boards face +Z",
+   "nodes": {
+    "r1_sign_timber_post_LOD1": {
+     "tris": 696,
+     "size_xyz_m": [
+      1.5,
+      3.08,
+      0.207
+     ],
+     "min": [
+      -0.7,
+      -0.45,
+      -0.0816
+     ],
+     "max": [
+      0.8,
+      2.63,
+      0.125
+     ]
+    },
+    "r1_sign_timber_post_LOD0": {
+     "tris": 1802,
+     "size_xyz_m": [
+      1.5,
+      3.08,
+      0.217
+     ],
+     "min": [
+      -0.7,
+      -0.45,
+      -0.0816
+     ],
+     "max": [
+      0.8,
+      2.63,
+      0.135
+     ]
+    }
+   },
+   "LOD0_tris": 1802,
+   "LOD1_tris": 696,
+   "lod1_ratio": 0.386,
+   "lod_bbox_xz_delta_m": 0.01,
+   "footprint_xz_m": [
+    1.5,
+    0.22
+   ],
+   "height_m": 2.63,
+   "materials": [
+    "CT_Steel_Galv",
+    "CT_Timber"
+   ],
+   "material_count": 2,
+   "draw_calls_per_LOD": 2,
+   "textures": {
+    "ct_steel_galv_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_timber_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_timber_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_timber_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 32.0,
+    "compressed_est": 8.0
+   },
+   "spec_checks": {
+    "up_axis_ok": true,
+    "top_y_m": 2.63,
+    "top_expected_m": 2.63,
+    "top_ok": true
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "snap_base": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 380,
+    "LOD1": 34
+   },
+   "winding_normal_agreement": {
+    "LOD0": 0.99445,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 7498,
+   "bytes_bin": 78484,
+   "sha256": {
+    "r1_sign_timber_post.gltf": "8665842282fd5c0999eced652a384e7fd584dac1ca8c1001330bd5db58f66055",
+    "r1_sign_timber_post.bin": "863bfa88d4a7483864a51f38b94f4805dd424fd4dc597b493838d2fac6bc03c4"
+   }
+  },
+  "r1_sign_warn_curve": {
+   "description": "road sign on a galv post, warning: curve (triangle 0.9 m, symbol only), plate bottom 2.10 m",
+   "nodes": {
+    "r1_sign_warn_curve_LOD1": {
+     "tris": 372,
+     "size_xyz_m": [
+      0.866,
+      3.53,
+      0.32
+     ],
+     "min": [
+      -0.4331,
+      -0.5,
+      -0.16
+     ],
+     "max": [
+      0.4331,
+      3.0299,
+      0.16
+     ]
+    },
+    "r1_sign_warn_curve_LOD0": {
+     "tris": 1000,
+     "size_xyz_m": [
+      0.869,
+      3.53,
+      0.32
+     ],
+     "min": [
+      -0.4345,
+      -0.5,
+      -0.16
+     ],
+     "max": [
+      0.4345,
+      3.0299,
+      0.16
+     ]
+    }
+   },
+   "LOD0_tris": 1000,
+   "LOD1_tris": 372,
+   "lod1_ratio": 0.372,
+   "lod_bbox_xz_delta_m": 0.0014,
+   "footprint_xz_m": [
+    0.87,
+    0.32
+   ],
+   "height_m": 3.03,
+   "materials": [
+    "CT_Steel_Galv",
+    "CT_RoadSigns",
+    "CT_Concrete"
+   ],
+   "material_count": 3,
+   "draw_calls_per_LOD": 3,
+   "textures": {
+    "ct_concrete_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_roadsigns_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_roadsigns_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_roadsigns_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 64.0,
+    "compressed_est": 16.0
+   },
+   "spec_checks": {
+    "up_axis_ok": true,
+    "plate_bottom_y_m": 2.1,
+    "plate_face_tris_facing_plusZ": 13,
+    "plate_bottom_ok_2p1_to_2p12": true
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "mk_sign_face": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 2.4897, 0.064)"
+    },
+    "snap_base": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 194,
+    "LOD1": 68
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 10381,
+   "bytes_bin": 59096,
+   "sha256": {
+    "r1_sign_warn_curve.gltf": "e70675b19b587ee1f7fdf13340c6ee6e861edf5db6d3b2e1aab78bbacfb39352",
+    "r1_sign_warn_curve.bin": "01f0c72f96296a6e3c3f49c1bbdc069411e50cc8884188716279e404b8e3fc2a"
+   }
+  },
+  "r1_sign_warn_junction": {
+   "description": "road sign on a galv post, warning: junction (triangle 0.9 m, symbol only), plate bottom 2.10 m",
+   "nodes": {
+    "r1_sign_warn_junction_LOD1": {
+     "tris": 372,
+     "size_xyz_m": [
+      0.866,
+      3.53,
+      0.32
+     ],
+     "min": [
+      -0.4331,
+      -0.5,
+      -0.16
+     ],
+     "max": [
+      0.4331,
+      3.0299,
+      0.16
+     ]
+    },
+    "r1_sign_warn_junction_LOD0": {
+     "tris": 1000,
+     "size_xyz_m": [
+      0.869,
+      3.53,
+      0.32
+     ],
+     "min": [
+      -0.4345,
+      -0.5,
+      -0.16
+     ],
+     "max": [
+      0.4345,
+      3.0299,
+      0.16
+     ]
+    }
+   },
+   "LOD0_tris": 1000,
+   "LOD1_tris": 372,
+   "lod1_ratio": 0.372,
+   "lod_bbox_xz_delta_m": 0.0014,
+   "footprint_xz_m": [
+    0.87,
+    0.32
+   ],
+   "height_m": 3.03,
+   "materials": [
+    "CT_Steel_Galv",
+    "CT_RoadSigns",
+    "CT_Concrete"
+   ],
+   "material_count": 3,
+   "draw_calls_per_LOD": 3,
+   "textures": {
+    "ct_concrete_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_roadsigns_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_roadsigns_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_roadsigns_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 64.0,
+    "compressed_est": 16.0
+   },
+   "spec_checks": {
+    "up_axis_ok": true,
+    "plate_bottom_y_m": 2.1,
+    "plate_face_tris_facing_plusZ": 13,
+    "plate_bottom_ok_2p1_to_2p12": true
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "mk_sign_face": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 2.4897, 0.064)"
+    },
+    "snap_base": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 194,
+    "LOD1": 68
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 10402,
+   "bytes_bin": 59096,
+   "sha256": {
+    "r1_sign_warn_junction.gltf": "d6c977d66259f6f6ab24d81aca302c02dc5afe13ce858883dc2443ffd9d773b6",
+    "r1_sign_warn_junction.bin": "454fdb1a3077d8e756b8c10e20c82e76863783b373137e9e28f0c908b60080e7"
+   }
+  },
+  "r1_sign_yield": {
+   "description": "road sign on a galv post, yield (down triangle 0.9 m), plate bottom 2.10 m",
+   "nodes": {
+    "r1_sign_yield_LOD1": {
+     "tris": 372,
+     "size_xyz_m": [
+      0.866,
+      3.53,
+      0.32
+     ],
+     "min": [
+      -0.4331,
+      -0.5,
+      -0.16
+     ],
+     "max": [
+      0.4331,
+      3.0299,
+      0.16
+     ]
+    },
+    "r1_sign_yield_LOD0": {
+     "tris": 1004,
+     "size_xyz_m": [
+      0.869,
+      3.53,
+      0.32
+     ],
+     "min": [
+      -0.4345,
+      -0.5,
+      -0.16
+     ],
+     "max": [
+      0.4345,
+      3.0299,
+      0.16
+     ]
+    }
+   },
+   "LOD0_tris": 1004,
+   "LOD1_tris": 372,
+   "lod1_ratio": 0.371,
+   "lod_bbox_xz_delta_m": 0.0014,
+   "footprint_xz_m": [
+    0.87,
+    0.32
+   ],
+   "height_m": 3.03,
+   "materials": [
+    "CT_Steel_Galv",
+    "CT_RoadSigns",
+    "CT_Concrete"
+   ],
+   "material_count": 3,
+   "draw_calls_per_LOD": 3,
+   "textures": {
+    "ct_concrete_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_concrete_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_roadsigns_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_roadsigns_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_roadsigns_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 64.0,
+    "compressed_est": 16.0
+   },
+   "spec_checks": {
+    "up_axis_ok": true,
+    "plate_bottom_y_m": 2.1,
+    "plate_face_tris_facing_plusZ": 13,
+    "plate_bottom_ok_2p1_to_2p12": true
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "mk_sign_face": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 2.470215, 0.064)"
+    },
+    "snap_base": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 198,
+    "LOD1": 74
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 10345,
+   "bytes_bin": 59248,
+   "sha256": {
+    "r1_sign_yield.gltf": "d2d27a14ae80c7271acb6008e723cfcde1c7e19a7a3de910347a8dad58954db6",
+    "r1_sign_yield.bin": "9893d2f10fe543facf554f17d43f98e876b836694e763b50087d9c94638fd0c4"
+   }
+  },
+  "r1_work_barricade": {
+   "description": "work barricade 1.8 x 1.1 m: three striped boards (red / retroreflective white, both sides), galv A-frame legs, rubber feet; boards face +/-Z",
+   "nodes": {
+    "r1_work_barricade_LOD1": {
+     "tris": 332,
+     "size_xyz_m": [
+      1.8,
+      1.109,
+      1.28
+     ],
+     "min": [
+      -0.9,
+      0.0,
+      -0.64
+     ],
+     "max": [
+      0.9,
+      1.1095,
+      0.64
+     ]
+    },
+    "r1_work_barricade_LOD0": {
+     "tris": 1160,
+     "size_xyz_m": [
+      1.8,
+      1.111,
+      1.28
+     ],
+     "min": [
+      -0.9,
+      0.0,
+      -0.64
+     ],
+     "max": [
+      0.9,
+      1.111,
+      0.64
+     ]
+    }
+   },
+   "LOD0_tris": 1160,
+   "LOD1_tris": 332,
+   "lod1_ratio": 0.286,
+   "lod_bbox_xz_delta_m": 0.0,
+   "footprint_xz_m": [
+    1.8,
+    1.28
+   ],
+   "height_m": 1.111,
+   "materials": [
+    "CT_Steel_Galv",
+    "CT_RoadPlastic"
+   ],
+   "material_count": 2,
+   "draw_calls_per_LOD": 2,
+   "textures": {
+    "ct_roadplastic_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_roadplastic_normal.jpg": [
+     512,
+     512
+    ],
+    "ct_roadplastic_orm.jpg": [
+     512,
+     512
+    ],
+    "ct_steel_galv_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 24.0,
+    "compressed_est": 6.0
+   },
+   "spec_checks": {
+    "up_axis_ok": true,
+    "top_y_m": 1.111,
+    "top_expected_m": 1.1,
+    "top_ok": true
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "snap_base": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 312,
+    "LOD1": 54
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 7497,
+   "bytes_bin": 84224,
+   "sha256": {
+    "r1_work_barricade.gltf": "a3a3faa58c473ae4761d0f25638de6d747260e11fa99fa2756a5482631013105",
+    "r1_work_barricade.bin": "512206cbc4c9d641e3b45c9e78edee408dd8fa3dfbd22afef3a6e5921f1a19a1"
+   }
+  }
+ },
+ "rebuild_check": {
+  "method": "three clean builds from scratch (blender -b --factory-startup -P tools/build_r1_p2.py -- <dir>; two from the scratch tools, one from the shipped p2/tools with R1_TEX=p2/textures) into separate folders, sha256 of every output file compared against each other and against the shipped files; the 14 new textures regenerated three times with tools/make_textures_r1_p2.py and compared with the shipped ones",
+  "files_compared": 67,
+  "byte_identical": true,
+  "textures_regenerated_identical": 14,
+  "blender": "4.2.9",
+  "date": "2026-12-07"
+ },
+ "godot_4_6_3": {
+  "import_errors": 0,
+  "all_assets_loaded": true,
+  "assets": 23,
+  "materials_cull_back": true,
+  "emission": false
+ }
+}

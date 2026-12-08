@@ -30,6 +30,19 @@ const VIEWS := {
 	"ground_t": [Vector3(-96, 1.7, 15), Vector3(-120, 0.5, 18), 60.0],
 	"closeup_t": [Vector3(-111.5, 2.4, 11.5), Vector3(-118, 0.0, 17), 55.0],
 	"closeup_transition": [Vector3(-121.5, 2.2, -97.5), Vector3(-125.6, 0.0, -107.5), 55.0],
+	# props PR: rail close-ups (spine W-beam s ~78-102 left; d2_east timber s ~85-121), sign close-ups (T), culvert,
+	# cattle grid, verge
+	"overhead_props_t": [Vector3(-112, 46, 18), Vector3(-112, 0, 18.5), 50.0],
+	"ground_rail_spine": [Vector3(-124, 1.7, -4), Vector3(-132, 0.3, -30), 60.0],
+	"closeup_rail_spine": [Vector3(-125.5, 1.6, -14), Vector3(-131.5, 0.2, -26), 50.0],
+	"closeup_rail_timber": [Vector3(31, 1.8, -4), Vector3(38, 0.2, -18), 50.0],
+	"ground_timber_rail": [Vector3(31, 1.7, 8), Vector3(38, 0.3, -16), 60.0],
+	"closeup_sign_t": [Vector3(-92, 1.7, 20), Vector3(-99, 1.6, 23), 45.0],
+	"ground_sign_junction": [Vector3(-107, 1.7, 82), Vector3(-113.3, 1.6, 90.3), 40.0],   # on the spine, facing the junction warning at (-113, 90)
+	"closeup_cattle_grid": [Vector3(70, 1.6, -50), Vector3(76, 0.0, -54.5), 45.0],
+	"closeup_culvert": [Vector3(-126, 2.0, 4), Vector3(-130, 0.0, 2), 50.0],
+	"ground_cattle_grid": [Vector3(64, 1.7, -54), Vector3(78, 0.3, -55), 60.0],
+	"closeup_verge": [Vector3(-117.5, 1.2, 50), Vector3(-120.5, 0.0, 44), 50.0],
 }
 
 func _initialize():
@@ -55,11 +68,15 @@ func run():
 	scene.player.enabled = false
 	for cl in scene.find_children("*", "CanvasLayer", true, false): cl.visible = false
 	var roads: Node3D = scene.get_node_or_null("Roads")
+	# R1_TOGGLE=roadside (props PR): "before" hides only the Roadside node (roads stay), so before/after differ by the props
+	var roadside: Node3D = scene.get_node_or_null("Roadside")
+	var toggle_roadside := OS.get_environment("R1_TOGGLE") == "roadside"
 	var cam := Camera3D.new(); cam.far = 900.0; scene.add_child(cam); cam.current = true
 	var mode := OS.get_environment("R1_MODE") if OS.get_environment("R1_MODE") != "" else "bench"
 	var out := OS.get_environment("R1_OUT")
 	var res := {"roads": scene.build_result.get("roads", {}).duplicate(true)}
 	res.roads.erase("validation")
+	res["roadside"] = scene.build_result.get("roadside", {})
 	var only := OS.get_environment("R1_VIEWS").split(",", false)
 	# R1_DIRT_TINT=<f>: multiply CT_Dirt_Relay's albedo (review of Artie's #88816b dirt tint against the terrain)
 	if OS.get_environment("R1_DIRT_TINT") != "" and roads:
@@ -74,7 +91,9 @@ func run():
 			if not only.is_empty() and not only.has(v): continue
 			place(cam, scene, v)
 			for state in ["before", "after"]:
-				if roads: roads.visible = state == "after"
+				if toggle_roadside:
+					if roadside: roadside.visible = state == "after"
+				elif roads: roads.visible = state == "after"
 				for i in 8: await process_frame
 				var img := root.get_texture().get_image()
 				if out != "": img.save_png(out.path_join("%s__%s.png" % [v, state]))
@@ -88,7 +107,9 @@ func run():
 		for state in ["before", "after"]: rows["%s__%s" % [v, state]] = {"ms": [], "draw_calls": 0, "primitives": 0}
 		for r in env_i("R1_ROUNDS", 3):
 			for state in ["before", "after"]:
-				if roads: roads.visible = state == "after"
+				if toggle_roadside:
+					if roadside: roadside.visible = state == "after"
+				elif roads: roads.visible = state == "after"
 				for i in 5: await process_frame
 				var t := Time.get_ticks_usec()
 				for i in frames: await process_frame

@@ -1,0 +1,1701 @@
+{
+ "asset_group": "r1_roadside / p3 (Priority 3: verge dressing, plus p2_revisions: timber guardrail rebuilt to the W-beam chaining convention and a timber end post)",
+ "units": "meters",
+ "up": "+Y (glTF); checked from the exported accessors and Godot AABBs",
+ "front": "+Z (glTF): strips and rails run along +Z; crumble decals: asphalt edge at x = 0, body toward +X",
+ "supersedes": {
+  "p2/r1_guardrail_timber_4m": "p3/p2_revisions/r1_guardrail_timber_4m (same id and node names; posts at z = 0 and 2 only). The P2 original is left untouched."
+ },
+ "tools": "Blender 4.2.9 headless (tools/build_r1_p3.py exec's the P2 builder head, which reuses the P1 MB mesh helpers), textures numpy + PIL (tools/make_textures_r1_p3.py), Godot 4.6.3 Compatibility import",
+ "vram_model": "RGBA8 + full mips = w*h*4*4/3; compressed (BC/ETC) estimated at 1/4",
+ "material_tiles": {
+  "CT_GrassCards": "atlas 2048 x 1024 RGBA PNG (no ORM / normal, like kit CT_RoadMark): 4 cells of 512 x 1024 px = 0.5 x 1 m clumps (green, straw, tall dry with seed heads, mixed); alphaMode MASK 0.5",
+  "CT_EdgeCrumble": "atlas 2048 x 1024 RGBA PNG: 4 cells of 1024 x 512 px = 2 m along the road x 1 m outward (512 px/m), asphalt lip on the cell's top edge; alphaMode MASK 0.5; also usable as a Godot Decal texture",
+  "CT_Gravel": "2 m (P1)",
+  "CT_Steel_Galv": "1 m (P2)",
+  "CT_Timber": "1 m (P2), grain along v"
+ },
+ "vertex_colour": "none (export_vertex_color NONE)",
+ "textures": {
+  "p3/textures": {
+   "ct_edge_crumble_base.png": {
+    "px": [
+     2048,
+     1024
+    ],
+    "set": "ct_edge_crumble",
+    "origin": "new (P3)",
+    "bytes": 2930006,
+    "vram_MB_uncompressed_mips": 10.67,
+    "vram_MB_compressed_est": 2.67
+   },
+   "ct_grass_cards_base.png": {
+    "px": [
+     2048,
+     1024
+    ],
+    "set": "ct_grass_cards",
+    "origin": "new (P3)",
+    "bytes": 709859,
+    "vram_MB_uncompressed_mips": 10.67,
+    "vram_MB_compressed_est": 2.67
+   },
+   "ct_gravel_base.jpg": {
+    "px": [
+     2048,
+     2048
+    ],
+    "set": "ct_gravel",
+    "origin": "reused (P1, byte-identical copy)",
+    "bytes": 1261696,
+    "vram_MB_uncompressed_mips": 21.33,
+    "vram_MB_compressed_est": 5.33
+   },
+   "ct_gravel_normal.jpg": {
+    "px": [
+     1024,
+     1024
+    ],
+    "set": "ct_gravel",
+    "origin": "reused (P1, byte-identical copy)",
+    "bytes": 619834,
+    "vram_MB_uncompressed_mips": 5.33,
+    "vram_MB_compressed_est": 1.33
+   },
+   "ct_gravel_orm.jpg": {
+    "px": [
+     1024,
+     1024
+    ],
+    "set": "ct_gravel",
+    "origin": "reused (P1, byte-identical copy)",
+    "bytes": 254177,
+    "vram_MB_uncompressed_mips": 5.33,
+    "vram_MB_compressed_est": 1.33
+   }
+  },
+  "p3/p2_revisions/textures": {
+   "ct_steel_galv_base.jpg": {
+    "px": [
+     1024,
+     1024
+    ],
+    "set": "ct_steel_galv",
+    "origin": "reused (P2, byte-identical copy)",
+    "bytes": 171818,
+    "vram_MB_uncompressed_mips": 5.33,
+    "vram_MB_compressed_est": 1.33
+   },
+   "ct_steel_galv_normal.jpg": {
+    "px": [
+     1024,
+     1024
+    ],
+    "set": "ct_steel_galv",
+    "origin": "reused (P2, byte-identical copy)",
+    "bytes": 389300,
+    "vram_MB_uncompressed_mips": 5.33,
+    "vram_MB_compressed_est": 1.33
+   },
+   "ct_steel_galv_orm.jpg": {
+    "px": [
+     1024,
+     1024
+    ],
+    "set": "ct_steel_galv",
+    "origin": "reused (P2, byte-identical copy)",
+    "bytes": 218254,
+    "vram_MB_uncompressed_mips": 5.33,
+    "vram_MB_compressed_est": 1.33
+   },
+   "ct_timber_base.jpg": {
+    "px": [
+     1024,
+     1024
+    ],
+    "set": "ct_timber",
+    "origin": "reused (P2, byte-identical copy)",
+    "bytes": 89265,
+    "vram_MB_uncompressed_mips": 5.33,
+    "vram_MB_compressed_est": 1.33
+   },
+   "ct_timber_normal.jpg": {
+    "px": [
+     1024,
+     1024
+    ],
+    "set": "ct_timber",
+    "origin": "reused (P2, byte-identical copy)",
+    "bytes": 167615,
+    "vram_MB_uncompressed_mips": 5.33,
+    "vram_MB_compressed_est": 1.33
+   },
+   "ct_timber_orm.jpg": {
+    "px": [
+     1024,
+     1024
+    ],
+    "set": "ct_timber",
+    "origin": "reused (P2, byte-identical copy)",
+    "bytes": 88982,
+    "vram_MB_uncompressed_mips": 5.33,
+    "vram_MB_compressed_est": 1.33
+   }
+  }
+ },
+ "vram_new_sets_MB": {
+  "uncompressed_mips": 21.3,
+  "compressed_est": 5.3
+ },
+ "assets": {
+  "r1_edge_crumble_a_2m": {
+   "folder": "p3",
+   "description": "kerb-less asphalt edge crumble decal, flat grid 1 m x 2 m at y = +0.004, atlas cell a of CT_EdgeCrumble (alpha-tested chips and stones, solid asphalt lip at x = 0); asphalt edge at x = 0, crumble spills toward +X",
+   "nodes": {
+    "r1_edge_crumble_a_2m_LOD1": {
+     "tris": 100,
+     "size_xyz_m": [
+      1.0,
+      0.0,
+      2.0
+     ],
+     "min": [
+      0.0,
+      0.004,
+      0.0
+     ],
+     "max": [
+      1.0,
+      0.004,
+      2.0
+     ]
+    },
+    "r1_edge_crumble_a_2m_LOD0": {
+     "tris": 256,
+     "size_xyz_m": [
+      1.0,
+      0.0,
+      2.0
+     ],
+     "min": [
+      0.0,
+      0.004,
+      0.0
+     ],
+     "max": [
+      1.0,
+      0.004,
+      2.0
+     ]
+    }
+   },
+   "LOD0_tris": 256,
+   "LOD1_tris": 100,
+   "lod1_ratio": 0.391,
+   "lod_bbox_xz_delta_m": 0.0,
+   "footprint_xz_m": [
+    1.0,
+    2.0
+   ],
+   "height_m": 0.004,
+   "materials": [
+    "CT_EdgeCrumble"
+   ],
+   "material_count": 1,
+   "draw_calls_per_LOD": 1,
+   "alpha": {
+    "CT_EdgeCrumble": [
+     "MASK",
+     0.5,
+     false
+    ]
+   },
+   "textures": {
+    "ct_edge_crumble_base.png": [
+     2048,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 10.7,
+    "compressed_est": 2.7
+   },
+   "spec_checks": {
+    "size_xyz_m": [
+     1.0,
+     0.0,
+     2.0
+    ],
+    "top_y_m": 0.004,
+    "bottom_y_m": 0.004,
+    "up_axis_ok": true,
+    "faces_up_fraction": 1.0
+   },
+   "col": {
+    "col_mesh_tris": 0,
+    "col_mesh_visible": true,
+    "shapes": [],
+    "static_bodies": 0
+   },
+   "snaps_markers": {
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 2.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 0,
+    "LOD1": 0
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 3309,
+   "bytes_bin": 9144,
+   "sha256": {
+    "r1_edge_crumble_a_2m.gltf": "43fc14041e49da17bafd178341be8dca44170fca3d2356306624a2f00d64512e",
+    "r1_edge_crumble_a_2m.bin": "2ed7a689e88a3cc891d37d7549d15f0c54105673dda35048dfc06f31efba5a1d"
+   }
+  },
+  "r1_edge_crumble_b_2m": {
+   "folder": "p3",
+   "description": "crumble decal variant b (different chip pattern; same footprint and snaps)",
+   "nodes": {
+    "r1_edge_crumble_b_2m_LOD1": {
+     "tris": 100,
+     "size_xyz_m": [
+      1.0,
+      0.0,
+      2.0
+     ],
+     "min": [
+      0.0,
+      0.004,
+      0.0
+     ],
+     "max": [
+      1.0,
+      0.004,
+      2.0
+     ]
+    },
+    "r1_edge_crumble_b_2m_LOD0": {
+     "tris": 256,
+     "size_xyz_m": [
+      1.0,
+      0.0,
+      2.0
+     ],
+     "min": [
+      0.0,
+      0.004,
+      0.0
+     ],
+     "max": [
+      1.0,
+      0.004,
+      2.0
+     ]
+    }
+   },
+   "LOD0_tris": 256,
+   "LOD1_tris": 100,
+   "lod1_ratio": 0.391,
+   "lod_bbox_xz_delta_m": 0.0,
+   "footprint_xz_m": [
+    1.0,
+    2.0
+   ],
+   "height_m": 0.004,
+   "materials": [
+    "CT_EdgeCrumble"
+   ],
+   "material_count": 1,
+   "draw_calls_per_LOD": 1,
+   "alpha": {
+    "CT_EdgeCrumble": [
+     "MASK",
+     0.5,
+     false
+    ]
+   },
+   "textures": {
+    "ct_edge_crumble_base.png": [
+     2048,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 10.7,
+    "compressed_est": 2.7
+   },
+   "spec_checks": {
+    "size_xyz_m": [
+     1.0,
+     0.0,
+     2.0
+    ],
+    "top_y_m": 0.004,
+    "bottom_y_m": 0.004,
+    "up_axis_ok": true,
+    "faces_up_fraction": 1.0
+   },
+   "col": {
+    "col_mesh_tris": 0,
+    "col_mesh_visible": true,
+    "shapes": [],
+    "static_bodies": 0
+   },
+   "snaps_markers": {
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 2.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 0,
+    "LOD1": 0
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 3309,
+   "bytes_bin": 9144,
+   "sha256": {
+    "r1_edge_crumble_b_2m.gltf": "00ed61ef2e2fbedb27909df6de5e2b1635852d6ec4e4046cf33325f375fbd374",
+    "r1_edge_crumble_b_2m.bin": "120b5c16ce75dc453eb09333c1bd5f8250ccdcfd01c046c40fa82fa882442676"
+   }
+  },
+  "r1_edge_crumble_c_2m": {
+   "folder": "p3",
+   "description": "crumble decal variant c",
+   "nodes": {
+    "r1_edge_crumble_c_2m_LOD1": {
+     "tris": 100,
+     "size_xyz_m": [
+      1.0,
+      0.0,
+      2.0
+     ],
+     "min": [
+      0.0,
+      0.004,
+      0.0
+     ],
+     "max": [
+      1.0,
+      0.004,
+      2.0
+     ]
+    },
+    "r1_edge_crumble_c_2m_LOD0": {
+     "tris": 256,
+     "size_xyz_m": [
+      1.0,
+      0.0,
+      2.0
+     ],
+     "min": [
+      0.0,
+      0.004,
+      0.0
+     ],
+     "max": [
+      1.0,
+      0.004,
+      2.0
+     ]
+    }
+   },
+   "LOD0_tris": 256,
+   "LOD1_tris": 100,
+   "lod1_ratio": 0.391,
+   "lod_bbox_xz_delta_m": 0.0,
+   "footprint_xz_m": [
+    1.0,
+    2.0
+   ],
+   "height_m": 0.004,
+   "materials": [
+    "CT_EdgeCrumble"
+   ],
+   "material_count": 1,
+   "draw_calls_per_LOD": 1,
+   "alpha": {
+    "CT_EdgeCrumble": [
+     "MASK",
+     0.5,
+     false
+    ]
+   },
+   "textures": {
+    "ct_edge_crumble_base.png": [
+     2048,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 10.7,
+    "compressed_est": 2.7
+   },
+   "spec_checks": {
+    "size_xyz_m": [
+     1.0,
+     0.0,
+     2.0
+    ],
+    "top_y_m": 0.004,
+    "bottom_y_m": 0.004,
+    "up_axis_ok": true,
+    "faces_up_fraction": 1.0
+   },
+   "col": {
+    "col_mesh_tris": 0,
+    "col_mesh_visible": true,
+    "shapes": [],
+    "static_bodies": 0
+   },
+   "snaps_markers": {
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 2.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 0,
+    "LOD1": 0
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 3309,
+   "bytes_bin": 9144,
+   "sha256": {
+    "r1_edge_crumble_c_2m.gltf": "8c158619b34aa705f15cab620f19c0f88b35069795daa24a7654428b84db021d",
+    "r1_edge_crumble_c_2m.bin": "b679e07c1d00995c098e6b8bc56b6e969320952fd6ca830fdab7f91394bc86c2"
+   }
+  },
+  "r1_edge_crumble_d_2m": {
+   "folder": "p3",
+   "description": "crumble decal variant d",
+   "nodes": {
+    "r1_edge_crumble_d_2m_LOD1": {
+     "tris": 100,
+     "size_xyz_m": [
+      1.0,
+      0.0,
+      2.0
+     ],
+     "min": [
+      0.0,
+      0.004,
+      0.0
+     ],
+     "max": [
+      1.0,
+      0.004,
+      2.0
+     ]
+    },
+    "r1_edge_crumble_d_2m_LOD0": {
+     "tris": 256,
+     "size_xyz_m": [
+      1.0,
+      0.0,
+      2.0
+     ],
+     "min": [
+      0.0,
+      0.004,
+      0.0
+     ],
+     "max": [
+      1.0,
+      0.004,
+      2.0
+     ]
+    }
+   },
+   "LOD0_tris": 256,
+   "LOD1_tris": 100,
+   "lod1_ratio": 0.391,
+   "lod_bbox_xz_delta_m": 0.0,
+   "footprint_xz_m": [
+    1.0,
+    2.0
+   ],
+   "height_m": 0.004,
+   "materials": [
+    "CT_EdgeCrumble"
+   ],
+   "material_count": 1,
+   "draw_calls_per_LOD": 1,
+   "alpha": {
+    "CT_EdgeCrumble": [
+     "MASK",
+     0.5,
+     false
+    ]
+   },
+   "textures": {
+    "ct_edge_crumble_base.png": [
+     2048,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 10.7,
+    "compressed_est": 2.7
+   },
+   "spec_checks": {
+    "size_xyz_m": [
+     1.0,
+     0.0,
+     2.0
+    ],
+    "top_y_m": 0.004,
+    "bottom_y_m": 0.004,
+    "up_axis_ok": true,
+    "faces_up_fraction": 1.0
+   },
+   "col": {
+    "col_mesh_tris": 0,
+    "col_mesh_visible": true,
+    "shapes": [],
+    "static_bodies": 0
+   },
+   "snaps_markers": {
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 2.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 0,
+    "LOD1": 0
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 3309,
+   "bytes_bin": 9144,
+   "sha256": {
+    "r1_edge_crumble_d_2m.gltf": "5aa81c3663e65458ad4abc9e6ac87956d0883037a23375dfbb3cf4a6eaa266a0",
+    "r1_edge_crumble_d_2m.bin": "6959dbad417a3e38b0aba701aa326a21d792021c7361a6abb38ee912c238c2ff"
+   }
+  },
+  "r1_grass_edge_4m": {
+   "folder": "p3",
+   "description": "dry-grass edge strip 4 m along +Z (x 0.06 to 0.75 m), 30 clumps of mixed cards, taller away from the road edge (max 0.62 m); snap_start / snap_end",
+   "nodes": {
+    "r1_grass_edge_4m_LOD1": {
+     "tris": 1440,
+     "size_xyz_m": [
+      1.03,
+      0.625,
+      3.916
+     ],
+     "min": [
+      -0.0609,
+      0.0,
+      -0.0067
+     ],
+     "max": [
+      0.969,
+      0.6252,
+      3.9092
+     ]
+    },
+    "r1_grass_edge_4m_LOD0": {
+     "tris": 3840,
+     "size_xyz_m": [
+      1.139,
+      0.625,
+      3.984
+     ],
+     "min": [
+      -0.1591,
+      0.0,
+      -0.0387
+     ],
+     "max": [
+      0.9795,
+      0.6252,
+      3.9449
+     ]
+    }
+   },
+   "LOD0_tris": 3840,
+   "LOD1_tris": 1440,
+   "lod1_ratio": 0.375,
+   "lod_bbox_xz_delta_m": 0.0982,
+   "footprint_xz_m": [
+    1.14,
+    3.98
+   ],
+   "height_m": 0.625,
+   "materials": [
+    "CT_GrassCards"
+   ],
+   "material_count": 1,
+   "draw_calls_per_LOD": 1,
+   "alpha": {
+    "CT_GrassCards": [
+     "MASK",
+     0.5,
+     false
+    ]
+   },
+   "textures": {
+    "ct_grass_cards_base.png": [
+     2048,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 10.7,
+    "compressed_est": 2.7
+   },
+   "spec_checks": {
+    "size_xyz_m": [
+     1.139,
+     0.625,
+     3.984
+    ],
+    "top_y_m": 0.6252,
+    "bottom_y_m": 0.0,
+    "up_axis_ok": true
+   },
+   "col": {
+    "col_mesh_tris": 0,
+    "col_mesh_visible": true,
+    "shapes": [],
+    "static_bodies": 0
+   },
+   "snaps_markers": {
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 4.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 1088,
+    "LOD1": 436
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 3424,
+   "bytes_bin": 192960,
+   "sha256": {
+    "r1_grass_edge_4m.gltf": "6d751a53bda7efecbabd3491a57a0ec7892f4571b547f75a888dc15d52a6f4bc",
+    "r1_grass_edge_4m.bin": "8a16f0c1f110589a70c2a9db7206bb038a99e1d1ca848785412873ba089b57c6"
+   }
+  },
+  "r1_grass_tuft_dry": {
+   "folder": "p3",
+   "description": "dry straw grass tuft, 0.57 m tall, same construction",
+   "nodes": {
+    "r1_grass_tuft_dry_LOD1": {
+     "tris": 512,
+     "size_xyz_m": [
+      0.474,
+      0.564,
+      0.506
+     ],
+     "min": [
+      -0.2406,
+      0.0,
+      -0.2532
+     ],
+     "max": [
+      0.2338,
+      0.5644,
+      0.2533
+     ]
+    },
+    "r1_grass_tuft_dry_LOD0": {
+     "tris": 1440,
+     "size_xyz_m": [
+      0.474,
+      0.567,
+      0.539
+     ],
+     "min": [
+      -0.2406,
+      0.0,
+      -0.2661
+     ],
+     "max": [
+      0.2338,
+      0.567,
+      0.2734
+     ]
+    }
+   },
+   "LOD0_tris": 1440,
+   "LOD1_tris": 512,
+   "lod1_ratio": 0.356,
+   "lod_bbox_xz_delta_m": 0.0201,
+   "footprint_xz_m": [
+    0.47,
+    0.54
+   ],
+   "height_m": 0.567,
+   "materials": [
+    "CT_GrassCards"
+   ],
+   "material_count": 1,
+   "draw_calls_per_LOD": 1,
+   "alpha": {
+    "CT_GrassCards": [
+     "MASK",
+     0.5,
+     false
+    ]
+   },
+   "textures": {
+    "ct_grass_cards_base.png": [
+     2048,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 10.7,
+    "compressed_est": 2.7
+   },
+   "spec_checks": {
+    "size_xyz_m": [
+     0.474,
+     0.567,
+     0.539
+    ],
+    "top_y_m": 0.567,
+    "bottom_y_m": 0.0,
+    "up_axis_ok": true
+   },
+   "col": {
+    "col_mesh_tris": 0,
+    "col_mesh_visible": true,
+    "shapes": [],
+    "static_bodies": 0
+   },
+   "snaps_markers": {
+    "snap_base": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 498,
+    "LOD1": 160
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 3262,
+   "bytes_bin": 63936,
+   "sha256": {
+    "r1_grass_tuft_dry.gltf": "a1ec99246e77c34f7afc075f61142683909f23f035b1dc5730c3dad7c4cacc93",
+    "r1_grass_tuft_dry.bin": "62f56be6fd286e1b50b0e0fb086d99a4d118872519cfef5398f519dacbc77fa4"
+   }
+  },
+  "r1_grass_tuft_green": {
+   "folder": "p3",
+   "description": "lush green grass tuft, 4 bent alpha-tested cards x2 faces in a radial clump, 0.5 m tall; origin at the roots",
+   "nodes": {
+    "r1_grass_tuft_green_LOD1": {
+     "tris": 512,
+     "size_xyz_m": [
+      0.474,
+      0.501,
+      0.506
+     ],
+     "min": [
+      -0.2406,
+      0.0,
+      -0.2522
+     ],
+     "max": [
+      0.2338,
+      0.5009,
+      0.2533
+     ]
+    },
+    "r1_grass_tuft_green_LOD0": {
+     "tris": 1440,
+     "size_xyz_m": [
+      0.474,
+      0.503,
+      0.539
+     ],
+     "min": [
+      -0.2406,
+      0.0,
+      -0.2661
+     ],
+     "max": [
+      0.2338,
+      0.5031,
+      0.2734
+     ]
+    }
+   },
+   "LOD0_tris": 1440,
+   "LOD1_tris": 512,
+   "lod1_ratio": 0.356,
+   "lod_bbox_xz_delta_m": 0.0201,
+   "footprint_xz_m": [
+    0.47,
+    0.54
+   ],
+   "height_m": 0.503,
+   "materials": [
+    "CT_GrassCards"
+   ],
+   "material_count": 1,
+   "draw_calls_per_LOD": 1,
+   "alpha": {
+    "CT_GrassCards": [
+     "MASK",
+     0.5,
+     false
+    ]
+   },
+   "textures": {
+    "ct_grass_cards_base.png": [
+     2048,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 10.7,
+    "compressed_est": 2.7
+   },
+   "spec_checks": {
+    "size_xyz_m": [
+     0.474,
+     0.503,
+     0.539
+    ],
+    "top_y_m": 0.5031,
+    "bottom_y_m": 0.0,
+    "up_axis_ok": true
+   },
+   "col": {
+    "col_mesh_tris": 0,
+    "col_mesh_visible": true,
+    "shapes": [],
+    "static_bodies": 0
+   },
+   "snaps_markers": {
+    "snap_base": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 498,
+    "LOD1": 160
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 3272,
+   "bytes_bin": 63936,
+   "sha256": {
+    "r1_grass_tuft_green.gltf": "6f38c2cde4cee8460c2b4605b9d8ee2f2f84b78a637f538351287f989c687ad5",
+    "r1_grass_tuft_green.bin": "c794786ce79a5fe041abb7237dfb7c0a73cd15a68f8eda099f570e7b93a278cf"
+   }
+  },
+  "r1_grass_tuft_tall": {
+   "folder": "p3",
+   "description": "tall dry grass tuft with seed heads, 0.89 m tall (largest of the three)",
+   "nodes": {
+    "r1_grass_tuft_tall_LOD1": {
+     "tris": 480,
+     "size_xyz_m": [
+      0.495,
+      0.893,
+      0.501
+     ],
+     "min": [
+      -0.2413,
+      0.0,
+      -0.2449
+     ],
+     "max": [
+      0.2535,
+      0.8931,
+      0.2565
+     ]
+    },
+    "r1_grass_tuft_tall_LOD0": {
+     "tris": 1320,
+     "size_xyz_m": [
+      0.495,
+      0.897,
+      0.544
+     ],
+     "min": [
+      -0.2413,
+      0.0,
+      -0.2687
+     ],
+     "max": [
+      0.2535,
+      0.8968,
+      0.2751
+     ]
+    }
+   },
+   "LOD0_tris": 1320,
+   "LOD1_tris": 480,
+   "lod1_ratio": 0.364,
+   "lod_bbox_xz_delta_m": 0.0238,
+   "footprint_xz_m": [
+    0.49,
+    0.54
+   ],
+   "height_m": 0.897,
+   "materials": [
+    "CT_GrassCards"
+   ],
+   "material_count": 1,
+   "draw_calls_per_LOD": 1,
+   "alpha": {
+    "CT_GrassCards": [
+     "MASK",
+     0.5,
+     false
+    ]
+   },
+   "textures": {
+    "ct_grass_cards_base.png": [
+     2048,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 10.7,
+    "compressed_est": 2.7
+   },
+   "spec_checks": {
+    "size_xyz_m": [
+     0.495,
+     0.897,
+     0.544
+    ],
+    "top_y_m": 0.8968,
+    "bottom_y_m": 0.0,
+    "up_axis_ok": true
+   },
+   "col": {
+    "col_mesh_tris": 0,
+    "col_mesh_visible": true,
+    "shapes": [],
+    "static_bodies": 0
+   },
+   "snaps_markers": {
+    "snap_base": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 450,
+    "LOD1": 148
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 3263,
+   "bytes_bin": 58992,
+   "sha256": {
+    "r1_grass_tuft_tall.gltf": "48603249b75736f1ca299dbabfdcd6cb4723b8de4ad34ae36b1381200456f4f6",
+    "r1_grass_tuft_tall.bin": "fd95291ab7f7331ce7d121501ec92207f80eafb04ba902b735a74872cc808962"
+   }
+  },
+  "r1_gravel_scatter_a_2m": {
+   "folder": "p3",
+   "description": "roadside gravel scatter patch 2 x 2 m (centre origin): flat gravel lenses (CT_Gravel) plus ~3 size classes of real stones (rock generator, buried 30%), max stone height 4 cm; no collider (decoration)",
+   "nodes": {
+    "r1_gravel_scatter_a_2m_LOD1": {
+     "tris": 1492,
+     "size_xyz_m": [
+      2.709,
+      0.063,
+      2.401
+     ],
+     "min": [
+      -1.2351,
+      -0.0205,
+      -1.2242
+     ],
+     "max": [
+      1.4735,
+      0.0422,
+      1.177
+     ]
+    },
+    "r1_gravel_scatter_a_2m_LOD0": {
+     "tris": 3233,
+     "size_xyz_m": [
+      2.672,
+      0.066,
+      2.526
+     ],
+     "min": [
+      -1.1987,
+      -0.0205,
+      -1.2006
+     ],
+     "max": [
+      1.4735,
+      0.0459,
+      1.3252
+     ]
+    }
+   },
+   "LOD0_tris": 3233,
+   "LOD1_tris": 1492,
+   "lod1_ratio": 0.461,
+   "lod_bbox_xz_delta_m": 0.1482,
+   "footprint_xz_m": [
+    2.67,
+    2.53
+   ],
+   "height_m": 0.046,
+   "materials": [
+    "CT_Gravel"
+   ],
+   "material_count": 1,
+   "draw_calls_per_LOD": 1,
+   "alpha": {},
+   "textures": {
+    "ct_gravel_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_gravel_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_gravel_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 32.0,
+    "compressed_est": 8.0
+   },
+   "spec_checks": {
+    "size_xyz_m": [
+     2.672,
+     0.066,
+     2.526
+    ],
+    "top_y_m": 0.0459,
+    "bottom_y_m": -0.0205,
+    "up_axis_ok": true
+   },
+   "col": {
+    "col_mesh_tris": 0,
+    "col_mesh_visible": true,
+    "shapes": [],
+    "static_bodies": 0
+   },
+   "snaps_markers": {
+    "snap_base": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 1033,
+    "LOD1": 443
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 3649,
+   "bytes_bin": 263584,
+   "sha256": {
+    "r1_gravel_scatter_a_2m.gltf": "f6e8366a3f8b5cefc099be130c4dcb4313c9eb227331207f4dabcc14653e33ae",
+    "r1_gravel_scatter_a_2m.bin": "b536bed41f9b04220142fc8ff9223fd16a6349d57d6d3ad580512f5eafcaac66"
+   }
+  },
+  "r1_gravel_scatter_b_2m": {
+   "folder": "p3",
+   "description": "second 2 x 2 m gravel patch, different layout and stone mix, same rules as a",
+   "nodes": {
+    "r1_gravel_scatter_b_2m_LOD1": {
+     "tris": 1665,
+     "size_xyz_m": [
+      2.275,
+      0.071,
+      1.937
+     ],
+     "min": [
+      -1.2112,
+      -0.0215,
+      -0.9544
+     ],
+     "max": [
+      1.064,
+      0.0495,
+      0.9821
+     ]
+    },
+    "r1_gravel_scatter_b_2m_LOD0": {
+     "tris": 3402,
+     "size_xyz_m": [
+      2.374,
+      0.073,
+      1.987
+     ],
+     "min": [
+      -1.3039,
+      -0.0215,
+      -1.0027
+     ],
+     "max": [
+      1.0704,
+      0.0511,
+      0.9842
+     ]
+    }
+   },
+   "LOD0_tris": 3402,
+   "LOD1_tris": 1665,
+   "lod1_ratio": 0.489,
+   "lod_bbox_xz_delta_m": 0.0927,
+   "footprint_xz_m": [
+    2.37,
+    1.99
+   ],
+   "height_m": 0.051,
+   "materials": [
+    "CT_Gravel"
+   ],
+   "material_count": 1,
+   "draw_calls_per_LOD": 1,
+   "alpha": {},
+   "textures": {
+    "ct_gravel_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_gravel_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_gravel_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 32.0,
+    "compressed_est": 8.0
+   },
+   "spec_checks": {
+    "size_xyz_m": [
+     2.374,
+     0.073,
+     1.987
+    ],
+    "top_y_m": 0.0511,
+    "bottom_y_m": -0.0215,
+    "up_axis_ok": true
+   },
+   "col": {
+    "col_mesh_tris": 0,
+    "col_mesh_visible": true,
+    "shapes": [],
+    "static_bodies": 0
+   },
+   "snaps_markers": {
+    "snap_base": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 1207,
+    "LOD1": 473
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 3648,
+   "bytes_bin": 266820,
+   "sha256": {
+    "r1_gravel_scatter_b_2m.gltf": "9f3e8b5aa6792f48991e35c5ce9e6239f7acb2430e43f5c885788bf4de99f267",
+    "r1_gravel_scatter_b_2m.bin": "f4d4e64e95ad5494a0758d319af19190351208b5094f107121f41b2d57a95290"
+   }
+  },
+  "r1_gravel_scatter_strip_4m": {
+   "folder": "p3",
+   "description": "gravel shoulder strip 1.3 x 4 m along +Z, densest at x = 0 (the road edge) and thinning out toward +X; snap_start / snap_end so strips chain",
+   "nodes": {
+    "r1_gravel_scatter_strip_4m_LOD1": {
+     "tris": 1777,
+     "size_xyz_m": [
+      1.462,
+      0.057,
+      3.971
+     ],
+     "min": [
+      -0.0524,
+      -0.0204,
+      0.0333
+     ],
+     "max": [
+      1.4097,
+      0.0365,
+      4.0046
+     ]
+    },
+    "r1_gravel_scatter_strip_4m_LOD0": {
+     "tris": 3790,
+     "size_xyz_m": [
+      1.604,
+      0.058,
+      4.009
+     ],
+     "min": [
+      -0.1947,
+      -0.0204,
+      -0.0113
+     ],
+     "max": [
+      1.4097,
+      0.0378,
+      3.9981
+     ]
+    }
+   },
+   "LOD0_tris": 3790,
+   "LOD1_tris": 1777,
+   "lod1_ratio": 0.469,
+   "lod_bbox_xz_delta_m": 0.1423,
+   "footprint_xz_m": [
+    1.6,
+    4.01
+   ],
+   "height_m": 0.038,
+   "materials": [
+    "CT_Gravel"
+   ],
+   "material_count": 1,
+   "draw_calls_per_LOD": 1,
+   "alpha": {},
+   "textures": {
+    "ct_gravel_base.jpg": [
+     2048,
+     2048
+    ],
+    "ct_gravel_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_gravel_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 32.0,
+    "compressed_est": 8.0
+   },
+   "spec_checks": {
+    "size_xyz_m": [
+     1.604,
+     0.058,
+     4.009
+    ],
+    "top_y_m": 0.0378,
+    "bottom_y_m": -0.0204,
+    "up_axis_ok": true
+   },
+   "col": {
+    "col_mesh_tris": 0,
+    "col_mesh_visible": true,
+    "shapes": [],
+    "static_bodies": 0
+   },
+   "snaps_markers": {
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 4.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 1167,
+    "LOD1": 514
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 3830,
+   "bytes_bin": 304028,
+   "sha256": {
+    "r1_gravel_scatter_strip_4m.gltf": "0b1a39323bae61569ce2b943fcad5d8257c1d0e336e2d6c343223501ce516490",
+    "r1_gravel_scatter_strip_4m.bin": "7de4b813809807d7e84c98d94fd7b15d86782a21cac4fa66458d4a013068ce18"
+   }
+  },
+  "p2_revisions/r1_guardrail_timber_4m": {
+   "folder": "p2_revisions",
+   "description": "REVISION (replaces p2/r1_guardrail_timber_4m): timber post-and-rail guardrail 4 m, posts at z = 0 and 2 ONLY (the next module or the end post supplies z = 4), two log rails (top 0.78 m) with neutral rail ends so chained modules meet exactly, galv carriage bolts at z = 0.05 / 2.0 / 3.95, posts top 0.80 m; rail face toward -X, posts toward +X",
+   "nodes": {
+    "r1_guardrail_timber_4m_LOD1": {
+     "tris": 768,
+     "size_xyz_m": [
+      0.316,
+      1.2,
+      4.084
+     ],
+     "min": [
+      -0.012,
+      -0.4,
+      -0.0841
+     ],
+     "max": [
+      0.304,
+      0.8,
+      4.0
+     ]
+    },
+    "r1_guardrail_timber_4m_LOD0": {
+     "tris": 2032,
+     "size_xyz_m": [
+      0.316,
+      1.2,
+      4.088
+     ],
+     "min": [
+      -0.012,
+      -0.4,
+      -0.0885
+     ],
+     "max": [
+      0.304,
+      0.8,
+      4.0
+     ]
+    }
+   },
+   "LOD0_tris": 2032,
+   "LOD1_tris": 768,
+   "lod1_ratio": 0.378,
+   "lod_bbox_xz_delta_m": 0.0044,
+   "footprint_xz_m": [
+    0.32,
+    4.09
+   ],
+   "height_m": 0.8,
+   "materials": [
+    "CT_Steel_Galv",
+    "CT_Timber"
+   ],
+   "material_count": 2,
+   "draw_calls_per_LOD": 2,
+   "alpha": {},
+   "textures": {
+    "ct_steel_galv_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_timber_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_timber_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_timber_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 32.0,
+    "compressed_est": 8.0
+   },
+   "spec_checks": {
+    "size_xyz_m": [
+     0.316,
+     1.2,
+     4.088
+    ],
+    "top_y_m": 0.8,
+    "bottom_y_m": -0.4,
+    "up_axis_ok": true,
+    "post_top_z_clusters_m": [
+     -0.1,
+     0.0,
+     0.1,
+     1.9,
+     2.0,
+     2.1
+    ],
+    "top_ok": true,
+    "rail_top_y_m": 0.762
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "snap_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.0, 0.0, 4.0)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 536,
+    "LOD1": 172
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 7639,
+   "bytes_bin": 99176,
+   "sha256": {
+    "r1_guardrail_timber_4m.gltf": "b72b623b3af83f8ef004639eabe4163fc351103236a10018d14a68563a7a7129",
+    "r1_guardrail_timber_4m.bin": "6dddb359470153b094ab7205b486b7ea447aec61dd53f4d2aa25666bd030d646"
+   }
+  },
+  "p2_revisions/r1_guardrail_timber_endpost": {
+   "folder": "p2_revisions",
+   "description": "NEW timber end post that caps a run: origin on the previous module's snap_end, post at local z = 0 (top 0.80 m), outward log strut toward +Z with a buried foot and sleeper, notched cleats, three galv bands and bolts at z = -0.05 for the last rail ends; snap_start, mk_run_end at the strut foot",
+   "nodes": {
+    "r1_guardrail_timber_endpost_LOD1": {
+     "tris": 268,
+     "size_xyz_m": [
+      0.316,
+      1.2,
+      1.086
+     ],
+     "min": [
+      -0.012,
+      -0.4,
+      -0.086
+     ],
+     "max": [
+      0.304,
+      0.8,
+      1.0
+     ]
+    },
+    "r1_guardrail_timber_endpost_LOD0": {
+     "tris": 960,
+     "size_xyz_m": [
+      0.316,
+      1.2,
+      1.092
+     ],
+     "min": [
+      -0.012,
+      -0.4,
+      -0.092
+     ],
+     "max": [
+      0.304,
+      0.8,
+      1.0
+     ]
+    }
+   },
+   "LOD0_tris": 960,
+   "LOD1_tris": 268,
+   "lod1_ratio": 0.279,
+   "lod_bbox_xz_delta_m": 0.006,
+   "footprint_xz_m": [
+    0.32,
+    1.09
+   ],
+   "height_m": 0.8,
+   "materials": [
+    "CT_Steel_Galv",
+    "CT_Timber"
+   ],
+   "material_count": 2,
+   "draw_calls_per_LOD": 2,
+   "alpha": {},
+   "textures": {
+    "ct_steel_galv_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_steel_galv_orm.jpg": [
+     1024,
+     1024
+    ],
+    "ct_timber_base.jpg": [
+     1024,
+     1024
+    ],
+    "ct_timber_normal.jpg": [
+     1024,
+     1024
+    ],
+    "ct_timber_orm.jpg": [
+     1024,
+     1024
+    ]
+   },
+   "vram_MB_this_asset": {
+    "uncompressed_mips": 32.0,
+    "compressed_est": 8.0
+   },
+   "spec_checks": {
+    "size_xyz_m": [
+     0.316,
+     1.2,
+     1.092
+    ],
+    "top_y_m": 0.8,
+    "bottom_y_m": -0.4,
+    "up_axis_ok": true,
+    "post_top_z_clusters_m": [
+     -0.1,
+     0.0,
+     0.1
+    ],
+    "top_ok": true,
+    "rail_top_y_m": 0.735
+   },
+   "col": {
+    "col_mesh_tris": 12,
+    "col_mesh_visible": false,
+    "shapes": [
+     "ConcavePolygonShape3D (faces=12)"
+    ],
+    "static_bodies": 1
+   },
+   "snaps_markers": {
+    "mk_run_end": {
+     "out(+Z)": "(0.0, 0.0, 1.0)",
+     "pos": "(0.205, 0.0, 0.9)"
+    },
+    "snap_start": {
+     "out(+Z)": "(-0.0, 0.0, -1.0)",
+     "pos": "(0.0, 0.0, 0.0)"
+    }
+   },
+   "down_facing_tris": {
+    "LOD0": 172,
+    "LOD1": 40
+   },
+   "winding_normal_agreement": {
+    "LOD0": 1.0,
+    "LOD1": 1.0
+   },
+   "up_axis_ok": true,
+   "bytes_gltf": 7734,
+   "bytes_bin": 50384,
+   "sha256": {
+    "r1_guardrail_timber_endpost.gltf": "0f810d4ea1556c71e40097a7bf15c4803d7df1fbbc2858c0ebafc82213a9387c",
+    "r1_guardrail_timber_endpost.bin": "11771fbda518eb5dfe7571c7c91652b4f8b5389eeee67083ac16279790c98b64"
+   }
+  }
+ },
+ "rebuild_check": {
+  "method": "three clean builds from scratch (blender -b --factory-startup -P tools/build_r1_p3.py -- <dir>; two from the scratch tools, one from the shipped p3/tools with R1_TEX=p3/textures:p2/textures) into separate folders, sha256 of every output file (gltf, bin, textures, build stats; both folders) compared against each other and the shipped files; the 2 new textures regenerated twice with tools/make_textures_r1_p3.py and compared with the shipped ones; reused textures compared with the P2 originals",
+  "files_compared": 39,
+  "byte_identical": true,
+  "textures_regenerated_identical": 2,
+  "reused_textures_byte_identical_to_p2": true,
+  "blender": "4.2.9",
+  "date": "2026-12-07"
+ },
+ "godot_4_6_3": {
+  "import_errors": 0,
+  "all_assets_loaded": true,
+  "assets": 13,
+  "materials_cull_back": true,
+  "emission": false,
+  "alpha_materials_scissor_0_5": {
+   "CT_EdgeCrumble": [
+    2,
+    0.5
+   ],
+   "CT_GrassCards": [
+    2,
+    0.5
+   ]
+  }
+ }
+}

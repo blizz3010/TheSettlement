@@ -18,7 +18,7 @@ extends RefCounted
 ## instance(): the MultiMesh alternative for comparison (one MultiMeshInstance3D per unique mesh per cell and level).
 ## It keeps the import's per-piece meshes untouched but can't split shadows per surface.
 const CELL := 32.0
-const NO_SHADOW_MATERIALS := ["CT_Asphalt", "CT_RoadMark", "CT_Pavers", "CT_Dirt_Relay", "CT_Gravel", "CT_VergeGrass"]  # + R1 dirt surfaces (flat on the ground)
+const NO_SHADOW_MATERIALS := ["CT_Asphalt", "CT_RoadMark", "CT_Pavers", "CT_Dirt_Relay", "CT_Gravel", "CT_VergeGrass", "CT_GrassCards", "CT_EdgeCrumble"]  # + R1 dirt surfaces (flat on the ground)
 const SMALL_PROP_HEIGHT := 1.2
 
 static func _tex(t: Texture) -> String:
