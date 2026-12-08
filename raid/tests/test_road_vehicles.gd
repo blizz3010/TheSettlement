@@ -218,6 +218,9 @@ func run():
 			if s.role == "wreck":
 				for lv in 3:
 					ok(lods.has(str(lv)), "%s: LOD%d node" % [s.name, lv])
+				var px := n.find_child("%s_shadow" % s.kind, true, false) as MeshInstance3D
+				ok(px != null and px.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY and px.visibility_range_begin == 0.0 and px.visibility_range_end == 25.0 and px.mesh == (lods["1"] as MeshInstance3D).mesh, "%s: LOD1 shadows-only proxy under 25 m" % s.name)
+				ok(lods.has("0") and (lods["0"] as GeometryInstance3D).cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, "%s: LOD0 casts no shadow (the proxy does)" % s.name)
 				if lods.has("0"): ok((lods["0"] as GeometryInstance3D).visibility_range_end == 25.0 and (lods["0"] as GeometryInstance3D).visibility_range_begin == 0.0, "%s: LOD0 under 25 m" % s.name)
 				if lods.has("1"): ok((lods["1"] as GeometryInstance3D).visibility_range_begin == 25.0 and (lods["1"] as GeometryInstance3D).visibility_range_end == 60.0, "%s: LOD1 25 to 60 m" % s.name)
 				if lods.has("2"): ok((lods["2"] as GeometryInstance3D).visibility_range_begin == 60.0 and (lods["2"] as GeometryInstance3D).visibility_range_end == RV.FAR_HIDE, "%s: LOD2 60 m to %.0f m" % [s.name, RV.FAR_HIDE])
@@ -233,6 +236,13 @@ func run():
 			ok(by_lv.has(nm) and by_lv[nm].size() == 3, "%s: merged chunks at 3 LOD levels (%s)" % [nm, str(by_lv.get(nm))])
 			if by_lv.has(nm):
 				ok(by_lv[nm].get(0.0, -1.0) == 25.0 and by_lv[nm].get(25.0, -1.0) == 60.0 and by_lv[nm].get(60.0, -1.0) == RV.FAR_HIDE, "%s: ranges 0-25 / 25-60 / 60-%.0f" % [nm, RV.FAR_HIDE])
+			var proxies := 0; var l0_cast := 0
+			for c in chunks:
+				var ci2 := c as MeshInstance3D
+				if not ci2.get_meta("shadow_proxy", false) and String(ci2.get_meta("site", "")) == nm and ci2.visibility_range_begin == 0.0 and ci2.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF: l0_cast += 1
+			for c in pv_node.find_children("*_shadow", "MeshInstance3D", false, false):
+				if String(c.get_meta("site", "")) == nm and (c as MeshInstance3D).cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY and (c as MeshInstance3D).visibility_range_end == 25.0: proxies += 1
+			ok(proxies == 1 and l0_cast == 0, "%s: LOD0 chunk casts no shadow, one LOD1 shadows-only proxy (%d, %d)" % [nm, proxies, l0_cast])
 			var nroot := pv_node.get_node_or_null(nm)
 			ok(nroot != null and nroot.find_children("*_LOD?", "MeshInstance3D", true, false).is_empty(), "%s: leaf meshes retired after the merge" % nm)
 		ok(vrep.get("tris_lod0", 0) > 0 and vrep.get("tris_lod1", 0) < vrep.get("tris_lod0", 0), "tri report: LOD0 %s > LOD1 %s" % [vrep.get("tris_lod0"), vrep.get("tris_lod1")])

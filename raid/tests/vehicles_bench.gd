@@ -4,6 +4,7 @@ extends SceneTree
 ## round (hide / show in one run), so box load cancels. llvmpipe: relative numbers; CPU ms per frame (process user+system
 ## from /proc, all threads) is the primary metric, wall ms the secondary. Needs a window (Xvfb ok).
 ##   R1_MODE=bench|views  R1_OUT=<dir>  R1_VIEWS=a,b  R1_STATES=all,none,nowrecks,noparked,nocast
+## Probes (reset between states): forcelod1 (LOD1 at every distance), nonormal, noshrecv (vehicle materials: normal map off / no shadow receive).
 ## States: fullshadow (LOD0 casts, no shadow proxy) | all | none (the ParkedVehicles node hidden) | nowrecks | noparked (pickup + buggy hidden) | nocast (vehicles stop
 ## casting shadows). Views: the R0 views of road_r1_bench plus ground (v_*) and close-up (c_*) views of every site.
 const R1 := preload("res://raid/tests/road_r1_bench.gd")
@@ -97,6 +98,15 @@ func run():
 			all_geo.append(mi); orig_cast[mi] = (mi as GeometryInstance3D).cast_shadow
 			if (mi as Node).get_meta("shadow_proxy", false): proxies.append(mi)
 			elif (mi as GeometryInstance3D).visibility_range_begin == 0.0 and (mi as GeometryInstance3D).visibility_range_end == 25.0: lod0s.append(mi)
+	var lod1s := []; var mats := []; var mat_orig := {}
+	for g in all_geo:
+		var gi := g as GeometryInstance3D
+		if gi.visibility_range_begin == 25.0 and gi.visibility_range_end == 60.0: lod1s.append(gi)
+		if g is MeshInstance3D and (g as MeshInstance3D).mesh != null:
+			for si in (g as MeshInstance3D).mesh.get_surface_count():
+				var bm := (g as MeshInstance3D).mesh.surface_get_material(si) as BaseMaterial3D
+				if bm != null and not mats.has(bm):
+					mats.append(bm); mat_orig[bm] = [bm.normal_enabled, bm.disable_receive_shadows]
 	var states := OS.get_environment("R1_STATES").split(",", false)
 	if states.is_empty(): states = PackedStringArray(["all", "none", "nowrecks", "noparked", "nocast"])
 	var res := {"vehicles": scene.build_result.get("vehicles", {}), "roadside": scene.build_result.get("roadside", {}).duplicate()}
@@ -126,6 +136,11 @@ func run():
 				if st == "fullshadow":
 					for g in lod0s: (g as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 				for g in proxies: (g as Node3D).visible = st != "fullshadow"
+				for g in lod0s: (g as Node3D).visible = st != "forcelod1"
+				for g in lod1s: (g as GeometryInstance3D).visibility_range_begin = 0.0 if st == "forcelod1" else 25.0
+				for bm in mats:
+					(bm as BaseMaterial3D).normal_enabled = false if st == "nonormal" else mat_orig[bm][0]
+					(bm as BaseMaterial3D).disable_receive_shadows = true if st == "noshrecv" else mat_orig[bm][1]
 				for i in 5: await process_frame
 				var t := Time.get_ticks_usec(); var c0 := _cpu()
 				for i in frames: await process_frame

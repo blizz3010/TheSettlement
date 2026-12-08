@@ -271,6 +271,54 @@ Worst-case props cost went from +36.8% (ground_rail_spine; +27.6% at closeup_ver
 **Sheets** (`raid/screenshots/road_r1/`, left main d3a8812, right this PR): `r1_perf_verge_before_after.jpg`, `r1_perf_t_before_after.jpg`, `r1_perf_corner_before_after.jpg`, `r1_perf_culvert_before_after.jpg`, `r1_perf_cattle_grid_before_after.jpg`; data `r1_perf_bench.json` (final three-way bench, per state CPU / wall / draws / primitives) and `r1_perf_attribution.json` (the probe runs).
 
 
+#### 2.2.6 R1 parked vehicles PR: pickup, buggy, three roadside wrecks (measured)
+
+Branch `feat/vehicles-parked` (from main `ff44687`, #55), review-only. Artie's hand-offs `settlement_vehicles_pickup_buggy/` (pickup 28.7k, buggy 24.0k LOD0 tris, one `SV_Atlas` 2048) and `settlement_pickup_wrecks/` (stripped / burnt / rolled, LOD0/1/2 + hidden `_col`, one `SW_Atlas`), copied in as `assets/settlement_vehicles/`. Import, shared-atlas conversion and sizes: `assets/settlement_vehicles/README.md`.
+
+**Placement** (deterministic, derived from the road specs in `raid/scripts/road_vehicle_sites.gd`):
+- **Pickup** parked on the D2 turnaround pad, 40 deg off the radial at 8 m from the disc centre, 3.8 m from the pad mouth. It is pitched and rolled to the plane fitted under its 4 wheels (tilt 0.0 deg, wheel error 0.00 m).
+- **Buggy** in the D1 passing bay (bay frame x 3.15, z 6), same fit (tilt 4.6 deg, wheel error 0.02 m; limit 0.10 m / 8 deg).
+- **Wrecks**, rotated about Y only, resting on the mean of 5 body probes: `wreck_stripped_d2_east` (D2 arm, s 46, right side, 9 m off the centreline, 3.1 m off the carriageway edge), `wreck_rolled_d2_bend` (outside the D2 bend, s 70, left, 9 m, 2.2 m off the edge), `wreck_burnt_d1_leg2` (D1, s 60, left, 6 m, 2.3 m off the edge). Float / sink at the body: stripped 0.29 / 0.26 m (marginal against the 0.30 m limit: it sits on a 5.5 deg camber and sinks a little rather than floating), rolled 0.07 / 0.03, burnt 0.19 / 0.19.
+- Sites are reserved for foliage (`road_clear` grid, radius = footprint + 1 m) and skipped by the roadside dressing. Nearest rail / sign / grid: 5.6 m (buggy) to 20.7 m; no dressing under any site.
+- **Validators** (`RoadVehicles.validate`, in `test_road_vehicles`, 281 checks): off the carriageway by >= 2.0 m (wreck footprint), >= 1.0 m from rails / signs / delineators / the cattle grid, >= 1.0 m between sites, grounding and slope (<= 9 deg wrecks), wheel fit / tilt (parked), no dressing overlap, LOD presence and ranges, shadow proxy, Y-only rotation. Synthetic bad sites (a wreck on the D2 carriageway, by a guardrail, a buggy moved out of the bay) are rejected.
+
+**LOD and shadows.** Artie's LOD0 / LOD1 / LOD2 via visibility ranges: 0-25 m, 25-60 m, 60-160 m (hidden past 160 m), no fade; `meshes/generate_lods=false`. The pickup and buggy are merged per LOD (`Batch.merge`, cell 1024, source free: ~35 leaf nodes -> a handful of surfaces per LOD). **Shadow proxy:** LOD0 does not cast; a shadows-only copy of the LOD1 mesh (0-25 m) casts instead (same silhouette to the eye, a quarter of the shadow-pass triangles). Measured gain: within noise (see the probes).
+
+**Frame cost** (`raid/tests/vehicles_bench.gd`, manual, not in the suite; R0 method: 1280x720, median of 25 frames x 3 rounds, states alternating inside every round, `ParkedVehicles` hidden = before). llvmpipe on Xvfb: relative numbers; **primary metric CPU ms per frame** (process user + system, all threads), wall ms secondary. Site views `v_*` stand ~15-25 m from the vehicle, close-ups `c_*` ~5-8 m.
+
+| view | CPU ms: hidden -> shown | wall ms: hidden -> shown | draws | prims (hidden -> shown) | noise (round spread) |
+|---|---|---|---|---|---|
+| v_pickup | 1256 -> 1514 (**+20.5%**) | 242 -> 293 (+21.2%) | 212 -> 242 | 388,920 -> 446,756 | 6.4% |
+| v_buggy | 1724 -> 1926 (**+11.7%**) | 325 -> 353 (+8.6%) | 538 -> 564 | 590,087 -> 644,547 | 3.6% |
+| v_stripped | 3233 -> 3458 (**+7.0%**) | 573 -> 626 (+9.3%) | 985 -> 1000 | 1,313,348 -> 1,357,174 | 2.4% |
+| v_rolled | 2482 -> 2919 (**+17.6%**) | 406 -> 468 (+15.2%) | 1086 -> 1117 | 1,189,357 -> 1,237,902 | 6.9% |
+| v_burnt | 3065 -> 3522 (**+14.9%**) | 502 -> 575 (+14.6%) | 922 -> 930 | 1,018,740 -> 1,054,437 | 4.7% |
+| c_pickup | 1053 -> 1568 (**+48.8%**) | 171 -> 249 (+45.5%) | 176 -> 206 | 320,902 -> 378,738 | 3.2% |
+| c_buggy | 1848 -> 2121 (**+14.8%**) | 300 -> 328 (+9.6%) | 444 -> 465 | 568,702 -> 615,546 | 5.2% |
+| c_stripped | 3063 -> 4058 (**+32.5%**) | 513 -> 649 (+26.5%) | 863 -> 866 | 1,220,091 -> 1,249,595 | 2.2% |
+| c_rolled | 2404 -> 3460 (**+44.0%**) | 415 -> 544 (+31.0%) | 1011 -> 1038 | 1,047,369 -> 1,091,140 | 5.6% |
+| c_burnt | 3265 -> 4926 (**+50.9%**) | 526 -> 727 (+38.2%) | 981 -> 985 | 1,068,652 -> 1,106,422 | 5.6% |
+
+R0 / context views, earlier bench of the same build family (25 frames x 3 rounds): overhead_map +3.1%, ground_spawn -1.8%, ground_corner +1.9%, ground_east -0.8%, ground_d2_bunker -1.2%, ground_d1_bay +2.6%, overhead_turnaround +2.0%: **within the 3-7% noise**. The vehicles are only paid for near a site. The close-ups cost +15% to +51%: a parked hero vehicle fills the frame there; that is honest and accepted.
+
+**Where the cost is (probes, 5 site views, 25 frames x 2 rounds, run twice):** delta against hidden, replicate 1 / replicate 2.
+
+| view | none | all | fullshadow | forcelod1 | nonormal | noshrecv |
+|---|---|---|---|---|---|---|
+| v_pickup | +0.0% / +0.0% | +23.7% / +22.5% | +22.8% / +23.6% | +13.7% / +14.7% | +18.9% / +20.2% | +16.5% / +13.5% |
+| v_buggy | +0.0% / +0.0% | +19.4% / +5.9% | +16.0% / +6.3% | +4.4% / -3.9% | +8.0% / +4.1% | +11.0% / +8.0% |
+| v_stripped | +0.0% / +0.0% | +14.7% / +14.9% | +12.7% / +14.9% | +9.2% / +11.7% | +15.2% / +15.4% | +14.5% / +16.2% |
+| v_rolled | +0.0% / +0.0% | +14.4% / +18.4% | +7.7% / +10.7% | +2.0% / +2.1% | +13.3% / +16.4% | +10.9% / +12.1% |
+| v_burnt | +0.0% / +0.0% | +13.1% / +14.1% | +8.7% / +8.6% | +5.4% / +5.1% | +13.1% / +13.4% | +11.6% / +12.6% |
+
+Reading: `fullshadow` (LOD0 casts its own shadow, no proxy) is within noise of `all` at v_pickup, so the shadow proxy is kept for its triangle saving but is not a CPU lever. `nocast` in the attribution bench removed only ~18 ms of the +278 ms at v_pickup. `forcelod1` (LOD1 at every distance, a quarter of the LOD0 tris) removes ~9 points of v_pickup's +23%, so geometry is part of it; turning off the normal map or shadow receive on the vehicle materials removes 4-9 points, at a visible cost. The rest is fill: the vehicle covers a large part of the frame at the site views, and llvmpipe shades it in software (and decodes the compressed atlas in software, §2.2.5). **No cheap lossless lever found**; LOD distances are already 25 / 60 m. Left for a min-spec GPU check, like the T-junction fill item.
+
+**Tris, VRAM, size.** Scene: 5 vehicles, LOD0 121,646 tris, LOD1 28,263, LOD2 3,537 (shadow proxies included). Textures: 6 atlas maps, VRAM-compressed (S3TC/BPTC) with mips: 10.7 MB per atlas set, **21.3 MB** for both (128 MB as uncompressed RGBA8 with mips). Bench totals for the whole scene: texture memory 216.7 MB, video memory 269.8 MB. Repo: **+15.4 MB** in 37 new files (14.6 MB under `assets/settlement_vehicles/`: the GLBs were 26.5 MB before the shared-atlas extraction), no LFS.
+
+**Sheets** (`raid/screenshots/road_r1/`, left = `ParkedVehicles` hidden, right = shown, same run, same camera; the small foliage / dressing reservations near the sites stay in the "before"): `r1_veh_parked_before_after.jpg` (pickup on the D2 turnaround, buggy in the D1 bay), `r1_veh_wrecks_before_after.jpg` (the three wrecks), `r1_veh_closeups_parked.jpg`, `r1_veh_closeups_wrecks.jpg`, `r1_veh_context_before_after.jpg` (D2 toward the turnaround, D1 bay, overhead turnaround), `r1_veh_r0_views_before_after.jpg` (overhead map, ground east: identical). Data `r1_veh_bench.json` (final bench) and `r1_veh_probes.json` (probe runs).
+
+**Drivable follow-up:** `docs/roads/drivable_vehicle_plan.md` (custom raycast `RigidBody3D`, box collider swap for the `_col` concave shape, enter / exit via the door / mount markers, chase / hood cameras, rail / sign colliders, no netcode now, 6 headless tests, order of work).
+
 ### 2.3 Raid city street grid
 
 Facts used: 128 m city block, 8 m road module, 22 m arterial, 10.5 m residential, 3 bridges, Neon Market core about 0.6 × 0.4 km, Phase 1 slice about 1.6 × 0.6 km ([2](../raid_city/02_world_layout.md), Artie `city_asset_plan.md`).
@@ -566,6 +614,7 @@ Worth knowing for R2: the same lesson holds for roads. Chunk merging cut draws 4
 | Graded height lookups (grading PR) | Relay ready 5.3 s → 7.3 s (`height_at` ~16 µs vs ~9 µs inside road cells) | **done in the dirt PR**: constant pad heights, pads past r + 19 m skipped, whole-metre heights computed once (bit-identical). Ready 5.0 s (main, today) → 2.1 s with the dirt roads; 18.9 s with the cache off |
 | Dirt LOD0 density (292k tris, mostly the D2 runs' 2,880-tri rut geometry) | +31% at ground_t, +14% at ground_y on llvmpipe (§2.2.3) | LOD1 from 48 m instead of 70 m done in the perf pass; the T cost is fill, not these tris (§2.2.5) |
 | Roadside props + dressing (props PR, §2.2.4) | was +13% to +30% wall; CPU metric main +36.8% (rail spine), +27.6% (verge) | **done in the perf pass** (§2.2.5): +13.7% worst case (ground_rail_spine), +2.7% at closeup_verge; LOD0 996,849 -> 524,714 tris, 611 -> 323 pieces; 25 R1 textures VRAM-compressed with mips (302.2 -> 195.4 MB resident); culvert dropped; cattle grid v2 |
+| Parked vehicles near a site (parked vehicles PR, §2.2.6) | CPU metric: site views +7.0% to +20.5% (v_pickup +20.5%), close-ups +14.8% to +50.9%; R0 / context views within noise | **measured, not reduced** (§2.2.6): fill (hero vehicle covers the frame), shadow proxy and LOD1-forcing probes within noise / small; recheck on a min-spec GPU |
 
 ## 8. Phases
 
