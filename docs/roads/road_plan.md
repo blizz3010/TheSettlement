@@ -391,7 +391,7 @@ Real geometry already there: 1 m kerb stones with joints, gutters, drain recesse
 
 | Set | For | Notes |
 |---|---|---|
-| `ct_dirt_relay`, `ct_dirt_cinder` | D1, D2 | packed earth with real ruts in geometry (8–12 cm deep, 1.6–1.9 m track), tint matches the trail colours already in the generators (`88816b` Relay, `a89172` Cinder) |
+| `ct_dirt_relay`, `ct_dirt_cinder` | D1, D2 | packed earth with real ruts in geometry (8–12 cm deep, 1.6–1.9 m track), tint matches the trail colours already in the generators (`88816b` Relay; Cinder: trail tint v2/v3 lerp target `000000` in `cinder_generator.gd`, was `a89172`, so the trail centre reads as the dark Cinder dirt, albedo mean `#322d2a`; v3 drops the POI / spawn / extraction pad tint so clearings stay pale salt, and narrows the edge falloff to 3.6-4.1 m) |
 | `ct_gravel` | verges, passing bays, shoulders | |
 | `ct_asphalt_worn` | highway, old bridge | cracks and patches; blends to dirt at edges by vertex colour |
 | `ct_roadmark_hwy` | highway | double yellow, rumble strips, arrows, chevrons, hover-lane glyph |

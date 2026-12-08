@@ -14,6 +14,8 @@ func base_height(p:Vector2)->float:
 	var dunes=0.7*sin(p.x*0.032+p.y*0.016)*cos(p.y*0.019)
 	var rim=pow(clampf((maxf(absf(p.x),absf(p.y))-139.0)/48.0,0.0,1.0),1.7)*30.0
 	return 6.0+basin+escarpment+dunes+noise.get_noise_2d(p.x,p.y)*config.terrain_amplitude+rim
+const TRAIL_EDGE_IN:=3.6   # trail tint at full strength within this distance of a route (v2: 2.4)
+const TRAIL_EDGE_OUT:=4.1  # trail tint faded to 0 beyond this distance (v2: 4.5)
 func ground_color(p:Vector2)->Color:
 	var mineral=clampf(0.5+forest.get_noise_2d(p.x,p.y)*0.65,0.0,1.0)
 	var salt=1.0-smoothstep(32.0,96.0,Vector2(p.x*0.85,p.y*1.15).length())
@@ -21,9 +23,11 @@ func ground_color(p:Vector2)->Color:
 	var ground=ash.lerp(Color("d8d4b6"),salt*0.88)
 	var basalt=smoothstep(0.24,0.65,slope_at(p))
 	ground=ground.lerp(Color("49464a"),basalt*0.85)
-	var trail=1.0-smoothstep(2.4,4.5,route_distance(p))
-	for pad in pads:trail=maxf(trail,(1.0-smoothstep(pad.radius-3.0,pad.radius+2.0,p.distance_to(pad.at)))*0.55)
-	return ground.lerp(Color("a89172"),trail*0.78)
+	# v3: route trails only. The POI / spawn / extraction pad term no longer takes the trail tint, so clearings stay pale salt.
+	# Sharper edge: the falloff band moves out from 2.4-4.5 m to 3.6-4.1 m, so the partial-weight orange rim is narrower
+	# and the trail body stays at full strength out to 3.6 m (centre unchanged).
+	var trail=1.0-smoothstep(TRAIL_EDGE_IN,TRAIL_EDGE_OUT,route_distance(p))
+	return ground.lerp(Color("000000"),trail*0.78)
 func placements(kind:String)->Array:
 	var candidates:Array=super.placements(kind)
 	# The heart of the basin is sparse, open salt; tall plants gather at the rim.
