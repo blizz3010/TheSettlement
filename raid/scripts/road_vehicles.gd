@@ -266,6 +266,9 @@ static func build(world: Node3D, gen, map_name: String) -> Dictionary:
 				for lv in 2:
 					var wl := inst.find_child("%s_LOD%d" % [site.kind, lv], true, false) as MeshInstance3D
 					if wl != null: culled[lv] = culled.get(lv, 0) + split_two_sided(wl, two_spec.get(String(wl.name), {}))
+				var px := inst.find_child("%s_shadow" % site.kind, true, false) as MeshInstance3D
+				var l1s := inst.find_child("%s_LOD1" % site.kind, true, false) as MeshInstance3D
+				if px != null and l1s != null: px.mesh = l1s.mesh   # the proxy shares the (split) LOD1 mesh
 			for lv in 3:
 				var mi := inst.find_child("%s_LOD%d" % [site.kind, lv], true, false) as MeshInstance3D
 				if mi == null: continue

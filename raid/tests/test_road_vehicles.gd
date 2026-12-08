@@ -231,6 +231,29 @@ func run():
 				if lods.has("0"): ok((lods["0"] as GeometryInstance3D).visibility_range_end == 25.0 and (lods["0"] as GeometryInstance3D).visibility_range_begin == 0.0, "%s: LOD0 under 25 m" % s.name)
 				if lods.has("1"): ok((lods["1"] as GeometryInstance3D).visibility_range_begin == 25.0 and (lods["1"] as GeometryInstance3D).visibility_range_end == 60.0, "%s: LOD1 25 to 60 m" % s.name)
 				if lods.has("2"): ok((lods["2"] as GeometryInstance3D).visibility_range_begin == 60.0 and (lods["2"] as GeometryInstance3D).visibility_range_end == RV.FAR_HIDE, "%s: LOD2 60 m to %.0f m" % [s.name, RV.FAR_HIDE])
+				# wreck cost pass: LOD0 / LOD1 SW_Atlas split into a back-face-culled part and a double-sided part (wreck_two_sided.json)
+				var spec := RV.two_sided_spec()
+				for lv in 2:
+					if not lods.has(str(lv)): continue
+					var wm := lods[str(lv)] as MeshInstance3D
+					var tspec: Dictionary = spec.get(String(wm.name), {})
+					ok(not tspec.is_empty(), "%s: LOD%d in the two-sided bake" % [s.name, lv])
+					if tspec.is_empty(): continue
+					var want_two := 0
+					var rr: Array = tspec.ranges
+					for i in range(0, rr.size(), 2): want_two += int(rr[i + 1])
+					var got_two := 0; var got_cull := 0; var cull_ok := true; var two_ok := true
+					for si in wm.mesh.get_surface_count():
+						var bm := wm.mesh.surface_get_material(si) as BaseMaterial3D
+						if bm == null or not String(bm.resource_name).begins_with("SW_Atlas"): continue
+						var t: int = wm.mesh.surface_get_array_index_len(si) / 3
+						if String(bm.resource_name).ends_with("_culled"):
+							got_cull += t; cull_ok = cull_ok and bm.cull_mode == BaseMaterial3D.CULL_BACK
+						else:
+							got_two += t; two_ok = two_ok and bm.cull_mode == BaseMaterial3D.CULL_DISABLED
+					ok(got_two + got_cull == int(tspec.tris), "%s: LOD%d keeps all %d SW_Atlas triangles (%d)" % [s.name, lv, int(tspec.tris), got_two + got_cull])
+					ok(got_two == want_two, "%s: LOD%d double-sided triangles %d = bake %d" % [s.name, lv, got_two, want_two])
+					ok(got_cull > 0 and cull_ok and two_ok, "%s: LOD%d culled part back-face culled, the rest double-sided" % [s.name, lv])
 		# the merged vehicle chunks: three levels, the same ranges, shared atlas, no per-leaf meshes left
 		var chunks := pv_node.find_children("road_chunk_*", "MeshInstance3D", false, false)
 		var by_lv := {}

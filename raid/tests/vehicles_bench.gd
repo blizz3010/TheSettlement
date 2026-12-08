@@ -120,8 +120,10 @@ func run():
 		if g is MeshInstance3D and (g as MeshInstance3D).mesh != null:
 			for si in (g as MeshInstance3D).mesh.get_surface_count():
 				var bm := (g as MeshInstance3D).mesh.surface_get_material(si) as BaseMaterial3D
+				var om := (g as MeshInstance3D).get_surface_override_material(si)
+				if om is BaseMaterial3D: bm = om
 				if bm != null and not mats.has(bm):
-					mats.append(bm); mat_orig[bm] = [bm.normal_enabled, bm.disable_receive_shadows, bm.cull_mode, bm.shading_mode]
+					mats.append(bm); mat_orig[bm] = [bm.normal_enabled, bm.disable_receive_shadows, bm.cull_mode, bm.shading_mode, bm.specular_mode]
 	for g in proxies:
 		var mi3 := g as MeshInstance3D
 		var l2 := mi3.get_parent().find_child(String(mi3.name).replace("_shadow", "_LOD2"), false, false) as MeshInstance3D
@@ -147,7 +149,8 @@ func run():
 			(bm as BaseMaterial3D).disable_receive_shadows = true if st == "noshrecv" else mat_orig[bm][1]
 			var wm: bool = String(bm.resource_name).begins_with("SW_Atlas")
 			(bm as BaseMaterial3D).cull_mode = BaseMaterial3D.CULL_BACK if (st == "cullback" and wm) else (BaseMaterial3D.CULL_DISABLED if (st == "twosided" and wm) else mat_orig[bm][2])
-			(bm as BaseMaterial3D).shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED if st == "unshaded" else mat_orig[bm][3]
+			(bm as BaseMaterial3D).shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED if st == "unshaded" else (BaseMaterial3D.SHADING_MODE_PER_VERTEX if st == "vtxlit" else mat_orig[bm][3])
+			(bm as BaseMaterial3D).specular_mode = BaseMaterial3D.SPECULAR_DISABLED if st == "nospec" else mat_orig[bm][4]
 		for g in proxies: (g as MeshInstance3D).mesh = proxy_mesh[g][1 if st == "proxylod2" else 0]
 	if mode == "views":
 		var vstates := OS.get_environment("R1_STATES").split(",", false)

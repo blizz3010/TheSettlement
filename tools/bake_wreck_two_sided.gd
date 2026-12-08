@@ -7,7 +7,9 @@ extends SceneTree
 ## Triangles whose back lies inside a closed volume, or only opens downward or high above any eye, are never seen from
 ## behind, so road_vehicles.gd draws them back-face culled and only the exposed ones double-sided.
 ##   godot --headless --path . --script res://tools/bake_wreck_two_sided.gd     (manual; the result is committed)
-## Env: WTS_RAYS (128) rays per triangle, WTS_MIN_ESCAPE (2) escaping rays that mark a triangle exposed, WTS_OUT (the json path).
+## Env: WTS_MIN_ESCAPE (2) viewer positions that must see the back for a triangle to stay double-sided, WTS_OUT (the json path),
+## WTS_DUMP (optional: per-triangle counts of viewers that see the back, so the threshold can be chosen afterwards).
+## The committed sidecar was written from such a dump with min_escape 1 (a single viewer seeing the back keeps the triangle double-sided).
 const DIR := "res://assets/settlement_vehicles/wrecks/"
 const KINDS := ["stripped", "burnt", "rolled"]
 const LODS := [0, 1]
@@ -15,24 +17,13 @@ const EPS := 0.004          # m: ray origin behind the triangle
 const VIEW_RINGS := [2.5, 4.0, 6.0, 9.0, 14.0, 25.0]   # m: viewers stand on these horizontal circles around the wreck's origin ...
 const VIEW_ANGLES := 24                               # ... at this many angles each ...
 const VIEW_EYES := [0.6, 1.2, 1.7, 2.6]
-const SAMPLE_VERTS := true                # ... and these eye heights over the ground
-const FAR := 60.0
-const MIN_COS := 0.05       # back-hemisphere directions closer to the plane than this (about 14 deg) are not sampled
+const SAMPLE_VERTS := true                            # also test 3 points between the centroid and the vertices
+const MIN_COS := 0.05       # a viewer within about 3 deg of the triangle's plane (grazing) does not count as seeing its back
 
 func _initialize():
 	call_deferred("run")
 
-func fib_dirs(n: int) -> Array:
-	var out := []
-	var ga := PI * (3.0 - sqrt(5.0))
-	for i in n:
-		var z := 1.0 - (i + 0.5) / n * (1.0 - MIN_COS)        # cos to the axis, MIN_COS .. 1
-		var r := sqrt(maxf(0.0, 1.0 - z * z)); var a := ga * i
-		out.append(Vector3(cos(a) * r, sin(a) * r, z))
-	return out
-
 func run():
-	var rays := int(OS.get_environment("WTS_RAYS")) if OS.get_environment("WTS_RAYS") != "" else 128
 	var min_esc := int(OS.get_environment("WTS_MIN_ESCAPE")) if OS.get_environment("WTS_MIN_ESCAPE") != "" else 2
 	var out_path := OS.get_environment("WTS_OUT") if OS.get_environment("WTS_OUT") != "" else ProjectSettings.globalize_path(DIR + "wreck_two_sided.json")
 	var dump_path := OS.get_environment("WTS_DUMP")      # optional: per-triangle escape counts (no early exit), to pick WTS_MIN_ESCAPE
@@ -71,7 +62,7 @@ func run():
 	gc.shape = gs; gb.add_child(gc); gb.position = Vector3(0, -5.0, gs.size.z * 0.5 - 1500.0); root.add_child(gb)
 	for i in 4: await physics_frame
 	var space := (root.get_world_3d() as World3D).direct_space_state
-	var res := {"version": 1, "params": {"rays": rays, "min_escape": min_esc, "eps_m": EPS, "far_m": FAR, "min_cos": MIN_COS}, "meshes": {}}
+	var res := {"version": 1, "params": {"viewers": viewers.size(), "min_escape": min_esc, "eps_m": EPS, "far_m": FAR, "min_cos": MIN_COS}, "meshes": {}}
 	for ji in jobs.size():
 		var j: Array = jobs[ji]
 		var arr: Array = j[3]
