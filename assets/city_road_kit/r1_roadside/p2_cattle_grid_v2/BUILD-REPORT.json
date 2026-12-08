@@ -1,0 +1,731 @@
+{
+ "drop": "r1_roadside/p2_cattle_grid_v2",
+ "pieces": {
+  "r1_cattle_grid_6m4": {
+   "lod0_tris": 8440,
+   "lod1_tris": 3316,
+   "lod1_ratio": 0.393,
+   "size_lod0_xyz_m": [
+    8.09,
+    1.67,
+    4.0
+   ],
+   "bbox_min": [
+    -4.045,
+    -0.52,
+    0.0
+   ],
+   "bbox_max": [
+    4.045,
+    1.15,
+    4.0
+   ],
+   "winding_normal_agreement": 1.0,
+   "snaps": {
+    "snap_start": {
+     "t": [
+      0,
+      0,
+      0
+     ],
+     "quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "snap_end": {
+     "t": [
+      0,
+      0,
+      4
+     ],
+     "quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "snap_centre": {
+     "t": [
+      0,
+      0,
+      2
+     ],
+     "quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "snap_wing_left": {
+     "t": [
+      -3,
+      0,
+      0
+     ],
+     "quat": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ]
+    },
+    "snap_wing_right": {
+     "t": [
+      3,
+      0,
+      0
+     ],
+     "quat": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ]
+    }
+   },
+   "materials": [
+    "CT_Concrete",
+    "CT_Steel_Galv"
+   ]
+  },
+  "r1_cattle_grid_mod_2m": {
+   "lod0_tris": 1232,
+   "lod1_tris": 552,
+   "lod1_ratio": 0.448,
+   "size_lod0_xyz_m": [
+    2.0,
+    0.52,
+    4.0
+   ],
+   "bbox_min": [
+    -1.0,
+    -0.52,
+    0.0
+   ],
+   "bbox_max": [
+    1.0,
+    0.0,
+    4.0
+   ],
+   "winding_normal_agreement": 1.0,
+   "snaps": {
+    "snap_start": {
+     "t": [
+      0,
+      0,
+      0
+     ],
+     "quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "snap_end": {
+     "t": [
+      0,
+      0,
+      4
+     ],
+     "quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "snap_mod_left": {
+     "t": [
+      -1,
+      0,
+      0
+     ],
+     "quat": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ]
+    },
+    "snap_mod_right": {
+     "t": [
+      1,
+      0,
+      0
+     ],
+     "quat": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ]
+    },
+    "snap_centre": {
+     "t": [
+      0,
+      0,
+      2
+     ],
+     "quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "materials": [
+    "CT_Concrete",
+    "CT_Steel_Galv"
+   ]
+  },
+  "r1_cattle_grid_wing_l": {
+   "lod0_tris": 2372,
+   "lod1_tris": 830,
+   "lod1_ratio": 0.35,
+   "size_lod0_xyz_m": [
+    1.045,
+    1.65,
+    4.0
+   ],
+   "bbox_min": [
+    -1.045,
+    -0.5,
+    0.0
+   ],
+   "bbox_max": [
+    0.0,
+    1.15,
+    4.0
+   ],
+   "winding_normal_agreement": 1.0,
+   "snaps": {
+    "snap_grid": {
+     "t": [
+      0,
+      0,
+      0
+     ],
+     "quat": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ]
+    },
+    "snap_start": {
+     "t": [
+      0,
+      0,
+      0
+     ],
+     "quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "snap_end": {
+     "t": [
+      0,
+      0,
+      4
+     ],
+     "quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "snap_fence_end_start": {
+     "t": [
+      -1,
+      0,
+      0.35
+     ],
+     "quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "snap_fence_end_end": {
+     "t": [
+      -1,
+      0,
+      3.65
+     ],
+     "quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "materials": [
+    "CT_Concrete",
+    "CT_Steel_Galv"
+   ]
+  },
+  "r1_cattle_grid_wing_r": {
+   "lod0_tris": 2372,
+   "lod1_tris": 830,
+   "lod1_ratio": 0.35,
+   "size_lod0_xyz_m": [
+    1.045,
+    1.65,
+    4.0
+   ],
+   "bbox_min": [
+    0.0,
+    -0.5,
+    0.0
+   ],
+   "bbox_max": [
+    1.045,
+    1.15,
+    4.0
+   ],
+   "winding_normal_agreement": 1.0,
+   "snaps": {
+    "snap_grid": {
+     "t": [
+      0,
+      0,
+      0
+     ],
+     "quat": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ]
+    },
+    "snap_start": {
+     "t": [
+      0,
+      0,
+      0
+     ],
+     "quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "snap_end": {
+     "t": [
+      0,
+      0,
+      4
+     ],
+     "quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "snap_fence_end_start": {
+     "t": [
+      1,
+      0,
+      0.35
+     ],
+     "quat": [
+      0,
+      -1,
+      0,
+      0.0
+     ]
+    },
+    "snap_fence_end_end": {
+     "t": [
+      1,
+      0,
+      3.65
+     ],
+     "quat": [
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "materials": [
+    "CT_Concrete",
+    "CT_Steel_Galv"
+   ]
+  }
+ },
+ "widths": {
+  "old_p2_grid_outer_m": 4.6,
+  "module_m": 2.0,
+  "assembled_overall_with_fences_m": 8.09,
+  "assembled_grid_body_concrete_m": 6.4,
+  "bar_span_between_wing_inner_faces_m": 6.0,
+  "wing_fence_line_from_centreline_m": 4.0,
+  "d2_packed_earth_m": 6.0,
+  "d2_corridor_footprint_m": 8.0
+ },
+ "d2_profile_vs_bar_top": {
+  "profile_y_minus_bar_top": {
+   "-4.0": {
+    "D2": -0.2,
+    "D2_flat": -0.2
+   },
+   "-3.75": {
+    "D2": -0.0408,
+    "D2_flat": -0.0408
+   },
+   "-3.5": {
+    "D2": -0.0272,
+    "D2_flat": -0.0272
+   },
+   "-3.25": {
+    "D2": -0.0136,
+    "D2_flat": -0.0136
+   },
+   "-3.0": {
+    "D2": 0.0,
+    "D2_flat": 0.0
+   },
+   "-2.75": {
+    "D2": 0.0268,
+    "D2_flat": 0.0046
+   },
+   "-2.5": {
+    "D2": -0.0533,
+    "D2_flat": 0.0092
+   },
+   "-2.25": {
+    "D2": -0.0181,
+    "D2_flat": 0.013
+   },
+   "-2.0": {
+    "D2": 0.0287,
+    "D2_flat": 0.0167
+   },
+   "-1.75": {
+    "D2": 0.0197,
+    "D2_flat": 0.0196
+   },
+   "-1.5": {
+    "D2": 0.0225,
+    "D2_flat": 0.0225
+   },
+   "-1.25": {
+    "D2": 0.0248,
+    "D2_flat": 0.0246
+   },
+   "-1.0": {
+    "D2": 0.0387,
+    "D2_flat": 0.0267
+   },
+   "-0.75": {
+    "D2": -0.0031,
+    "D2_flat": 0.028
+   },
+   "-0.5": {
+    "D2": -0.0333,
+    "D2_flat": 0.0292
+   },
+   "-0.25": {
+    "D2": 0.0518,
+    "D2_flat": 0.0296
+   },
+   "0.0": {
+    "D2": 0.03,
+    "D2_flat": 0.03
+   },
+   "0.25": {
+    "D2": 0.0518,
+    "D2_flat": 0.0296
+   },
+   "0.5": {
+    "D2": -0.0333,
+    "D2_flat": 0.0292
+   },
+   "0.75": {
+    "D2": -0.0031,
+    "D2_flat": 0.028
+   },
+   "1.0": {
+    "D2": 0.0387,
+    "D2_flat": 0.0267
+   },
+   "1.25": {
+    "D2": 0.0248,
+    "D2_flat": 0.0246
+   },
+   "1.5": {
+    "D2": 0.0225,
+    "D2_flat": 0.0225
+   },
+   "1.75": {
+    "D2": 0.0197,
+    "D2_flat": 0.0196
+   },
+   "2.0": {
+    "D2": 0.0287,
+    "D2_flat": 0.0167
+   },
+   "2.25": {
+    "D2": -0.0181,
+    "D2_flat": 0.013
+   },
+   "2.5": {
+    "D2": -0.0533,
+    "D2_flat": 0.0092
+   },
+   "2.75": {
+    "D2": 0.0268,
+    "D2_flat": 0.0046
+   },
+   "3.0": {
+    "D2": 0.0,
+    "D2_flat": 0.0
+   },
+   "3.25": {
+    "D2": -0.0136,
+    "D2_flat": -0.0136
+   },
+   "3.5": {
+    "D2": -0.0272,
+    "D2_flat": -0.0272
+   },
+   "3.75": {
+    "D2": -0.0408,
+    "D2_flat": -0.0408
+   },
+   "4.0": {
+    "D2": -0.2,
+    "D2_flat": -0.2
+   }
+  },
+  "within_packed_earth_pm3": {
+   "max_road_above_bar_top_m": 0.0518,
+   "min_road_below_bar_top_m": -0.0892
+  },
+  "note": "positive = road surface above the bar top (covers the bars); negative = rut floor below the bar top. Grid deck is flat at the road reference; it cannot follow the ruts."
+ },
+ "old_p2_cattle_grid": {
+  "outer_width_m": 4.6,
+  "clear_bar_width_m": 3.8
+ },
+ "rebuild_check": {
+  "files": [
+   "r1_cattle_grid_6m4.bin",
+   "r1_cattle_grid_6m4.gltf",
+   "r1_cattle_grid_mod_2m.bin",
+   "r1_cattle_grid_mod_2m.gltf",
+   "r1_cattle_grid_wing_l.bin",
+   "r1_cattle_grid_wing_l.gltf",
+   "r1_cattle_grid_wing_r.bin",
+   "r1_cattle_grid_wing_r.gltf",
+   "textures/ct_concrete_base.jpg",
+   "textures/ct_concrete_normal.jpg",
+   "textures/ct_concrete_orm.jpg",
+   "textures/ct_steel_galv_base.jpg",
+   "textures/ct_steel_galv_normal.jpg",
+   "textures/ct_steel_galv_orm.jpg"
+  ],
+  "A_vs_B": [],
+  "A_vs_delivered": [],
+  "missing_in_delivered": [],
+  "n_files": 14,
+  "ok": true
+ },
+ "godot_import": {
+  "version": "4.6.3",
+  "errors_in_logs": 0,
+  "pieces": {
+   "r1_cattle_grid_6m4": {
+    "lod0_tris": 8440,
+    "col": {
+     "col_mesh_tris": 36,
+     "col_mesh_visible": false,
+     "shapes": [
+      "ConcavePolygonShape3D (faces=36)"
+     ],
+     "static_bodies": 1
+    },
+    "markers": [
+     "snap_centre",
+     "snap_end",
+     "snap_start",
+     "snap_wing_left",
+     "snap_wing_right"
+    ]
+   },
+   "r1_cattle_grid_mod_2m": {
+    "lod0_tris": 1232,
+    "col": {
+     "col_mesh_tris": 12,
+     "col_mesh_visible": false,
+     "shapes": [
+      "ConcavePolygonShape3D (faces=12)"
+     ],
+     "static_bodies": 1
+    },
+    "markers": [
+     "snap_centre",
+     "snap_end",
+     "snap_mod_left",
+     "snap_mod_right",
+     "snap_start"
+    ]
+   },
+   "r1_cattle_grid_wing_l": {
+    "lod0_tris": 2372,
+    "col": {
+     "col_mesh_tris": 24,
+     "col_mesh_visible": false,
+     "shapes": [
+      "ConcavePolygonShape3D (faces=24)"
+     ],
+     "static_bodies": 1
+    },
+    "markers": [
+     "snap_end",
+     "snap_fence_end_end",
+     "snap_fence_end_start",
+     "snap_grid",
+     "snap_start"
+    ]
+   },
+   "r1_cattle_grid_wing_r": {
+    "lod0_tris": 2372,
+    "col": {
+     "col_mesh_tris": 24,
+     "col_mesh_visible": false,
+     "shapes": [
+      "ConcavePolygonShape3D (faces=24)"
+     ],
+     "static_bodies": 1
+    },
+    "markers": [
+     "snap_end",
+     "snap_fence_end_end",
+     "snap_fence_end_start",
+     "snap_grid",
+     "snap_start"
+    ]
+   }
+  }
+ },
+ "relay_ridge_files_untouched": {
+  "files": 239,
+  "identical": true
+ },
+ "capture": {
+  "scene": "raid/relay_ridge.tscn (scratch clone of main @ 8f34ea9 under /workspace/artie/cinder_roads/repo)",
+  "road": "d2_east",
+  "grid_centre_xz": [
+   66.06,
+   -53.9
+  ],
+  "lift_above_road_reference_m": 0.055,
+  "tilt": "plane fitted to road reference over the 4 m run and +-3 m across",
+  "proxies": [
+   "proxy_sedan.glb",
+   "proxy_adult.glb"
+  ]
+ },
+ "files": {
+  "r1_cattle_grid_mod_2m.bin": {
+   "bytes": 87208,
+   "md5": "5533da1b44cbd705a705292273642e53"
+  },
+  "NOTE-FOR-GAMER.md": {
+   "bytes": 1563,
+   "md5": "8bc67ac8ecedabfb0ed3a641209014b3"
+  },
+  "r1_cattle_grid_wing_l.gltf": {
+   "bytes": 7853,
+   "md5": "862497e02ec2e31f2b3b861a3e1ce259"
+  },
+  "r1_cattle_grid_wing_r.gltf": {
+   "bytes": 7847,
+   "md5": "ce59fd3439ad895385debce71a095306"
+  },
+  "r1_cattle_grid_wing_r.bin": {
+   "bytes": 151356,
+   "md5": "f71d10450b456c59334ab21d214d43b1"
+  },
+  "r1_cattle_grid_mod_2m.gltf": {
+   "bytes": 7554,
+   "md5": "7a2d4b623c9fb5e2055555bbb7ee552b"
+  },
+  "r1_cattle_grid_wing_l.bin": {
+   "bytes": 151356,
+   "md5": "916d4367a4128661ad117d1a0a1eae42"
+  },
+  "README.md": {
+   "bytes": 7505,
+   "md5": "b732a32534bf54624e4e49e1b920ed18"
+  },
+  "r1_cattle_grid_6m4.gltf": {
+   "bytes": 7975,
+   "md5": "916439d9ee54d20f2d0772b426332f33"
+  },
+  "r1_cattle_grid_6m4.bin": {
+   "bytes": 562464,
+   "md5": "4b4931bf61f1c4a5d61b9d418f305577"
+  },
+  "textures/ct_steel_galv_orm.jpg": {
+   "bytes": 218254,
+   "md5": "c62e928ace888a763a8d00f041dceaf2"
+  },
+  "textures/ct_concrete_normal.jpg": {
+   "bytes": 642066,
+   "md5": "f852df289c1a6d6926eb4d5e3c26484d"
+  },
+  "textures/ct_concrete_base.jpg": {
+   "bytes": 226706,
+   "md5": "f168dd1fa58e3c85a21e63a14df71a2f"
+  },
+  "textures/ct_steel_galv_base.jpg": {
+   "bytes": 171818,
+   "md5": "995c8911638109d4247d088a0ff050e6"
+  },
+  "textures/ct_steel_galv_normal.jpg": {
+   "bytes": 389300,
+   "md5": "3e13760a21df39438755a2c5227e0547"
+  },
+  "textures/ct_concrete_orm.jpg": {
+   "bytes": 272240,
+   "md5": "6e76ecce4e16ffc09d860704f18354c5"
+  }
+ },
+ "previews": [
+  "assembled_top_dimensions.jpg",
+  "modular_3x2m_plus_wings_ground.jpg",
+  "modular_3x2m_plus_wings_over.jpg",
+  "new_6m4_ground.jpg",
+  "new_6m4_over.jpg",
+  "old_p2_grid_ground.jpg",
+  "old_p2_grid_over.jpg",
+  "parts_and_assembled_sheet.jpg",
+  "sbs_old_vs_new_ground.jpg",
+  "sbs_old_vs_new_over.jpg"
+ ],
+ "deviations": [
+  "6m4 = 6.4 m across the concrete side beams, 8.09 m including wing fences",
+  "captures lift grid +5.5 cm and tilt to road plane; road mesh not cut",
+  "one wing fence per side along the road at +-4.0 with end posts both ends and return rails",
+  "grids placed by capture script"
+ ]
+}
