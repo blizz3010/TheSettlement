@@ -323,6 +323,38 @@ Reading: `fullshadow` (LOD0 casts its own shadow, no proxy) is within noise of `
 
 **Drivable follow-up:** `docs/roads/drivable_vehicle_plan.md` (custom raycast `RigidBody3D`, box collider swap for the `_col` concave shape, enter / exit via the door / mount markers, chase / hood cameras, rail / sign colliders, no netcode now, 6 headless tests, order of work).
 
+#### 2.2.7 Wreck frame cost pass (branch `feat/wreck-cost`, from main `41ae6f0`)
+
+**Problem.** On the #56 bench the wreck close-ups cost c_stripped +33.8%, c_rolled +50.3%, c_burnt +54.0% CPU ms/frame; the site views +9.7% to +15.6%.
+
+**Probe pass** (close-ups, 25 frames x 3 rounds, states alternating inside every round; delta against `ParkedVehicles` hidden):
+
+| view | all (wrecks as shipped) | fullshadow | nocast | forcelod1 | nonormal | noshrecv | cullback | unshaded | proxylod2 |
+|---|---|---|---|---|---|---|---|---|---|
+| c_burnt | +51.6% | +55.7% | +89.4% | +31.8% | +47.0% | +36.5% | +28.3% | +8.4% | +52.5% |
+| c_rolled | +43.8% | +45.0% | +68.8% | +22.7% | +36.8% | +30.2% | +20.0% | +9.2% | +51.0% |
+| c_stripped | +30.8% | +30.8% | +48.8% | +21.0% | +23.8% | +19.0% | +11.0% | +2.9% | +29.7% |
+
+Reading: the shadow proxy is not the lever (`fullshadow` = `all`; `nocast` is slower, not faster). The cost is **fragment shading of the wrecks, and most of it is the double-sided `SW_Atlas`**: back-face culling the whole atlas (`cullback`) removes about half of the wreck cost, `unshaded` removes nearly all of it. But Artie's note says `SW_Atlas` is double-sided on purpose (open cabs), and full `cullback` opens holes in the cab interiors. `forcelod1` (LOD1 everywhere) saves 10-20 points but is visibly coarser in the close-ups; `noshrecv` and vertex lighting change the look; specular off changes little.
+
+**Change: hybrid back-face cull.** `tools/bake_wreck_two_sided.gd` (manual, headless) tests, for every triangle of each wreck's LOD0 / LOD1 `SW_Atlas` surface, whether any of 576 sampled viewer positions (6 rings 2.5-25 m x 24 angles x eye heights 0.6-2.6 m; the ground at y = 0 blocks rays that dive) can see the triangle's back. The result is `assets/settlement_vehicles/wrecks/wreck_two_sided.json` (min_escape 1). At build time `road_vehicles.gd` splits each surface in two: triangles whose back a viewer can see keep the double-sided material, the others move to a copy with back-face culling. Same vertices, same atlas, same triangles, one extra surface per LOD. Share kept double-sided: stripped 74% / 77% (LOD0 / LOD1), burnt 67% / 72%, rolled 69% / 74% of the area. `RoadVehicles.wreck_cull = false` restores the shipped wrecks. `test_road_vehicles` checks the split (triangle counts, ranges, cull modes).
+
+**Before / after** (`vehicles_bench.gd`, 25 frames x 3 rounds; before = `twosided`, every wreck atlas surface double-sided again = main `41ae6f0`; after = the hybrid; CPU ms/frame, delta against hidden):
+
+| view | before | after |
+|---|---|---|
+| c_burnt | +55.6% | +45.2% |
+| c_rolled | +47.2% | +44.1% |
+| c_stripped | +36.2% | +25.0% |
+| v_burnt | +12.7% | +10.0% |
+| v_rolled | +13.1% | +13.2% |
+| v_stripped | +7.8% | +9.5% |
+| R0 views (overhead_map, ground_spawn, ground_corner, ground_east) | -2.4% to -0.0% | -0.7% to +2.1% |
+
+Paired per round the close-up cuts are burnt -7 to -12 points, rolled -3 to -8, stripped -5 to -6 (two runs); the site views and R0 guard are within noise. **The gain is modest**: only about a quarter of the wreck triangles can be culled without a viewer being able to see their back.
+
+**Parity** (`raid/screenshots/road_r1/`): `r1_wreck_cost_closeups_before_after.jpg` and `r1_wreck_cost_site_before_after.jpg`: the three close-ups and three site views are identical (0.00-0.05% of pixels differ by > 16). `r1_wreck_cost_elevated_before_after.jpg`: extra views from 4.5 m out, eye 2.6 m, looking down: small patches differ (up to 0.65% of pixels). There the double-sided "before" shows dark grey overlays on the bed floor / panels that the hybrid removes (the plank lines continue under them), i.e. back faces drawn dark over the front; the rolled close-up underbody loses a few small light shards.
+
 ### 2.3 Raid city street grid
 
 Facts used: 128 m city block, 8 m road module, 22 m arterial, 10.5 m residential, 3 bridges, Neon Market core about 0.6 × 0.4 km, Phase 1 slice about 1.6 × 0.6 km ([2](../raid_city/02_world_layout.md), Artie `city_asset_plan.md`).

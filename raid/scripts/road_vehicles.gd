@@ -16,6 +16,7 @@ const PATHS := {"settlement_pickup": DIR + "settlement_pickup.gltf", "settlement
 	"settlement_wreck_rolled": DIR + "wrecks/settlement_wreck_rolled.gltf"}
 const LOD_RANGES := [25.0, 60.0]
 const FAR_HIDE := 160.0
+const TWO_SIDED_JSON := "res://assets/settlement_vehicles/wrecks/wreck_two_sided.json"
 ## mk_wheel_* (x, z) of the vehicles: the contact patches the parked pose is fitted to.
 const WHEELS := {"settlement_pickup": [Vector2(0.83, 1.72), Vector2(-0.83, 1.72), Vector2(0.83, -1.48), Vector2(-0.83, -1.48)],
 	"settlement_buggy": [Vector2(0.8, 1.18), Vector2(-0.8, 1.18), Vector2(0.82, -1.12), Vector2(-0.82, -1.12)]}
@@ -32,8 +33,10 @@ const VEHICLE_WHEEL_ERR := 0.10     # m: terrain vs the fitted plane under a whe
 const VEHICLE_TILT_MAX_DEG := 8.0
 
 static var enabled := true
+static var wreck_cull := true     # wrecks: back-face cull every triangle whose back no viewer can see (tools/bake_wreck_two_sided.gd), the rest stays double-sided
 static var shadow_proxy := true   # LOD0 casts no shadow; its LOD1 mesh casts it while LOD0 is shown (the shadow splits redraw LOD0 up to 5x)
 static var _cache := {}
+static var _split_cache := {}
 
 # ------------------------------------------------------------------ geometry
 static func rot(p: Vector2, yaw: float) -> Vector2:
@@ -169,11 +172,74 @@ static func _shadow_proxy_node(inst: Node3D, kind: String) -> void:
 	p.visibility_range_begin = 0.0; p.visibility_range_end = float(LOD_RANGES[0])
 	p.set_meta("shadow_proxy", true)
 
+## wreck_two_sided.json (tools/bake_wreck_two_sided.gd): {mesh node name: {surface, tris, ranges: [first tri, count, ...]}} of the triangles
+## whose back a viewer can see (open cabs, thin planks and panels). {} when the file is missing.
+static func two_sided_spec() -> Dictionary:
+	if _cache.has("two_sided"): return _cache["two_sided"]
+	var out := {}
+	var f := FileAccess.open(TWO_SIDED_JSON, FileAccess.READ)
+	if f != null:
+		var j = JSON.parse_string(f.get_as_text())
+		if j is Dictionary and j.has("meshes"): out = j.meshes
+	_cache["two_sided"] = out
+	return out
+
+## Artie's SW_Atlas is double-sided on purpose (open cabs, thin sheets) and double-sided fill is what the close wrecks cost.
+## Splits the SW_Atlas surface of a wreck LOD mesh in two: the exposed-back triangles keep the double-sided material, the rest
+## move to a copy of it with back-face culling. Same vertices, same atlas, same triangles; returns the culled triangle count.
+static func split_two_sided(mi: MeshInstance3D, spec: Dictionary) -> int:
+	var src := mi.mesh as ArrayMesh
+	if src == null or spec.is_empty(): return 0
+	if _split_cache.has(src):
+		mi.mesh = _split_cache[src].mesh
+		return _split_cache[src].culled
+	var si := int(spec.surface)
+	if si >= src.get_surface_count(): return 0
+	var arrays := src.surface_get_arrays(si)
+	var idx: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	var tris := idx.size() / 3
+	if tris != int(spec.tris):
+		push_warning("road_vehicles: %s has %d triangles, the two-sided bake %d (re-bake)" % [mi.name, tris, int(spec.tris)])
+		return 0
+	var two := PackedByteArray(); two.resize(tris)
+	var r: Array = spec.ranges
+	for i in range(0, r.size(), 2):
+		for t in range(int(r[i]), int(r[i]) + int(r[i + 1])): two[t] = 1
+	var idx_cull := PackedInt32Array(); var idx_two := PackedInt32Array()
+	for t in tris:
+		var dst := idx_two if two[t] == 1 else idx_cull
+		dst.append(idx[t * 3]); dst.append(idx[t * 3 + 1]); dst.append(idx[t * 3 + 2])
+	var mat := src.surface_get_material(si) as BaseMaterial3D
+	var cmat := mat.duplicate() as BaseMaterial3D
+	cmat.cull_mode = BaseMaterial3D.CULL_BACK
+	cmat.resource_name = String(mat.resource_name) + "_culled"
+	var out := ArrayMesh.new()
+	out.resource_name = src.resource_name
+	for s in src.get_surface_count():
+		var a := src.surface_get_arrays(s)
+		var prim := src.surface_get_primitive_type(s)
+		if s != si:
+			out.add_surface_from_arrays(prim, a)
+			out.surface_set_material(out.get_surface_count() - 1, src.surface_get_material(s))
+			continue
+		for k in 2:
+			var ia := idx_cull if k == 0 else idx_two
+			if ia.is_empty(): continue
+			var b := a.duplicate()
+			b[Mesh.ARRAY_INDEX] = ia
+			out.add_surface_from_arrays(prim, b)
+			out.surface_set_material(out.get_surface_count() - 1, cmat if k == 0 else mat)
+	mi.mesh = out
+	_split_cache[src] = {"mesh": out, "culled": idx_cull.size() / 3}
+	return idx_cull.size() / 3
+
 static func build(world: Node3D, gen, map_name: String) -> Dictionary:
 	var roads := Wild.spec_for(map_name, gen.config)
 	if roads.is_empty() or not enabled or not Sites.enabled: return {"vehicles": 0}
 	var root := Node3D.new(); root.name = "ParkedVehicles"; world.add_child(root)
 	var tris := {0: 0, 1: 0, 2: 0}
+	var culled := {}
+	var two_spec := two_sided_spec() if wreck_cull else {}
 	var kinds := {}
 	var chunks := 0
 	for site in Sites.sites(roads):
@@ -196,11 +262,18 @@ static func build(world: Node3D, gen, map_name: String) -> Dictionary:
 		else:
 			_set_lod_ranges(inst)
 			if shadow_proxy: _shadow_proxy_node(inst, site.kind)
+			if wreck_cull:
+				for lv in 2:
+					var wl := inst.find_child("%s_LOD%d" % [site.kind, lv], true, false) as MeshInstance3D
+					if wl != null: culled[lv] = culled.get(lv, 0) + split_two_sided(wl, two_spec.get(String(wl.name), {}))
+				var px := inst.find_child("%s_shadow" % site.kind, true, false) as MeshInstance3D
+				var l1s := inst.find_child("%s_LOD1" % site.kind, true, false) as MeshInstance3D
+				if px != null and l1s != null: px.mesh = l1s.mesh   # the proxy shares the (split) LOD1 mesh
 			for lv in 3:
 				var mi := inst.find_child("%s_LOD%d" % [site.kind, lv], true, false) as MeshInstance3D
 				if mi == null: continue
 				for si in mi.mesh.get_surface_count(): tris[lv] = tris.get(lv, 0) + mi.mesh.surface_get_array_index_len(si) / 3
-	return {"vehicles": root.get_child_count(), "kinds": kinds, "chunks": chunks, "tris_lod0": tris[0], "tris_lod1": tris[1], "tris_lod2": tris[2]}
+	return {"vehicles": root.get_child_count(), "kinds": kinds, "chunks": chunks, "tris_lod0": tris[0], "tris_lod1": tris[1], "tris_lod2": tris[2], "wreck_culled_lod0": culled.get(0, 0), "wreck_culled_lod1": culled.get(1, 0)}
 
 # ------------------------------------------------------------------ validators
 ## Everything wrong with one site: {fails: [String], m: {metrics}}. `lay` is the Props layout; `others` the other sites'

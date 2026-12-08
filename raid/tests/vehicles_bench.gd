@@ -4,7 +4,9 @@ extends SceneTree
 ## round (hide / show in one run), so box load cancels. llvmpipe: relative numbers; CPU ms per frame (process user+system
 ## from /proc, all threads) is the primary metric, wall ms the secondary. Needs a window (Xvfb ok).
 ##   R1_MODE=bench|views  R1_OUT=<dir>  R1_VIEWS=a,b  R1_STATES=all,none,nowrecks,noparked,nocast
-## Probes (reset between states): forcelod1 (LOD1 at every distance), nonormal, noshrecv (vehicle materials: normal map off / no shadow receive).
+## Probes (reset between states): forcelod1 (LOD1 at every distance), nonormal, noshrecv (vehicle materials: normal map off / no shadow receive),
+## cullback (wreck atlas back-face culled instead of double-sided), unshaded (vehicle materials unshaded: lighting cost), proxylod2 (shadow proxy
+## uses the LOD2 mesh), twosided (every wreck atlas surface double-sided again: the pre-PR wrecks; `all` is the culled-split wrecks).
 ## States: fullshadow (LOD0 casts, no shadow proxy) | all | none (the ParkedVehicles node hidden) | nowrecks | noparked (pickup + buggy hidden) | nocast (vehicles stop
 ## casting shadows). Views: the R0 views of road_r1_bench plus ground (v_*) and close-up (c_*) views of every site.
 const R1 := preload("res://raid/tests/road_r1_bench.gd")
@@ -59,6 +61,19 @@ func site_views(gen) -> Dictionary:
 			var pr := P[i0].lerp(P[i0 + 1], s.s - i0); var t := T[i0].lerp(T[i0 + 1], s.s - i0).normalized()
 			cam_g = pr - t * 6.0; cam_c = p + (pr - t * 3.0 - p) * 0.5
 		var y0 := float(gen.height_at(p))
+		if s.role == "wreck":      # parity-only orbit views (not in the default bench list): o<i>_ at 6 m / eye 1.6 m, h<i>_ at 4.5 m / eye 2.6 m looking down
+			for i in 4:
+				var ang: float = s.yaw + i * PI / 2.0 + 0.6
+				var co := p + Vector2(sin(ang), cos(ang)) * 6.0; var ch := p + Vector2(sin(ang + 0.5), cos(ang + 0.5)) * 4.5
+				out["o%d_%s" % [i, k]] = [Vector3(co.x, 1.6 + gen.height_at(co), co.y), Vector3(p.x, y0 + 0.8, p.y), 60.0]
+				out["h%d_%s" % [i, k]] = [Vector3(ch.x, 2.6 + gen.height_at(ch), ch.y), Vector3(p.x, y0 + 0.6, p.y), 60.0]
+		if s.role == "wreck":      # m_: the mid view, 12 m out on the road side, eye 1.7 m (where LOD0 -> LOD1 would switch)
+			var P2: PackedVector2Array = lines[s.road].P
+			var near2 := P2[0]; var best2 := INF
+			for q2 in P2:
+				if q2.distance_to(p) < best2: best2 = q2.distance_to(p); near2 = q2
+			var cm := p + (near2 - p).normalized() * 12.0
+			out["m_" + k] = [Vector3(cm.x, 1.7 + gen.height_at(cm), cm.y), Vector3(p.x, y0 + 0.8, p.y), 60.0]
 		out["v_" + k] = [Vector3(cam_g.x, 1.7 + gen.height_at(cam_g), cam_g.y), Vector3(p.x, y0 + 0.9, p.y), 60.0]
 		out["c_" + k] = [Vector3(cam_c.x, 1.4 + gen.height_at(cam_c), cam_c.y), Vector3(p.x, y0 + 0.8, p.y), 55.0]
 	return out
@@ -98,26 +113,52 @@ func run():
 			all_geo.append(mi); orig_cast[mi] = (mi as GeometryInstance3D).cast_shadow
 			if (mi as Node).get_meta("shadow_proxy", false): proxies.append(mi)
 			elif (mi as GeometryInstance3D).visibility_range_begin == 0.0 and (mi as GeometryInstance3D).visibility_range_end == 25.0: lod0s.append(mi)
-	var lod1s := []; var mats := []; var mat_orig := {}
+	var lod1s := []; var mats := []; var mat_orig := {}; var proxy_mesh := {}
 	for g in all_geo:
 		var gi := g as GeometryInstance3D
 		if gi.visibility_range_begin == 25.0 and gi.visibility_range_end == 60.0: lod1s.append(gi)
 		if g is MeshInstance3D and (g as MeshInstance3D).mesh != null:
 			for si in (g as MeshInstance3D).mesh.get_surface_count():
 				var bm := (g as MeshInstance3D).mesh.surface_get_material(si) as BaseMaterial3D
+				var om := (g as MeshInstance3D).get_surface_override_material(si)
+				if om is BaseMaterial3D: bm = om
 				if bm != null and not mats.has(bm):
-					mats.append(bm); mat_orig[bm] = [bm.normal_enabled, bm.disable_receive_shadows]
+					mats.append(bm); mat_orig[bm] = [bm.normal_enabled, bm.disable_receive_shadows, bm.cull_mode, bm.shading_mode, bm.specular_mode]
+	for g in proxies:
+		var mi3 := g as MeshInstance3D
+		var l2 := mi3.get_parent().find_child(String(mi3.name).replace("_shadow", "_LOD2"), false, false) as MeshInstance3D
+		proxy_mesh[g] = [mi3.mesh, l2.mesh if l2 != null else mi3.mesh]
 	var states := OS.get_environment("R1_STATES").split(",", false)
 	if states.is_empty(): states = PackedStringArray(["all", "none", "nowrecks", "noparked", "nocast"])
 	var res := {"vehicles": scene.build_result.get("vehicles", {}), "roadside": scene.build_result.get("roadside", {}).duplicate()}
 	res.roadside.erase("counts")
-	var views: Array = R0_VIEWS + DIRT_VIEWS + sv.keys()
+	var views: Array = R0_VIEWS + DIRT_VIEWS + sv.keys().filter(func(k): return not (k.begins_with("o") or k.begins_with("h")))
 	if not only.is_empty(): views = Array(only)
+	var apply_state := func(st: String) -> void:
+		pv.visible = st != "none"
+		for n in wreck_nodes: (n as Node3D).visible = st != "nowrecks"
+		for n in parked_nodes: (n as Node3D).visible = st != "noparked"
+		for g in all_geo: (g as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if st == "nocast" else orig_cast[g]
+		if st == "fullshadow":
+			for g in lod0s: (g as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		for g in proxies: (g as Node3D).visible = st != "fullshadow"
+		for g in lod0s: (g as Node3D).visible = st != "forcelod1"
+		for g in lod1s: (g as GeometryInstance3D).visibility_range_begin = 0.0 if st == "forcelod1" else 25.0
+		for bm in mats:
+			(bm as BaseMaterial3D).normal_enabled = false if st == "nonormal" else mat_orig[bm][0]
+			(bm as BaseMaterial3D).disable_receive_shadows = true if st == "noshrecv" else mat_orig[bm][1]
+			var wm: bool = String(bm.resource_name).begins_with("SW_Atlas")
+			(bm as BaseMaterial3D).cull_mode = BaseMaterial3D.CULL_BACK if (st == "cullback" and wm) else (BaseMaterial3D.CULL_DISABLED if (st == "twosided" and wm) else mat_orig[bm][2])
+			(bm as BaseMaterial3D).shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED if st == "unshaded" else (BaseMaterial3D.SHADING_MODE_PER_VERTEX if st == "vtxlit" else mat_orig[bm][3])
+			(bm as BaseMaterial3D).specular_mode = BaseMaterial3D.SPECULAR_DISABLED if st == "nospec" else mat_orig[bm][4]
+		for g in proxies: (g as MeshInstance3D).mesh = proxy_mesh[g][1 if st == "proxylod2" else 0]
 	if mode == "views":
+		var vstates := OS.get_environment("R1_STATES").split(",", false)
 		for v in views:
 			place(cam, scene, v, sv)
-			for state in ["before", "after"]:
-				pv.visible = state == "after"
+			for state in (Array(vstates) if not vstates.is_empty() else ["before", "after"]):
+				if vstates.is_empty(): pv.visible = state == "after"
+				else: apply_state.call(state)
 				for i in 8: await process_frame
 				var img := root.get_texture().get_image()
 				if out != "": img.save_png(out.path_join("%s__%s.png" % [v, state]))
@@ -129,18 +170,7 @@ func run():
 		for st in states: rows["%s__%s" % [v, st]] = {"ms": [], "cpu": [], "draw_calls": 0, "primitives": 0}
 		for r in env_i("R1_ROUNDS", 3):
 			for st in states:
-				pv.visible = st != "none"
-				for n in wreck_nodes: (n as Node3D).visible = st != "nowrecks"
-				for n in parked_nodes: (n as Node3D).visible = st != "noparked"
-				for g in all_geo: (g as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if st == "nocast" else orig_cast[g]
-				if st == "fullshadow":
-					for g in lod0s: (g as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-				for g in proxies: (g as Node3D).visible = st != "fullshadow"
-				for g in lod0s: (g as Node3D).visible = st != "forcelod1"
-				for g in lod1s: (g as GeometryInstance3D).visibility_range_begin = 0.0 if st == "forcelod1" else 25.0
-				for bm in mats:
-					(bm as BaseMaterial3D).normal_enabled = false if st == "nonormal" else mat_orig[bm][0]
-					(bm as BaseMaterial3D).disable_receive_shadows = true if st == "noshrecv" else mat_orig[bm][1]
+				apply_state.call(st)
 				for i in 5: await process_frame
 				var t := Time.get_ticks_usec(); var c0 := _cpu()
 				for i in frames: await process_frame
