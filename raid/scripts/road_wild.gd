@@ -75,7 +75,7 @@ const CINDER_BAY_SIDE := 1.0
 const ASH_EDGE_STEP := 10.0               # Cinder ash edge cards: one 2 m card every 10 m along each paved edge (a / b alternating)
 const ASH_RUT_STEP := 3                   # Cinder ash rut cards: on every 3rd D2 run piece, one rut (cycling the four)
 const ASH_RUTS := [-2.4, 0.6, 2.4, -0.6]  # D2 rut centrelines (m from the road centreline)
-const CINDER_SKIN := "res://assets/city_road_kit/cinder_skin.gd"
+const CINDER_SKIN := "res://raid/scripts/cinder_skin.gd"
 const ASH_LIFT := 0.06                    # edge cards: the asphalt LIFT (the card's own +0.006 puts it over the ribbon)
 # Grading (road plan R1 grading PR): cut / fill along the road corridor so vehicles see <= 12% (plan §1.2 dirt limit).
 const GRADE_LIMIT := 0.12          # validator limit (asserted by test_road_wild)
@@ -385,7 +385,7 @@ static func build(world: Node3D, gen, map_name: String) -> Dictionary:
 		"surfaces_before": merged.surfaces_before, "surfaces_after": merged.surfaces_after, "no_shadow_surfaces": merged.no_shadow_surfaces,
 		"tris_lod0": built.tris_lod0 + dirt.tris_lod0, "ribbon_tris_lod0": built.tris_lod0, "materials": mats.keys(), "validation": val, "layout": lay, "graded": not gen.road_grade.is_empty(), "skinned_surfaces": skinned}
 
-## Cinder Basin only: Artie's material swap (assets/city_road_kit/cinder_skin.gd) on the merged chunks under `root`, kerb /
+## Cinder Basin only: Artie's material swap (raid/scripts/cinder_skin.gd) on the merged chunks under `root`, kerb /
 ## barrier concrete left alone (enabled_concrete = false). Relay Ridge is never skinned. Returns the overridden surfaces.
 static func skin(root: Node, map_name: String) -> int:
 	if map_name != CINDER: return 0
