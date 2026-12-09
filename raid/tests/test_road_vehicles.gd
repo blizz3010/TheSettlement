@@ -2,7 +2,7 @@ extends SceneTree
 ## Road R1 parked vehicles and roadside wrecks (raid/scripts/road_vehicles.gd, road_vehicle_sites.gd). Headless:
 ## - assets: the five glTFs import with LOD0/1/2, a hidden collider body, their markers; the pickup / buggy share ONE
 ##   SV_Atlas (and the wrecks one SW_Atlas): the same three CompressedTexture2D files, not embedded copies; the atlases are
-##   VRAM-compressed with mipmaps; brake / reverse lights ship off; wreck materials stay double-sided; tri counts match the hand-off;
+##   VRAM-compressed with mipmaps; brake / reverse lights ship off; wreck materials are single-sided (CULL_BACK, Artie's single-sided set); tri counts match the hand-off;
 ## - sites: deterministic; the pickup stands on the D2 turnaround pad, the buggy in the D1 passing bay, three wrecks on the
 ##   D2 / D1 roadsides; validators: clearance off the carriageway, no overlap with roads / props / pads / each other,
 ##   grounding (wheels on the fitted plane, wrecks within 0.3 m of the ground, rotated about Y only), foliage reserved;
@@ -46,7 +46,7 @@ func run():
 	var roads := Wild.spec_for("Relay Ridge", g.config)
 	# ---- assets
 	var want_tris := {"settlement_pickup": [28748, 7272, 864], "settlement_buggy": [23996, 7616, 332],
-		"settlement_wreck_stripped": [17152, 4144, 784], "settlement_wreck_burnt": [24399, 4457, 757], "settlement_wreck_rolled": [27351, 4774, 800]}
+		"settlement_wreck_stripped": [19724, 4765, 1071], "settlement_wreck_burnt": [28058, 5125, 1024], "settlement_wreck_rolled": [30241, 5299, 1051]}   # single-sided set incl. the LOD2 hole-closing pass
 	var atlas := {}
 	for kind in RV.PATHS:
 		var ps := load(RV.PATHS[kind]) as PackedScene
@@ -66,6 +66,18 @@ func run():
 			var box := AABB()
 			for v in (cs.shape as ConcavePolygonShape3D).get_faces(): box = box.expand(v)
 			ok(box.position.y >= -0.01, "%s: collider never below y = 0 (%.3f)" % [kind, box.position.y])
+		if RV.PATHS[kind].contains("wreck"):
+			var n_mat := 0; var n_back := 0; var split_names := []
+			for lv in 3:
+				var lm := inst.find_child("%s_LOD%d" % [kind, lv], true, false) as MeshInstance3D
+				if lm == null: continue
+				for si in lm.mesh.get_surface_count():
+					var wm := lm.mesh.surface_get_material(si) as BaseMaterial3D
+					if wm == null: continue
+					n_mat += 1
+					if wm.cull_mode == BaseMaterial3D.CULL_BACK: n_back += 1
+					if String(wm.resource_name).ends_with("_culled"): split_names.append(wm.resource_name)
+			ok(n_mat > 0 and n_back == n_mat and split_names.is_empty(), "%s: every LOD material back-face culled, no split surfaces (%d / %d)" % [kind, n_back, n_mat])
 		if RV.PATHS[kind].contains("wreck"):
 			ok(inst.find_child("mk_nose", true, false) != null and inst.find_child("mk_tail", true, false) != null, "%s: mk_nose / mk_tail" % kind)
 			ok(inst.find_children("*_LOD0", "MeshInstance3D", true, false).size() == 1, "%s: one merged mesh per LOD" % kind)
@@ -87,7 +99,6 @@ func run():
 				if mat.resource_name.ends_with("_Atlas"):
 					atlas[kind] = [mat.albedo_texture.resource_path, mat.normal_texture.resource_path, mat.roughness_texture.resource_path]
 					ok(mat.albedo_texture is CompressedTexture2D, "%s: atlas albedo is a compressed texture file" % kind)
-				if kind.contains("wreck"): ok(mat.cull_mode == BaseMaterial3D.CULL_DISABLED, "%s: %s double-sided" % [kind, mat.resource_name])
 				if mat.resource_name in ["VEH_Brake", "VEH_Reverse"]:
 					ok(not mat.emission_enabled or mat.emission_energy_multiplier <= 0.001 or mat.emission == Color.BLACK, "%s: %s ships off" % [kind, mat.resource_name])
 					rolled_lights[mat.resource_name] = true
@@ -231,29 +242,18 @@ func run():
 				if lods.has("0"): ok((lods["0"] as GeometryInstance3D).visibility_range_end == 25.0 and (lods["0"] as GeometryInstance3D).visibility_range_begin == 0.0, "%s: LOD0 under 25 m" % s.name)
 				if lods.has("1"): ok((lods["1"] as GeometryInstance3D).visibility_range_begin == 25.0 and (lods["1"] as GeometryInstance3D).visibility_range_end == 60.0, "%s: LOD1 25 to 60 m" % s.name)
 				if lods.has("2"): ok((lods["2"] as GeometryInstance3D).visibility_range_begin == 60.0 and (lods["2"] as GeometryInstance3D).visibility_range_end == RV.FAR_HIDE, "%s: LOD2 60 m to %.0f m" % [s.name, RV.FAR_HIDE])
-				# wreck cost pass: LOD0 / LOD1 SW_Atlas split into a back-face-culled part and a double-sided part (wreck_two_sided.json)
-				var spec := RV.two_sided_spec()
-				for lv in 2:
+				# single-sided Relay wrecks (Artie): every material of every LOD is back-face culled; the #58 two-sided split / mask is retired
+				var n_mat := 0; var n_back := 0; var n_split := 0
+				for lv in 3:
 					if not lods.has(str(lv)): continue
 					var wm := lods[str(lv)] as MeshInstance3D
-					var tspec: Dictionary = spec.get(String(wm.name), {})
-					ok(not tspec.is_empty(), "%s: LOD%d in the two-sided bake" % [s.name, lv])
-					if tspec.is_empty(): continue
-					var want_two := 0
-					var rr: Array = tspec.ranges
-					for i in range(0, rr.size(), 2): want_two += int(rr[i + 1])
-					var got_two := 0; var got_cull := 0; var cull_ok := true; var two_ok := true
 					for si in wm.mesh.get_surface_count():
 						var bm := wm.mesh.surface_get_material(si) as BaseMaterial3D
-						if bm == null or not String(bm.resource_name).begins_with("SW_Atlas"): continue
-						var t: int = wm.mesh.surface_get_array_index_len(si) / 3
-						if String(bm.resource_name).ends_with("_culled"):
-							got_cull += t; cull_ok = cull_ok and bm.cull_mode == BaseMaterial3D.CULL_BACK
-						else:
-							got_two += t; two_ok = two_ok and bm.cull_mode == BaseMaterial3D.CULL_DISABLED
-					ok(got_two + got_cull == int(tspec.tris), "%s: LOD%d keeps all %d SW_Atlas triangles (%d)" % [s.name, lv, int(tspec.tris), got_two + got_cull])
-					ok(got_two == want_two, "%s: LOD%d double-sided triangles %d = bake %d" % [s.name, lv, got_two, want_two])
-					ok(got_cull > 0 and cull_ok and two_ok, "%s: LOD%d culled part back-face culled, the rest double-sided" % [s.name, lv])
+						if bm == null: continue
+						n_mat += 1
+						if bm.cull_mode == BaseMaterial3D.CULL_BACK: n_back += 1
+						if String(bm.resource_name).ends_with("_culled"): n_split += 1
+				ok(n_mat > 0 and n_back == n_mat and n_split == 0, "%s: every LOD material back-face culled, no two-sided split (%d / %d materials)" % [s.name, n_back, n_mat])
 		# the merged vehicle chunks: three levels, the same ranges, shared atlas, no per-leaf meshes left
 		var chunks := pv_node.find_children("road_chunk_*", "MeshInstance3D", false, false)
 		var by_lv := {}
