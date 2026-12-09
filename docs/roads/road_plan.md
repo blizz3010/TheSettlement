@@ -372,6 +372,29 @@ no U-turns / clamped fillets, POI footprints >= 2 m) as Relay Ridge, on Cinder's
   validated by RoadVehicles.validate (grounding, slope, edge gap, props, trail corridors, pads, foliage).
 - Cost and sheets: `raid/tests/cinder_roads_bench.gd`; `raid/screenshots/road_r1/r1_cinder_{roads,wrecks}_before_after.jpg`. Test: `test_cinder_roads`.
 
+#### 2.2.9 Single-sided Relay wrecks (branch `feat/wrecks-singlesided`, from main `696f3a7`)
+
+The three Relay Ridge wrecks are Artie's single-sided set (`settlement_wrecks_singlesided/relay`, including the LOD2 hole-closing pass): every material is `CULL_BACK`, and the inside faces are real inward copies. The #58 hybrid back-face-cull mask is retired: the `RoadVehicles.wreck_cull` split path, `assets/settlement_vehicles/wrecks/wreck_two_sided.json` and `tools/bake_wreck_two_sided.gd` (which had a parse error) are removed. The build report keeps `wreck_culled_lod0/1` as 0 for the Cinder tests. LOD ranges 0-25-60-160 m and the LOD1 shadow proxy are unchanged.
+
+Tris LOD0 / LOD1 / LOD2, old > new: stripped 17,152 / 4,144 / 784 > 19,724 / 4,765 / 1,071; burnt 24,399 / 4,457 / 757 > 28,058 / 5,125 / 1,024; rolled 27,351 / 4,774 / 800 > 30,241 / 5,299 / 1,051.
+
+**Cost** (`vehicles_bench.gd`, 25 frames x 3 rounds, states `all` vs `none` alternating inside every round, CPU ms/frame; before = main 696f3a7 with the #58 mask, after = single-sided; paired runs back to back):
+
+| view | before: hidden / shown | before delta | after: hidden / shown | after delta |
+|---|---|---|---|---|
+| c_burnt | 3945 / 5657 | +1712 ms (+43.4%) | 4018 / 5247 | +1230 ms (+30.6%) |
+| c_stripped | 3377 / 4387 | +1010 ms (+29.9%) | 3534 / 4180 | +646 ms (+18.3%) |
+| c_rolled | 2699 / 4058 | +1359 ms (+50.3%) | 2839 / 3753 | +914 ms (+32.2%) |
+| v_burnt | 3576 / 3984 | +407 ms (+11.4%) | 3441 / 3760 | +318 ms (+9.3%) |
+| v_stripped | 3909 / 4114 | +205 ms (+5.2%) | 3658 / 3943 | +286 ms (+7.8%) |
+| v_rolled | 3066 / 3449 | +383 ms (+12.5%) | 2918 / 3167 | +249 ms (+8.5%) |
+| R0 views (overhead_map, ground_spawn, ground_corner, ground_east) | | -2.4% to +2.7% | | -3.5% to +4.4% |
+
+The close-up wreck cost drops by about a third (burnt -28%, stripped -36%, rolled -33% of the added ms), not by half. Another agent's Blender was loading the box during parts of the runs, so absolute ms are inflated; the deltas within a run are the comparison.
+
+**Sheets** (`raid/screenshots/road_r1/`): `r1_wrecks_singlesided_closeups_before_after.jpg` (c_stripped, c_rolled, c_burnt) and `r1_wrecks_singlesided_sites_before_after.jpg` (v_stripped, v_rolled, v_burnt), before | after | diff x4. Pixels differing by > 16: c_stripped 0.70%, c_burnt 0.41%, c_rolled 0.05%, site views 0.02-0.09%. In the c_stripped close-up the differing pixels are a sunlit patch on the ground by the debris planks that is darker in the after frame.
+
+
 ### 2.3 Raid city street grid
 
 Facts used: 128 m city block, 8 m road module, 22 m arterial, 10.5 m residential, 3 bridges, Neon Market core about 0.6 × 0.4 km, Phase 1 slice about 1.6 × 0.6 km ([2](../raid_city/02_world_layout.md), Artie `city_asset_plan.md`).

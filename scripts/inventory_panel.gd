@@ -195,7 +195,7 @@ func render(inventory, can_use_stash: bool, status := "", appearance: Dictionary
 				if not item.is_empty():
 					slot.icon=icon(item);slot.expand_icon=true;slot.add_theme_constant_override("icon_max_width",42)
 				slot.disabled=item.is_empty() or inventory.used("carried")>=inventory.capacity("carried")
-				slot.tooltip_text=("Empty cell. " if item.is_empty() else ITEM_NAMES[item]+". ")+"One unit per cell. Take this exact cell to carried inventory. Protection is planned; raids are not implemented."
+				slot.tooltip_text=("Empty cell. " if item.is_empty() else ITEM_NAMES[item]+". ")+"One unit per cell. Take this exact cell to carried inventory. The Lockbox stays at home, safe from raids."
 				bind_inspection(slot,slot.tooltip_text,revision)
 				slot.pressed.connect(func():
 					if revision==generation and not drag_in_progress:slot_take_requested.emit(item,slot_index)

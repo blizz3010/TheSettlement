@@ -6,7 +6,7 @@ extends SceneTree
 ##   R1_MODE=bench|views  R1_OUT=<dir>  R1_VIEWS=a,b  R1_STATES=all,none,nowrecks,noparked,nocast
 ## Probes (reset between states): forcelod1 (LOD1 at every distance), nonormal, noshrecv (vehicle materials: normal map off / no shadow receive),
 ## cullback (wreck atlas back-face culled instead of double-sided), unshaded (vehicle materials unshaded: lighting cost), proxylod2 (shadow proxy
-## uses the LOD2 mesh), twosided (every wreck atlas surface double-sided again: the pre-PR wrecks; `all` is the culled-split wrecks).
+## uses the LOD2 mesh), twosided (every wreck atlas surface double-sided; `all` is the shipped single-sided wrecks, Artie's set with real inside faces).
 ## States: fullshadow (LOD0 casts, no shadow proxy) | all | none (the ParkedVehicles node hidden) | nowrecks | noparked (pickup + buggy hidden) | nocast (vehicles stop
 ## casting shadows). Views: the R0 views of road_r1_bench plus ground (v_*) and close-up (c_*) views of every site.
 const R1 := preload("res://raid/tests/road_r1_bench.gd")
