@@ -10,7 +10,8 @@ extends SceneTree
 ## - clearance: road edges keep off the POI footprints and no tree trunk / rock stands on the carriageway;
 ## - ribbon: every LOD0 vertex sits LIFT.. above the exact terrain triangle (no sinking, no floating);
 ## - scene: relay_ridge builds "Roads" with merged chunks only (pieces freed), every road surface non-casting, one
-##   surface per material per 32 m cell, two LOD ranges; Cinder Basin gets no roads; the build is deterministic;
+##   surface per material per 32 m cell, two LOD ranges; the build is deterministic; Relay is never Cinder-skinned (the
+##   Cinder Basin roads have their own test, test_cinder_roads);
 ## - validators: fields present, `ok` flags, stable between runs.
 ## - dirt PR: Artie's 14 r1_roadside pieces import (LOD0 + LOD1, vertex-colour CT_* materials, one StaticBody3D
 ##   collider each but the skirt, snaps where the README puts them); the D2 / D1 roads reach the medium / small POI
@@ -54,7 +55,7 @@ func run():
 	var paved: Array = roads.filter(func(r): return r.class == "paved")
 	var dirt: Array = roads.filter(func(r): return r.class == "dirt")
 	ok(paved.size() == 2 and dirt.size() == 3 and roads[0].id == "spine", "2 paved + 3 dirt roads, spine first")
-	ok(Wild.spec_for("Cinder Basin", cfg).is_empty(), "no roads on Cinder Basin yet")
+	ok(Wild.map_of(roads) == "Relay Ridge" and not roads.any(func(r): return r.has("map")), "Relay roads carry no map tag (Cinder's do: test_cinder_roads)")
 	var spine: Dictionary = roads[0]; var link: Dictionary = roads[1]
 	ok(spine.id == "spine" and (spine.points[0] as Vector2).is_equal_approx(cfg.EXTRACTS[0]) and (spine.points[-1] as Vector2).is_equal_approx(cfg.EXTRACTS[1]), "spine runs extraction 0 -> extraction 1")
 	ok((link.points[0] as Vector2).is_equal_approx(cfg.SPAWN) and Wild.junctions_for("Relay Ridge", roads).any(func(j): return (j as Vector2).is_equal_approx(link.points[-1])), "spawn link joins spawn to a spine junction")
@@ -253,8 +254,8 @@ func run():
 	var cin = load("res://raid/scripts/cinder_generator.gd").new()
 	var lay_c := Wild.validate_layout(cin)
 	ok(lay_c.uturns.is_empty() and lay_c.routes.size() == 7, "layout: Cinder has 7 routes and no U-turns")
-	ok(not gen.road_clear.is_empty() and cin.road_clear.is_empty(), "prop clearance grid on Relay only")
-	ok(not gen.road_grade.is_empty() and cin.road_grade.is_empty(), "road grading on Relay only")
+	ok(not gen.road_clear.is_empty() and not cin.road_clear.is_empty(), "prop clearance grid on Relay and Cinder (cinder roads PR)")
+	ok(not gen.road_grade.is_empty() and not cin.road_grade.is_empty(), "road grading on Relay and Cinder (cinder roads PR)")
 	ok(JSON.stringify(lay) == JSON.stringify(Wild.validate_layout(Gen.new())), "layout report deterministic")
 	facts["layout"] = {"relay_uturns": lay.uturns.size(), "relay_min_fit_radius_m": lay.min_fit_radius_m, "relay_corners_ge_45": lay.corners_ge_45, "relay_trail_max_corridor_grade": lay.max_corridor_grade, "relay_trail_pct_corridor_over_12": lay.pct_corridor_over_12, "cinder_max_corridor_grade": lay_c.max_corridor_grade}
 	# ---- grading: roads <= 12%, corridor follows the profile, pads untouched, shoulders blend back, no cliffs
@@ -344,15 +345,13 @@ func run():
 		ok(rep.dirt.pieces == Wild.dirt_layout(gen, roads).placements.size() and rep.dirt.tris_lod0 > 0, "scene: every dirt placement built (%d)" % rep.dirt.pieces)
 		ok(surf == rep.surfaces_after and surf < rep.surfaces_before / 3, "merged: %d LOD0 surfaces (from %d)" % [surf, rep.surfaces_before])
 		ok(ranges.size() == 2, "two LOD visibility ranges")
+		ok(rep.get("skinned_surfaces", -1) == 0, "Relay Ridge roads are not Cinder-skinned")
+		var ash := 0
+		for p in Wild.dirt_layout(gen, roads).placements: if String(p.id).begins_with("r1_ash_drift"): ash += 1
+		ok(ash == 0, "no Cinder ash cards on Relay Ridge")
 		ok(rn.find_children("*", "CollisionShape3D", true, false).is_empty(), "visual only: no road colliders in PR1")
 		facts["scene"] = {"chunks": rep.chunks, "surfaces_before": rep.surfaces_before, "surfaces_after": rep.surfaces_after, "pieces": rep.pieces, "tris_lod0": rep.tris_lod0, "ribbon_tris_lod0": rep.ribbon_tris_lod0, "dirt": rep.dirt, "casting_chunks": casting}
 	scene.queue_free()
-	await process_frame
-	var cinder = load("res://raid/cinder_basin.tscn").instantiate(); root.add_child(cinder)
-	deadline = Time.get_ticks_msec() + 90000
-	while not cinder.is_raid_ready() and Time.get_ticks_msec() < deadline: await process_frame
-	ok(cinder.get_node_or_null("Roads") == null, "Cinder Basin builds no Roads node")
-	cinder.queue_free()
 	await process_frame
 	print("ROAD_WILD_TESTS ", JSON.stringify({"checks": checks, "failures": failures, "facts": facts}))
 	for f in failures: print("FAIL ", f)

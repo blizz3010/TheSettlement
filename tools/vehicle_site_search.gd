@@ -3,7 +3,7 @@ extends SceneTree
 ## candidates RoadVehicles.check_site accepts (grounding, slope, edge gap, props, pads) by how flat the ground under the body is.
 ## godot --headless --path . --script res://tools/vehicle_site_search.gd
 ## VS_YAWS="-20,0,20,160,180,200" limits the yaw offsets (deg from the road heading) tried.
-## Windows: VS_WINDOWS="road:kind:s0:s1" (colon separated, comma between windows).
+## Windows: VS_WINDOWS="road:kind:s0:s1" (colon separated, comma between windows). VS_MAP=cinder searches Cinder Basin.
 const Wild = preload("res://raid/scripts/road_wild.gd")
 const Props = preload("res://raid/scripts/road_props.gd")
 const Sites = preload("res://raid/scripts/road_vehicle_sites.gd")
@@ -14,8 +14,9 @@ func _init() -> void:
 	call_deferred("run")
 
 func run() -> void:
-	var g = Gen.new()
-	var roads := Wild.spec_for("Relay Ridge", g.config)
+	var cinder := OS.get_environment("VS_MAP") == "cinder"   # VS_MAP=cinder: the Cinder Basin roads (CINDER_WRECKS)
+	var g = load("res://raid/scripts/cinder_generator.gd").new() if cinder else Gen.new()
+	var roads := Wild.spec_for(g.map_name(), g.config)
 	var lines := {}
 	for r in roads: lines[r.id] = Wild._line(r)
 	var lay := Props.layout(g, roads)
