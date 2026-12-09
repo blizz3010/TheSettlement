@@ -21534,7 +21534,7 @@
     "res://scripts/inn_terrace_access.gd": "b609348b91193a37d965991e409b7e8f7896765fa82d072eaa71eb238d2a5645",
     "res://scripts/intentional_planting_pockets.gd": "365733a053d481911f932723f03066127cc881d150778c4ffab7932de49eb178",
     "res://scripts/inventory_character_head.gd": "f493ac9c916d747685e9bac01964296567a45f3ddd810d7d124f83f75c160fa5",
-    "res://scripts/inventory_panel.gd": "4c0d56fe80079f96a47e204815d1dc8297c3309b0a683eed530a2ef8e0c4e02d",
+    "res://scripts/inventory_panel.gd": "5181612c79e306af44f03f03c2fa77688a34bc029d8eee81cad6da93406e8bea",
     "res://scripts/inventory_state.gd": "434075950bf9454169e841826b0dbb3e8bb78cf81675491d99181781e9d1d400",
     "res://scripts/item_drag_preview.gd": "970391cc479b4cea460e14ab7f261d648cfd96f0e51093b967eadd26944a9c8e",
     "res://scripts/landscape_four_gardens.gd": "b4e47221a20556a76c2b09bc1e8ddbf54fae124452a5d0bd3ea2caccc8ab3dd9",
