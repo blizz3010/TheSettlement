@@ -74,6 +74,7 @@ TESTS = [
     ("test_road_wild", "ROAD_WILD_TESTS "),
     ("test_road_props", "ROAD_PROPS_TESTS "),
     ("test_road_vehicles", "ROAD_VEHICLES_TESTS "),
+    ("test_cinder_roads", "CINDER_ROADS_TESTS "),
     # Rendered: real Play flow + mouse capture (xvfb-run, opengl3). Skipped with SKIP_RENDERED=1.
     ("test_ship_boarding_route", "SHIP_BOARDING_ROUTE_TESTS ", "rendered"),
     ("test_jump_tuning", "JUMP_TUNING_TESTS "),

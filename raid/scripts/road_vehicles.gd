@@ -14,6 +14,11 @@ const PATHS := {"settlement_pickup": DIR + "settlement_pickup.gltf", "settlement
 	"settlement_wreck_stripped": DIR + "wrecks/settlement_wreck_stripped.gltf",
 	"settlement_wreck_burnt": DIR + "wrecks/settlement_wreck_burnt.gltf",
 	"settlement_wreck_rolled": DIR + "wrecks/settlement_wreck_rolled.gltf"}
+## Cinder Basin copies (cinder roads PR): node names are the Relay model's (Sites.model_of). The three wrecks are Artie's
+## single-sided v3 variants (settlement_wrecks_singlesided/cinder: inside faces are real inward copies, every material
+## CULL_BACK), so the two-sided mask / split is skipped for them; the shadow proxy and LOD ranges still apply.
+const CINDER_PATHS := {"wreck_stripped_cinder": DIR + "cinder/wreck_stripped_cinder.gltf", "wreck_burnt_cinder": DIR + "cinder/wreck_burnt_cinder.gltf",
+	"wreck_rolled_cinder": DIR + "cinder/wreck_rolled_cinder.gltf", "buggy_parked_cinder": DIR + "cinder/buggy_parked_cinder.gltf"}
 const LOD_RANGES := [25.0, 60.0]
 const FAR_HIDE := 160.0
 const TWO_SIDED_JSON := "res://assets/settlement_vehicles/wrecks/wreck_two_sided.json"
@@ -38,6 +43,9 @@ static var shadow_proxy := true   # LOD0 casts no shadow; its LOD1 mesh casts it
 static var _cache := {}
 static var _split_cache := {}
 
+static func path_of(kind: String) -> String:
+	return String(CINDER_PATHS.get(kind, PATHS.get(kind, "")))
+
 # ------------------------------------------------------------------ geometry
 static func rot(p: Vector2, yaw: float) -> Vector2:
 	return Vector2(p.x * cos(yaw) + p.y * sin(yaw), -p.x * sin(yaw) + p.y * cos(yaw))   # Basis(UP, yaw) * (x, 0, z)
@@ -52,7 +60,7 @@ static func hull_of(kind: String) -> PackedVector2Array:
 	var key := "hull:" + kind
 	if _cache.has(key): return _cache[key]
 	var pts := PackedVector2Array()
-	var ps := load(PATHS[kind]) as PackedScene
+	var ps := load(path_of(kind)) as PackedScene
 	var inst := ps.instantiate()
 	for mi in inst.find_children("*_LOD0", "MeshInstance3D", true, false):
 		var xf: Transform3D = (mi as Node3D).transform
@@ -103,7 +111,7 @@ static func probes(gen, site: Dictionary) -> Array:
 	var pts := []
 	var offs := []
 	if site.role == "parked":
-		for w in WHEELS[site.kind]: offs.append(w)
+		for w in WHEELS[Sites.model_of(site.kind)]: offs.append(w)
 	else:
 		for ix in [-1.0, 0.0, 1.0]:
 			for iz in [-1.0, -0.5, 0.0, 0.5, 1.0]: offs.append(Vector2(ix * WRECK_BODY.x, iz * WRECK_BODY.y))
@@ -184,6 +192,7 @@ static func two_sided_spec() -> Dictionary:
 	_cache["two_sided"] = out
 	return out
 
+
 ## Artie's SW_Atlas is double-sided on purpose (open cabs, thin sheets) and double-sided fill is what the close wrecks cost.
 ## Splits the SW_Atlas surface of a wreck LOD mesh in two: the exposed-back triangles keep the double-sided material, the rest
 ## move to a copy of it with back-face culling. Same vertices, same atlas, same triangles; returns the culled triangle count.
@@ -239,12 +248,11 @@ static func build(world: Node3D, gen, map_name: String) -> Dictionary:
 	var root := Node3D.new(); root.name = "ParkedVehicles"; world.add_child(root)
 	var tris := {0: 0, 1: 0, 2: 0}
 	var culled := {}
-	var two_spec := two_sided_spec() if wreck_cull else {}
 	var kinds := {}
 	var chunks := 0
 	for site in Sites.sites(roads):
-		var ps := load(PATHS[site.kind]) as PackedScene
-		if ps == null: push_warning("road_vehicles: missing %s" % PATHS[site.kind]); continue
+		var ps := load(path_of(site.kind)) as PackedScene
+		if ps == null: push_warning("road_vehicles: missing %s" % path_of(site.kind)); continue
 		var inst := ps.instantiate() as Node3D
 		inst.name = site.name
 		root.add_child(inst)
@@ -260,17 +268,19 @@ static func build(world: Node3D, gen, map_name: String) -> Dictionary:
 			if shadow_proxy: chunks += _shadow_proxy_chunks(root, m.chunks)
 			for lv in m.tris: tris[lv] = tris.get(lv, 0) + int(m.tris[lv])
 		else:
+			var model := Sites.model_of(site.kind)
 			_set_lod_ranges(inst)
-			if shadow_proxy: _shadow_proxy_node(inst, site.kind)
-			if wreck_cull:
+			if shadow_proxy: _shadow_proxy_node(inst, model)
+			if wreck_cull and not Sites.MODEL.has(site.kind):   # Cinder wrecks are Artie's single-sided copies (every material CULL_BACK): no mask
+				var two_spec := two_sided_spec()
 				for lv in 2:
-					var wl := inst.find_child("%s_LOD%d" % [site.kind, lv], true, false) as MeshInstance3D
+					var wl := inst.find_child("%s_LOD%d" % [model, lv], true, false) as MeshInstance3D
 					if wl != null: culled[lv] = culled.get(lv, 0) + split_two_sided(wl, two_spec.get(String(wl.name), {}))
-				var px := inst.find_child("%s_shadow" % site.kind, true, false) as MeshInstance3D
-				var l1s := inst.find_child("%s_LOD1" % site.kind, true, false) as MeshInstance3D
+				var px := inst.find_child("%s_shadow" % model, true, false) as MeshInstance3D
+				var l1s := inst.find_child("%s_LOD1" % model, true, false) as MeshInstance3D
 				if px != null and l1s != null: px.mesh = l1s.mesh   # the proxy shares the (split) LOD1 mesh
 			for lv in 3:
-				var mi := inst.find_child("%s_LOD%d" % [site.kind, lv], true, false) as MeshInstance3D
+				var mi := inst.find_child("%s_LOD%d" % [model, lv], true, false) as MeshInstance3D
 				if mi == null: continue
 				for si in mi.mesh.get_surface_count(): tris[lv] = tris.get(lv, 0) + mi.mesh.surface_get_array_index_len(si) / 3
 	return {"vehicles": root.get_child_count(), "kinds": kinds, "chunks": chunks, "tris_lod0": tris[0], "tris_lod1": tris[1], "tris_lod2": tris[2], "wreck_culled_lod0": culled.get(0, 0), "wreck_culled_lod1": culled.get(1, 0)}

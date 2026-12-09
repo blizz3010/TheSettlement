@@ -62,7 +62,7 @@ func run():
 	gc.shape = gs; gb.add_child(gc); gb.position = Vector3(0, -5.0, gs.size.z * 0.5 - 1500.0); root.add_child(gb)
 	for i in 4: await physics_frame
 	var space := (root.get_world_3d() as World3D).direct_space_state
-	var res := {"version": 1, "params": {"viewers": viewers.size(), "min_escape": min_esc, "eps_m": EPS, "far_m": FAR, "min_cos": MIN_COS}, "meshes": {}}
+	var res := {"version": 1, "params": {"viewers": viewers.size(), "min_escape": min_esc, "eps_m": EPS, "min_cos": MIN_COS}, "meshes": {}}
 	for ji in jobs.size():
 		var j: Array = jobs[ji]
 		var arr: Array = j[3]

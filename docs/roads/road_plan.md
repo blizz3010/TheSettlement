@@ -355,6 +355,23 @@ Paired per round the close-up cuts are burnt -7 to -12 points, rolled -3 to -8, 
 
 **Parity** (`raid/screenshots/road_r1/`): `r1_wreck_cost_closeups_before_after.jpg` and `r1_wreck_cost_site_before_after.jpg`: the three close-ups and three site views are identical (0.00-0.05% of pixels differ by > 16). `r1_wreck_cost_elevated_before_after.jpg`: extra views from 4.5 m out, eye 2.6 m, looking down: small patches differ (up to 0.65% of pixels). There the double-sided "before" shows dark grey overlays on the bed floor / panels that the hybrid removes (the plank lines continue under them), i.e. back faces drawn dark over the front; the rolled close-up underbody loses a few small light shards.
 
+#### 2.2.8 Cinder Basin roads (branch `feat/cinder-roads`, from main `f1c2909`)
+Same road classes, pieces, grading (`grade_plan`, 9% design / 12% limit) and validators (grade <= 12% over 4 m, fillets >= 12 m,
+no U-turns / clamped fillets, POI footprints >= 2 m) as Relay Ridge, on Cinder's trails (`road_wild._cinder_spec`, roads tagged `map`):
+- **spine** (paved 6.44 m, 227 m): extraction 1 (122, -115) -> (118, -60) -> west along the z = -60 trail past the Echo Cistern
+  forecourt -> Obsidian Archive forecourt (-69, -56). The trail on to extraction 0 crosses the Glasskiln pad (r 45, not regraded), so the spine stops there.
+- **d2_sump** (D2 6 m, 97 m): paved-to-dirt T at (62, -60), north on the (62, -46..14) trail, east to a 24 m turnaround at (84, 24) by the sump forecourt.
+- **d1_caravan** (D1 3 m, 117 m): 12 m out of the spawn core along spawn -> Siltway Caravan -> Helion forecourt, 3 m north of the trail
+  points (82, 111) / (-5, 96) (on the trail line the amp-12 fixture hit 12.8% at the caravan pad edge), passing bay at s 14.
+- Validators on the shipped seed and the Cinder matrix fixtures 0 (amp 0), 1, 611205, 2147483647 and 2 (amp 12 sparse): all pass, worst 9.8%.
+- Artie's Cinder kit: `cinder_skin.gd` (enabled_concrete = false) on the merged Roads and Roadside chunks, Cinder only; ash drift cards
+  (edge a/b every 10 m on both asphalt edges, rut card on every 3rd D2 run piece, CT_AshDrift no shadows). Props (rails, signs, POI pointers at
+  Cinder forecourts within 12 m of a road, verge dressing) from the generic road_props layout.
+- Vehicles: Artie's single-sided Cinder wrecks (settlement_wrecks_singlesided/cinder, CULL_BACK, no two-sided mask) and the v1 parked buggy
+  (8 cm sink compensated on the bay) with the cost pass LOD 0-25-60-160 m and LOD1 shadow proxy; sites from `tools/vehicle_site_search.gd` (VS_MAP=cinder)
+  validated by RoadVehicles.validate (grounding, slope, edge gap, props, trail corridors, pads, foliage).
+- Cost and sheets: `raid/tests/cinder_roads_bench.gd`; `raid/screenshots/road_r1/r1_cinder_{roads,wrecks}_before_after.jpg`. Test: `test_cinder_roads`.
+
 ### 2.3 Raid city street grid
 
 Facts used: 128 m city block, 8 m road module, 22 m arterial, 10.5 m residential, 3 bridges, Neon Market core about 0.6 × 0.4 km, Phase 1 slice about 1.6 × 0.6 km ([2](../raid_city/02_world_layout.md), Artie `city_asset_plan.md`).

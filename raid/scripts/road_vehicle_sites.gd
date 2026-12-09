@@ -24,7 +24,20 @@ const BUGGY_Z := 6.0
 
 ## Conservative planar radius (m) of each model's LOD0 footprint (debris included), asserted by test_road_vehicles.
 const RADIUS := {"settlement_pickup": 3.1, "settlement_buggy": 2.0, "settlement_wreck_stripped": 4.7,
-	"settlement_wreck_burnt": 3.7, "settlement_wreck_rolled": 4.6}
+	"settlement_wreck_burnt": 3.7, "settlement_wreck_rolled": 4.6,
+	"wreck_stripped_cinder": 4.7, "wreck_burnt_cinder": 3.7, "wreck_rolled_cinder": 4.6, "buggy_parked_cinder": 2.0}
+## Cinder Basin (cinder roads PR): Artie's weathered copies (assets/settlement_vehicles/cinder): the single-sided v3 wrecks
+## and the v1 parked buggy. Node names as the Relay models (MODEL), every node sunk 8 cm in the file. The parked buggy gets the 8 cm back (CINDER_BUGGY_RAISE) so its
+## tyres stand on the bay surface like Relay's; the wrecks keep the sink (they rest in the salt).
+const MODEL := {"wreck_stripped_cinder": "settlement_wreck_stripped", "wreck_burnt_cinder": "settlement_wreck_burnt",
+	"wreck_rolled_cinder": "settlement_wreck_rolled", "buggy_parked_cinder": "settlement_buggy"}
+const CINDER_BUGGY_RAISE := 0.08
+## Cinder wrecks: same table format as WRECKS (stations found with tools/vehicle_site_search.gd on the Cinder roads).
+const CINDER_WRECKS := [
+	{"name": "wreck_stripped_c_spine", "kind": "wreck_stripped_cinder", "road": "spine", "s": 94.0, "side": -1.0, "off": 9.0, "yaw_deg": 15.0},    # south verge of the spine, across from the T
+	{"name": "wreck_burnt_c_d2", "kind": "wreck_burnt_cinder", "road": "d2_sump", "s": 26.0, "side": -1.0, "off": 8.0, "yaw_deg": 200.0},       # D2 arm, just out of the turnaround
+	{"name": "wreck_rolled_c_d1", "kind": "wreck_rolled_cinder", "road": "d1_caravan", "s": 66.0, "side": -1.0, "off": 8.0, "yaw_deg": 180.0},  # D1, west of the caravan forecourt
+]
 const FOLIAGE_MARGIN := 1.0         # m around the radius that keeps trees, rocks and dressing off
 
 ## {name, kind, road, s, side, off, yaw_deg}: the wrecks; `off` is the lateral offset of the body origin from the centreline (m).
@@ -35,7 +48,11 @@ const WRECKS := [
 ]
 
 static func is_wreck(kind: String) -> bool:
-	return kind.begins_with("settlement_wreck")
+	return model_of(kind).begins_with("settlement_wreck")
+
+## Node-name prefix of a kind's model (`<model>_LOD0`, `<model>_col`, the wheel table): the Cinder copies keep the Relay names.
+static func model_of(kind: String) -> String:
+	return String(MODEL.get(kind, kind))
 
 static func _heading_yaw(h: Vector2) -> float:
 	return atan2(h.x, h.y)   # Godot rotation.y that turns local +Z (the vehicle's front) onto h
@@ -45,9 +62,17 @@ static func sites(roads: Array, lines: Dictionary = {}) -> Array:
 	var out := []
 	var by := {}
 	for r in roads: by[r.id] = r
-	if not enabled or not by.has("d2_east") or not by.has("d1_weather"): return out
+	if not enabled: return out
+	var cinder := Wild.map_of(roads) == Wild.CINDER
+	if cinder:
+		if not by.has("d2_sump") or not by.has("d1_caravan"): return out
+	elif not by.has("d2_east") or not by.has("d1_weather"): return out
 	if lines.is_empty():
 		for r in roads: lines[r.id] = Wild._line(r)
+	if cinder:
+		out.append(_bay_buggy(by["d1_caravan"], lines, "parked_buggy_c_d1_bay", "buggy_parked_cinder", CINDER_BUGGY_RAISE))
+		_add_wrecks(out, CINDER_WRECKS, lines)
+		return out
 	# pickup: turnaround pad of d2_east
 	var d2: Dictionary = by["d2_east"]
 	var a := deg_to_rad(PICKUP_ANGLE_DEG)
@@ -55,15 +80,20 @@ static func sites(roads: Array, lines: Dictionary = {}) -> Array:
 	var radial := Vector2(cos(a), sin(a))
 	out.append({"name": "parked_pickup_d2_turnaround", "kind": "settlement_pickup", "role": "parked", "road": "d2_east",
 		"pos": c + radial * PICKUP_RADIUS, "yaw": _heading_yaw(Vector2(-radial.y, radial.x)), "lift": Wild.DIRT_LIFT - 0.05})
-	# buggy: D1 passing bay (piece local x 1.5..4.7 is the pull-out, z 1.6..10.2 its flat part)
-	var d1: Dictionary = by["d1_weather"]
+	out.append(_bay_buggy(by["d1_weather"], lines, "parked_buggy_d1_bay", "settlement_buggy", 0.0))
+	_add_wrecks(out, WRECKS, lines)
+	return out
+
+## The buggy in a D1 passing bay (piece local x 1.5..4.7 is the pull-out, z 1.6..10.2 its flat part), nose along +s.
+static func _bay_buggy(d1: Dictionary, lines: Dictionary, name: String, kind: String, raise: float) -> Dictionary:
 	var bp := Wild._pl_run("r1_passing_bay_d1_12m", d1.id, float(d1.bay.s), 1.0)
 	bp.mirror = float(d1.bay.side) < 0.0
 	var fr: Array = Wild._frame(bp, lines, BUGGY_X, BUGGY_Z)
-	out.append({"name": "parked_buggy_d1_bay", "kind": "settlement_buggy", "role": "parked", "road": "d1_weather",
-		"pos": fr[0], "yaw": _heading_yaw(fr[2]), "lift": Wild.DIRT_LIFT - 0.05})
-	# wrecks: station / lateral offset / yaw relative to the road heading
-	for w in WRECKS:
+	return {"name": name, "kind": kind, "role": "parked", "road": d1.id, "pos": fr[0], "yaw": _heading_yaw(fr[2]), "lift": Wild.DIRT_LIFT - 0.05 + raise}
+
+## Wrecks: station / lateral offset / yaw relative to the road heading.
+static func _add_wrecks(out: Array, table: Array, lines: Dictionary) -> void:
+	for w in table:
 		var ln: Dictionary = lines[w.road]
 		var P: PackedVector2Array = ln.P; var T: PackedVector2Array = ln.T
 		var i0 := clampi(floori(float(w.s)), 0, P.size() - 2)
@@ -73,7 +103,6 @@ static func sites(roads: Array, lines: Dictionary = {}) -> Array:
 		var pos := p + t.orthogonal() * (float(w.side) * float(w.off))
 		out.append({"name": w.name, "kind": w.kind, "role": "wreck", "road": w.road, "pos": pos,
 			"yaw": _heading_yaw(t) + deg_to_rad(float(w.yaw_deg)), "lift": 0.0, "s": float(w.s), "side": float(w.side)})
-	return out
 
 ## True when xz point `p` is within the reserved disc (radius + margin + `extra`) of a site.
 static func near(site_list: Array, p: Vector2, extra: float = 0.0) -> bool:

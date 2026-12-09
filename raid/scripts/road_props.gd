@@ -59,6 +59,7 @@ const ON_ROAD := ["r1_cattle_grid", "r1_cattle_grid_6m4", "r1_ford_slab_4m"]   #
 const DRESSING := ["r1_edge_crumble_a_2m", "r1_edge_crumble_b_2m", "r1_edge_crumble_c_2m", "r1_edge_crumble_d_2m",
 	"r1_gravel_scatter_strip_4m", "r1_gravel_scatter_a_2m", "r1_gravel_scatter_b_2m", "r1_grass_edge_4m",
 	"r1_grass_tuft_dry", "r1_grass_tuft_green", "r1_grass_tuft_tall"]
+const CINDER_POI_REACH := 12.0   # m: Cinder POI forecourts this near a road get a pointer post
 const POIS := {"camp": Vector2(-90, 82), "substation": Vector2(-83, 0), "relay": Vector2(0, -8),
 	"bunker": Vector2(84, -79), "yard": Vector2(76, 54), "weather": Vector2(-66, -86)}
 
@@ -267,10 +268,11 @@ static func _signs(ctx: Dictionary, pls: Array) -> void:
 	var spine: Dictionary = roads[0]
 	var sp: Dictionary = ctx.lines[spine.id]
 	# spawn junction (-90, 100): junction warning 30 m before it for traffic on the spine from both ends and on the link
-	var js := Wild._s_of(sp.pts, Vector2(-90, 100))
-	_sign(ctx, pls, "r1_sign_warn_junction", spine, js - 30.0, 1.0, -1.0, "sign")
-	_sign(ctx, pls, "r1_sign_warn_junction", spine, js + 30.0, -1.0, 1.0, "sign")
+	# (Relay Ridge only: Cinder Basin has no spawn link)
 	if ctx.by_id.has("spawn_link"):
+		var js := Wild._s_of(sp.pts, Vector2(-90, 100))
+		_sign(ctx, pls, "r1_sign_warn_junction", spine, js - 30.0, 1.0, -1.0, "sign")
+		_sign(ctx, pls, "r1_sign_warn_junction", spine, js + 30.0, -1.0, 1.0, "sign")
 		var lk: Dictionary = ctx.by_id.spawn_link
 		var ll: float = (ctx.lines.spawn_link.P as PackedVector2Array).size() - 1
 		_sign(ctx, pls, "r1_sign_warn_junction", lk, ll - 22.0, 1.0, -1.0, "sign")
@@ -307,8 +309,9 @@ static func _signs(ctx: Dictionary, pls: Array) -> void:
 			else:
 				s += 2.0
 	# POI pointer posts: where each POI is nearest a road, on the POI's side, the boards facing along the road
-	for poi in POIS:
-		var pp: Vector2 = POIS[poi]
+	var targets := poi_targets(ctx.gen, roads)
+	for poi in targets:
+		var pp: Vector2 = targets[poi]
 		var best_r: Dictionary = {}; var best_s := 0.0; var bd := INF
 		for r in roads:
 			var ss := Wild._s_of(ctx.lines[r.id].pts, pp)
@@ -319,6 +322,21 @@ static func _signs(ctx: Dictionary, pls: Array) -> void:
 		var side := 1.0 if (pp - (a[0] as Vector2)).dot(nn) > 0.0 else -1.0
 		_sign(ctx, pls, "r1_sign_timber_post", best_r, best_s, side, -1.0, "sign_poi")
 		pls[-1].poi = poi
+
+## POI approach points that get a pointer post. Relay Ridge: POIS. Cinder Basin: the forecourt of every POI whose forecourt is
+## within CINDER_POI_REACH of a road centreline (the post goes where that POI is nearest a road).
+static func poi_targets(gen, roads: Array) -> Dictionary:
+	if Wild.map_of(roads) != Wild.CINDER: return POIS
+	var out := {}
+	for poi in gen.pois:
+		if not poi.has("forecourt"): continue
+		var fc: Vector2 = poi.forecourt
+		var d := INF
+		for r in roads:
+			var pts: Array = Wild.centreline(r).points
+			for i in pts.size() - 1: d = minf(d, fc.distance_to(Geometry2D.get_closest_point_to_segment(fc, pts[i], pts[i + 1])))
+		if d <= CINDER_POI_REACH: out[poi.id] = fc
+	return out
 
 static func _delineators(ctx: Dictionary, pls: Array) -> void:
 	for r in ctx.roads:
@@ -345,7 +363,7 @@ static func _verge(ctx: Dictionary, pls: Array) -> void:
 	var shoulders := []
 	for pl in Wild.dirt_layout(ctx.gen, roads).placements:
 		if pl.id == "r1_gravel_shoulder_4m": shoulders.append([pl.road, float(pl.s0), float(pl.s0) + 4.0])
-	var juncs := Wild.junctions_for("Relay Ridge", roads)
+	var juncs := Wild.junctions_for(Wild.map_of(roads), roads)
 	for r in roads:
 		var ln: Dictionary = ctx.lines[r.id]
 		var n: int = ln.P.size()
@@ -467,8 +485,9 @@ static func build(world: Node3D, gen, map_name: String) -> Dictionary:
 		md.chunks += m.chunks; md.surfaces_after += m.surfaces_after
 	_no_shadow_receive(md.chunks)
 	src.queue_free()
+	var skinned := Wild.skin(root, map_name)   # Cinder Basin: verge crumble / gravel / grass and the dirt-road props' CT_* textures
 	return {"props": structure.size() + dressing.size(), "structure": structure.size(), "dressing": dressing.size(),
-		"counts": counts, "roles": roles, "chunks": ms.chunks.size() + md.chunks.size(),
+		"counts": counts, "roles": roles, "chunks": ms.chunks.size() + md.chunks.size(), "skinned_surfaces": skinned,
 		"surfaces_lod0": ms.surfaces_after + md.surfaces_after, "tris_lod0": t0, "tris_lod1": t1}
 
 # ------------------------------------------------------------------ validators

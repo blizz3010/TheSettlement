@@ -62,6 +62,21 @@ const Y_ANGLE := 32.0
 const TURN_R := 12.0
 const PAVED_END := 12              # spine metres at the E0 end that are dirt (8 m transition + 4 m fade)
 static var dirt_enabled := true
+# Cinder Basin (cinder roads PR; defaults noted in the PR)
+const CINDER := "Cinder Basin"
+const CINDER_SPINE := [Vector2.ZERO, Vector2(118, -60), Vector2(31, -60), Vector2(-69, -56)]   # [0] = extraction 1
+const CINDER_T := Vector2(62, -60)        # the D2 arm's T on the spine
+const CINDER_D2_BEND := Vector2(62, 14)
+const CINDER_TURN := Vector2(84, 24)      # D2 turnaround pad centre
+const CINDER_D1 := [Vector2(82, 111), Vector2(-5, 96)]   # after the start 12 m out of the spawn core
+const CINDER_D1_SPAWN_GAP := 12.0
+const CINDER_BAY_S := 14.0
+const CINDER_BAY_SIDE := 1.0
+const ASH_EDGE_STEP := 10.0               # Cinder ash edge cards: one 2 m card every 10 m along each paved edge (a / b alternating)
+const ASH_RUT_STEP := 3                   # Cinder ash rut cards: on every 3rd D2 run piece, one rut (cycling the four)
+const ASH_RUTS := [-2.4, 0.6, 2.4, -0.6]  # D2 rut centrelines (m from the road centreline)
+const CINDER_SKIN := "res://assets/city_road_kit/cinder_skin.gd"
+const ASH_LIFT := 0.06                    # edge cards: the asphalt LIFT (the card's own +0.006 puts it over the ribbon)
 # Grading (road plan R1 grading PR): cut / fill along the road corridor so vehicles see <= 12% (plan §1.2 dirt limit).
 const GRADE_LIMIT := 0.12          # validator limit (asserted by test_road_wild)
 const GRADE_TARGET := 0.09         # design profile slope; leaves room for fillet insides and the 2 m terrain triangles
@@ -76,6 +91,7 @@ const SOFTMIN_M := 1.5             # neighbouring profile segments blend over th
 
 ## Road specs for a map ([] = no roads yet). Points are Vector2 (x, z) map coordinates.
 static func spec_for(map_name: String, config) -> Array:
+	if map_name == CINDER: return _cinder_spec(config)
 	if map_name != "Relay Ridge": return []
 	var e0: Vector2 = config.EXTRACTS[0]; var e1: Vector2 = config.EXTRACTS[1]; var sp: Vector2 = config.SPAWN
 	var j := Vector2(-90, 100)
@@ -107,6 +123,34 @@ static func spec_for(map_name: String, config) -> Array:
 		"start": {"kind": "fade"}, "end": {"kind": "fade"}, "bay": {"s": 16.0, "side": 1.0}})
 	return out
 
+## Cinder Basin (cinder roads PR): the same road classes, pieces, grading and validators as Relay Ridge, on Cinder's trails.
+## - spine (paved): extraction 1 (122, -115) north to the basin road at (118, -60), then west along the z = -60 trail past
+##   the Echo Cistern forecourt (31, -60) to the Obsidian Archive forecourt (-69, -56). (The trail on to extraction 0 crosses
+##   the Glasskiln campus pad, r 45, which grading leaves as built, so the spine stops at the Archive.)
+## - d2_sump (D2): paved-to-dirt T on the spine at (62, -60), north up the (62, -40) .. (62, 14) trail, then east to a 24 m pad
+##   turnaround at (84, 24) beside the Wreckwater Sump forecourt (89, 14) (disc 26 m clear of the sump pad).
+## - d1_caravan (D1): 12 m out of the spawn core along the spawn -> Siltway Caravan -> Helion trail, past the caravan forecourt
+##   (82, 108) to the Helion forecourt (-5, 94), with a passing bay (the parked buggy's) on the first leg.
+## Road ids carry the map in `map` so the sites / props tables can tell the maps apart.
+static func _cinder_spec(config) -> Array:
+	var e1: Vector2 = config.EXTRACTS[1]; var sp: Vector2 = config.SPAWN
+	var spine := {"id": "spine", "map": CINDER, "class": "paved", "width": PAVED_WIDTH, "fillet": PAVED_FILLET, "lift": LIFT, "trim": [6.0, 4.0],
+		"points": CINDER_SPINE.duplicate()}
+	spine.points[0] = e1
+	var out := [spine]
+	if not dirt_enabled: return out
+	var t := _attach(spine, CINDER_T)
+	var tn: Vector2 = t.n if (t.n as Vector2).y > 0.0 else -(t.n as Vector2)
+	out.append({"id": "d2_sump", "map": CINDER, "class": "dirt", "kind": "d2", "width": D2_WIDTH, "fillet": DIRT_FILLET, "lift": DIRT_LIFT,
+		"trim": [0.0, 0.0], "clear_half": 4.0,
+		"points": [CINDER_TURN, CINDER_D2_BEND, (t.p as Vector2) + tn * 14.0, t.p],
+		"start": {"kind": "turnaround", "at": CINDER_TURN}, "end": {"kind": "t", "at": t.p, "side": tn}, "disc": {"at": CINDER_TURN, "r": TURN_R}})
+	var d1_start: Vector2 = sp + (CINDER_D1[0] - sp).normalized() * CINDER_D1_SPAWN_GAP
+	out.append({"id": "d1_caravan", "map": CINDER, "class": "dirt", "kind": "d1", "width": D1_WIDTH, "fillet": DIRT_FILLET, "lift": DIRT_LIFT,
+		"trim": [0.0, 0.0], "clear_half": 2.0, "points": [d1_start] + CINDER_D1,
+		"start": {"kind": "fade"}, "end": {"kind": "fade"}, "bay": {"s": CINDER_BAY_S, "side": CINDER_BAY_SIDE}})
+	return out
+
 ## Unit direction of a Y junction arm: heading h is the Y's local +Z (stem -> fork); side +1 = snap_ne (local +X).
 static func y_branch(h: Vector2, side: float) -> Vector2:
 	var a := deg_to_rad(Y_ANGLE)
@@ -123,6 +167,9 @@ static func _attach(road: Dictionary, near: Vector2) -> Dictionary:
 
 ## Spine junctions that keep the ribbon marks clear (spawn link; the dirt T at (-120, 18), exact point from the spec).
 static func junctions_for(map_name: String, roads: Array = []) -> Array:
+	if map_name == CINDER:
+		if roads.is_empty(): roads = spec_for(CINDER, preload("res://raid/scripts/cinder_config.gd").new())
+		return roads.filter(func(r): return r.has("end") and r.end.kind == "t").map(func(r): return r.end.at)
 	if map_name != "Relay Ridge": return []
 	var out := [Vector2(-90, 100)]
 	for r in roads:
@@ -330,12 +377,21 @@ static func build(world: Node3D, gen, map_name: String) -> Dictionary:
 	var dirt := build_dirt(src, gen, roads)
 	var merged := Batch.merge(root, built.pieces + dirt.pieces, {"lod_ranges": LOD_RANGES, "source": "free"})
 	src.queue_free()  # the empty 8 m piece nodes: the merged chunks are all that stays
+	var skinned := skin(root, map_name)
 	var val := validate(gen, roads); var lay := validate_layout(gen)
 	if not val.ok or not lay.ok: push_warning("road_wild: %s fails road validation (see build_result.roads)" % map_name)
 	return {"roads": roads.size(), "length_m": built.length, "pieces": built.pieces.size() + dirt.pieces.size(), "chunks": merged.chunks.size(),
 		"dirt": {"pieces": dirt.pieces.size(), "counts": dirt.counts, "tris_lod0": dirt.tris_lod0, "tris_lod1": dirt.tris_lod1},
 		"surfaces_before": merged.surfaces_before, "surfaces_after": merged.surfaces_after, "no_shadow_surfaces": merged.no_shadow_surfaces,
-		"tris_lod0": built.tris_lod0 + dirt.tris_lod0, "ribbon_tris_lod0": built.tris_lod0, "materials": mats.keys(), "validation": val, "layout": lay, "graded": not gen.road_grade.is_empty()}
+		"tris_lod0": built.tris_lod0 + dirt.tris_lod0, "ribbon_tris_lod0": built.tris_lod0, "materials": mats.keys(), "validation": val, "layout": lay, "graded": not gen.road_grade.is_empty(), "skinned_surfaces": skinned}
+
+## Cinder Basin only: Artie's material swap (assets/city_road_kit/cinder_skin.gd) on the merged chunks under `root`, kerb /
+## barrier concrete left alone (enabled_concrete = false). Relay Ridge is never skinned. Returns the overridden surfaces.
+static func skin(root: Node, map_name: String) -> int:
+	if map_name != CINDER: return 0
+	var Skin = load(CINDER_SKIN)
+	Skin.enabled_concrete = false
+	return Skin.apply(root)
 
 # ------------------------------------------------------------------ validators (asserted since the grading PR)
 ## Per road: length, corner fillets, U-turns, longitudinal grade over 4 m on the exact terrain triangles, cross grade
@@ -705,6 +761,7 @@ static func _lift(pl: Dictionary, z: float) -> float:
 ## Where every dirt piece goes: {lines: {road id: line}, placements: [placement]}. Deterministic (no randomness).
 static func dirt_layout(gen, roads: Array) -> Dictionary:
 	var lines := {}; var pls := []
+	var cinder := map_of(roads) == CINDER
 	var grid_sites := []   # {road, s}: a 4 m cattle grid between two fades (the grid itself is a roadside prop)
 	if not roads.any(func(r): return r.class == "dirt"): return {"lines": lines, "placements": pls, "grid_sites": grid_sites}
 	var spine: Dictionary = roads[0]
@@ -766,7 +823,12 @@ static func dirt_layout(gen, roads: Array) -> Dictionary:
 			var k := span / (4.0 * cnt)
 			for q in cnt:
 				var pl := _pl_run(runs[(ri * 5 + 1) % runs.size()], r.id, iv[0] + q * 4.0 * k, 1.0)
-				pl.k = k; pls.append(pl); ri += 1
+				pl.k = k; pls.append(pl)
+				if cinder and kind == "d2" and ri % ASH_RUT_STEP == 0:   # ash settles in the ruts (dished card, floor 1.6 cm over the rut floor)
+					var ash := _pl_run("r1_ash_drift_rut_4m", r.id, pl.s0, 1.0)
+					ash.k = k; ash.lat = float(ASH_RUTS[(ri / ASH_RUT_STEP) % ASH_RUTS.size()])
+					pls.append(ash)
+				ri += 1
 	# The spine: its E0 end breaks up into dirt, the paved-to-dirt T, gravel shoulders, edge skirts.
 	var sp: Dictionary = lines[spine.id]
 	var half := PAVED_WIDTH * 0.5
@@ -803,7 +865,7 @@ static func dirt_layout(gen, roads: Array) -> Dictionary:
 				var dk := Vector2i(floori((c as Vector2).x / 8.0), floori((c as Vector2).y / 8.0))
 				if not dirt_pts.has(dk): dirt_pts[dk] = []
 				dirt_pts[dk].append([c, float(r.clear_half) + 1.5])
-	var juncs := junctions_for("Relay Ridge", roads)
+	var juncs := junctions_for(map_of(roads), roads)
 	for r in roads:
 		if r.class != "paved": continue
 		var ln: Dictionary = lines[r.id]
@@ -833,7 +895,34 @@ static func dirt_layout(gen, roads: Array) -> Dictionary:
 						sk.mirror = side < 0.0; sk.lat = side * half; sk.lift = lift; sk.edge = side * half
 						pls.append(sk)
 			s += 4.0
+	# Cinder: ash drift cards along the paved edges (origin on the asphalt edge, x -0.5 .. +0.9; the -side one is the
+	# card turned 180 deg, laid backwards), not near junctions, shoulders or dirt roads.
+	if cinder:
+		var ai := 0
+		for r in roads:
+			if r.class != "paved": continue
+			var ln: Dictionary = lines[r.id]
+			var L := float(ln.P.size() - 1)
+			var s := 6.0
+			while s + 2.0 <= L - 6.0:
+				var c: Vector2 = ln.P[int(s) + 1]
+				var blocked := false
+				for ko in keep_out:
+					if ko[0] == r.id and s + 2.0 > ko[1] and s < ko[2]: blocked = true
+				for j in juncs:
+					if c.distance_to(j) < 12.0: blocked = true
+				if not blocked:
+					for side in [1.0, -1.0]:
+						var id := "r1_ash_drift_edge_a_2m" if ai % 2 == 0 else "r1_ash_drift_edge_b_2m"
+						var ash := _pl_run(id, r.id, s if side > 0.0 else s + 2.0, side)
+						ash.lat = side * half; ash.lift = ASH_LIFT
+						pls.append(ash); ai += 1
+				s += ASH_EDGE_STEP
 	return {"lines": lines, "placements": pls, "grid_sites": grid_sites}
+
+## Which map a road list belongs to (Cinder roads carry `map`; Relay Ridge's predate it).
+static func map_of(roads: Array) -> String:
+	return String(roads[0].get("map", "Relay Ridge")) if not roads.is_empty() else ""
 
 ## Render meshes of a piece by LOD: {0: [[arrays, material], ...], 1: [...]} (cached per build).
 static func _piece_src(cache: Dictionary, id: String) -> Dictionary:
@@ -987,7 +1076,7 @@ static func dirt_seams(lay: Dictionary) -> Dictionary:
 	var pls: Array = lay.placements
 	for i in pls.size():
 		var pl: Dictionary = pls[i]
-		if pl.id in ["r1_gravel_shoulder_4m", "r1_edge_skirt_4m"]: continue
+		if pl.id in ["r1_gravel_shoulder_4m", "r1_edge_skirt_4m"] or String(pl.id).begins_with("r1_ash_drift"): continue   # overlays (Cinder ash cards too)
 		if not snaps.has(pl.id): snaps[pl.id] = piece_snaps(pl.id)
 		for sn in snaps[pl.id]:
 			if pl.id == "r1_junction_paved_dirt_t" and sn != "snap_south": continue  # east / west lie on the ribbon
