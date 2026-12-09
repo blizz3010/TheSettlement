@@ -364,7 +364,7 @@ no U-turns / clamped fillets, POI footprints >= 2 m) as Relay Ridge, on Cinder's
 - **d1_caravan** (D1 3 m, 117 m): 12 m out of the spawn core along spawn -> Siltway Caravan -> Helion forecourt, 3 m north of the trail
   points (82, 111) / (-5, 96) (on the trail line the amp-12 fixture hit 12.8% at the caravan pad edge), passing bay at s 14.
 - Validators on the shipped seed and the Cinder matrix fixtures 0 (amp 0), 1, 611205, 2147483647 and 2 (amp 12 sparse): all pass, worst 9.8%.
-- Artie's Cinder kit: `cinder_skin.gd` (enabled_concrete = false) on the merged Roads and Roadside chunks, Cinder only; ash drift cards
+- Artie's Cinder kit: `raid/scripts/cinder_skin.gd` (enabled_concrete = false) on the merged Roads and Roadside chunks, Cinder only; ash drift cards
   (edge a/b every 10 m on both asphalt edges, rut card on every 3rd D2 run piece, CT_AshDrift no shadows). Props (rails, signs, POI pointers at
   Cinder forecourts within 12 m of a road, verge dressing) from the generic road_props layout.
 - Vehicles: Artie's single-sided Cinder wrecks (settlement_wrecks_singlesided/cinder, CULL_BACK, no two-sided mask) and the v1 parked buggy
