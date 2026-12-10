@@ -2,8 +2,8 @@ extends RefCounted
 ## Parked vehicles and roadside wrecks on Relay Ridge (road plan R1, parked vehicles PR). Sites: road_vehicle_sites.gd.
 ## Static props: the imported glTFs (assets/settlement_vehicles) instanced under "ParkedVehicles", each with its own
 ## hidden `_col` StaticBody3D. The pickup and the buggy are merged per LOD (Batch.merge: the leaves are static while
-## parked, ~35 mesh nodes -> a handful of surfaces per LOD); the wrecks are one mesh per LOD already. LOD0 under 25 m,
-## LOD1 to 60 m, LOD2 beyond (visibility ranges, no fade), everything hidden past FAR_HIDE.
+## parked, ~35 mesh nodes -> a handful of surfaces per LOD); the wrecks are one mesh per LOD already. LOD0 under 15 m,
+## LOD1 to 50 m, LOD2 beyond (visibility ranges, no fade), everything hidden past FAR_HIDE.
 const Wild = preload("res://raid/scripts/road_wild.gd")
 const Props = preload("res://raid/scripts/road_props.gd")
 const Sites = preload("res://raid/scripts/road_vehicle_sites.gd")
@@ -20,8 +20,12 @@ const PATHS := {"settlement_pickup": DIR + "settlement_pickup.gltf", "settlement
 ## LOD ranges still apply.
 const CINDER_PATHS := {"wreck_stripped_cinder": DIR + "cinder/wreck_stripped_cinder.gltf", "wreck_burnt_cinder": DIR + "cinder/wreck_burnt_cinder.gltf",
 	"wreck_rolled_cinder": DIR + "cinder/wreck_rolled_cinder.gltf", "buggy_parked_cinder": DIR + "cinder/buggy_parked_cinder.gltf"}
-const LOD_RANGES := [25.0, 60.0]
-const FAR_HIDE := 160.0
+## cinder-thin pass: tightened from 25 / 60 / 160 m (Relay Ridge and Cinder Basin). The forced-LOD pop check
+## (vehicles_bench R1_POPD, lod0 / lod1 / lod2 states) differs by 0.15-0.39% of the pixels between LOD0 and LOD1 at 15 m (the old
+## switch at 25 m: 0.18-0.30%); LOD2 was visibly coarser at 35-45 m (rolled 1.2-3.1%) so its switch stays at 50 m. The c_* / v_*
+## close-ups are inside 15 m and still draw LOD0.
+const LOD_RANGES := [15.0, 50.0]
+const FAR_HIDE := 140.0
 ## mk_wheel_* (x, z) of the vehicles: the contact patches the parked pose is fitted to.
 const WHEELS := {"settlement_pickup": [Vector2(0.83, 1.72), Vector2(-0.83, 1.72), Vector2(0.83, -1.48), Vector2(-0.83, -1.48)],
 	"settlement_buggy": [Vector2(0.8, 1.18), Vector2(-0.8, 1.18), Vector2(0.82, -1.12), Vector2(-0.82, -1.12)]}
