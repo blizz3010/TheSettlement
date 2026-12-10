@@ -436,7 +436,7 @@ The close-up and site views are unchanged within noise (they still draw LOD0, by
 
 @@CINDER@@
 
-**Sheets** (`raid/screenshots/road_r1/`): @@SHEETS@@
+**Sheets** (`raid/screenshots/road_r1/`): `thin_wreck_lod_pop.jpg` (forced LOD0 | LOD1 at 15 m and LOD1 | LOD2 at 50 m, the three Relay wrecks: 0.15-0.39% / 0.00-0.25% px > 16), `thin_relay_closeups_before_after.jpg` (c_stripped / c_burnt / c_rolled: 0.00%), `thin_relay_sites_before_after.jpg` (v_* / m_* 0.00%, ground_d1_bay 0.13%, overhead_turnaround 0.19%), `thin_cinder_ground_before_after.jpg` (ground_t / d2 / d1_bay / spine / ash edge / d1_west: 0.28-0.85%, the sparser grass and gravel), `thin_cinder_wrecks_before_after.jpg` (c_* 0.00%, v_* 0.00-0.70%), `thin_cinder_overheads_before_after.jpg` (0.00-0.15%, ground_e1 1.25%). Before | after | diff x4; before = main 5a1ac9d.
 
 ### 2.3 Raid city street grid
 
