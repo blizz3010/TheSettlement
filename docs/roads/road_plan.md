@@ -434,7 +434,28 @@ The close-up and site views are unchanged within noise (they still draw LOD0, by
 
 **Cinder Basin cost, paired** (`cinder_roads_bench.gd`, states none / roads / roadside / all alternating inside every round; each cell before / after):
 
-@@CINDER@@
+| view | none ms (before / after) | roads | roadside (props) | vehicles | total added: before -> after | whole frame before -> after |
+|---|---|---|---|---|---|---|
+| c_buggy | 863 / 843 | +239 / +202 | -0 / +50 | +1295 / +1237 | +1534 (+177.7%) -> +1490 (+176.7%) | 2397 -> 2332 |
+| c_burnt | 712 / 688 | +117 / +5 | +13 / +10 | +785 / +876 | +915 (+128.5%) -> +890 (+129.4%) | 1628 -> 1578 |
+| c_rolled | 1421 / 1386 | +54 / +36 | +12 / +19 | +991 / +980 | +1056 (+74.3%) -> +1034 (+74.6%) | 2478 -> 2420 |
+| c_stripped | 870 / 855 | +5 / -2 | -0 / +12 | +674 / +668 | +679 (+78.1%) -> +677 (+79.2%) | 1548 -> 1532 |
+| closeup_ash_edge | 1368 / 1368 | +315 / +274 | +68 / +44 | +58 / +32 | +440 (+32.2%) -> +350 (+25.6%) | 1809 -> 1718 |
+| ground_d1_bay | 1248 / 1220 | +290 / +247 | +91 / +35 | +76 / +46 | +458 (+36.7%) -> +328 (+26.9%) | 1706 -> 1548 |
+| ground_d1_west | 1107 / 1101 | +315 / +262 | +35 / +0 | +221 / +104 | +571 (+51.6%) -> +366 (+33.2%) | 1678 -> 1467 |
+| ground_d2 | 886 / 859 | +545 / +478 | +109 / +83 | +19 / +34 | +673 (+76.0%) -> +595 (+69.2%) | 1559 -> 1454 |
+| ground_e1 | 843 / 832 | +246 / +190 | +58 / +60 | +30 / +7 | +334 (+39.7%) -> +257 (+30.9%) | 1178 -> 1090 |
+| ground_spine | 1277 / 1253 | +249 / +190 | +90 / +101 | +39 / +29 | +378 (+29.6%) -> +320 (+25.5%) | 1656 -> 1573 |
+| ground_t | 1258 / 1244 | +353 / +307 | +150 / +119 | +178 / +66 | +681 (+54.2%) -> +492 (+39.6%) | 1939 -> 1737 |
+| overhead_map | 1152 / 1128 | +108 / +89 | +12 / -5 | -22 / +11 | +98 (+8.5%) -> +95 (+8.4%) | 1250 -> 1222 |
+| overhead_t | 508 / 493 | +537 / +460 | +59 / +50 | -1 / +8 | +595 (+117.3%) -> +518 (+105.2%) | 1103 -> 1011 |
+| overhead_turnaround | 529 / 514 | +162 / +146 | +23 / +6 | +22 / +12 | +207 (+39.1%) -> +165 (+32.1%) | 736 -> 679 |
+| v_buggy | 913 / 885 | +358 / +314 | +80 / +19 | +265 / +282 | +703 (+77.0%) -> +615 (+69.5%) | 1616 -> 1500 |
+| v_burnt | 681 / 683 | +538 / +461 | +46 / +33 | +247 / +243 | +831 (+122.0%) -> +737 (+107.8%) | 1512 -> 1420 |
+| v_rolled | 1388 / 1358 | +103 / +94 | +33 / +7 | +302 / +304 | +438 (+31.5%) -> +406 (+29.9%) | 1826 -> 1763 |
+| v_stripped | 998 / 958 | +177 / +168 | +35 / +26 | +209 / +212 | +421 (+42.2%) -> +406 (+42.4%) | 1418 -> 1364 |
+
+Columns "roads / roadside / vehicles" are the added CPU ms of that layer (before / after); "total added" is all vs none, in ms and % of the none frame. **Noisy**: Artie's fit_measure / Blender jobs kept the box at load average 8-10 during the before run (21:15-21:46 PM ET Dec 10) and 3 during the after run (12:12-12:40 AM Dec 11; the first after attempts died rc=1 mid-run and were rerun); the none / all states alternate inside every round, so load largely cancels in the "added" columns, but the whole-frame numbers carry the load difference. Cinder roadside: 168 -> 114 props, 92 -> 80 chunks, LOD0 258,440 -> 154,196 tris; roads unchanged (44 chunks, 161,359 tris). The c_* / v_* wreck columns are unchanged within noise (LOD0 inside 15 m); the ground views lose their roadside and (mid-range) vehicle cost.
 
 **Sheets** (`raid/screenshots/road_r1/`): `thin_wreck_lod_pop.jpg` (forced LOD0 | LOD1 at 15 m and LOD1 | LOD2 at 50 m, the three Relay wrecks: 0.15-0.39% / 0.00-0.25% px > 16), `thin_relay_closeups_before_after.jpg` (c_stripped / c_burnt / c_rolled: 0.00%), `thin_relay_sites_before_after.jpg` (v_* / m_* 0.00%, ground_d1_bay 0.13%, overhead_turnaround 0.19%), `thin_cinder_ground_before_after.jpg` (ground_t / d2 / d1_bay / spine / ash edge / d1_west: 0.28-0.85%, the sparser grass and gravel), `thin_cinder_wrecks_before_after.jpg` (c_* 0.00%, v_* 0.00-0.70%), `thin_cinder_overheads_before_after.jpg` (0.00-0.15%, ground_e1 1.25%). Before | after | diff x4; before = main 5a1ac9d.
 
