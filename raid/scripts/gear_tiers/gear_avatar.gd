@@ -104,6 +104,8 @@ func _ready():
 		_rest_foot = skeleton.get_bone_global_rest(skeleton.find_bone("foot_r")).origin.y
 		GearArt.show_worn_fast(skeleton, worn, 0)
 		if clips_enabled and rig != null: anim_tree = PlayerAnimTree.install(rig, player)
+		# The tree is advanced from _process below (manual callback), so the clips and the poser switch stay in one step.
+		if anim_tree != null: anim_tree.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 
 func clips_driving() -> bool:
 	return anim_tree != null and anim_tree.active
@@ -149,7 +151,9 @@ func attached_ids() -> Array:
 
 func _process(delta: float) -> void:
 	if skeleton == null: return
-	if dead: return   # detached corpse: the death clip holds its last frame
+	if dead:   # detached corpse: the death clip plays out and holds its last frame
+		if anim_tree != null: anim_tree.advance(delta)
+		return
 	var holder := get_parent() as Node3D
 	if holder != null: position.y = -holder.position.y
 	if not pose_override.is_empty():
@@ -170,6 +174,7 @@ func _process(delta: float) -> void:
 			anim_tree.active = true
 		if rig != null: rig.position.y = 0.0   # the clips keep the feet on the floor themselves
 		anim_tree.drive_from_player(delta)
+		anim_tree.advance(delta)
 		return
 	if anim_tree != null: anim_tree.active = false
 	phase = fmod(phase + delta * (2.2 + speed * 1.15), TAU)
