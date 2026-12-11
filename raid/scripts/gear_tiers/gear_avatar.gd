@@ -11,6 +11,7 @@ const SOURCE := "res://models/Appearance-Proof.glb"
 const SELF_PATH := "res://raid/scripts/gear_tiers/gear_avatar.gd"
 const GearArt = preload("res://raid/scripts/gear_tiers/gear_art.gd")
 const DefaultOutfit = preload("res://raid/scripts/outfit/default_outfit.gd")
+const PlayerAnimTree = preload("res://raid/scripts/player_anims/player_anim_tree.gd")
 const SCALE := 1.12          # 1.55 m rig -> ~1.74 m, close to the 1.8 m player capsule
 const ARMS_DOWN := 38.0
 const ARMS_DOWN_VEST := 32.0
@@ -25,6 +26,12 @@ var state := "idle"
 var pose_override := ""      # captures/tests: "idle", "walk", "sprint", "crouch", "crouch_walk", "seated"
 var override_phase := 0.0
 var _rest_foot := 0.0
+## Anims P1: Artie's clips drive the skeleton through an AnimationTree (raid/scripts/player_anims/) whenever they are
+## in the project; the procedural apply_pose() below stays for pose_override (captures/tests), seated (no seat clip
+## until a later PR) and projects without the clips. clips_enabled = false keeps the old procedural poser.
+static var clips_enabled := true
+var anim_tree: AnimationTree
+var dead := false
 
 static func install(p: Node, worn_ids: Array) -> Node3D:
 	if p == null or not is_instance_valid(p): return null
@@ -96,6 +103,32 @@ func _ready():
 	if skeleton != null:
 		_rest_foot = skeleton.get_bone_global_rest(skeleton.find_bone("foot_r")).origin.y
 		GearArt.show_worn_fast(skeleton, worn, 0)
+		if clips_enabled and rig != null: anim_tree = PlayerAnimTree.install(rig, player)
+
+func clips_driving() -> bool:
+	return anim_tree != null and anim_tree.active
+
+## Death plays in place: the body is detached from the capsule (top_level keeps its world transform) so the capsule
+## can move / respawn without dragging it; the clip lies ~1.4 m behind / in front of the old capsule origin.
+func play_death(forward := false) -> bool:
+	if anim_tree == null: return false
+	dead = true
+	var g := global_transform
+	top_level = true
+	global_transform = g
+	anim_tree.active = true
+	if rig != null: rig.position.y = 0.0
+	anim_tree.play_death(forward)
+	return true
+
+func revive() -> void:
+	if not dead: return
+	dead = false
+	top_level = false
+	position = Vector3(0, -0.9, 0)
+	rotation = Vector3(0, PI, 0)
+	scale = Vector3.ONE * SCALE
+	if anim_tree != null: anim_tree.revive()
 
 func _torso_gear() -> bool:
 	return "jacket_torso" in GearArt.covered(worn)
@@ -116,9 +149,11 @@ func attached_ids() -> Array:
 
 func _process(delta: float) -> void:
 	if skeleton == null: return
+	if dead: return   # detached corpse: the death clip holds its last frame
 	var holder := get_parent() as Node3D
 	if holder != null: position.y = -holder.position.y
 	if not pose_override.is_empty():
+		if anim_tree != null: anim_tree.active = false
 		apply_pose(pose_override, override_phase)
 		return
 	var v: Vector3 = player.get("velocity") if player != null and player.get("velocity") != null else Vector3.ZERO
@@ -129,6 +164,14 @@ func _process(delta: float) -> void:
 	elif speed > SPRINT_SPEED: state = "sprint"
 	elif speed > 0.3: state = "walk"
 	else: state = "idle"
+	if anim_tree != null and not (player != null and player.get("seated") == true):
+		if not anim_tree.active:
+			skeleton.reset_bone_poses()
+			anim_tree.active = true
+		if rig != null: rig.position.y = 0.0   # the clips keep the feet on the floor themselves
+		anim_tree.drive_from_player(delta)
+		return
+	if anim_tree != null: anim_tree.active = false
 	phase = fmod(phase + delta * (2.2 + speed * 1.15), TAU)
 	apply_pose(state, phase)
 

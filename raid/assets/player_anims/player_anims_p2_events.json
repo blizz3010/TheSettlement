@@ -1,0 +1,891 @@
+{
+ "avatar_scale": 1.12,
+ "base_pose": "frame 1 of Staff_SubtleIdle_Provisional (= player_anims_p1 base); one-shots start / end on it unless stated",
+ "clips": {
+  "Player_CrouchStrafeL_Provisional": {
+   "cycle_frames": 10,
+   "events": [
+    {
+     "frame": 1,
+     "name": "footstep_l"
+    },
+    {
+     "frame": 6,
+     "name": "footstep_r"
+    }
+   ],
+   "frames": 10,
+   "in_place": true,
+   "kind": "locomotion",
+   "length_s": 0.416667,
+   "loop": true,
+   "move_dir_player_local": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "root_motion": false,
+   "speed_mps_game": 2.0,
+   "speed_mps_rig": 1.7857,
+   "state": "crouch_strafe_l",
+   "stride_m_game": 0.8333,
+   "sync": "in place: move the CharacterBody at speed_mps_game along move_dir_player_local (player basis: -Z forward, +X right) while the clip plays at 1x"
+  },
+  "Player_CrouchStrafeR_Provisional": {
+   "cycle_frames": 10,
+   "events": [
+    {
+     "frame": 1,
+     "name": "footstep_l"
+    },
+    {
+     "frame": 6,
+     "name": "footstep_r"
+    }
+   ],
+   "frames": 10,
+   "in_place": true,
+   "kind": "locomotion",
+   "length_s": 0.416667,
+   "loop": true,
+   "move_dir_player_local": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "root_motion": false,
+   "speed_mps_game": 2.0,
+   "speed_mps_rig": 1.7857,
+   "state": "crouch_strafe_r",
+   "stride_m_game": 0.8333,
+   "sync": "in place: move the CharacterBody at speed_mps_game along move_dir_player_local (player basis: -Z forward, +X right) while the clip plays at 1x"
+  },
+  "Player_CrouchTurnL_Provisional": {
+   "cycle_frames": 24,
+   "events": [
+    {
+     "frame": 1,
+     "name": "footstep_l"
+    },
+    {
+     "frame": 13,
+     "name": "footstep_r"
+    }
+   ],
+   "frames": 24,
+   "in_place": true,
+   "kind": "turn",
+   "length_s": 1.0,
+   "loop": true,
+   "root_motion": false,
+   "state": "crouch_turn_l",
+   "sync": "in place: player.gd rotation.y increasing (turning left) at 90 deg/s plays at 1x; scale playback by |yaw rate| / 90",
+   "turn_deg_per_s": 90.0
+  },
+  "Player_CrouchTurnR_Provisional": {
+   "cycle_frames": 24,
+   "events": [
+    {
+     "frame": 1,
+     "name": "footstep_r"
+    },
+    {
+     "frame": 13,
+     "name": "footstep_l"
+    }
+   ],
+   "frames": 24,
+   "in_place": true,
+   "kind": "turn",
+   "length_s": 1.0,
+   "loop": true,
+   "root_motion": false,
+   "state": "crouch_turn_r",
+   "sync": "in place: player.gd rotation.y decreasing (turning right) at 90 deg/s plays at 1x; scale playback by |yaw rate| / 90",
+   "turn_deg_per_s": -90.0
+  },
+  "Player_CrouchWalkBack_Provisional": {
+   "cycle_frames": 13,
+   "events": [
+    {
+     "frame": 1,
+     "name": "footstep_l"
+    },
+    {
+     "frame": 7,
+     "name": "footstep_r"
+    }
+   ],
+   "frames": 13,
+   "in_place": true,
+   "kind": "locomotion",
+   "length_s": 0.541667,
+   "loop": true,
+   "move_dir_player_local": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "root_motion": false,
+   "speed_mps_game": 2.0,
+   "speed_mps_rig": 1.7857,
+   "state": "crouch_walk_back",
+   "stride_m_game": 1.0833,
+   "sync": "in place: move the CharacterBody at speed_mps_game along move_dir_player_local (player basis: -Z forward, +X right) while the clip plays at 1x"
+  },
+  "Player_DoorOpenPull_Provisional": {
+   "door": "pull",
+   "door_leaf_open_deg_per_frame": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.556,
+    2.615,
+    5.842,
+    9.867,
+    14.318,
+    18.826,
+    23.018,
+    26.523,
+    28.971,
+    29.991,
+    30.0,
+    30.0,
+    30.0,
+    30.0,
+    30.0,
+    32.952,
+    46.958,
+    66.003,
+    82.784,
+    90.0
+   ],
+   "ends_on": "base pose",
+   "events": [
+    {
+     "frame": 12,
+     "name": "hand_on_handle"
+    },
+    {
+     "frame": 14,
+     "name": "unlatch"
+    },
+    {
+     "frame": 24,
+     "name": "release"
+    }
+   ],
+   "frames": 34,
+   "hand": "left",
+   "handle_rfu_m": [
+    -0.45,
+    1.3,
+    0.448
+   ],
+   "hinge_rfu_m": [
+    -1.3,
+    0.0,
+    0.52
+   ],
+   "hinge_side": "left",
+   "in_place": true,
+   "kind": "door",
+   "leaf_swings": "toward the player",
+   "length_s": 1.416667,
+   "loop": false,
+   "root_motion": false,
+   "stand_facing_door_frame": "-Z",
+   "stand_in_door_frame_m": [
+    0.8,
+    0.7
+   ]
+  },
+  "Player_DoorOpenPush_Provisional": {
+   "door": "push",
+   "door_leaf_open_deg_per_frame": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.767,
+    3.388,
+    7.189,
+    11.461,
+    15.49,
+    18.566,
+    19.976,
+    21.917,
+    28.231,
+    37.721,
+    49.111,
+    61.127,
+    72.492,
+    81.931,
+    88.168,
+    90.0,
+    90.0
+   ],
+   "ends_on": "base pose",
+   "events": [
+    {
+     "frame": 11,
+     "name": "hand_on_handle"
+    },
+    {
+     "frame": 13,
+     "name": "unlatch"
+    },
+    {
+     "frame": 20,
+     "name": "release"
+    }
+   ],
+   "frames": 30,
+   "hand": "left",
+   "handle_rfu_m": [
+    -0.3,
+    1.3,
+    0.45
+   ],
+   "hinge_rfu_m": [
+    0.55,
+    0.0,
+    0.522
+   ],
+   "hinge_side": "right",
+   "in_place": true,
+   "kind": "door",
+   "leaf_swings": "away from the player",
+   "length_s": 1.25,
+   "loop": false,
+   "root_motion": false,
+   "stand_facing_door_frame": "+Z",
+   "stand_in_door_frame_m": [
+    0.05,
+    -0.342
+   ]
+  },
+  "Player_LootEnd_Provisional": {
+   "ends_on": "base pose",
+   "events": [
+    {
+     "frame": 4,
+     "name": "item_taken"
+    },
+    {
+     "frame": 10,
+     "name": "hands_out"
+    }
+   ],
+   "frames": 18,
+   "in_place": true,
+   "kind": "loot",
+   "length_s": 0.75,
+   "loop": false,
+   "root_motion": false,
+   "starts_on": "Player_LootLoop frame 1"
+  },
+  "Player_LootLoop_Provisional": {
+   "events": [
+    {
+     "frame": 1,
+     "name": "rummage_a"
+    },
+    {
+     "frame": 33,
+     "name": "lift_item"
+    }
+   ],
+   "frames": 48,
+   "in_place": true,
+   "kind": "loot",
+   "length_s": 2.0,
+   "loop": true,
+   "note": "both hands rummage; at f34 the right hand lifts something to the rim and drops it",
+   "root_motion": false
+  },
+  "Player_LootStart_Provisional": {
+   "container": {
+    "back_ahead_m": 0.7,
+    "front_ahead_m": 0.3,
+    "rim_height_m": 0.8,
+    "width_m": 0.6
+   },
+   "events": [
+    {
+     "frame": 16,
+     "name": "hands_in"
+    }
+   ],
+   "frames": 16,
+   "in_place": true,
+   "kind": "loot",
+   "length_s": 0.666667,
+   "loop": false,
+   "next": "Player_LootLoop_Provisional",
+   "root_motion": false,
+   "starts_on": "base pose"
+  },
+  "Player_SearchGround_Provisional": {
+   "events": [
+    {
+     "frame": 1,
+     "name": "rummage_a"
+    },
+    {
+     "frame": 32,
+     "name": "lift_item"
+    }
+   ],
+   "frames": 48,
+   "in_place": true,
+   "kind": "loot",
+   "length_s": 2.0,
+   "loop": true,
+   "note": "crouched rummage on the ground ~0.45 m ahead; cross-fade 0.25 s from / to Player_Crouch (p1)",
+   "root_motion": false,
+   "state": "crouch"
+  },
+  "Player_SeatedIdleVehicle_Provisional": {
+   "chain": {
+    "in": "Veh_Car_DriverEnter_Provisional (ends on Veh_Car_DriverSit frame 1 = this clip's frame 1)",
+    "out": "Veh_Car_DriverExit_Provisional"
+   },
+   "frames": 96,
+   "in_place": true,
+   "kind": "seat",
+   "length_s": 4.0,
+   "loop": true,
+   "note": "driver, hands on the wheel grips (mk_hand_wheel_l/r), breathing, mirror glances; hip 0.17 m above the heels",
+   "root": "vehicle_seating anchor mk_driver_seat (sedan driver; vehicle_seating_events.json anchors.driver = (0.40, 0.44, 0.30))",
+   "root_motion": false,
+   "state": "seated (vehicle)"
+  },
+  "Player_SeatedIdle_Provisional": {
+   "frames": 96,
+   "in_place": true,
+   "kind": "seat",
+   "length_s": 4.0,
+   "loop": true,
+   "note": "bench: hands on thighs, 2 breaths / 4 s, slow look left / right",
+   "root": "seat origin",
+   "root_motion": false,
+   "seat": {
+    "back_face_behind_m": 0.36,
+    "floor_below_root_m": 0.52,
+    "front_edge_ahead_m": 0.11,
+    "top_below_root_m": 0.02
+   },
+   "state": "seated"
+  },
+  "Player_SitDown_Provisional": {
+   "events": [
+    {
+     "frame": 12,
+     "name": "step_l"
+    },
+    {
+     "frame": 19,
+     "name": "step_r"
+    },
+    {
+     "frame": 33,
+     "name": "seat_contact"
+    },
+    {
+     "frame": 40,
+     "name": "seated"
+    }
+   ],
+   "frames": 40,
+   "in_place": true,
+   "kind": "seat",
+   "length_s": 1.666667,
+   "loop": false,
+   "next": "Player_SeatedIdle_Provisional",
+   "root": "seat origin (player.global_position after try_begin_sit)",
+   "root_motion": false,
+   "start_root_offset_from_clip_root_m": {
+    "forward": 0.51,
+    "right": 0.0,
+    "up": -0.52
+   },
+   "starts_on": "base pose standing 0.51 m in front of the seat origin, feet on the floor 0.52 m below it"
+  },
+  "Player_StandUp_Provisional": {
+   "ends_on": "base pose",
+   "events": [
+    {
+     "frame": 15,
+     "name": "lift_off_seat"
+    },
+    {
+     "frame": 29,
+     "name": "step_l"
+    },
+    {
+     "frame": 36,
+     "name": "step_r"
+    }
+   ],
+   "frames": 36,
+   "in_place": true,
+   "kind": "seat",
+   "length_s": 1.5,
+   "loop": false,
+   "root": "exit point on the floor (player.global_position after try_stand_from_seat)",
+   "root_motion": false,
+   "seat_origin_from_clip_root_m": {
+    "forward": -0.51,
+    "right": 0.0,
+    "up": 0.52
+   },
+   "starts_on": "Player_SeatedIdle frame 1 with the seat origin 0.51 m behind and 0.52 m above the clip root"
+  },
+  "Player_VaultLow_Provisional": {
+   "end_root_forward_m": 1.9722,
+   "ends_on": "base pose at the travelled root",
+   "events": [
+    {
+     "frame": 6,
+     "name": "footstep_l"
+    },
+    {
+     "frame": 9,
+     "name": "takeoff"
+    },
+    {
+     "frame": 11,
+     "name": "hand_plant_l"
+    },
+    {
+     "frame": 16,
+     "name": "hand_release_l"
+    },
+    {
+     "frame": 19,
+     "name": "land_r"
+    },
+    {
+     "frame": 24,
+     "name": "footstep_l"
+    }
+   ],
+   "frames": 28,
+   "hand_plant_rfu_m": {
+    "l": [
+     -0.168,
+     0.65,
+     0.968
+    ]
+   },
+   "in_place": true,
+   "kind": "vault",
+   "length_s": 1.166667,
+   "loop": false,
+   "obstacle_depth_m": 0.4,
+   "obstacle_height_m": 0.65,
+   "obstacle_range_m": [
+    0.5,
+    0.8
+   ],
+   "root_motion": false,
+   "start_near_face_ahead_m": 0.8,
+   "travel_columns": [
+    "forward_m",
+    "up_m"
+   ],
+   "travel_per_frame_m": [
+    [
+     -0.0,
+     0.0
+    ],
+    [
+     0.0564,
+     0.0
+    ],
+    [
+     0.1175,
+     0.0
+    ],
+    [
+     0.1958,
+     0.0
+    ],
+    [
+     0.2932,
+     0.0
+    ],
+    [
+     0.3899,
+     0.0005
+    ],
+    [
+     0.4804,
+     0.0869
+    ],
+    [
+     0.5632,
+     0.2515
+    ],
+    [
+     0.6515,
+     0.4502
+    ],
+    [
+     0.6579,
+     0.4639
+    ],
+    [
+     0.728,
+     0.5893
+    ],
+    [
+     0.8319,
+     0.65
+    ],
+    [
+     0.8791,
+     0.65
+    ],
+    [
+     0.922,
+     0.65
+    ],
+    [
+     0.9747,
+     0.65
+    ],
+    [
+     1.033,
+     0.65
+    ],
+    [
+     1.0968,
+     0.65
+    ],
+    [
+     1.1876,
+     0.6338
+    ],
+    [
+     1.3105,
+     0.4725
+    ],
+    [
+     1.4122,
+     0.2764
+    ],
+    [
+     1.5053,
+     0.1097
+    ],
+    [
+     1.6059,
+     0.0061
+    ],
+    [
+     1.7144,
+     0.0
+    ],
+    [
+     1.8041,
+     0.0
+    ],
+    [
+     1.8683,
+     0.0
+    ],
+    [
+     1.9152,
+     0.0
+    ],
+    [
+     1.9461,
+     0.0
+    ],
+    [
+     1.9722,
+     0.0
+    ]
+   ],
+   "travel_rule": "root motion is OFF. Each frame f, place the capsule origin at start + basis * Vector3(0, up_m, -forward_m) (player basis, -Z forward). forward/up are cumulative from frame 1 (both 0 there); last frame: up 0, forward = end_root_forward_m."
+  },
+  "Player_VaultMid_Provisional": {
+   "end_root_forward_m": 1.569,
+   "ends_on": "base pose at the travelled root",
+   "events": [
+    {
+     "frame": 7,
+     "name": "footstep_l"
+    },
+    {
+     "frame": 9,
+     "name": "hand_plant_l"
+    },
+    {
+     "frame": 9,
+     "name": "hand_plant_r"
+    },
+    {
+     "frame": 12,
+     "name": "takeoff"
+    },
+    {
+     "frame": 16,
+     "name": "foot_on_top_r"
+    },
+    {
+     "frame": 16,
+     "name": "hand_release_l"
+    },
+    {
+     "frame": 16,
+     "name": "hand_release_r"
+    },
+    {
+     "frame": 26,
+     "name": "land_l"
+    },
+    {
+     "frame": 31,
+     "name": "footstep_r"
+    }
+   ],
+   "frames": 34,
+   "hand_plant_rfu_m": {
+    "l": [
+     -0.1904,
+     1.05,
+     0.712
+    ],
+    "r": [
+     0.1904,
+     1.05,
+     0.712
+    ]
+   },
+   "in_place": true,
+   "kind": "vault",
+   "length_s": 1.416667,
+   "loop": false,
+   "obstacle_depth_m": 0.4,
+   "obstacle_height_m": 1.05,
+   "obstacle_range_m": [
+    0.9,
+    1.2
+   ],
+   "root_motion": false,
+   "start_near_face_ahead_m": 0.6,
+   "travel_columns": [
+    "forward_m",
+    "up_m"
+   ],
+   "travel_per_frame_m": [
+    [
+     -0.0,
+     0.0
+    ],
+    [
+     0.0338,
+     0.0
+    ],
+    [
+     0.0683,
+     0.0
+    ],
+    [
+     0.1041,
+     0.0
+    ],
+    [
+     0.1424,
+     0.0002
+    ],
+    [
+     0.1828,
+     0.0191
+    ],
+    [
+     0.2193,
+     0.06
+    ],
+    [
+     0.2496,
+     0.1087
+    ],
+    [
+     0.2816,
+     0.1718
+    ],
+    [
+     0.3202,
+     0.2612
+    ],
+    [
+     0.356,
+     0.3536
+    ],
+    [
+     0.3818,
+     0.4239
+    ],
+    [
+     0.4052,
+     0.4892
+    ],
+    [
+     0.4362,
+     0.5763
+    ],
+    [
+     0.4942,
+     0.7342
+    ],
+    [
+     0.5549,
+     0.8795
+    ],
+    [
+     0.6033,
+     0.9701
+    ],
+    [
+     0.6488,
+     1.0272
+    ],
+    [
+     0.6954,
+     1.0499
+    ],
+    [
+     0.7472,
+     1.05
+    ],
+    [
+     0.8044,
+     1.05
+    ],
+    [
+     0.8675,
+     1.05
+    ],
+    [
+     0.9393,
+     1.05
+    ],
+    [
+     1.0181,
+     1.0143
+    ],
+    [
+     1.1007,
+     0.8514
+    ],
+    [
+     1.1833,
+     0.6097
+    ],
+    [
+     1.2467,
+     0.4084
+    ],
+    [
+     1.2946,
+     0.265
+    ],
+    [
+     1.3516,
+     0.1222
+    ],
+    [
+     1.4274,
+     0.0104
+    ],
+    [
+     1.4856,
+     0.0
+    ],
+    [
+     1.5211,
+     0.0
+    ],
+    [
+     1.5474,
+     0.0
+    ],
+    [
+     1.569,
+     0.0
+    ]
+   ],
+   "travel_rule": "root motion is OFF. Each frame f, place the capsule origin at start + basis * Vector3(0, up_m, -forward_m) (player basis, -Z forward). forward/up are cumulative from frame 1 (both 0 there); last frame: up 0, forward = end_root_forward_m."
+  }
+ },
+ "fps": 24,
+ "frame_time": "time_s = frame / 24 (frame 1 at 1/24 s as in the repo clips; loop clips also carry frame 0 = copy of frame N so the wrap is seamless)",
+ "import": "Godot: import the GLB with animation/fps = 24 (the clips are keyed at 24 fps; at the repo default of 30 Godot re-samples them)",
+ "library_with": "player_anims_p1 (same rig, same base pose; Crouch / CrouchWalk / Idle live there)",
+ "loop_rule": "glTF has no loop flag: set Animation.loop_mode = LOOP_LINEAR at runtime for clips with loop = true",
+ "repo": {
+  "bench": {
+   "front_exit_local": [
+    0.0,
+    0.01,
+    -0.65
+   ],
+   "seat_local_origin": [
+    0.0,
+    0.52,
+    -0.14
+   ],
+   "seat_top_m": 0.5
+  },
+  "door_geometry_gd": {
+   "handle_frame": [
+    0.35,
+    1.3
+   ],
+   "hinge_frame": [
+    -0.5,
+    0.0,
+    0.18
+   ],
+   "leaf_m": 0.98,
+   "opened_deg": -90.0,
+   "swings_to": "+Z",
+   "toggle": "settlement.gd toggle_aimed_door() (state snaps open / shut)"
+  },
+  "inn_doors": "inn_door_install.gd opens them by proximity (3.4 m), outward, 220 deg/s; no player input, so no clip is needed there",
+  "player_gd": {
+   "crouch_mps": 2.0,
+   "jump_apex_m": 0.9,
+   "seat": "try_begin_sit teleports the root to the seat origin; try_stand_from_seat teleports it to the first clear exit",
+   "step_up_m": 0.32,
+   "vault_code": "none"
+  }
+ },
+ "rig": "AppearanceProofRig (53 joints) = models/Appearance-Proof.glb, the player avatar rig (gear_avatar.gd, x1.12)",
+ "root_motion": "off: Root is at rest in every clip; clips are in place. Vaults list the capsule travel per frame instead",
+ "vectors": "*_rfu_m = [right, up, forward] metres in the player frame (CharacterBody3D basis, -Z forward) at the clip's root"
+}
