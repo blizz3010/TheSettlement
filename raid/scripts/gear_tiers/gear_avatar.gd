@@ -30,7 +30,7 @@ var _rest_foot := 0.0
 ## in the project; the procedural apply_pose() below stays for pose_override (captures/tests), seated (no seat clip
 ## until a later PR) and projects without the clips. clips_enabled = false keeps the old procedural poser.
 static var clips_enabled := true
-var anim_tree: AnimationTree
+var anim_tree   # player_anim_tree.gd (an AnimationTree) or null
 var dead := false
 
 static func install(p: Node, worn_ids: Array) -> Node3D:

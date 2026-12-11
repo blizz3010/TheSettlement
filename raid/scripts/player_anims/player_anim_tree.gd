@@ -53,7 +53,7 @@ static func _tr(xfade: float, mode := AnimationNodeStateMachineTransition.SWITCH
 	return t
 
 ## Installs AnimationPlayer + this tree under the avatar rig. Returns null when the clips are not in the project.
-static func install(avatar_rig: Node3D, p: Node) -> AnimationTree:
+static func install(avatar_rig: Node3D, p: Node):
 	var ap := PlayerAnims.install(avatar_rig)
 	if ap == null: return null
 	var t = load("res://raid/scripts/player_anims/player_anim_tree.gd").new()
@@ -71,7 +71,7 @@ func setup(ap: AnimationPlayer) -> void:
 	events2 = PlayerAnims.load_events(PlayerAnims.P2_EVENTS)
 	has_p2 = ap.has_animation_library(PlayerAnims.LIB2)
 	tree_root = build_root(has_p2)
-	shot_anim = (tree_root as AnimationNodeBlendTree).get_node("shot_anim")
+	shot_anim = (tree_root as AnimationNodeBlendTree).get_node("shot_anim") as AnimationNodeAnimation
 	active = true
 	_idle_alt_at = _rng.randf_range(8.0, 15.0)
 

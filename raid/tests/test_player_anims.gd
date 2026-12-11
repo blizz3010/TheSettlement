@@ -75,7 +75,7 @@ func check_library():
 	rig.queue_free()
 	await process_frame
 
-func step(t: AnimationTree, v: Vector3, crouched: bool, on_floor: bool, secs: float) -> void:
+func step(t, v: Vector3, crouched: bool, on_floor: bool, secs: float) -> void:
 	var n := int(ceil(secs / (1.0 / 60.0)))
 	for i in n:
 		t.drive(v, Basis(), crouched, on_floor, 1.0 / 60.0)
