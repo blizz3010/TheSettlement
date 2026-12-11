@@ -26,14 +26,20 @@ func run():
 	var fm := StandardMaterial3D.new(); fm.albedo_color = Color(0.36, 0.34, 0.3); floor.material_override = fm
 	root.add_child(floor)
 	var p = load("res://scripts/player.gd").new()
-	p.set_physics_process(false)
 	root.add_child(p)
+	p.set_physics_process(false)   # after _ready (Godot re-enables it on ready): no input map / floor here, so the body must not fall
+	p.global_position = Vector3.ZERO
 	await process_frame
 	p.camera.current = false
 	p.avatar.visible = true
 	var a = GearAvatar.install(p, ["gear_helmet_t3", "gear_body_armor_t3"])
 	await process_frame
-	var cam := Camera3D.new(); root.add_child(cam); cam.fov = 40; cam.current = true
+	# The player's own camera stays current otherwise (it sits in the avatar's head): take it out of the tree.
+	p.camera.current = false
+	p.remove_child(p.camera)
+	var cam := Camera3D.new(); root.add_child(cam); cam.fov = 40
+	await process_frame
+	cam.make_current()
 	root.size = Vector2i(640, 640)
 	var ap: AnimationPlayer = a.rig.get_node("PlayerAnims")
 	a.anim_tree.active = false
