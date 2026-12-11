@@ -53,6 +53,9 @@ const DENS_CRUMBLE := 0.45        # share of the 2 m asphalt-edge slots that get
 const DENS_GRAVEL := 0.30         # share of the 4 m dirt-verge slots that get a gravel strip
 const DENS_GRASS := 0.12          # share of the 4 m slots (both sides) that get a grass edge strip ...
 const DENS_TUFT := 0.04           # ... and a tuft (the grass edge strip is 3,840 LOD0 tris, a tuft 1,440: ~75% of the dressing cost)
+## Cinder Basin (the cinder-thin pass): the same Relay-style thinning one step further. Cinder is dry salt flat with sparse hardy
+## plants, and its probe pass put the dressing at 40-130 CPU ms per ground view (grass the most), so it gets fewer cards:
+const DENS_CINDER := {"crumble": 0.30, "gravel": 0.20, "grass": 0.05, "tuft": 0.025}
 const VEHICLE_CLEAR := 0.3        # m: standing props keep this far outside the carriageway edge
 
 const ON_ROAD := ["r1_cattle_grid", "r1_cattle_grid_6m4", "r1_ford_slab_4m"]   # crossing structures, flush, on the road by design
@@ -364,6 +367,11 @@ static func _verge(ctx: Dictionary, pls: Array) -> void:
 	for pl in Wild.dirt_layout(ctx.gen, roads).placements:
 		if pl.id == "r1_gravel_shoulder_4m": shoulders.append([pl.road, float(pl.s0), float(pl.s0) + 4.0])
 	var juncs := Wild.junctions_for(Wild.map_of(roads), roads)
+	var cin := Wild.map_of(roads) == Wild.CINDER
+	var d_crumble: float = DENS_CINDER.crumble if cin else DENS_CRUMBLE
+	var d_gravel: float = DENS_CINDER.gravel if cin else DENS_GRAVEL
+	var d_grass: float = DENS_CINDER.grass if cin else DENS_GRASS
+	var d_tuft: float = DENS_CINDER.tuft if cin else DENS_TUFT
 	for r in roads:
 		var ln: Dictionary = ctx.lines[r.id]
 		var n: int = ln.P.size()
@@ -383,7 +391,7 @@ static func _verge(ctx: Dictionary, pls: Array) -> void:
 					for sh in shoulders:
 						if sh[0] == r.id and s + 2.0 > sh[1] - 0.1 and s < sh[2] + 0.1: ok = false
 					if ok and not _side_clear(ctx, r, s + 1.0, side, _paved_edge(r), 2.0): ok = false
-					if ok and _h(int(s), int(side) + 3, 11) < DENS_CRUMBLE:
+					if ok and _h(int(s), int(side) + 3, 11) < d_crumble:
 						var v: String = ["a", "b", "c", "d"][int(_h(int(s), int(side) + 3, 5) * 3.999)]
 						pls.append(_run("r1_edge_crumble_%s_2m" % v, r.id, s, 1.0, side, _paved_edge(r), float(r.lift) + CRUMBLE_LIFT, "crumble"))
 					s += 2.0
@@ -391,7 +399,7 @@ static func _verge(ctx: Dictionary, pls: Array) -> void:
 			else:
 				var s := 6.0
 				while s + 4.0 <= L - 6.0:
-					if _side_clear(ctx, r, s + 2.0, side, ch, 3.0) and not _near_grid(r, s, s + 4.0) and _h(int(s), int(side) + 3, 21) < DENS_GRAVEL:
+					if _side_clear(ctx, r, s + 2.0, side, ch, 3.0) and not _near_grid(r, s, s + 4.0) and _h(int(s), int(side) + 3, 21) < d_gravel:
 						pls.append(_run("r1_gravel_scatter_strip_4m", r.id, s, 1.0, side, float(r.width) * 0.5 + 0.3, VERGE_LIFT, "gravel"))
 					s += 4.0
 			# --- both: grass edge strips and tufts outside the corridor
@@ -399,9 +407,9 @@ static func _verge(ctx: Dictionary, pls: Array) -> void:
 			while s2 + 4.0 <= L - 4.0:
 				var hv := _h(int(s2), int(side) + 3, 31 + r.id.length())
 				if _side_clear(ctx, r, s2 + 2.0, side, ch + 1.5, 3.0):
-					if hv < DENS_GRASS:
+					if hv < d_grass:
 						pls.append(_run("r1_grass_edge_4m", r.id, s2, 1.0, side, ch + 0.6, VERGE_LIFT, "grass"))
-					elif hv < DENS_GRASS + DENS_TUFT:
+					elif hv < d_grass + d_tuft:
 						var tv: String = ["r1_grass_tuft_dry", "r1_grass_tuft_green", "r1_grass_tuft_tall"][int(_h(int(s2), int(side) + 3, 41) * 2.999)]
 						var off := ch + 1.0 + 1.2 * _h(int(s2), int(side) + 3, 51)
 						pls.append(_run(tv, r.id, s2 + 2.0, 1.0, side, off, 0.0, "grass"))
