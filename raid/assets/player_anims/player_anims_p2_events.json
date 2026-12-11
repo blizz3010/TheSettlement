@@ -133,6 +133,87 @@
    "stride_m_game": 1.0833,
    "sync": "in place: move the CharacterBody at speed_mps_game along move_dir_player_local (player basis: -Z forward, +X right) while the clip plays at 1x"
   },
+  "Player_DoorOpenPullMirror_Provisional": {
+   "door": "pull",
+   "door_frame_note": "the same door_geometry.gd door built mirrored about its own x = 0 plane: hinge at x +0.5, handle plates at x -0.35, leaf opens the other way (angle table is the same magnitudes)",
+   "door_leaf_open_deg_per_frame": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.556,
+    2.615,
+    5.842,
+    9.867,
+    14.318,
+    18.826,
+    23.018,
+    26.523,
+    28.971,
+    29.991,
+    30.0,
+    30.0,
+    30.0,
+    30.0,
+    30.0,
+    32.952,
+    46.958,
+    66.003,
+    82.784,
+    90.0
+   ],
+   "ends_on": "base pose",
+   "events": [
+    {
+     "frame": 12,
+     "name": "hand_on_handle"
+    },
+    {
+     "frame": 14,
+     "name": "unlatch"
+    },
+    {
+     "frame": 24,
+     "name": "release"
+    }
+   ],
+   "frames": 34,
+   "hand": "right",
+   "handle_rfu_m": [
+    0.45,
+    1.3,
+    0.448
+   ],
+   "hinge_rfu_m": [
+    1.3,
+    0.0,
+    0.52
+   ],
+   "hinge_side": "right",
+   "in_place": true,
+   "kind": "door",
+   "leaf_swings": "toward the player",
+   "length_s": 1.416667,
+   "loop": false,
+   "mirror": true,
+   "mirror_of": "Player_DoorOpenPull_Provisional",
+   "root_motion": false,
+   "stand_facing_door_frame": "-Z",
+   "stand_in_door_frame_m": [
+    -0.8,
+    0.7
+   ]
+  },
   "Player_DoorOpenPull_Provisional": {
    "door": "pull",
    "door_leaf_open_deg_per_frame": [
@@ -209,6 +290,83 @@
    "stand_in_door_frame_m": [
     0.8,
     0.7
+   ]
+  },
+  "Player_DoorOpenPushMirror_Provisional": {
+   "door": "push",
+   "door_frame_note": "the same door_geometry.gd door built mirrored about its own x = 0 plane: hinge at x +0.5, handle plates at x -0.35, leaf opens the other way (angle table is the same magnitudes)",
+   "door_leaf_open_deg_per_frame": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.767,
+    3.388,
+    7.189,
+    11.461,
+    15.49,
+    18.566,
+    19.976,
+    21.917,
+    28.231,
+    37.721,
+    49.111,
+    61.127,
+    72.492,
+    81.931,
+    88.168,
+    90.0,
+    90.0
+   ],
+   "ends_on": "base pose",
+   "events": [
+    {
+     "frame": 11,
+     "name": "hand_on_handle"
+    },
+    {
+     "frame": 13,
+     "name": "unlatch"
+    },
+    {
+     "frame": 20,
+     "name": "release"
+    }
+   ],
+   "frames": 30,
+   "hand": "right",
+   "handle_rfu_m": [
+    0.3,
+    1.3,
+    0.45
+   ],
+   "hinge_rfu_m": [
+    -0.55,
+    0.0,
+    0.522
+   ],
+   "hinge_side": "left",
+   "in_place": true,
+   "kind": "door",
+   "leaf_swings": "away from the player",
+   "length_s": 1.25,
+   "loop": false,
+   "mirror": true,
+   "mirror_of": "Player_DoorOpenPush_Provisional",
+   "root_motion": false,
+   "stand_facing_door_frame": "+Z",
+   "stand_in_door_frame_m": [
+    -0.05,
+    -0.342
    ]
   },
   "Player_DoorOpenPush_Provisional": {
@@ -475,7 +633,7 @@
      "name": "takeoff"
     },
     {
-     "frame": 11,
+     "frame": 13,
      "name": "hand_plant_l"
     },
     {
@@ -652,16 +810,16 @@
      "name": "takeoff"
     },
     {
-     "frame": 16,
-     "name": "foot_on_top_r"
-    },
-    {
-     "frame": 16,
+     "frame": 15,
      "name": "hand_release_l"
     },
     {
-     "frame": 16,
+     "frame": 15,
      "name": "hand_release_r"
+    },
+    {
+     "frame": 16,
+     "name": "foot_on_top_r"
     },
     {
      "frame": 26,

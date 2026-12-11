@@ -26,6 +26,7 @@ func run():
 	var fm := StandardMaterial3D.new(); fm.albedo_color = Color(0.36, 0.34, 0.3); floor.material_override = fm
 	root.add_child(floor)
 	var p = load("res://scripts/player.gd").new()
+	p.set_physics_process(false)
 	root.add_child(p)
 	await process_frame
 	p.camera.current = false

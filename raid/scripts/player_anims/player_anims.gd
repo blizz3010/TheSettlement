@@ -60,3 +60,12 @@ static func speed_scale(events: Dictionary, clip: String, ground_speed: float) -
 	var c: Dictionary = events.get("clips", {}).get(clip, {})
 	if not c.has("speed_mps_game"): return 1.0
 	return clampf(ground_speed / float(c["speed_mps_game"]), 0.5, 1.5)
+
+## Door clip for a door whose hinge is on the player's `hinge_side` ("right" / "left", seen facing the closed door); kind = "push" or "pull".
+## Push + hinge right and Pull + hinge left are the originals (left hand); the other two are the *Mirror clips (right hand). Returns "" if none.
+## Doors, vault and seating are wired in later PRs; the clips ride along in library "player2" so the assets stay consistent.
+static func door_clip(events: Dictionary, kind: String, hinge_side: String) -> String:
+	for nm in events.get("clips", {}):
+		var c: Dictionary = events["clips"][nm]
+		if c.get("kind", "") == "door" and c.get("door", "") == kind and c.get("hinge_side", "") == hinge_side: return str(nm)
+	return ""

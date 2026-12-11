@@ -72,6 +72,14 @@ func check_library():
 			if not l2.has_animation("Player_%s_Provisional" % c): m2.append(c)
 		check(m2.is_empty(), "p2 crouch blend-space + loot clips present (missing %s)" % [m2])
 		facts["p2_clips"] = l2.get_animation_list().size()
+		var e2 := PlayerAnims.load_events(PlayerAnims.P2_EVENTS)
+		var doors := []
+		for k in ["push", "pull"]:
+			for h in ["left", "right"]:
+				var dc := PlayerAnims.door_clip(e2, k, h)
+				if dc == "" or not l2.has_animation(dc): doors.append(k + "/" + h)
+		check(doors.is_empty(), "p2 door clips (push/pull x hinge side, mirrors) resolve via door_clip (missing %s)" % [doors])
+		check(l2.has_animation("Player_VaultLow_Provisional") and l2.has_animation("Player_VaultMid_Provisional"), "p2 vault clips present (wired in a later PR)")
 	rig.queue_free()
 	await process_frame
 
@@ -148,6 +156,7 @@ func check_tree():
 func check_avatar():
 	var p = load("res://scripts/player.gd").new()
 	root.add_child(p)
+	p.set_physics_process(false)   # the test drives the avatar itself; player.gd reads input actions the headless project lacks
 	await process_frame
 	p.avatar.visible = true
 	var a = GearAvatar.install(p, [])
