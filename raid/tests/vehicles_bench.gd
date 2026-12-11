@@ -8,10 +8,13 @@ extends SceneTree
 ## cullback (wreck atlas back-face culled instead of double-sided), unshaded (vehicle materials unshaded: lighting cost), proxylod2 (shadow proxy
 ## uses the LOD2 mesh), twosided (every wreck atlas surface double-sided; `all` is the shipped single-sided wrecks, Artie's set with real inside faces).
 ## States: fullshadow (LOD0 casts, no shadow proxy) | all | none (the ParkedVehicles node hidden) | nowrecks | noparked (pickup + buggy hidden) | nocast (vehicles stop
-## casting shadows). Views: the R0 views of road_r1_bench plus ground (v_*) and close-up (c_*) views of every site.
+## casting shadows) | lod0 / lod1 / lod2 (only that LOD level drawn, at every distance: the LOD pop check).
+## Views: the R0 views of road_r1_bench plus ground (v_*) and close-up (c_*) views of every site. R1_POPD=15,40 adds p<d>_<site>
+## views (eye 1.7 m, d metres out from the site towards its road, so a LOD switch at d is what the camera sees there).
 const R1 := preload("res://raid/tests/road_r1_bench.gd")
 const Wild = preload("res://raid/scripts/road_wild.gd")
 const Sites = preload("res://raid/scripts/road_vehicle_sites.gd")
+const RV = preload("res://raid/scripts/road_vehicles.gd")
 const R0_VIEWS := ["overhead_map", "ground_spawn", "ground_corner", "ground_east"]
 const DIRT_VIEWS := ["ground_d2_bunker", "ground_d1_bay", "overhead_turnaround"]
 const SHORT := {"parked_pickup_d2_turnaround": "pickup", "parked_buggy_d1_bay": "buggy", "wreck_stripped_d2_east": "stripped",
@@ -74,6 +77,14 @@ func site_views(gen) -> Dictionary:
 				if q2.distance_to(p) < best2: best2 = q2.distance_to(p); near2 = q2
 			var cm := p + (near2 - p).normalized() * 12.0
 			out["m_" + k] = [Vector3(cm.x, 1.7 + gen.height_at(cm), cm.y), Vector3(p.x, y0 + 0.8, p.y), 60.0]
+		var P3: PackedVector2Array = lines[s.road].P
+		var near3 := P3[0]; var best3 := INF
+		for q3 in P3:
+			if q3.distance_to(p) < best3: best3 = q3.distance_to(p); near3 = q3
+		var dir3 := (near3 - p).normalized() if best3 > 0.5 else Vector2(sin(s.yaw + PI / 2.0), cos(s.yaw + PI / 2.0))
+		for ds in OS.get_environment("R1_POPD").split(",", false):
+			var cp := p + dir3 * float(ds)
+			out["p%s_%s" % [ds, k]] = [Vector3(cp.x, 1.7 + gen.height_at(cp), cp.y), Vector3(p.x, y0 + 0.8, p.y), 60.0]
 		out["v_" + k] = [Vector3(cam_g.x, 1.7 + gen.height_at(cam_g), cam_g.y), Vector3(p.x, y0 + 0.9, p.y), 60.0]
 		out["c_" + k] = [Vector3(cam_c.x, 1.4 + gen.height_at(cam_c), cam_c.y), Vector3(p.x, y0 + 0.8, p.y), 55.0]
 	return out
@@ -112,11 +123,14 @@ func run():
 		for mi in (n.find_children("*", "GeometryInstance3D", true, false) + ([n] if n is GeometryInstance3D else [])):
 			all_geo.append(mi); orig_cast[mi] = (mi as GeometryInstance3D).cast_shadow
 			if (mi as Node).get_meta("shadow_proxy", false): proxies.append(mi)
-			elif (mi as GeometryInstance3D).visibility_range_begin == 0.0 and (mi as GeometryInstance3D).visibility_range_end == 25.0: lod0s.append(mi)
-	var lod1s := []; var mats := []; var mat_orig := {}; var proxy_mesh := {}
+			elif (mi as GeometryInstance3D).visibility_range_begin == 0.0 and (mi as GeometryInstance3D).visibility_range_end == RV.LOD_RANGES[0]: lod0s.append(mi)
+	var lod1s := []; var lod_of := {}; var range0 := {}; var mats := []; var mat_orig := {}; var proxy_mesh := {}
 	for g in all_geo:
 		var gi := g as GeometryInstance3D
-		if gi.visibility_range_begin == 25.0 and gi.visibility_range_end == 60.0: lod1s.append(gi)
+		if gi.visibility_range_begin == RV.LOD_RANGES[0] and gi.visibility_range_end == RV.LOD_RANGES[1]: lod1s.append(gi)
+		if not gi.get_meta("shadow_proxy", false) and (gi.visibility_range_begin > 0.0 or gi.visibility_range_end > 0.0):
+			range0[gi] = [gi.visibility_range_begin, gi.visibility_range_end, gi.visible]
+			lod_of[gi] = 0 if gi.visibility_range_begin == 0.0 else (1 if gi.visibility_range_begin == RV.LOD_RANGES[0] else 2)
 		if g is MeshInstance3D and (g as MeshInstance3D).mesh != null:
 			for si in (g as MeshInstance3D).mesh.get_surface_count():
 				var bm := (g as MeshInstance3D).mesh.surface_get_material(si) as BaseMaterial3D
@@ -143,7 +157,13 @@ func run():
 			for g in lod0s: (g as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		for g in proxies: (g as Node3D).visible = st != "fullshadow"
 		for g in lod0s: (g as Node3D).visible = st != "forcelod1"
-		for g in lod1s: (g as GeometryInstance3D).visibility_range_begin = 0.0 if st == "forcelod1" else 25.0
+		for g in lod1s: (g as GeometryInstance3D).visibility_range_begin = 0.0 if st == "forcelod1" else RV.LOD_RANGES[0]
+		for g in range0:   # lod0 / lod1 / lod2: only that level, at every distance (restored otherwise)
+			var gi2 := g as GeometryInstance3D; var r0: Array = range0[g]
+			if st in ["lod0", "lod1", "lod2"]:
+				gi2.visibility_range_begin = 0.0; gi2.visibility_range_end = 0.0; gi2.visible = int(st[3]) == lod_of[g]
+			elif st != "forcelod1":
+				gi2.visibility_range_begin = r0[0]; gi2.visibility_range_end = r0[1]; gi2.visible = r0[2]
 		for bm in mats:
 			(bm as BaseMaterial3D).normal_enabled = false if st == "nonormal" else mat_orig[bm][0]
 			(bm as BaseMaterial3D).disable_receive_shadows = true if st == "noshrecv" else mat_orig[bm][1]
@@ -152,6 +172,9 @@ func run():
 			(bm as BaseMaterial3D).shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED if st == "unshaded" else (BaseMaterial3D.SHADING_MODE_PER_VERTEX if st == "vtxlit" else mat_orig[bm][3])
 			(bm as BaseMaterial3D).specular_mode = BaseMaterial3D.SPECULAR_DISABLED if st == "nospec" else mat_orig[bm][4]
 		for g in proxies: (g as MeshInstance3D).mesh = proxy_mesh[g][1 if st == "proxylod2" else 0]
+		for g in proxies:   # lod0: the LOD1 shadow proxy goes with LOD0 at every distance (as under the switch); lod1 / lod2 cast their own
+			(g as GeometryInstance3D).visibility_range_end = 0.0 if st == "lod0" else RV.LOD_RANGES[0]
+			if st in ["lod1", "lod2"]: (g as Node3D).visible = false
 	if mode == "views":
 		var vstates := OS.get_environment("R1_STATES").split(",", false)
 		for v in views:

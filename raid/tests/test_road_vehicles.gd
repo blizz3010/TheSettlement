@@ -7,7 +7,7 @@ extends SceneTree
 ##   D2 / D1 roadsides; validators: clearance off the carriageway, no overlap with roads / props / pads / each other,
 ##   grounding (wheels on the fitted plane, wrecks within 0.3 m of the ground, rotated about Y only), foliage reserved;
 ##   the validators also reject synthetic bad sites (on the road, on a rail, floating on a slope);
-## - scene: Relay Ridge builds a "ParkedVehicles" node with colliders, LOD ranges 25 / 60 m, nothing past FAR_HIDE.
+## - scene: Relay Ridge builds a "ParkedVehicles" node with colliders, LOD ranges 15 / 50 m (RV.LOD_RANGES), nothing past FAR_HIDE (140 m).
 const Wild = preload("res://raid/scripts/road_wild.gd")
 const Props = preload("res://raid/scripts/road_props.gd")
 const Sites = preload("res://raid/scripts/road_vehicle_sites.gd")
@@ -237,11 +237,11 @@ func run():
 				for lv in 3:
 					ok(lods.has(str(lv)), "%s: LOD%d node" % [s.name, lv])
 				var px := n.find_child("%s_shadow" % s.kind, true, false) as MeshInstance3D
-				ok(px != null and px.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY and px.visibility_range_begin == 0.0 and px.visibility_range_end == 25.0 and px.mesh == (lods["1"] as MeshInstance3D).mesh, "%s: LOD1 shadows-only proxy under 25 m" % s.name)
+				ok(px != null and px.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY and px.visibility_range_begin == 0.0 and px.visibility_range_end == RV.LOD_RANGES[0] and px.mesh == (lods["1"] as MeshInstance3D).mesh, "%s: LOD1 shadows-only proxy under 15 m" % s.name)
 				ok(lods.has("0") and (lods["0"] as GeometryInstance3D).cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, "%s: LOD0 casts no shadow (the proxy does)" % s.name)
-				if lods.has("0"): ok((lods["0"] as GeometryInstance3D).visibility_range_end == 25.0 and (lods["0"] as GeometryInstance3D).visibility_range_begin == 0.0, "%s: LOD0 under 25 m" % s.name)
-				if lods.has("1"): ok((lods["1"] as GeometryInstance3D).visibility_range_begin == 25.0 and (lods["1"] as GeometryInstance3D).visibility_range_end == 60.0, "%s: LOD1 25 to 60 m" % s.name)
-				if lods.has("2"): ok((lods["2"] as GeometryInstance3D).visibility_range_begin == 60.0 and (lods["2"] as GeometryInstance3D).visibility_range_end == RV.FAR_HIDE, "%s: LOD2 60 m to %.0f m" % [s.name, RV.FAR_HIDE])
+				if lods.has("0"): ok((lods["0"] as GeometryInstance3D).visibility_range_end == RV.LOD_RANGES[0] and (lods["0"] as GeometryInstance3D).visibility_range_begin == 0.0, "%s: LOD0 under 15 m" % s.name)
+				if lods.has("1"): ok((lods["1"] as GeometryInstance3D).visibility_range_begin == RV.LOD_RANGES[0] and (lods["1"] as GeometryInstance3D).visibility_range_end == RV.LOD_RANGES[1], "%s: LOD1 15 to 50 m" % s.name)
+				if lods.has("2"): ok((lods["2"] as GeometryInstance3D).visibility_range_begin == RV.LOD_RANGES[1] and (lods["2"] as GeometryInstance3D).visibility_range_end == RV.FAR_HIDE, "%s: LOD2 50 m to %.0f m" % [s.name, RV.FAR_HIDE])
 				# single-sided Relay wrecks (Artie): every material of every LOD is back-face culled; the #58 two-sided split / mask is retired
 				var n_mat := 0; var n_back := 0; var n_split := 0
 				for lv in 3:
@@ -265,13 +265,13 @@ func run():
 		for nm in ["parked_pickup_d2_turnaround", "parked_buggy_d1_bay"]:
 			ok(by_lv.has(nm) and by_lv[nm].size() == 3, "%s: merged chunks at 3 LOD levels (%s)" % [nm, str(by_lv.get(nm))])
 			if by_lv.has(nm):
-				ok(by_lv[nm].get(0.0, -1.0) == 25.0 and by_lv[nm].get(25.0, -1.0) == 60.0 and by_lv[nm].get(60.0, -1.0) == RV.FAR_HIDE, "%s: ranges 0-25 / 25-60 / 60-%.0f" % [nm, RV.FAR_HIDE])
+				ok(by_lv[nm].get(0.0, -1.0) == RV.LOD_RANGES[0] and by_lv[nm].get(RV.LOD_RANGES[0], -1.0) == RV.LOD_RANGES[1] and by_lv[nm].get(RV.LOD_RANGES[1], -1.0) == RV.FAR_HIDE, "%s: ranges 0-15 / 15-50 / 50-%.0f" % [nm, RV.FAR_HIDE])
 			var proxies := 0; var l0_cast := 0
 			for c in chunks:
 				var ci2 := c as MeshInstance3D
 				if not ci2.get_meta("shadow_proxy", false) and String(ci2.get_meta("site", "")) == nm and ci2.visibility_range_begin == 0.0 and ci2.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF: l0_cast += 1
 			for c in pv_node.find_children("*_shadow", "MeshInstance3D", false, false):
-				if String(c.get_meta("site", "")) == nm and (c as MeshInstance3D).cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY and (c as MeshInstance3D).visibility_range_end == 25.0: proxies += 1
+				if String(c.get_meta("site", "")) == nm and (c as MeshInstance3D).cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY and (c as MeshInstance3D).visibility_range_end == RV.LOD_RANGES[0]: proxies += 1
 			ok(proxies == 1 and l0_cast == 0, "%s: LOD0 chunk casts no shadow, one LOD1 shadows-only proxy (%d, %d)" % [nm, proxies, l0_cast])
 			var nroot := pv_node.get_node_or_null(nm)
 			ok(nroot != null and nroot.find_children("*_LOD?", "MeshInstance3D", true, false).is_empty(), "%s: leaf meshes retired after the merge" % nm)

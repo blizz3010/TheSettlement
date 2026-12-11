@@ -6,6 +6,12 @@ extends SceneTree
 ## threads) is the metric on llvmpipe. Needs a window (Xvfb ok):
 ## xvfb-run -a godot --rendering-driver opengl3 --path . --script res://raid/tests/cinder_roads_bench.gd
 ## Env R1_MODE=bench|views, R1_OUT=<dir> (views: <dir>/<view>__<state>.png), R1_VIEWS=a,b, R1_STATES=none,all,...
+## A state is one of none | roads | roadside | all, or ops joined by "+" (probe pass, everything reset between states):
+##   hide:    noroads, noroadside, noveh (ParkedVehicles), nowrecks, nostructure, nocrumble, nogravel, nograss, nodressing (crumble+gravel+grass)
+##   shadows: nocast (the road + roadside chunks stop casting)
+##   road materials: prio, nonormal, noorm, nometal (no metallic map, metallic 0), norough (no roughness map, 0.87), noao, vtx, noshrecv,
+##   unshaded; roadside: the same with an "r" prefix (rnoshrecv, rnonormal, rnoorm, rnometal, ...)
+##   surface hides (a discard shader on every surface of that material): m:CT_AshDrift (Roads), r:CT_GrassCards (Roadside)
 ## Prints CINDER_ROADS_BENCH {...} / CINDER_ROADS_VIEWS {...}.
 const Wild = preload("res://raid/scripts/road_wild.gd")
 const Sites = preload("res://raid/scripts/road_vehicle_sites.gd")
@@ -23,6 +29,67 @@ const VIEWS := {
 	"closeup_ash_edge": [Vector3(96, 1.5, -56.5), Vector3(90, 0.0, -57.5), 50.0],
 }
 const SHORT := {"parked_buggy_c_d1_bay": "buggy", "wreck_stripped_c_spine": "stripped", "wreck_burnt_c_d2": "burnt", "wreck_rolled_c_d1": "rolled"}
+
+const DRESS := ["crumble", "gravel", "grass"]
+var _saved := {}   # material -> {prop: value}
+var _ovr := []     # [MeshInstance3D, surface] with a discard override
+var _discard: ShaderMaterial
+
+## The material a surface is drawn with (the Cinder skin applies surface overrides).
+func _surf_mat(mi: MeshInstance3D, s: int) -> Material:
+	var o := mi.get_surface_override_material(s)
+	return o if o != null else mi.mesh.surface_get_material(s)
+
+func _mats(node: Node) -> Array:
+	var out := []
+	for mi in node.find_children("*", "MeshInstance3D", true, false):
+		var m := mi as MeshInstance3D
+		if m.mesh == null: continue
+		for s in m.mesh.get_surface_count():
+			var mat := _surf_mat(m, s)
+			if mat is BaseMaterial3D and not out.has(mat): out.append(mat)
+	return out
+
+func _hide_mats(node: Node, ops: Array, pre: String) -> void:
+	if _discard == null:
+		_discard = ShaderMaterial.new(); _discard.shader = Shader.new()
+		_discard.shader.code = "shader_type spatial; void fragment() { discard; }"
+	for mi in node.find_children("*", "MeshInstance3D", true, false):
+		var m := mi as MeshInstance3D
+		if m.mesh == null: continue
+		for sf in m.mesh.get_surface_count():
+			var mat := _surf_mat(m, sf)
+			if mat != null and ops.has(pre + mat.resource_name):
+				var prev := m.get_surface_override_material(sf)
+				m.set_surface_override_material(sf, _discard); _ovr.append([m, sf, prev])
+
+func _probe(mats: Array, ops: Array, pre: String) -> void:
+	for m in mats:
+		var b := m as BaseMaterial3D
+		if not _saved.has(b):
+			_saved[b] = {"render_priority": b.render_priority, "normal_enabled": b.normal_enabled, "shading_mode": b.shading_mode,
+				"disable_receive_shadows": b.disable_receive_shadows, "ao": b.ao_texture, "rough": b.roughness_texture, "metal": b.metallic_texture, "ao_en": b.ao_enabled,
+				"metallic": b.metallic, "roughness": b.roughness}
+		if ops.has(pre + "prio"): b.render_priority = -10
+		if ops.has(pre + "nonormal"): b.normal_enabled = false
+		if ops.has(pre + "noorm"):
+			b.ao_enabled = false; b.roughness_texture = null; b.metallic_texture = null
+		if ops.has(pre + "nometal"): b.metallic_texture = null; b.metallic = 0.0
+		if ops.has(pre + "norough"): b.roughness_texture = null; b.roughness = 0.87
+		if ops.has(pre + "noao"): b.ao_enabled = false
+		if ops.has(pre + "vtx"): b.shading_mode = BaseMaterial3D.SHADING_MODE_PER_VERTEX
+		if ops.has(pre + "noshrecv"): b.disable_receive_shadows = true
+		if ops.has(pre + "unshaded"): b.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+
+func _reset() -> void:
+	for o in _ovr: (o[0] as MeshInstance3D).set_surface_override_material(o[1], o[2])
+	_ovr.clear()
+	for b in _saved:
+		var m := b as BaseMaterial3D; var d: Dictionary = _saved[b]
+		m.render_priority = d.render_priority; m.normal_enabled = d.normal_enabled; m.shading_mode = d.shading_mode
+		m.disable_receive_shadows = d.disable_receive_shadows; m.ao_texture = d.ao; m.roughness_texture = d.rough
+		m.metallic_texture = d.metal; m.ao_enabled = d.ao_en; m.metallic = d.metallic; m.roughness = d.roughness
+	_saved.clear()
 
 func _initialize():
 	call_deferred("run")
@@ -82,10 +149,35 @@ func run():
 	var only := OS.get_environment("R1_VIEWS").split(",", false)
 	var states := OS.get_environment("R1_STATES").split(",", false)
 	if states.is_empty(): states = PackedStringArray(["none", "roads", "roadside", "all"])
+	var road_mats := _mats(rn); var side_mats := _mats(rs)
+	var groups := {}   # roadside group -> [chunks]
+	for mi in rs.find_children("*", "MeshInstance3D", true, false):
+		var g: String = (mi as Node).get_meta("group", "structure")
+		if not groups.has(g): groups[g] = []
+		groups[g].append(mi)
+	var cast0 := {}
+	for c in rn.find_children("*", "MeshInstance3D", true, false) + rs.find_children("*", "MeshInstance3D", true, false): cast0[c] = (c as GeometryInstance3D).cast_shadow
+	var wreck_nodes := []
+	for n in pv.get_children():
+		if String(n.get_meta("site", n.name)).begins_with("wreck_"): wreck_nodes.append(n)
 	var apply_state := func(st: String) -> void:
-		rn.visible = st != "none"
-		rs.visible = st in ["roadside", "all"]
-		pv.visible = st == "all"
+		var ops: Array = []
+		match st:
+			"all": ops = []
+			"none": ops = ["noroads", "noroadside", "noveh"]
+			"roads": ops = ["noroadside", "noveh"]
+			"roadside": ops = ["noveh"]
+			_: ops = Array(st.split("+"))
+		_reset()
+		rn.visible = not ops.has("noroads"); rs.visible = not ops.has("noroadside"); pv.visible = not ops.has("noveh")
+		for n in wreck_nodes: (n as Node3D).visible = not ops.has("nowrecks")
+		for gname in groups:
+			var hide: bool = ops.has("no" + gname) or (ops.has("nodressing") and DRESS.has(gname))
+			for c in groups[gname]: (c as Node3D).visible = not hide
+		for c in rn.find_children("*", "MeshInstance3D", true, false) + rs.find_children("*", "MeshInstance3D", true, false):
+			(c as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if ops.has("nocast") else cast0[c]
+		_probe(road_mats, ops, ""); _probe(side_mats, ops, "r")
+		_hide_mats(rn, ops, "m:"); _hide_mats(rs, ops, "r:")
 	var br: Dictionary = scene.build_result
 	var res := {"roads": {"chunks": br.roads.chunks, "pieces": br.roads.pieces, "tris_lod0": br.roads.tris_lod0, "skinned": br.roads.skinned_surfaces},
 		"roadside": {"props": br.roadside.props, "chunks": br.roadside.chunks, "tris_lod0": br.roadside.tris_lod0},

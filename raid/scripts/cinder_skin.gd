@@ -17,6 +17,11 @@ const TEXTURES := {
 	"ct_roadmark_base": "ct_roadmark_cinder_base", "ct_grass_cards_base": "ct_grass_cards_cinder_base", "ct_edge_crumble_base": "ct_edge_crumble_cinder_base",
 	"ct_concrete_base": "ct_concrete_cinder_base",
 }
+## cinder-thin pass: the Cinder road / verge ORMs carry no metal (blue <= 29/255, p99 <= 12) and an even roughness, so the skinned
+## material drops the metallic and roughness maps (metallic 0, roughness = the map's mean): two of the three ORM fetches per
+## fragment (6-72 CPU ms per ground view on llvmpipe). AO stays mapped. Keyed by the Cinder ORM file swapped in.
+const FLAT_ORM := {"ct_asphalt_cinder_orm": 0.87, "ct_dirt_cinder_orm": 0.92, "ct_gravel_cinder_orm": 0.85, "ct_verge_grass_cinder_orm": 0.93}
+static var flat_orm := true
 const SLOTS := ["albedo_texture", "normal_texture", "orm_texture", "roughness_texture", "metallic_texture", "ao_texture", "emission_texture", "detail_albedo"]
 static var _cache := {}
 static var _tex := {}
@@ -43,6 +48,11 @@ static func skin_material(mat: Material) -> Material:
 			if TEXTURES.has(base):
 				var nt := _load(TEXTURES[base])
 				if nt != null: out.set(slot, nt); changed += 1
+	var orm := out.roughness_texture.resource_path.get_file().get_basename() if out.roughness_texture != null else ""
+	if flat_orm and FLAT_ORM.has(orm):
+		out.metallic_texture = null; out.metallic = 0.0
+		out.roughness_texture = null; out.roughness = FLAT_ORM[orm]
+		out.set_meta("flat_orm", true)
 	out.set_meta("cinder_skin", true)
 	_cache[key] = out if changed > 0 else mat
 	return _cache[key]

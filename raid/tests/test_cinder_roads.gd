@@ -141,7 +141,7 @@ func run():
 	if rn != null:
 		await process_frame
 		ok(br.roads.skinned_surfaces > 0 and br.roadside.skinned_surfaces > 0, "Cinder skin applied to the roads (%d) and the verge (%d)" % [br.roads.skinned_surfaces, br.roadside.skinned_surfaces])
-		var cinder_tex := 0; var relay_tex := 0; var concrete_skinned := 0; var flat_casting := 0
+		var cinder_tex := 0; var relay_tex := 0; var concrete_skinned := 0; var flat_casting := 0; var orm_maps := 0; var flat_orm := 0
 		for node in [rn, scene.get_node("Roadside")]:
 			for m in node.find_children("*", "MeshInstance3D", true, false):
 				var mi := m as MeshInstance3D
@@ -155,8 +155,12 @@ func run():
 					if mat.resource_name in ["CT_Asphalt", "CT_Dirt_Relay", "CT_Gravel", "CT_EdgeCrumble"]:
 						if path.contains("_cinder"): cinder_tex += 1
 						else: relay_tex += 1
+						if mat.resource_name != "CT_EdgeCrumble":   # cinder-thin: flat metallic / roughness, AO still mapped
+							if mat.metallic_texture != null or mat.roughness_texture != null or mat.metallic != 0.0: orm_maps += 1
+							elif mat.ao_texture != null and String(mat.ao_texture.resource_path).contains("_cinder_orm"): flat_orm += 1
 					if node == rn and mi.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF and mat.resource_name in Wild.Batch.NO_SHADOW_MATERIALS: flat_casting += 1
 		ok(cinder_tex > 0 and relay_tex == 0, "every asphalt / dirt / gravel / crumble surface uses the Cinder texture (%d cinder, %d relay)" % [cinder_tex, relay_tex])
+		ok(flat_orm > 0 and orm_maps == 0, "Cinder asphalt / dirt / gravel: no metallic or roughness map, metallic 0, AO from the Cinder ORM (%d flat, %d with maps)" % [flat_orm, orm_maps])
 		ok(concrete_skinned == 0, "CT_Concrete left alone (enabled_concrete = false)")
 		ok(flat_casting == 0, "flat road surfaces (incl. CT_AshDrift) cast no shadows")
 		var pv2: Node3D = scene.get_node("ParkedVehicles")
@@ -177,7 +181,7 @@ func run():
 				for si in l0.mesh.get_surface_count(): mats.append(String(l0.mesh.surface_get_material(si).resource_name))
 			good = good and mats.has("SW_Atlas") and not mats.has("SW_Atlas_culled")   # single-sided: no two-sided split
 			if good: wr_ok += 1
-		ok(wr == 3 and wr_ok == 3, "Cinder wrecks: LOD 0-25-60 m, shadow proxy on LOD1, no two-sided split (%d / %d)" % [wr_ok, wr])
+		ok(wr == 3 and wr_ok == 3, "Cinder wrecks: LOD 0-15-50 m, shadow proxy on LOD1, no two-sided split (%d / %d)" % [wr_ok, wr])
 		ok(br.vehicles.wreck_culled_lod0 == 0 and br.vehicles.wreck_culled_lod1 == 0, "no two-sided mask on the single-sided Cinder wrecks")
 		facts["scene"] = {"roads": {"chunks": br.roads.chunks, "pieces": br.roads.pieces, "tris_lod0": br.roads.tris_lod0, "surfaces_after": br.roads.surfaces_after, "skinned": br.roads.skinned_surfaces},
 			"roadside": {"props": br.roadside.props, "chunks": br.roadside.chunks, "tris_lod0": br.roadside.tris_lod0, "skinned": br.roadside.skinned_surfaces},
