@@ -706,9 +706,13 @@ func check_avatar():
 		check(a.state == "walk", "Walking speed -> walk cycle")
 		p.velocity = Vector3(0, 0, -7.0); a._process(0.016)
 		check(a.state == "sprint", "Sprint speed -> sprint cycle")
-		p.velocity = Vector3.ZERO; p.crouched = true; a._process(0.016)
+		# Anims P1: with the player clips installed the AnimationTree cross-fades (0.2 s) into Crouch, so step it past the blend.
+		var steps: int = 40 if a.clips_driving() else 1
+		p.velocity = Vector3.ZERO; p.crouched = true
+		for i in steps: a._process(0.016)
 		var crouch_y: float = a.skeleton.get_bone_global_pose(a.skeleton.find_bone("head")).origin.y + a.rig.position.y
-		p.crouched = false; a._process(0.016)
+		p.crouched = false
+		for i in steps: a._process(0.016)
 		var stand_y: float = a.skeleton.get_bone_global_pose(a.skeleton.find_bone("head")).origin.y + a.rig.position.y
 		check(a.state == "idle" and stand_y - crouch_y > 0.2, "Crouch lowers the head (%.2f m)" % (stand_y - crouch_y))
 		p.avatar.position.y = 0.55; a._process(0.016)
